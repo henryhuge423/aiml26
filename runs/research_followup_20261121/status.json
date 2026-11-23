@@ -1,0 +1,17 @@
+{
+  "status": "completed",
+  "pid": 444,
+  "seeds": [
+    20261115,
+    20261116
+  ],
+  "completed": [
+    20261115,
+    20261116
+  ],
+  "started_at": "2026-11-21T05:27:13.843496+00:00",
+  "protected_test_inference": false,
+  "optimizer_updates_per_run": 2400,
+  "current_seed": 20261117,
+  "finished_at": "2026-11-21T06:03:24.561640+00:00"
+}

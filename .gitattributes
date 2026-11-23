@@ -3,18 +3,30 @@ docs/progress/2026-11-13/** -text
 docs/progress/2026-11-15/** -text whitespace=cr-at-eol
 docs/progress/2026-11-16/** -text whitespace=cr-at-eol
 docs/progress/2026-11-18/** -text whitespace=cr-at-eol
+docs/progress/2026-11-21/** -text whitespace=cr-at-eol
+docs/progress/2026-11-22/** -text whitespace=cr-at-eol
+docs/superpowers/plans/** -text whitespace=cr-at-eol
 configs/calibrated_defocus_20261118/** -text
+configs/research_followup_20261121/** -text whitespace=cr-at-eol
+configs/disc_quality_20261122/** -text whitespace=cr-at-eol
 data/prepared/*20261113/** -text
 runs/expanded_20261113/** -text
 runs/followup_20261115/** -text whitespace=cr-at-eol
+runs/research_followup_20261121/** -text whitespace=cr-at-eol
+runs/disc_quality_20261122/** -text whitespace=cr-at-eol
 tools/*_20261113.py -text
 tools/*_20261113.ps1 -text
 tools/*_20261115.py -text whitespace=cr-at-eol
 tools/*_20261116.py -text whitespace=cr-at-eol
 tools/*_20261118.py -text whitespace=cr-at-eol
+tools/*_20261121.py -text whitespace=cr-at-eol
+tools/*_20261122.py -text whitespace=cr-at-eol
 training/data.py -text
 training/engine.py -text
 training/fundus_degradation.py -text
 training/calibrated_defocus.py -text
+training/review_policy.py -text
+training/disc_*.py -text
 *.pdf binary
 *.pptx binary
+*.npz binary

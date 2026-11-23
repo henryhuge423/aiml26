@@ -1,0 +1,59 @@
+{
+  "passed": true,
+  "checked_at_utc": "2026-11-22T20:06:59.631121+00:00",
+  "epochs": 20,
+  "optimizer_updates": 340,
+  "sample_draws": 10340,
+  "training_images": 517,
+  "checkpoint_sha256": "4b2cd745c152e27164e9912a2104da7d8e0a71e6f8f6d309f0917dcd50eee435",
+  "protocol_sha256": "d46b16192db0580b3854c4ec35c8efeae0787e2189cdbcc838db0a07670f76d1",
+  "original_coordinate_inference_checks": [
+    {
+      "sample_id": "exp13:083ceafe23367259020c0797",
+      "camera": "Bosch",
+      "status": "ok",
+      "normalized_center_error": 0.2036014695986521,
+      "diameter_ratio": 0.9768201409232143
+    },
+    {
+      "sample_id": "exp13:0a226e58a0bd1317a7e9764d",
+      "camera": "Bosch",
+      "status": "ok",
+      "normalized_center_error": 0.5503482833432789,
+      "diameter_ratio": 1.0146146115547818
+    },
+    {
+      "sample_id": "exp13:0155683d3aed1c44e65b9922",
+      "camera": "Forus",
+      "status": "ok",
+      "normalized_center_error": 0.1261048668283878,
+      "diameter_ratio": 0.9992132602967266
+    },
+    {
+      "sample_id": "exp13:01c26fa95a48f54485686db4",
+      "camera": "Forus",
+      "status": "ok",
+      "normalized_center_error": 0.14315702890324353,
+      "diameter_ratio": 0.9794071705321193
+    },
+    {
+      "sample_id": "exp13:0005e0248744f8c68cc1a4cd",
+      "camera": "Remidio",
+      "status": "ok",
+      "normalized_center_error": 0.015721425512628145,
+      "diameter_ratio": 0.9724623559760366
+    },
+    {
+      "sample_id": "exp13:00a216355e1538b052f9f446",
+      "camera": "Remidio",
+      "status": "ok",
+      "normalized_center_error": 0.3083189776026839,
+      "diameter_ratio": 0.9791862120484995
+    }
+  ],
+  "inference_role": "training diagnostics only",
+  "geometric_acceptance": "pending independent data",
+  "previous_report_hashes_unchanged": true,
+  "protected_test_inference": 0,
+  "tests": "10 passed: identity, missing features, disagreements, split guards, coordinate round trips, mask failures"
+}

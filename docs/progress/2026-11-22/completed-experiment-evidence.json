@@ -1,0 +1,58 @@
+{
+  "completed_at_utc": "2026-11-22T22:29:42.073593+00:00",
+  "decisions": {
+    "geometry_passed": false,
+    "ranking_gate_passed": false,
+    "mechanism_gate_passed": false,
+    "independent_test_authorized": false,
+    "disease_retraining_supported": false,
+    "conclusion": "Do not advance this frozen locator to independent disease testing or crop/resolution retraining"
+  },
+  "result_sha256": "69010381b0f206765ae2b30c9f7793bc7c7a29ae05b8253c6753f6cb6711aec1",
+  "protocol_sha256": "d46b16192db0580b3854c4ec35c8efeae0787e2189cdbcc838db0a07670f76d1",
+  "outputs_sha256": {
+    "disc_features.csv": "ecc54211324108cbe3649b40b818b95405a5a280a4feefa0d6aa235de02c648b",
+    "execution-protocol.json": "95a427dfac42c385c0faf8100847e7f9f2061469a2d7beab0eb7502e2a732df2",
+    "feature_strata.csv": "b74cc74398fb0cbdfcf9a7e63d3ba85b1f13da9952b9a1010afbff77acea8b26",
+    "geometry-acquisition.csv": "4eaec9103a3c3e70bb86762ed9afb844c15f26029c64f6a0fd33442eb0a5de0c",
+    "geometry-association-audit.json": "9ad350b8acd990e8d8da9be359e104e758391139f48d6a0bd3fd97f7841c6153",
+    "geometry-association-candidates.csv": "5e1da4f15f73970b7cdc1e868c9a3eb596f8ca1da8decc9833b1960295645528",
+    "geometry-association-metrics.csv": "69337e347ed7186c4356096b389d90e244d22559e86d57f8533477d7b74a5c2e",
+    "geometry-features.json": "0c78189162ccca4ca14c0bb766dca5c104219a6eb7da4afea67fd145329d6173",
+    "geometry_manifest.csv": "e7b95bc9530a73d18656d47b6f7ccb802f0bea55858b2a33748fdb0dcf2b7af6",
+    "justraigs_audit.json": "58cefac5eb58ffa86ad483e938acf19d527e874ab0fea1d4e7bb578c617f7220",
+    "justraigs_identifier_evidence.csv": "81600826d70afa82d1d852147007a743e87e8925df51ce5c84db90ec09c3ce8f",
+    "justraigs_join.csv": "e705a07f39bee78019dc9ff84b3cf3ae5d5189b181f2f45b5efd7d5a11860b39",
+    "localization_validation.json": "4063f0f41b4141d616c55b6927af5047aa3e15c31e9b0817d028de8f0beaeead",
+    "localization_validation_rows.csv": "e1b8fa498c03d8195af4fc7b82ee4e4fc806c17cc22c2725f8f4239e39c47a59",
+    "matched_cases.json": "c74313424dac12309dd16cfaedb0eb8f63f719610943d0ce9ca4bbe285445558",
+    "measurement-verification.json": "21c2061d59314557bc7d29e15a33252c505bd2678f12878e1da21ddcfdb6d963",
+    "numerical-verification.json": "78747a80cde9aa9345895eb8e99c81589cc2504b627ffc9549e2e9d5ab5b32fa",
+    "paired_bootstrap_weights.npz": "0e81ea1f5010fe3fd8c9d33ef75c6c39cc64c9caa99dcef1117c5c9788767fd4",
+    "pipeline_status.json": "8aaf4ffbc3e626099f247f73b262c4eb1b777bbe2ee65232c181b93c03216377",
+    "ranking_by_seed.csv": "656d714b695cd7ab5192c71964597c735d93cbf1f012c7ca67a720803c78d742",
+    "ranking_scores.csv": "4502e804d98ff4e37818aec7b53b5c1425760d846fe03cafdb042a27c9caa1e4",
+    "stress_predictions-smoke.csv": "204098a7058b088f6ff906e384e56fba20aa4187333dd07b4295f2764b97d801",
+    "stress_predictions.csv": "c6d3fed33d7e8f102148dc48c07c6bc2e379df45d3b1dd80b6be60e6aa5fe770",
+    "stress_region_metrics-smoke.csv": "e77d93b097323a0c3f819dfbdccb5b156de47fa364c5328d0710ef9cc81b7714",
+    "stress_region_metrics.csv": "11140dec6eaf68c45aae3ea36dd470afdaadc212d07922f492bb0b6f75393a4c",
+    "stress_skipped-smoke.csv": "0ece67208980a763c40e0f26a0b5e506f6ef90125dc717fe2d3f7fed44c72f4e",
+    "stress_skipped.csv": "0ece67208980a763c40e0f26a0b5e506f6ef90125dc717fe2d3f7fed44c72f4e",
+    "stress_verification-smoke.json": "0b4e4dd65f00a6ea81653767f1055e7cedd80234a5cb180b0f823816fba1cd87",
+    "stress_verification.json": "f2d40c7505afc762e83e5a9a132d036a8a420b06ebd5dfa0359fbccf5683bf6e",
+    "summary.json": "69010381b0f206765ae2b30c9f7793bc7c7a29ae05b8253c6753f6cb6711aec1"
+  },
+  "report_figures_sha256": {
+    "disc-geometry.en.png": "3b0867c580b00374ef3ae36eefcb4b7e6c4145cd7a880aae06fa9f76d910fa86",
+    "disc-geometry.zh.png": "824a9f42d88abb34e4d9f52f5d20a179352da7c2aa1eea2710e2bb8c3c3de6e1",
+    "disc-ranking.en.png": "20730ed7b24c22650a12cb650c6401aa8210b7a726ed3a8b8456478a7d8680e4",
+    "disc-ranking.zh.png": "fee5b3482122d5d7b291ae346d5fd35c1a95a7d5e6211d615676593772fb5f2a",
+    "disc-real-and-defocus.en.png": "061e05d0a795d17cf707f1026faa7e961739abbc5ab3393f76aeae8bf5a601cd",
+    "disc-real-and-defocus.zh.png": "5326912e02166e2b63c553fbdc1d40d4b74f012105141aaefb06f3806bf207b1"
+  },
+  "protected_test_inference": 0,
+  "historical_source_snapshots": {
+    "implementation-plan-at-start.md": "502807661e996f2e051a73049d33a29f2f7c5665ca25ffb1af5de10dc47a807a"
+  },
+  "active_plan_sha256": "15cf42e67801f7d7ca6659cca9c9128abc71c598bf9c89802b5da313ccc2d6f5"
+}

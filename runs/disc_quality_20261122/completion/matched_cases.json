@@ -1,0 +1,285 @@
+{
+  "status": "complete",
+  "planned_pairs": 26,
+  "complete_pairs": 26,
+  "metric": "disc log Laplacian variance, shared miss minus matched correct positive",
+  "point": -0.09995057029964013,
+  "paired_95pct": [
+    -0.36121159074596154,
+    0.15386772955674943
+  ],
+  "bootstrap_unit": "complete pairs connected by either member association group",
+  "bootstrap_groups": 26,
+  "failures": {
+    "shared_miss": {
+      "images": 26,
+      "localization_failures": 0,
+      "missing_disc_measurement": 0
+    },
+    "quality_matched_positive": {
+      "images": 26,
+      "localization_failures": 0,
+      "missing_disc_measurement": 0
+    },
+    "negative_control": {
+      "images": 26,
+      "localization_failures": 0,
+      "missing_disc_measurement": 0
+    }
+  },
+  "pairs": [
+    {
+      "case_id": "g:007ace673010f18028be9a0e",
+      "control_id": "g:9a25b326f7e67116fdb80899",
+      "difference": -0.8716262039789076,
+      "case_group": "joint13:dd6566362edaa01c3cd99269",
+      "control_group": "joint13:9e2e4f84965abb6e0c24105a"
+    },
+    {
+      "case_id": "g:109065a28703ed807c0a64d4",
+      "control_id": "g:12948ce1fde9e35326590f5b",
+      "difference": 0.6993955082725662,
+      "case_group": "joint13:df1cc2e5f2c79ce57d754b38",
+      "control_group": "joint13:67afc757b00fc5300f8990c4"
+    },
+    {
+      "case_id": "g:9adcbaaa6af87a94a63d1dca",
+      "control_id": "g:9b92ae978beaa35f05cb2646",
+      "difference": 1.0533198690782157,
+      "case_group": "joint13:3b394cb7e19c3399dc6e2a8e",
+      "control_group": "joint13:932351afc39155521637725c"
+    },
+    {
+      "case_id": "g:18f09b60849685ee2974feb3",
+      "control_id": "g:df5e6272a5e1e6d62c98b859",
+      "difference": 0.580770904063959,
+      "case_group": "joint13:046b3b32f78bcff16130e7d9",
+      "control_group": "joint13:f89c82b6239da836ccd6c957"
+    },
+    {
+      "case_id": "g:4c5de04fa7c1b2d28ba30aef",
+      "control_id": "g:619ae636cd9a0587f10ff624",
+      "difference": -1.1344283193242726,
+      "case_group": "joint13:ddfbe4250d0dd162d165fb95",
+      "control_group": "joint13:14e4a5ae2ba1c16973b5e8ea"
+    },
+    {
+      "case_id": "g:8eac68ee02201c8350bd78bc",
+      "control_id": "g:ef7baefcbbcc89f67159c944",
+      "difference": 0.4189361338440971,
+      "case_group": "joint13:5089179e203d014050c792c7",
+      "control_group": "joint13:a8a6929d59a539e78cefff54"
+    },
+    {
+      "case_id": "g:97d4ff007d4abd6faecec5ba",
+      "control_id": "g:67d8206c627be22587ed90ed",
+      "difference": -0.02575295589926263,
+      "case_group": "joint13:73cd6cd10e7d070c6a80249a",
+      "control_group": "joint13:75c016f8e561f918138cbc5d"
+    },
+    {
+      "case_id": "g:75c0754fa7a5f20a6662de5a",
+      "control_id": "g:634ad14c3078849e1c924550",
+      "difference": 0.18176371117140633,
+      "case_group": "joint13:082c1559b92270f8f2df65ed",
+      "control_group": "joint13:ac073b611f33b7b230137632"
+    },
+    {
+      "case_id": "g:020367d044a296940337489f",
+      "control_id": "g:a22717632b928299790fa8ce",
+      "difference": 0.5450062448723036,
+      "case_group": "joint13:9cd4af4350292cdcfdd86d15",
+      "control_group": "joint13:e37460cbbed9e8331950bfcf"
+    },
+    {
+      "case_id": "g:a5454e7df3f5df8b0c65d8e3",
+      "control_id": "g:a333fdc43e1f86568a4ff20b",
+      "difference": -0.051272678442285446,
+      "case_group": "joint13:257f4029752c89b2ecb1055a",
+      "control_group": "joint13:5169ee61fbada1d83de1c6bc"
+    },
+    {
+      "case_id": "g:48acb0a21c8125a8c4a3223a",
+      "control_id": "g:8c97fdb0684396b0245a5d0c",
+      "difference": 0.17793977612894274,
+      "case_group": "joint13:03370a6d87278a0cc9513666",
+      "control_group": "joint13:85e8fd23a9d9600fd31079ee"
+    },
+    {
+      "case_id": "g:6348a523230e511d8ff4821a",
+      "control_id": "g:99fbb60dc8cd0576b2548e1a",
+      "difference": 0.5018157375204932,
+      "case_group": "joint13:e0fb79fce700ff8d9f816fd6",
+      "control_group": "joint13:b7e804a86dee1a42e2fd5205"
+    },
+    {
+      "case_id": "g:ba4f2097b020bf319eb235db",
+      "control_id": "g:040b55f1f7918bf3681cdd54",
+      "difference": -1.6252477186812841,
+      "case_group": "joint13:9a2296901c998d4ea6574c90",
+      "control_group": "joint13:998907715b1c70d92743e0c1"
+    },
+    {
+      "case_id": "g:8b3110a8590724015f20e54c",
+      "control_id": "g:51ad8f9dcd3a77b47d611808",
+      "difference": -0.2556458116913962,
+      "case_group": "joint13:881385070f95f0162f6e55a7",
+      "control_group": "joint13:3eb47103969bc839dd44abc7"
+    },
+    {
+      "case_id": "g:67646a7eb54d5b1c094b39a0",
+      "control_id": "g:749a2f20576dee2374031ea1",
+      "difference": -0.26313030117709246,
+      "case_group": "joint13:63c7cfc892722da843f461e3",
+      "control_group": "joint13:e0cfc9018060c095b7d28892"
+    },
+    {
+      "case_id": "g:f09140dbd7102d42b9fe33ef",
+      "control_id": "g:9797727805a02cd629e570c0",
+      "difference": -1.123285984711254,
+      "case_group": "joint13:b208d1cb5f30161b3e9f3619",
+      "control_group": "joint13:874e8fb213f3f013910a4322"
+    },
+    {
+      "case_id": "g:0749f8976d7878d329d6d5fa",
+      "control_id": "g:5b797f765ae2171a6507e766",
+      "difference": 0.29444316341823296,
+      "case_group": "joint13:68974a170e11ef482c084fa2",
+      "control_group": "joint13:1dc1c15776d5a9460066c367"
+    },
+    {
+      "case_id": "g:431a6e9f19496075cfbcaf82",
+      "control_id": "g:c49a6d25e8d0c60c46450d55",
+      "difference": -0.88111263320567,
+      "case_group": "joint13:bd33a044817b3f2db68039d0",
+      "control_group": "joint13:ffb2974963802b52c9b5ddf3"
+    },
+    {
+      "case_id": "g:ac82afc6458f1d184e6237d9",
+      "control_id": "g:62fa428d386f0da09c07f89d",
+      "difference": -1.340875424512575,
+      "case_group": "joint13:0ac6eb877ca59c4d1dcc895d",
+      "control_group": "joint13:e490751890d6c123560736d0"
+    },
+    {
+      "case_id": "g:776f9e5dde9de90a66735e26",
+      "control_id": "g:13c7031e9250a409a53b467d",
+      "difference": -0.4921767921337441,
+      "case_group": "joint13:e4435d1ac2ef0103b4c4ec6f",
+      "control_group": "joint13:14456b2f69823003529716af"
+    },
+    {
+      "case_id": "g:9262ff76e3650ca1b5f51c40",
+      "control_id": "g:4721873d4c8d74745018c0ea",
+      "difference": 0.09533960781966311,
+      "case_group": "joint13:5d022a2a7f66ac2981f40767",
+      "control_group": "joint13:f806e98e6b0f074deb273ce1"
+    },
+    {
+      "case_id": "g:65671c7e7d87784ac0858a8e",
+      "control_id": "g:d1fe3c7eb50f55753c013f78",
+      "difference": -0.12637501478923507,
+      "case_group": "joint13:a40955cec6f5283fb537a832",
+      "control_group": "joint13:4b09f21abc6b933461172826"
+    },
+    {
+      "case_id": "g:a90430768c0aed8c03976b62",
+      "control_id": "g:458bd6201d97d6184efd6014",
+      "difference": 0.6725583944886679,
+      "case_group": "joint13:569abb0dad2188a1f5e17996",
+      "control_group": "joint13:21e8f81eeb86d6fe91587826"
+    },
+    {
+      "case_id": "g:b7f63d7fbce737235ee23386",
+      "control_id": "g:8c73a8c5203d46a9d42777ac",
+      "difference": 0.4154319348204343,
+      "case_group": "joint13:cacbc620c20c38e5264ea6f0",
+      "control_group": "joint13:fe2e91c0af34f233be889535"
+    },
+    {
+      "case_id": "g:2d1ef40c7f1484c11d3c6673",
+      "control_id": "g:a7939e41d30238f291347daa",
+      "difference": 0.011698383076996777,
+      "case_group": "joint13:7e543824a7c2d230ae7502a0",
+      "control_group": "joint13:d52fc9acdad07f8cdc043ec1"
+    },
+    {
+      "case_id": "g:9a1ffc319d0ed419f98d14b9",
+      "control_id": "g:b820000e18e8b1468b7d7a1a",
+      "difference": -0.05620435781964339,
+      "case_group": "joint13:311035c44222a0131e3350da",
+      "control_group": "joint13:62826622cf60b52ddd2cc21c"
+    }
+  ],
+  "explanatory_pair_differences": {
+    "disc_mean_luminance": {
+      "pairs": 26,
+      "mean_difference": -0.030245289779626407
+    },
+    "disc_green_contrast_std": {
+      "pairs": 26,
+      "mean_difference": -0.02023271218730281
+    },
+    "diameter_model_px": {
+      "pairs": 26,
+      "mean_difference": -1.1485585918202819
+    },
+    "off_disc_log_laplacian_variance": {
+      "pairs": 26,
+      "mean_difference": -0.2062541183257305
+    }
+  },
+  "sample_ranges": {
+    "shared_miss": {
+      "disc_log_laplacian_variance": {
+        "median": -7.629181825060677,
+        "minimum": -9.341919841629512,
+        "maximum": -7.121668740022214
+      },
+      "diameter_model_px": {
+        "median": 44.384592293639535,
+        "minimum": 40.788068286049885,
+        "maximum": 53.74164919241629
+      },
+      "off_disc_log_laplacian_variance": {
+        "median": -8.03430153346102,
+        "minimum": -9.35075026978999,
+        "maximum": -7.106497634289522
+      }
+    },
+    "quality_matched_positive": {
+      "disc_log_laplacian_variance": {
+        "median": -7.726306946994627,
+        "minimum": -8.807679223321482,
+        "maximum": -6.296827725776083
+      },
+      "diameter_model_px": {
+        "median": 46.274313500125025,
+        "minimum": 40.17994467378488,
+        "maximum": 52.463185159647566
+      },
+      "off_disc_log_laplacian_variance": {
+        "median": -7.748594728927874,
+        "minimum": -9.699197427218015,
+        "maximum": -6.729438414802511
+      }
+    },
+    "negative_control": {
+      "disc_log_laplacian_variance": {
+        "median": -7.720465591386635,
+        "minimum": -8.938898751096103,
+        "maximum": -6.5657111931147485
+      },
+      "diameter_model_px": {
+        "median": 44.191372420227765,
+        "minimum": 34.85041118078848,
+        "maximum": 54.75473715116874
+      },
+      "off_disc_log_laplacian_variance": {
+        "median": -7.797456573195549,
+        "minimum": -9.326188754854128,
+        "maximum": -5.947982897474892
+      }
+    }
+  }
+}

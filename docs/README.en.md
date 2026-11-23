@@ -2,12 +2,20 @@
 
 English | [中文](README.md)
 
-Start with the [completed three-seed analysis](progress/2026-11-15/completed-experiments/completed-results.en.md), covering all 18 runs, ten bilingual figures, classification thresholds, and quality-guided review. Follow the [November 13 data review and experiments](progress/2026-11-13/README.en.md) as needed. Operational documents describe current entry points; historical records retain the versions and context of earlier stages.
+The [November 22 completed disc-quality and JustRAIGS results](progress/2026-11-22/disc-experiment-results.en.md) close all five stages. Geometry and capture-benefit criteria failed; this approach does not advance to disease retraining. The initial training snapshot is preserved.
+
+The preceding [November 21 research synthesis](progress/2026-11-21/README.en.md) covers review allocation, three-seed architecture controls, and decision theory.
+
+Earlier [completed three-seed results](progress/2026-11-15/completed-experiments/README.en.md) cover all 18 runs and ten bilingual figure sets; the [November 13 directory](progress/2026-11-13/README.en.md) covers data review. Operational documents describe current entry points; historical records retain earlier versions and context.
 
 | Category | Entry point | Contents |
 |---|---|---|
 | Progress reports | [Index by date](progress/README.en.md) | Bilingual Markdown, PDF, LaTeX, figures, and summary data. |
 | Current operations | [Runbook](operations/training-runbook.en.md) | Current release, configurations, completion checks, and report generation. |
+| Disc experiment verification | [Execution and read-only recomputation](operations/disc-experiment-runbook.en.md) | Published derived data, execution order, and historical report preservation. |
+| Experiment plans | [Plan index](superpowers/README.en.md) | Implementation plans and completed outcomes. |
+| Code and configurations | [Tools](../tools/README.en.md) · [Shared modules](../training/README.en.md) · [Configurations](../configs/README.en.md) | Experiment stages and reusable implementation. |
+| Run records | [Run directory](../runs/README.en.md) | Published numerical records and the scope of local data and models. |
 | Planned work | [Next steps](operations/next-steps.en.md) | Sampling and degradation controls, model selection, review rules, and final evaluation. |
 | Readiness checks | [Training readiness](operations/training-readiness.en.md) | Evidence for current experiment inputs and completion. |
 | Methods protocol | [Training and evaluation protocol](operations/training-protocol-2026-11-09.en.md) | Scores, data roles, manual-review comparison, and evaluation measures. |

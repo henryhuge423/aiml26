@@ -1,6 +1,12 @@
 # 训练运行手册
 
-2026 年 11 月 15 日更新 · [English](training-runbook.en.md)
+2026 年 11 月 22 日更新 · [English](training-runbook.en.md)
+
+## 最新实验与复核入口
+
+视盘局部质量与 JustRAIGS 的五阶段实验已完成；[专用运行手册](disc-experiment-runbook.md)给出 Git 中派生记录的只读复算，以及需要本地原图和权重的执行步骤。结果见[11 月 22 日目录](../progress/2026-11-22/README.md)，三种子架构与复核研究见[11 月 21 日目录](../progress/2026-11-21/README.md)。
+
+以下保留 11 月 15 日及 13 日实验的运行入口。
 
 `followup_20261115` 使用冻结数据 `expanded_20261113`，六方案、三种子的 18 组训练和开发评价已完成，每组 2,400 次参数更新。报告见[完整训练与质量分析](../progress/2026-11-15/completed-experiments/completed-results.zh.md)。此前四组 1,200 次更新实验也已完成。以下命令在项目根目录 `team_project/` 执行。
 
@@ -24,9 +30,7 @@ python tools/verify_completed_followup_20261115.py
 
 以上命令根据保存的预测重新分析并构建 `completed-experiments/` 中的中英文报告、PDF、LaTeX 和十组图表。逐图复核分数保存到 `runs/followup_20261115/completed_analysis/`。日期目录根的早期报告保留训练启动时快照。
 
-## 11 月 13 日实验记录
-
-## 环境、配置与输出
+## 11 月 13 日：环境、配置与输出
 
 `tools/training_python.cmd` 使用项目内 `.envs/training` 的 Python 与 CUDA 环境。文档图表和 PDF 使用默认 Python、Matplotlib、Pandoc、XeLaTeX 及 Poppler。
 

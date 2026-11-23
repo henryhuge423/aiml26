@@ -2,12 +2,20 @@
 
 [English](README.en.md) | 中文
 
-先阅读[三种子训练完成分析](progress/2026-11-15/completed-experiments/completed-results.zh.md)，其中包含 18 组结果、十组双语图表、分类阈值和质量复核分析。再按需要查看 [11 月 13 日数据审查与实验](progress/2026-11-13/README.md)。操作文档描述当前入口，历史记录保留各阶段的版本与实验背景。
+最新实验见[11 月 22 日完整视盘质量与 JustRAIGS 结果](progress/2026-11-22/disc-experiment-results.zh.md)：五阶段已完成，定位和捕获收益未达预设门槛，本轮不进入疾病重训。首轮训练快照保持原有内容。
+
+前一轮的复核名额分配、三种子架构对照与理论推导见[11 月 21 日实验与研究分析](progress/2026-11-21/README.md)。
+
+更早的 18 组训练、质量复核及十组图表见[三种子训练完成分析](progress/2026-11-15/completed-experiments/README.md)，数据审查见[11 月 13 日目录](progress/2026-11-13/README.md)。操作文档描述当前入口，历史记录保留各阶段的版本与实验背景。
 
 | 分类 | 入口 | 内容 |
 |---|---|---|
 | 进度报告 | [按日期索引](progress/README.md) | 中英文 Markdown、PDF、LaTeX、图表和汇总数据。 |
 | 当前操作 | [运行手册](operations/training-runbook.md) | 本轮数据版本、配置、状态核查及报告生成。 |
+| 视盘实验复核 | [运行与只读复算](operations/disc-experiment-runbook.md) | 已同步的派生数据、执行顺序及历史报告保护。 |
+| 实验计划 | [计划索引](superpowers/README.md) | 实施计划与最终执行结果。 |
+| 代码与配置 | [工具入口](../tools/README.md) · [公共模块](../training/README.md) · [配置索引](../configs/README.md) | 实验步骤和复用实现。 |
+| 运行结果 | [运行目录](../runs/README.md) | Git 中的数值记录与本地数据、模型的范围。 |
 | 后续工作 | [下一步](operations/next-steps.md) | 采样与退化对照、模型选择、复核规则和最终评价。 |
 | 准备核验 | [训练准备](operations/training-readiness.md) | 当前实验输入及完成状态的检查依据。 |
 | 方法协议 | [研究训练与评价协议](operations/training-protocol-2026-11-09.md) | 分数定义、数据用途、人工复核比较及评价指标。 |

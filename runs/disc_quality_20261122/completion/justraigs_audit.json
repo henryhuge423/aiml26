@@ -1,0 +1,43 @@
+{
+  "project_images": 1540,
+  "label_images": 101423,
+  "match_counts": {
+    "unmatched": 1530,
+    "matched": 8,
+    "ambiguous_duplicate_identifier": 2
+  },
+  "duplicate_source_identifiers": 1,
+  "feature_available": {
+    "ANRS": 5,
+    "ANRI": 5,
+    "RNFLDS": 7,
+    "RNFLDI": 7,
+    "BCLVS": 3,
+    "BCLVI": 4,
+    "NVT": 7,
+    "DH": 8,
+    "LD": 4,
+    "LC": 6,
+    "rim_abnormality": 6
+  },
+  "status": "complete",
+  "original_direct_join": "0 matches; extended only through confirmed same-photo evidence",
+  "confirmed_identifier_candidates": 10,
+  "cross_role_fellow_eye_links": [],
+  "roles": {
+    "val": 767,
+    "boundary": 773
+  },
+  "matched_by_role": {
+    "boundary": 8
+  },
+  "input_sha256": {
+    "data/audit/data_expansion_20261113/final_confirmed_edges.csv": "930775bd294d2d74db8e6f3cdb01acb4e5d631159590918d8e3bdff3dbf68802",
+    "data/audit/data_expansion_20261113/local_exact_edges.csv": "7afb46a34c67ccd3b9d620d4a1e9b4561988c18b4d296745c1a7398cbff7b80b"
+  },
+  "official_csv_sha256": "10a34cef33719f049b17166dffb5ff949a435f55ea23088905e519283321192d",
+  "join_sha256": "e705a07f39bee78019dc9ff84b3cf3ae5d5189b181f2f45b5efd7d5a11860b39",
+  "identifier_evidence_sha256": "81600826d70afa82d1d852147007a743e87e8925df51ce5c84db90ec09c3ce8f",
+  "protected_test_inference": 0,
+  "protocol_sha256": "d46b16192db0580b3854c4ec35c8efeae0787e2189cdbcc838db0a07670f76d1"
+}

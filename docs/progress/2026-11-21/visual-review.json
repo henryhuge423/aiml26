@@ -1,0 +1,37 @@
+{
+  "review_completed": true,
+  "languages": [
+    "zh",
+    "en"
+  ],
+  "pdf_pages_reviewed": {
+    "zh": 8,
+    "en": 8
+  },
+  "pdf_sha256": {
+    "zh": "0ec54452976c502f59481a8cee182ae51d40d3fd44b934cbbaa394a93591d69e",
+    "en": "594ac2f05ae33858914e364ccfdb155995d49832b932ab2ffc46073c94cefa2f"
+  },
+  "all_report_figures_reviewed": true,
+  "figures": {
+    "complementarity.en.png": "9a87efe569b85c5512e3a26c00f77d01bb374b5aaa6258d0cd201aac0f1ea974",
+    "complementarity.zh.png": "aaef988a7d24cee1e2a9bf8610e6217f5d2e141ee3414ba5ddf1f572cdf9e26f",
+    "human-tradeoff.en.png": "875c5ae5e7f61a1433088c07861492627fccda92fdfe4aaba77e7f39e506b6c7",
+    "human-tradeoff.zh.png": "5f9c783a1e26cc44e45858719f7b566fbdf2324a1287bb3b7fe12252e8df9fee",
+    "proposed-workflow.en.png": "f62f851ce2618f5d25f56776ee30707a7986d7387e5e96edde20739dd35dc6ae",
+    "proposed-workflow.zh.png": "5800608e74aca490f3f76e8ee1cf8cb25545d0785b3a0471e2a5e887b7467ca3",
+    "routing-effects.en.png": "4fedd0b0ecba7ef2fe63ecd7599233ff9487d82d0aa25e666774be5486fb9237",
+    "routing-effects.zh.png": "37e58d8ed7f01f7e5024cca3ae7eeabc3b8373ac91437da7e0623be2584f61cb",
+    "routing-seeds.en.png": "3d46dffdaf1a715c43e1497eab5d4b9287e4ce808bdc9c7caa963b8a764f32f2",
+    "routing-seeds.zh.png": "4143457e56114f2a6b4a2430a5d33b01c19239a6307a4ab604c4139ef731f8e6"
+  },
+  "checks": [
+    "fluent bilingual prose",
+    "dataset and denominators identified",
+    "selected and budget-end checkpoints distinguished",
+    "axes and legends readable",
+    "all PDF pages reviewed",
+    "no clipped tables or isolated continuation pages"
+  ],
+  "reader_annotations_pending": true
+}

@@ -1,0 +1,371 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\PassOptionsToPackage{space}{xeCJK}
+\documentclass[
+  10pt,
+]{article}
+\usepackage{xcolor}
+\usepackage[margin=0.65in]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{Cambria}
+  \setmonofont[]{Consolas}
+  \ifXeTeX
+    \usepackage{xeCJK}
+    \setCJKmainfont[]{Microsoft YaHei}
+  \fi
+  \ifLuaTeX
+    \usepackage[]{luatexja-fontspec}
+    \setmainjfont[]{Microsoft YaHei}
+  \fi
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\usepackage{float}
+\setCJKmonofont{Microsoft YaHei}
+\begin{document}
+
+\section{Optic-disc quality and JustRAIGS: completed
+experiments}\label{optic-disc-quality-and-justraigs-completed-experiments}
+
+November 22, 2026 · \href{disc-experiment-results.zh.md}{中文} ·
+\href{disc-experiment-results.en.pdf}{English PDF}
+
+\subsection{Conclusion and completion}\label{conclusion-and-completion}
+
+\textbf{This frozen approach does not advance to independent disease
+testing or resolution/disc-crop retraining.} Independent localization
+failed acceptance. With the same 78 slots, predicted-disc metrics
+captured one fewer historical miss on average than disease scores alone.
+The primary matched-photograph interval crossed zero. Local defocus
+changed scores, but does not establish an anatomical regional benefit
+for the current locator or support disease retraining.
+
+Label auditing, independent geometry acceptance, complete regional
+measurement, paired defocus, matched photographs, feature availability,
+and equal-capacity ranking have all been executed. Data-limited feature
+comparisons received their prespecified descriptive conclusions.
+Geometry, benefit, and retraining decisions are closed, with no pending
+computations. The \href{disc-experiment-startup.en.md}{first training
+report} preserves the initial snapshot; this report presents the
+completed follow-through.
+
+Disease analyses use AIROGS-light-v2 from \textbf{expanded\_20261113}:
+767 val photographs for thresholds and ranking fits, and 773 boundary
+photographs for evaluation, including 380 referable positives, 393
+negatives, and 772 known association groups. Primary analyses retain
+EfficientNet-B0 (E) and ResNet-50 (R), seeds 20261115--20261117, at
+update 2,400. Each threshold is the validation-negative 95th percentile;
+scores strictly above it are positive. Reserved disease-test inference
+remains \textbf{zero}.
+
+\subsection{Independent geometry acceptance
+failed}\label{independent-geometry-acceptance-failed}
+
+The locator completed 20 epochs and 340 updates on 517 audited Chákṣu
+project-train photographs and official majority-expert contours,
+freezing epoch 20. All \textbf{336 official Test photographs and
+contours} were acquired. The existing SIFT/geometric association method
+screened 85,530 historical unique file hashes; 105 photographs had
+confirmed or unresolved associations and two were acceptance duplicates,
+leaving \textbf{229} eligible images. This is an image-association
+audit; patient IDs remain unknown.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\linewidth,height=\textheight,keepaspectratio,alt={Dashed lines show the 90\% proportion and 0.5 expert-diameter center-error criteria.}]{disc-geometry.en.png}
+\caption{Dashed lines show the 90\% proportion and 0.5 expert-diameter
+center-error criteria.}
+\end{figure}
+
+All 229 images returned locations, but only \textbf{169/229 (73.8\%)}
+had an intact crop covering at least 95\% of expert-disc area, below the
+required 90\%. The 90th percentile of center error divided by expert
+diameter was \textbf{0.828}, above 0.5. Bosch/Forus/Remidio denominators
+were 39/24/166, with 32/16/121 adequate crops and five cut crops
+overall. Subsequent measurements and defocus therefore describe
+\textbf{exploratory predicted-region results}, rather than validated
+anatomical disc locations.
+
+\newpage
+
+\subsection{Matched photographs and paired local
+defocus}\label{matched-photographs-and-paired-local-defocus}
+
+All \textbf{1,540} validation/development measurement rows were
+retained. Both equal-size regions were usable in 1,496 images; 37 lacked
+a control, and seven predicted-disc crops had inadequate field coverage.
+Local crops were resized to 128×128 for luminance, green-channel
+contrast, and log Laplacian variance; whole-image measurements retained
+the historical padded 320×320 method. Laplacian variance describes
+high-frequency detail; larger logged values generally indicate greater
+sharpness, rather than expert assessability.
+
+All 26 original whole-image-q matched pairs had the primary metric.
+Shared misses minus correct positives had a local log-sharpness
+difference of \textbf{-0.100 {[}-0.361, 0.154{]}}, without a clear
+decrease. Shared misses retain the earlier validation-selected
+definition: E and R both negative in at least two matched seeds. Defocus
+and ranking retain update 2,400. Mean paired differences in local
+luminance, contrast, input-space diameter, and off-disc sharpness were
+−0.030, −0.020, −1.15 pixels, and −0.206.
+
+Across all 380 development positives, the 26 shared misses had median
+local sharpness −7.629, versus −7.893 in the other 354; their
+whole-image q was also higher. This population comparison differs from
+the matched-pair mean and shows why selection matters. The 26 negative
+controls had median local sharpness −7.720 and overlapped both positive
+groups in range.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\linewidth,height=\textheight,keepaspectratio,alt={Bars show paired 95\% bootstrap intervals. Panels have different units; positive defocus effects mean a greater score decrease at the predicted-disc location.}]{disc-real-and-defocus.en.png}
+\caption{Bars show paired 95\% bootstrap intervals. Panels have
+different units; positive defocus effects mean a greater score decrease
+at the predicted-disc location.}
+\end{figure}
+
+Defocus included \textbf{729/773 (94.3\%)} photographs: 352/380
+positives and 377/393 negatives. Two locations and two strengths
+produced four variants per image; six frozen checkpoints completed
+\textbf{17,496 variant inferences}. Circular soft masks shared radius,
+total weight, and Gaussian settings. Each model's 16 original-image
+anchors exactly matched archived scores, with maximum difference
+\textbf{zero}. CPU normalization and archived batch membership preserved
+the original inference procedure.
+
+At sigma=2 pixels, logit(off-disc score)−logit(predicted-disc score) was
+\textbf{E 0.408 {[}0.272, 0.544{]}, R 0.518 {[}0.316, 0.717{]}}. Weak
+effects were E/R 0.241/0.151, with the same direction. However, the
+strong predicted-disc region also lost \textbf{0.065 {[}0.020, 0.109{]}}
+more actual log sharpness. Together with failed geometry acceptance,
+this supports only a predicted-region effect under equal Gaussian
+settings.
+
+Strong E defocus caused predicted-disc/off-disc positive-to-negative
+transitions of 18/12, 31/19, and 31/13, with denominators 308, 313, and
+305 originally positive eligible referable images. Among 377 eligible
+reference negatives, post-defocus false positives were 21/18, 19/18, and
+14/17; original counts were 17, 22, and 17.
+
+\newpage
+
+\subsection{Exactly 78 slots: no local-quality
+gain}\label{exactly-78-slots-no-local-quality-gain}
+
+E and its disease threshold remain fixed. Baseline error risk uses
+threshold-centered disease log odds z, abs(z), and z². Alternatives add
+q\_eyeq, three whole-image metrics, three predicted-disc metrics, three
+off-disc metrics, or q plus predicted-disc metrics. Median imputation,
+scaling, and C=1 logistic regression use val only, targeting any
+referral error. Every method ranks all 773 development images and
+selects exactly 78, breaking ties by sample ID.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2667}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2667}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2667}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Scheme
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Mean misses captured
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Mean false positives captured
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Mean AP
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Disease scores & 25.67 & 6.00 & 0.378 \\
++ whole-image q & 25.33 & 5.67 & 0.386 \\
++ whole-image metrics & 23.67 & 5.67 & 0.381 \\
++ predicted-disc metrics & 24.67 & 5.67 & 0.370 \\
++ off-disc metrics & 23.33 & 5.67 & 0.356 \\
+q + predicted-disc metrics & 24.33 & 5.67 & 0.370 \\
+\end{longtable}
+
+Average precision (AP) measures identification of all historical errors
+across the risk ordering. Misses are considered against 380 reference
+positives and false positives against 393 negatives. Captured historical
+errors are list entries, not proof that readers will correct every case.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\linewidth,height=\textheight,keepaspectratio,alt={Solid points show three-seed mean differences, bars shared-group bootstrap intervals, and hollow points the individual seeds.}]{disc-ranking.en.png}
+\caption{Solid points show three-seed mean differences, bars
+shared-group bootstrap intervals, and hollow points the individual
+seeds.}
+\end{figure}
+
+Predicted-disc metrics changed misses captured by \textbf{−1.00
+{[}−3.00, +1.67{]}}, with seed differences \textbf{−1, −5, +3}; mean
+false-positive capture changed by −0.33. Differences versus
+whole-image/off-disc metrics were +1.00 {[}−1.67, +2.67{]}/+1.33
+{[}−2.00, +3.67{]}, without a clear advantage. Adding predicted-disc
+metrics when q was already present gave \textbf{−1.00 {[}−3.00,
++2.00{]}}.
+
+Twenty development images lacked a usable region pair, including 13
+positives and no shared misses; all remained in the primary denominator.
+Restricting evaluation to 753 images with both regions, while retaining
+the same validation fits and selecting 76 images, gave predicted-disc
+minus baseline \textbf{−1.33 {[}−3.33, +1.67{]}}, preserving the
+conclusion.
+
+All methods and seeds share \textbf{2,000 association-group resamples}.
+Each resample selects the ceiling of 10\% of its photo count, then
+averages the three fixed seeds equally. Intervals use the 2.5th and
+97.5th percentiles and describe current development-sample variation,
+keeping trained seeds and validation fits fixed. Matched-photograph
+resampling preserves complete pairs and connections through either
+member's association group.
+
+\newpage
+
+\subsection{JustRAIGS features: availability assessment
+completed}\label{justraigs-features-availability-assessment-completed}
+
+The official CSV passed MD5 verification and contains 101,423 rows. The
+initial filename-only join could not connect local renamed images. This
+round recovered official TRAIN identifiers through \textbf{previously
+confirmed same-photo association edges}, rechecking original and local
+file hashes. Ten candidate photographs yielded \textbf{eight matched
+boundary positives} after two sharing an official identifier were
+isolated; 1,530 remained unmatched and two ambiguous duplicates. No new
+fellow-eye link crossed val/boundary roles.
+
+Official rules retain graders agreeing with final RG and preserve
+feature disagreements and missingness. The primary superior-or-inferior
+rim abnormality was present in six images, explicitly absent in zero,
+and missing in two. The required 20 association groups per stratum were
+unavailable. None of the ten other features supported a comparison
+interval; raw denominators and missing counts were saved. This round
+establishes \textbf{matching feasibility and descriptive availability},
+without attributing misses or defocus sensitivity to a specific feature.
+
+Matched positives had median q 0.615 and shared-miss fraction 1/8; the
+372 positives without a successful match had q 0.582 and fraction
+25/372. Matches reflect the scope of existing original-image audits
+rather than representative sampling. No additional JustRAIGS image
+archive was acquired to expand this round.
+
+\subsection{Close the experiment using the prespecified
+criteria}\label{close-the-experiment-using-the-prespecified-criteria}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Decision
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Outcome
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Independent geometry & Failed crop coverage and center-error criteria \\
+Benefit with 78 slots & Failed two additional mean misses, positive
+interval, and no losing seed \\
+Matched-image plus defocus mechanism & Matched interval crosses zero;
+simulated effect also depends on geometry and actual sharpness dose \\
+Primary JustRAIGS feature comparison & Descriptive audit complete; no
+explicitly absent control stratum \\
+Disease retraining or independent disease testing & Do not advance this
+frozen approach \\
+\end{longtable}
+
+Training, acquisition, auditing, measurement, inference, analysis, and
+checks are complete. \textbf{Training completion and a simulated effect
+do not establish a useful local disease branch.} A different locator or
+resolution approach would need a new protocol and unused geometry
+acceptance data; it is not a pending step of this frozen experiment.
+
+Twenty-five tests passed. Configuration, checkpoints, per-image data,
+risk scores, original reruns, shared bootstrap weights, and commands are
+archived. Core denominators and intervals can be recomputed. Historical
+training reports and pipeline paths were preserved.
+\href{../../../runs/disc_quality_20261122/completion/summary.json}{Machine-readable
+results} ·
+\href{../../../runs/disc_quality_20261122/completion/ranking_scores.csv}{Per-image
+ranking} ·
+\href{../../../configs/disc_quality_20261122/protocol.json}{Frozen
+configuration}.
+
+\end{document}

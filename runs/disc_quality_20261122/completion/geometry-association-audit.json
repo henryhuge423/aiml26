@@ -1,0 +1,32 @@
+{
+  "status": "complete",
+  "official_test_images": 336,
+  "complete_contours": 336,
+  "eligible_images": 229,
+  "status_counts": {
+    "eligible_after_image_audit": 229,
+    "excluded_confirmed_or_ambiguous": 105,
+    "excluded_within_acceptance_duplicate": 2
+  },
+  "camera_counts": {
+    "Remidio": 264,
+    "Bosch": 41,
+    "Forus": 31
+  },
+  "patient_ids_unknown": 336,
+  "historical_unique_hashes": 85530,
+  "candidates": 2706,
+  "candidate_decisions": {
+    "rejected_pHash_collision": 2206,
+    "ambiguous_exclude": 407,
+    "confirmed_same_photo": 93
+  },
+  "manifest_sha256": "e7b95bc9530a73d18656d47b6f7ccb802f0bea55858b2a33748fdb0dcf2b7af6",
+  "input_sha256": {
+    "data/audit/session_20261110/eyeq_overlap/features.jsonl": "98aa176281df6945148daf30fabce20aab348faa7d4d3b30579dba0cdaffd151",
+    "data/audit/data_expansion_20261113/local_features.jsonl": "d782dd972536dc7fe94d218143e1cfaa753115c5a118c61ee807736c96998d5d"
+  },
+  "protocol_sha256": "d46b16192db0580b3854c4ec35c8efeae0787e2189cdbcc838db0a07670f76d1",
+  "interpretation": "known image associations audited; patient identity remains unknown",
+  "protected_disease_test_inference": 0
+}

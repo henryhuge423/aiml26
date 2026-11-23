@@ -1,0 +1,18 @@
+{
+  "zh": {
+    "pages": 8,
+    "pdf_sha256": "0ec54452976c502f59481a8cee182ae51d40d3fd44b934cbbaa394a93591d69e",
+    "md_sha256": "fa481b65457ef303dfffdf03e9f0b5d10415d6964261509dd70454a7c1c89146",
+    "tex_sha256": "1f4bd8d070dc6d5f2cdc8d0a80b61a7f1dade2abff252813c02b1b57aa03a0a1",
+    "all_pages_rendered": true,
+    "layout_warnings": []
+  },
+  "en": {
+    "pages": 8,
+    "pdf_sha256": "594ac2f05ae33858914e364ccfdb155995d49832b932ab2ffc46073c94cefa2f",
+    "md_sha256": "e7cf74d48d03cc066b31fda9fc9740a650cdf9dfd9b4fa51f53376fa05cb5908",
+    "tex_sha256": "86eb5da3664aea15e229a6ae83a448c3aac81ebdaa121b400ecf821cdab807f2",
+    "all_pages_rendered": true,
+    "layout_warnings": []
+  }
+}

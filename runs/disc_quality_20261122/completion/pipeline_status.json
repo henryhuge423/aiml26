@@ -1,0 +1,56 @@
+{
+  "status": "complete",
+  "completed_at_utc": "2026-11-22T22:27:36.421969+00:00",
+  "phases": {
+    "locator_training": {
+      "status": "complete",
+      "outcome": "20 epochs, 340 updates, frozen epoch 20"
+    },
+    "labels": {
+      "status": "complete",
+      "outcome": "8 verified matches; descriptive strata closed"
+    },
+    "independent_geometry": {
+      "status": "complete",
+      "outcome": "rejected: 169/229 adequate crops, center error P90 0.828"
+    },
+    "regional_measurements": {
+      "status": "complete",
+      "outcome": "1540 rows retained"
+    },
+    "local_defocus": {
+      "status": "complete",
+      "outcome": "729 paired images, 17496 variant inferences"
+    },
+    "matched_and_ranking_analysis": {
+      "status": "complete",
+      "outcome": "all prescribed comparisons complete"
+    },
+    "decision": {
+      "status": "complete",
+      "outcome": "do not advance this frozen approach"
+    }
+  },
+  "pending_jobs": [],
+  "tests_passed": 25,
+  "protected_test_inference": 0,
+  "commands": [
+    ".envs/training/python.exe -X utf8 tools/prepare_disc_geometry_20261122.py",
+    ".envs/training/python.exe -X utf8 tools/join_justraigs_verified_20261122.py",
+    ".envs/training/python.exe -X utf8 tools/measure_disc_quality_20261122.py",
+    ".envs/training/python.exe -X utf8 tools/stress_disc_20261122.py --smoke",
+    ".envs/training/python.exe -X utf8 tools/stress_disc_20261122.py",
+    ".envs/training/python.exe -X utf8 tools/analyze_disc_quality_20261122.py",
+    ".envs/training/python.exe -X utf8 -m pytest -q tests/test_disc_quality_20261122.py tests/test_review_policy.py"
+  ],
+  "code_sha256": {
+    "tools/prepare_disc_geometry_20261122.py": "64bc381dd08d73810f8053b2c1605694458a1868313f5da3bf52983258dc8fb6",
+    "tools/join_justraigs_verified_20261122.py": "bbb15728b112c66ede3722fc714a96d11912fcd5777f0647c537e421c5da6464",
+    "tools/measure_disc_quality_20261122.py": "3bf413838e9e99032c85a71c4690b85287ead2561b224d447b116920853b6582",
+    "tools/stress_disc_20261122.py": "ff88a2b6f0e486c34cd3a3705d951d34534e44ff4e2d4f8f4c331a0917c74d87",
+    "tools/analyze_disc_quality_20261122.py": "9e5dc0537550814ce3f0df882b51d62253262a944c994ea91e9adf55d8ca2acc",
+    "training/disc_regions.py": "d93875c966a84d475890a09b1498e8dc09a1544257a2b7ff3f5afd1719985b00",
+    "training/disc_analysis.py": "a1e2598413a34b707435c0b05da04c4a7f656d3dc88bf6d65a19151ef9c634f1"
+  },
+  "protocol_sha256": "d46b16192db0580b3854c4ec35c8efeae0787e2189cdbcc838db0a07670f76d1"
+}

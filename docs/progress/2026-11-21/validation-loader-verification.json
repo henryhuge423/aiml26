@@ -1,0 +1,9 @@
+{
+  "images": 32,
+  "validation_tensors_exact": true,
+  "labels_exact": true,
+  "ids_exact": true,
+  "train_loader_unchanged": true,
+  "manifest_sha256": "6761e6d8076999de2e0bee2e5fb7832d490d16afac9341228e21499926fcad66",
+  "execution_wrapper_sha256": "be0ad95d3eeb8758e8bf591b3426c3002ff3622b2b4a80772761c01122c5b79a"
+}

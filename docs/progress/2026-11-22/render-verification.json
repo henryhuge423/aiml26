@@ -1,0 +1,22 @@
+{
+  "zh": {
+    "pages": 3,
+    "all_pages_rendered": true,
+    "layout_warnings": [],
+    "artifact_sha256": {
+      "md": "1458794bdc8bcea73e4f6ffdf94a616e2ebff747c5babbf0c52eb52e83b21692",
+      "tex": "17008aff0105336e692010b34b46d6ce1d77b1a2a6453c68748bfae1dfb8d07e",
+      "pdf": "3dad0bd0d5279408833142af52c1d75fc6b12ad4760df4c1ed70d078605b8292"
+    }
+  },
+  "en": {
+    "pages": 3,
+    "all_pages_rendered": true,
+    "layout_warnings": [],
+    "artifact_sha256": {
+      "md": "24edb259d3145cc6b4f178676dc511e5a288f991e7f48a9c158bb348156c02ed",
+      "tex": "d920fab86f20ba8abab657382ee32e80dff23bf7ff68ab7d57ab074209071696",
+      "pdf": "4ea6258d7fc989062f2d70d3d89b8e170c192d6a0b66b97188404e209c9b4d76"
+    }
+  }
+}

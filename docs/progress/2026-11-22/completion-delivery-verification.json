@@ -1,0 +1,42 @@
+{
+  "passed": true,
+  "all_phases_complete": true,
+  "pending_jobs": [],
+  "tests_passed": 25,
+  "protected_disease_test_inference": 0,
+  "bilingual_links_valid": true,
+  "numerical_verification_sha256": "78747a80cde9aa9345895eb8e99c81589cc2504b627ffc9549e2e9d5ab5b32fa",
+  "report_pages_reviewed": {
+    "zh": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "en": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "figures_reviewed": 6,
+  "visual_review": "All eight pages and six figures directly inspected; no clipping, glyph loss, or inconsistent labels.",
+  "historical_reports_unchanged": true,
+  "decisions": {
+    "geometry_passed": false,
+    "ranking_gate_passed": false,
+    "mechanism_gate_passed": false,
+    "independent_test_authorized": false,
+    "disease_retraining_supported": false,
+    "conclusion": "Do not advance this frozen locator to independent disease testing or crop/resolution retraining"
+  },
+  "artifact_sha256": {
+    "disc-experiment-results.en.md": "c0670473a58f4cbbb0d4668a1b5ac185be969aac65273fddb522e6c5b34e4cc8",
+    "disc-experiment-results.en.pdf": "e920148f6f91651e61a60b83efe6ec8760087829a8b29e36a89d40e60ccfcb0a",
+    "disc-experiment-results.en.tex": "11e54f8cdffc80a0cd1237490269baad68062210122bc4338d1a300f9eb734dc",
+    "disc-experiment-results.zh.md": "4a8d900cef3f54306754f36740e630f48d3e46cb70927d2144a3513f8dac1881",
+    "disc-experiment-results.zh.pdf": "5f9857a12509c378c844fad0e0d4f461f70031b401afcd167843226c04597242",
+    "disc-experiment-results.zh.tex": "2d9bd8a4da57999b3b51ed8f72f04b4ce1847c37b030c8e3abb3611c49885880"
+  }
+}

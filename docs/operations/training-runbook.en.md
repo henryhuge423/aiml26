@@ -1,6 +1,12 @@
 # Training runbook
 
-Updated November 15, 2026 · [中文](training-runbook.md)
+Updated November 22, 2026 · [中文](training-runbook.md)
+
+## Current experiment and verification entry points
+
+The five-stage disc-quality and JustRAIGS experiment is complete. Its [dedicated runbook](disc-experiment-runbook.en.md) distinguishes read-only recomputation of published records from execution requiring local images and checkpoints. See the [November 22 directory](../progress/2026-11-22/README.en.md) for results and the [November 21 directory](../progress/2026-11-21/README.en.md) for matched-architecture and review research.
+
+The entries below retain November 15 and November 13 experiment operations.
 
 `followup_20261115` uses frozen data release `expanded_20261113`. All 18 runs have completed training and development evaluation: six conditions with three seeds, each trained for 2,400 parameter updates. See the [full training and quality analysis](../progress/2026-11-15/completed-experiments/completed-results.en.md). The previous four 1,200-update runs are also complete. Run commands from the project root, `team_project/`.
 
@@ -24,9 +30,7 @@ python tools/verify_completed_followup_20261115.py
 
 These commands analyze saved predictions and build bilingual reports, PDFs, LaTeX, and ten figure sets in `completed-experiments/`. Image-level review scores are saved under `runs/followup_20261115/completed_analysis/`. Earlier reports at the date root retain the training-launch snapshot.
 
-## November 13 experiment records
-
-## Environment, configurations, and outputs
+## November 13: environment, configurations, and outputs
 
 `tools/training_python.cmd` uses the project's `.envs/training` Python and CUDA environment. Document figures and PDFs use default Python, Matplotlib, Pandoc, XeLaTeX, and Poppler.
 

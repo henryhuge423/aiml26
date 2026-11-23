@@ -1,0 +1,52 @@
+{
+  "status": "complete",
+  "accepted": false,
+  "overall": {
+    "images": 229,
+    "localized": 229,
+    "localized_fraction": 1.0,
+    "crops_covering_95pct_expert": 169,
+    "coverage_fraction": 0.7379912663755459,
+    "normalized_center_error_p90": 0.8277851647000529,
+    "failed_statuses": {},
+    "cut_crops": 5
+  },
+  "per_camera": {
+    "Bosch": {
+      "images": 39,
+      "localized": 39,
+      "localized_fraction": 1.0,
+      "crops_covering_95pct_expert": 32,
+      "coverage_fraction": 0.8205128205128205,
+      "normalized_center_error_p90": 0.7906457815502738,
+      "failed_statuses": {},
+      "cut_crops": 0
+    },
+    "Forus": {
+      "images": 24,
+      "localized": 24,
+      "localized_fraction": 1.0,
+      "crops_covering_95pct_expert": 16,
+      "coverage_fraction": 0.6666666666666666,
+      "normalized_center_error_p90": 0.8266012581822384,
+      "failed_statuses": {},
+      "cut_crops": 0
+    },
+    "Remidio": {
+      "images": 166,
+      "localized": 166,
+      "localized_fraction": 1.0,
+      "crops_covering_95pct_expert": 121,
+      "coverage_fraction": 0.7289156626506024,
+      "normalized_center_error_p90": 0.808225894302406,
+      "failed_statuses": {},
+      "cut_crops": 5
+    }
+  },
+  "reference": "audited Chaksu official Test, official Disc/Majority contours",
+  "checkpoint_sha256": "4b2cd745c152e27164e9912a2104da7d8e0a71e6f8f6d309f0917dcd50eee435",
+  "protocol_sha256": "d46b16192db0580b3854c4ec35c8efeae0787e2189cdbcc838db0a07670f76d1",
+  "association_manifest_sha256": "e7b95bc9530a73d18656d47b6f7ccb802f0bea55858b2a33748fdb0dcf2b7af6",
+  "rows_sha256": "e1b8fa498c03d8195af4fc7b82ee4e4fc806c17cc22c2725f8f4239e39c47a59",
+  "protected_disease_test_inference": 0
+}

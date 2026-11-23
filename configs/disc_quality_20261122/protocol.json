@@ -1,0 +1,116 @@
+{
+  "version": "disc-quality-v1",
+  "frozen_at_utc": "2026-11-22T19:59:13.571312+00:00",
+  "run_dir": "runs/disc_quality_20261122",
+  "manifest": "data/prepared/expanded_20261113/manifest.csv",
+  "release": "data/prepared/expanded_20261113/release.json",
+  "manifest_sha256": "6761e6d8076999de2e0bee2e5fb7832d490d16afac9341228e21499926fcad66",
+  "release_sha256": "eb5cbd0705839b7f7e664a5bf3c6f5296edfa6eebdbdfa846aed4138c7d59bb0",
+  "source": "airogs-light-v2",
+  "roles": {
+    "val": 767,
+    "boundary": 773
+  },
+  "expected_boundary_positives": 380,
+  "model_seeds": [
+    20261115,
+    20261116,
+    20261117
+  ],
+  "analysis_seed": 20261122,
+  "disease_update": 2400,
+  "threshold_quantile": 0.95,
+  "threshold_method": "higher",
+  "positive_rule": "p > t",
+  "quality": "q_eyeq",
+  "bootstrap_repeats": 2000,
+  "bootstrap_percentiles": [
+    2.5,
+    97.5
+  ],
+  "labels": "data/external/justraigs_labels_20261122/JustRAIGS_Train_labels.csv",
+  "labels_md5": "0d01181f067f57ece1e7e1f07167a78e",
+  "label_policy": "all RG graders agreeing with final label must agree on each feature; NRG features missing",
+  "join_policy": "complete normalized source ID; no numeric suffix inference",
+  "locator": {
+    "architecture": "efficientnet_b0",
+    "source": "chaksu_project_train_only",
+    "seed": 20261122,
+    "epochs": 20,
+    "batch_size": 32,
+    "microbatch_size": 8,
+    "learning_rate": 0.0001,
+    "weight_decay": 0.0001,
+    "loss": "SmoothL1",
+    "input_size": 320,
+    "target": "normalized padded cx, cy, log(D/320)",
+    "checkpoint": "epoch20",
+    "reference": "official Disc/Majority masks",
+    "augmentation": "none",
+    "amp": false,
+    "amendment": "AutoMorph exact training roster unavailable; REFUGE Download and REFUGE2018 endpoints returned HTTP 403. Use only already-audited Chaksu rows assigned project train; keep geometry acceptance independent."
+  },
+  "geometry": {
+    "reference": "audited Chaksu official Test",
+    "minimum_images": 100,
+    "minimum_localized_fraction": 0.9,
+    "minimum_coverage_fraction": 0.9,
+    "expert_area_coverage": 0.95,
+    "normalized_center_error_p90_max": 0.5,
+    "crop_side_in_diameters": 2,
+    "local_measure_size": 128,
+    "foreground_coverage": 0.9,
+    "control_offsets": [
+      2.25,
+      3
+    ],
+    "control_angles_degrees": [
+      0,
+      45,
+      90,
+      135,
+      180,
+      225,
+      270,
+      315
+    ]
+  },
+  "stress": {
+    "sigma_model_pixels": [
+      1,
+      2
+    ],
+    "primary_sigma": 2,
+    "radius_in_diameters": 1,
+    "taper_width_in_diameters": 0.15,
+    "reproduction_images": 16,
+    "max_original_difference": 0.0001,
+    "logit_clip": [
+      1e-06,
+      0.999999
+    ]
+  },
+  "ranking": {
+    "capacity": 78,
+    "fraction": 0.1,
+    "C": 1,
+    "fit_role": "val",
+    "evaluation_role": "boundary",
+    "primary": "disc features minus disease score",
+    "schemes": [
+      "disease",
+      "q",
+      "whole",
+      "disc",
+      "off_disc",
+      "q_and_disc"
+    ],
+    "minimum_mean_additional_misses": 2,
+    "minimum_ci_lower": 0,
+    "require_no_seed_loss": true,
+    "maximum_mean_false_positive_loss": 1
+  },
+  "feature_stratum_minimum_groups": 20,
+  "protected_test_inference": 0,
+  "disease_retraining_gate": "geometric acceptance plus ranking gate or paired real/stress directional intervals"
+}

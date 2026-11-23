@@ -1,0 +1,12 @@
+feature,primary,matched_referable,missing,state0_images,state0_groups,state0_shared_miss_fraction,state0_stress_images,state0_stress_mean,state1_images,state1_groups,state1_shared_miss_fraction,state1_stress_images,state1_stress_mean,comparison_interval_estimable,shared_miss_difference,stress_difference,shared_miss_interval,stress_interval,reason
+rim_abnormality,True,8,2,0,0,,0,,6,6,0.16666666666666666,5,0.73839295878865,False,,,,,fewer than 20 association groups in one or both strata; descriptive
+ANRS,False,8,3,1,1,0.0,1,0.09892156531230034,4,4,0.25,3,1.1461324131306814,False,0.25,1.047210847818381,,,fewer than 20 association groups in one or both strata; descriptive
+ANRI,False,8,3,0,0,,0,,5,5,0.0,5,0.73839295878865,False,,,,,fewer than 20 association groups in one or both strata; descriptive
+RNFLDS,False,8,1,7,7,0.14285714285714285,6,0.6641222654730651,0,0,,0,,False,,,,,fewer than 20 association groups in one or both strata; descriptive
+RNFLDI,False,8,1,7,7,0.14285714285714285,6,0.6641222654730651,0,0,,0,,False,,,,,fewer than 20 association groups in one or both strata; descriptive
+BCLVS,False,8,5,3,3,0.0,3,0.15542680644486528,0,0,,0,,False,,,,,fewer than 20 association groups in one or both strata; descriptive
+BCLVI,False,8,4,4,4,0.0,4,0.31833665313242726,0,0,,0,,False,,,,,fewer than 20 association groups in one or both strata; descriptive
+NVT,False,8,1,3,3,0.0,3,0.1821121178154488,4,4,0.25,3,0.9019737004413617,False,0.25,0.7198615826259129,,,fewer than 20 association groups in one or both strata; descriptive
+DH,False,8,0,8,8,0.125,7,0.5799033782807922,0,0,,0,,False,,,,,fewer than 20 association groups in one or both strata; descriptive
+LD,False,8,4,2,2,0.0,2,0.4808560912170091,2,2,0.5,1,4.466607356125568,False,0.5,3.9857512649085587,,,fewer than 20 association groups in one or both strata; descriptive
+LC,False,8,2,1,1,0.0,1,0.09892156531230034,5,5,0.2,4,0.9327915095717962,False,0.2,0.8338699442594959,,,fewer than 20 association groups in one or both strata; descriptive

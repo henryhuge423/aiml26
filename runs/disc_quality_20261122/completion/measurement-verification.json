@@ -1,0 +1,28 @@
+{
+  "status": "complete",
+  "images": 1540,
+  "roles": {
+    "val": 767,
+    "boundary": 773
+  },
+  "region_statuses": {
+    "ok": 1496,
+    "missing_control": 37,
+    "disc_insufficient_foreground": 7
+  },
+  "localization_statuses": {
+    "ok": 1540
+  },
+  "geometry_accepted": false,
+  "analysis_interpretation": "exploratory development; geometric acceptance failed",
+  "measurements_frozen_before_case_groups_loaded": true,
+  "features_sha256": "ecc54211324108cbe3649b40b818b95405a5a280a4feefa0d6aa235de02c648b",
+  "checkpoint_sha256": "4b2cd745c152e27164e9912a2104da7d8e0a71e6f8f6d309f0917dcd50eee435",
+  "implementation_sha256": {
+    "training/disc_regions.py": "1f4801b47d409ebe3f39e3d2b727e2d297cbbf9e3e4f755faa19fdb53fdc4a5b",
+    "training/disc_locator.py": "7fd2e41903e752f5b611c9014e2d229cf0a2808df412dafcfb721b169e52bb72",
+    "tools/measure_disc_quality_20261122.py": "3bf413838e9e99032c85a71c4690b85287ead2561b224d447b116920853b6582"
+  },
+  "protocol_sha256": "d46b16192db0580b3854c4ec35c8efeae0787e2189cdbcc838db0a07670f76d1",
+  "protected_test_inference": 0
+}

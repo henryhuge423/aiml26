@@ -1,0 +1,254 @@
+{
+  "purpose": "reproducible candidates for independent research evaluation",
+  "primary_stage": "budget_end",
+  "sensitivity_stage": "validation_selected",
+  "protected_test_inference": false,
+  "cohort": "AIROGS referral-defined photographs",
+  "candidates": {
+    "budget_end": {
+      "20261115": {
+        "models": {
+          "e": {
+            "path": "runs/followup_20261115/seed20261115/quota65_mixed50/validation_checkpoints/update_002400.pt",
+            "sha256": "d8e30086e2435d2849e057e9d31e7b7a0ec4e4933c02276f6b36541a8505426a",
+            "update": 2400
+          },
+          "r": {
+            "path": "runs/research_followup_20261121/seed20261115/resnet50/validation_checkpoints/update_002400.pt",
+            "sha256": "6a78042739f4ac924bb5407f01e36f479ec2ee2d19ef9d2ec5dc7d7199b42929",
+            "update": 2400
+          }
+        },
+        "posterior_fit": {
+          "columns": [
+            "e",
+            "r"
+          ],
+          "coefficients": [
+            2.0313049982953126,
+            2.3317842147637937
+          ],
+          "intercept": -0.22796686060346785,
+          "scaler_mean": [
+            -0.9883077998395101,
+            -0.21407683070826947
+          ],
+          "scaler_scale": [
+            5.084937702139041,
+            5.653572176534674
+          ],
+          "C": 1
+        },
+        "classification_threshold": 0.6461000172025664,
+        "threshold_fit_population": "767 AIROGS validation photos",
+        "review_score": "negative absolute logit distance of stacked probability from threshold",
+        "review_budget": "ceil(0.10 * cohort images)",
+        "tie_break": "sample_id ascending",
+        "image_preprocessing": "archived training ImageRows: square padding and 320-pixel normalization"
+      },
+      "20261116": {
+        "models": {
+          "e": {
+            "path": "runs/followup_20261115/seed20261116/quota65_mixed50/validation_checkpoints/update_002400.pt",
+            "sha256": "96ae0329b27a98408291439f8ee983a1289b9fe90f7e086f3a8103c49272a795",
+            "update": 2400
+          },
+          "r": {
+            "path": "runs/research_followup_20261121/seed20261116/resnet50/validation_checkpoints/update_002400.pt",
+            "sha256": "3ba6bb318da70222a3a7300dc7d0c00a054fc455d555c8f5f976a0d72501f9d1",
+            "update": 2400
+          }
+        },
+        "posterior_fit": {
+          "columns": [
+            "e",
+            "r"
+          ],
+          "coefficients": [
+            2.036164764225551,
+            2.316814913765873
+          ],
+          "intercept": 0.07534520375480325,
+          "scaler_mean": [
+            -2.1682121093823055,
+            -0.9025642287239977
+          ],
+          "scaler_scale": [
+            5.25318218783748,
+            5.526302758214625
+          ],
+          "C": 1
+        },
+        "classification_threshold": 0.6062892327301886,
+        "threshold_fit_population": "767 AIROGS validation photos",
+        "review_score": "negative absolute logit distance of stacked probability from threshold",
+        "review_budget": "ceil(0.10 * cohort images)",
+        "tie_break": "sample_id ascending",
+        "image_preprocessing": "archived training ImageRows: square padding and 320-pixel normalization"
+      },
+      "20261117": {
+        "models": {
+          "e": {
+            "path": "runs/followup_20261115/seed20261117/quota65_mixed50/validation_checkpoints/update_002400.pt",
+            "sha256": "61d0728b4c5cda8078d034db0852c2dbe7a9796440a2326857fa7d0407158c2a",
+            "update": 2400
+          },
+          "r": {
+            "path": "runs/backbone_20261118/resnet50/validation_checkpoints/update_002400.pt",
+            "sha256": "d9003fc247c75a31bef69ef6cfaaeed6e8e51e1abb0c8c9506a04d63ad233505",
+            "update": 2400
+          }
+        },
+        "posterior_fit": {
+          "columns": [
+            "e",
+            "r"
+          ],
+          "coefficients": [
+            2.177705288175457,
+            2.1359176643006395
+          ],
+          "intercept": -0.3389258884054256,
+          "scaler_mean": [
+            -1.6106686703845843,
+            0.11909099936505635
+          ],
+          "scaler_scale": [
+            5.883125777960323,
+            5.782179508197968
+          ],
+          "C": 1
+        },
+        "classification_threshold": 0.6574734355176556,
+        "threshold_fit_population": "767 AIROGS validation photos",
+        "review_score": "negative absolute logit distance of stacked probability from threshold",
+        "review_budget": "ceil(0.10 * cohort images)",
+        "tie_break": "sample_id ascending",
+        "image_preprocessing": "archived training ImageRows: square padding and 320-pixel normalization"
+      }
+    },
+    "validation_selected": {
+      "20261115": {
+        "models": {
+          "e": {
+            "path": "runs/followup_20261115/seed20261115/quota65_mixed50/validation_checkpoints/update_002400.pt",
+            "sha256": "d8e30086e2435d2849e057e9d31e7b7a0ec4e4933c02276f6b36541a8505426a",
+            "update": 2400
+          },
+          "r": {
+            "path": "runs/research_followup_20261121/seed20261115/resnet50/validation_checkpoints/update_002400.pt",
+            "sha256": "6a78042739f4ac924bb5407f01e36f479ec2ee2d19ef9d2ec5dc7d7199b42929",
+            "update": 2400
+          }
+        },
+        "posterior_fit": {
+          "columns": [
+            "e",
+            "r"
+          ],
+          "coefficients": [
+            2.0313049982953126,
+            2.3317842147637937
+          ],
+          "intercept": -0.22796686060346785,
+          "scaler_mean": [
+            -0.9883077998395101,
+            -0.21407683070826947
+          ],
+          "scaler_scale": [
+            5.084937702139041,
+            5.653572176534674
+          ],
+          "C": 1
+        },
+        "classification_threshold": 0.6461000172025664,
+        "threshold_fit_population": "767 AIROGS validation photos",
+        "review_score": "negative absolute logit distance of stacked probability from threshold",
+        "review_budget": "ceil(0.10 * cohort images)",
+        "tie_break": "sample_id ascending",
+        "image_preprocessing": "archived training ImageRows: square padding and 320-pixel normalization"
+      },
+      "20261116": {
+        "models": {
+          "e": {
+            "path": "runs/followup_20261115/seed20261116/quota65_mixed50/validation_checkpoints/update_001200.pt",
+            "sha256": "9be7e67e31689d9dba09055fa9a177d1e0265ceec986e2d0b7c94e4fe0c069ee",
+            "update": 1200
+          },
+          "r": {
+            "path": "runs/research_followup_20261121/seed20261116/resnet50/validation_checkpoints/update_002100.pt",
+            "sha256": "a4114806f4fb45e6e47d21b9d2e141024f56b01e1bb03f4f6ebb830f2ff55b41",
+            "update": 2100
+          }
+        },
+        "posterior_fit": {
+          "columns": [
+            "e",
+            "r"
+          ],
+          "coefficients": [
+            1.9611333353187028,
+            2.204597874525095
+          ],
+          "intercept": 0.19606630916862408,
+          "scaler_mean": [
+            -0.8084137108408322,
+            -1.2994988516414083
+          ],
+          "scaler_scale": [
+            4.769343175638322,
+            5.068526463334714
+          ],
+          "C": 1
+        },
+        "classification_threshold": 0.6045834930528315,
+        "threshold_fit_population": "767 AIROGS validation photos",
+        "review_score": "negative absolute logit distance of stacked probability from threshold",
+        "review_budget": "ceil(0.10 * cohort images)",
+        "tie_break": "sample_id ascending",
+        "image_preprocessing": "archived training ImageRows: square padding and 320-pixel normalization"
+      },
+      "20261117": {
+        "models": {
+          "e": {
+            "path": "runs/followup_20261115/seed20261117/quota65_mixed50/validation_checkpoints/update_002100.pt",
+            "sha256": "6577774a647b80a1953e965fd1284771dd17f2784cb2e45502d6fec8cbe1c341",
+            "update": 2100
+          },
+          "r": {
+            "path": "runs/backbone_20261118/resnet50/validation_checkpoints/update_002100.pt",
+            "sha256": "294b1e314056ea2f821f48e103a73dfa249f0dd804f974e5f4eb00d9d5980aae",
+            "update": 2100
+          }
+        },
+        "posterior_fit": {
+          "columns": [
+            "e",
+            "r"
+          ],
+          "coefficients": [
+            2.1034582724639996,
+            2.2385295432548014
+          ],
+          "intercept": -0.514334233901204,
+          "scaler_mean": [
+            -0.6999845405188851,
+            -0.20209630829776834
+          ],
+          "scaler_scale": [
+            5.1547227621909935,
+            5.092642409784699
+          ],
+          "C": 1
+        },
+        "classification_threshold": 0.7304418369129094,
+        "threshold_fit_population": "767 AIROGS validation photos",
+        "review_score": "negative absolute logit distance of stacked probability from threshold",
+        "review_budget": "ceil(0.10 * cohort images)",
+        "tie_break": "sample_id ascending",
+        "image_preprocessing": "archived training ImageRows: square padding and 320-pixel normalization"
+      }
+    }
+  },
+  "source_results_sha256": "0fccdb11d910c8a60e0c3674795585c65574399b97f67c04cc6ace5a447a2aad"
+}

@@ -1,0 +1,300 @@
+{
+  "project_images": 1540,
+  "label_images": 101423,
+  "match_counts": {
+    "unmatched": 1540
+  },
+  "duplicate_source_identifiers": 0,
+  "feature_available": {
+    "ANRS": 0,
+    "ANRI": 0,
+    "RNFLDS": 0,
+    "RNFLDI": 0,
+    "BCLVS": 0,
+    "BCLVI": 0,
+    "NVT": 0,
+    "DH": 0,
+    "LD": 0,
+    "LC": 0,
+    "rim_abnormality": 0
+  },
+  "status": "available",
+  "csv_sha256": "10a34cef33719f049b17166dffb5ff949a435f55ea23088905e519283321192d",
+  "csv_md5": "0d01181f067f57ece1e7e1f07167a78e",
+  "columns": [
+    "Eye ID",
+    "Final Label",
+    "Fellow Eye ID",
+    "Age",
+    "Label G1",
+    "Label G2",
+    "Label G3",
+    "G1 ANRS",
+    "G1 ANRI",
+    "G1 RNFLDS",
+    "G1 RNFLDI",
+    "G1 BCLVS",
+    "G1 BCLVI",
+    "G1 NVT",
+    "G1 DH",
+    "G1 LD",
+    "G1 LC",
+    "G2 ANRS",
+    "G2 ANRI",
+    "G2 RNFLDS",
+    "G2 RNFLDI",
+    "G2 BCLVS",
+    "G2 BCLVI",
+    "G2 NVT",
+    "G2 DH",
+    "G2 LD",
+    "G2 LC",
+    "G3 ANRS",
+    "G3 ANRI",
+    "G3 RNFLDS",
+    "G3 RNFLDI",
+    "G3 BCLVS",
+    "G3 BCLVI",
+    "G3 NVT",
+    "G3 DH",
+    "G3 LD",
+    "G3 LC"
+  ],
+  "column_values": {
+    "Final Label": [
+      "NRG",
+      "RG"
+    ],
+    "Label G1": [
+      "",
+      "NRG",
+      "RG",
+      "U"
+    ],
+    "Label G2": [
+      "",
+      "NRG",
+      "RG",
+      "U"
+    ],
+    "Label G3": [
+      "",
+      "NRG",
+      "RG"
+    ],
+    "G1 ANRS": [
+      "",
+      "0",
+      "1"
+    ],
+    "G1 ANRI": [
+      "",
+      "0",
+      "1"
+    ],
+    "G1 RNFLDS": [
+      "",
+      "0",
+      "1"
+    ],
+    "G1 RNFLDI": [
+      "",
+      "0",
+      "1"
+    ],
+    "G1 BCLVS": [
+      "",
+      "0",
+      "1"
+    ],
+    "G1 BCLVI": [
+      "",
+      "0",
+      "1"
+    ],
+    "G1 NVT": [
+      "",
+      "0",
+      "1"
+    ],
+    "G1 DH": [
+      "",
+      "0",
+      "1"
+    ],
+    "G1 LD": [
+      "",
+      "0",
+      "1"
+    ],
+    "G1 LC": [
+      "",
+      "0",
+      "1"
+    ],
+    "G2 ANRS": [
+      "",
+      "0",
+      "1"
+    ],
+    "G2 ANRI": [
+      "",
+      "0",
+      "1"
+    ],
+    "G2 RNFLDS": [
+      "",
+      "0",
+      "1"
+    ],
+    "G2 RNFLDI": [
+      "",
+      "0",
+      "1"
+    ],
+    "G2 BCLVS": [
+      "",
+      "0",
+      "1"
+    ],
+    "G2 BCLVI": [
+      "",
+      "0",
+      "1"
+    ],
+    "G2 NVT": [
+      "",
+      "0",
+      "1"
+    ],
+    "G2 DH": [
+      "",
+      "0",
+      "1"
+    ],
+    "G2 LD": [
+      "",
+      "0",
+      "1"
+    ],
+    "G2 LC": [
+      "",
+      "0",
+      "1"
+    ],
+    "G3 ANRS": [
+      "",
+      "0",
+      "1"
+    ],
+    "G3 ANRI": [
+      "",
+      "0",
+      "1"
+    ],
+    "G3 RNFLDS": [
+      "",
+      "0",
+      "1"
+    ],
+    "G3 RNFLDI": [
+      "",
+      "0",
+      "1"
+    ],
+    "G3 BCLVS": [
+      "",
+      "0",
+      "1"
+    ],
+    "G3 BCLVI": [
+      "",
+      "0",
+      "1"
+    ],
+    "G3 NVT": [
+      "",
+      "0",
+      "1"
+    ],
+    "G3 DH": [
+      "",
+      "0",
+      "1"
+    ],
+    "G3 LD": [
+      "",
+      "0",
+      "1"
+    ],
+    "G3 LC": [
+      "",
+      "0",
+      "1"
+    ]
+  },
+  "final_labels": {
+    "NRG": 98153,
+    "RG": 3270
+  },
+  "mapping_limitation": "Local EyePACS-TRAIN-RG/NRG-* names have no verified crosswalk to official TRAINxxxxxx IDs. Numeric tails are not used.",
+  "protocol_sha256": "d46b16192db0580b3854c4ec35c8efeae0787e2189cdbcc838db0a07670f76d1",
+  "join_sha256": "076c5b947dbabdd8f04eb4727036f6228989e636e7cd53417220e3153c620950",
+  "baseline_evidence": [
+    {
+      "seed": 20261115,
+      "updates": {
+        "e": 2400,
+        "r": 2400
+      },
+      "thresholds": {
+        "e": 0.5991034507751465,
+        "r": 0.7344868183135986
+      },
+      "output_sha256": {
+        "val": "aeb47e633fce12269ae6df7f3293be81ac8018e3446be0f926a01deda63e69e2",
+        "boundary": "126b9468dd11a6e3047e6c6e130588ef83d4607fdf9ea2ee3d6de9f21d6e43fb"
+      }
+    },
+    {
+      "seed": 20261116,
+      "updates": {
+        "e": 2400,
+        "r": 2400
+      },
+      "thresholds": {
+        "e": 0.3159700930118561,
+        "r": 0.38346096873283386
+      },
+      "output_sha256": {
+        "val": "eedf4ab7919e086cb43757912470092b4a6d4f855c379bade7efc809d807f838",
+        "boundary": "241d805c94e3ce641147f842952a1a5da2952ffb1c6be25e7c6cda4cc5f2be35"
+      }
+    },
+    {
+      "seed": 20261117,
+      "updates": {
+        "e": 2400,
+        "r": 2400
+      },
+      "thresholds": {
+        "e": 0.6146538853645325,
+        "r": 0.7471235990524292
+      },
+      "output_sha256": {
+        "val": "f9dd6f848f19cb4d08d9987ea12a84424dfbacaca22a5fc079b9a97299ddd026",
+        "boundary": "54647e1314eac12e88a4b21ba9ac0b3ba0bc389d9419d3d0c60ff234b4b497c5"
+      }
+    }
+  ],
+  "roles": {
+    "val": 767,
+    "boundary": 773
+  },
+  "protected_test_inference": 0,
+  "executed_at_utc": "2026-11-22T19:59:24.771078+00:00",
+  "command": [
+    "tools/audit_justraigs_disc_20261122.py",
+    "--freeze"
+  ]
+}

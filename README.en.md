@@ -4,6 +4,16 @@ English | [中文](README.md)
 
 Eye Sentinel studies how glaucoma-classification scores and fundus-image quality scores can select photographs for manual review. The project will compare quality-guided review with a second disease model selecting the same number of images by uncertainty, measuring errors and glaucoma misses among the remaining automated results.
 
+## Current progress · November 22, 2026
+
+The disc-quality and JustRAIGS experiments are complete: locator training on 517 images, failed independent geometry acceptance on 229 images, 1,540 regional measurements, 17,496 defocus variant inferences, 26 matched pairs, and 78-slot ranking. Disc metrics captured one fewer historical miss on average (95% interval −3 to +1.67). Eight JustRAIGS matches were verified, without an explicitly absent primary-feature control stratum. This approach does not advance to disease retraining or independent disease testing. Twenty-five tests and numerical checks passed. [Completed results](docs/progress/2026-11-22/disc-experiment-results.en.md) · [English PDF](docs/progress/2026-11-22/disc-experiment-results.en.pdf) · [中文 PDF](docs/progress/2026-11-22/disc-experiment-results.zh.pdf) · [Initial training record](docs/progress/2026-11-22/disc-experiment-startup.en.md).
+
+## Current progress · November 21, 2026
+
+The two missing ResNet-50 seeds are complete, giving three matched seeds per architecture. With 78 reviews on 773 AIROGS development photos, mean remaining misses are 27.3 for E uncertainty, 12.7 for E negative-call priority, and 7.3 for two-model negative-call priority. The report separates allocation from model increments and includes false positives and reader replacement. [Research synthesis](docs/progress/2026-11-21/research-synthesis.en.md) · [English PDF](docs/progress/2026-11-21/research-synthesis.en.pdf) · [中文 PDF](docs/progress/2026-11-21/research-synthesis.zh.pdf). A blinded disc packet contains 78 development photos; reserved tests remain unscored.
+
+Stacked classification plus uncertainty reduces mean misses from 27.3 to 15.7 and false positives from 12.3 to 7.7, making it the priority for independent evaluation.
+
 ## Current progress · November 18, 2026
 
 The matched ResNet-50 completed 2,400 updates. The [matched backbone comparison](docs/progress/2026-11-18/backbone-comparison.en.md) reports misses, false positives, and paired intervals for the two architectures using the same development photographs, validation calibration cohorts, and review workload. [English PDF](docs/progress/2026-11-18/backbone-comparison.en.pdf) · [中文 PDF](docs/progress/2026-11-18/backbone-comparison.zh.pdf)
@@ -31,6 +41,8 @@ See the [bilingual progress overview](docs/progress/2026-11-13/README.en.md) ([E
 - [Documentation guide](docs/README.en.md): current operations, research materials, and historical records.
 - [Progress report index](docs/progress/README.en.md): bilingual reports, PDFs, and figures by date.
 - [Current runbook](docs/operations/training-runbook.en.md) and [next steps](docs/operations/next-steps.en.md).
+- [Tool entry points](tools/README.en.md), [shared modules](training/README.en.md), and [configuration index](configs/README.en.md).
+- [Run records](runs/README.en.md) and [read-only disc experiment verification](docs/operations/disc-experiment-runbook.en.md).
 - [Project proposal](proposal-1106.pdf) and [full directory guide](docs/DIRECTORY.en.md).
 
 ## Data and implementation

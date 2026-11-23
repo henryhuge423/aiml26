@@ -1,0 +1,117 @@
+{
+  "status": "complete",
+  "smoke": false,
+  "eligible_images": 729,
+  "population_images": 773,
+  "full_cohort_eligible_images": 729,
+  "skipped_images": 44,
+  "original_reproduction": [
+    {
+      "seed": 20261115,
+      "model": "e",
+      "images": 16,
+      "context_inference_images": 384,
+      "max_abs_difference": 0.0,
+      "checkpoint_sha256": "d8e30086e2435d2849e057e9d31e7b7a0ec4e4933c02276f6b36541a8505426a"
+    },
+    {
+      "seed": 20261115,
+      "model": "r",
+      "images": 16,
+      "context_inference_images": 384,
+      "max_abs_difference": 0.0,
+      "checkpoint_sha256": "6a78042739f4ac924bb5407f01e36f479ec2ee2d19ef9d2ec5dc7d7199b42929"
+    },
+    {
+      "seed": 20261116,
+      "model": "e",
+      "images": 16,
+      "context_inference_images": 384,
+      "max_abs_difference": 0.0,
+      "checkpoint_sha256": "96ae0329b27a98408291439f8ee983a1289b9fe90f7e086f3a8103c49272a795"
+    },
+    {
+      "seed": 20261116,
+      "model": "r",
+      "images": 16,
+      "context_inference_images": 384,
+      "max_abs_difference": 0.0,
+      "checkpoint_sha256": "3ba6bb318da70222a3a7300dc7d0c00a054fc455d555c8f5f976a0d72501f9d1"
+    },
+    {
+      "seed": 20261117,
+      "model": "e",
+      "images": 16,
+      "context_inference_images": 384,
+      "max_abs_difference": 0.0,
+      "checkpoint_sha256": "61d0728b4c5cda8078d034db0852c2dbe7a9796440a2326857fa7d0407158c2a"
+    },
+    {
+      "seed": 20261117,
+      "model": "r",
+      "images": 16,
+      "context_inference_images": 384,
+      "max_abs_difference": 0.0,
+      "checkpoint_sha256": "d9003fc247c75a31bef69ef6cfaaeed6e8e51e1abb0c8c9506a04d63ad233505"
+    }
+  ],
+  "runtime": [
+    {
+      "seed": 20261115,
+      "model": "e",
+      "images": 729,
+      "variant_inferences": 2916,
+      "seconds": 7.272033929824829
+    },
+    {
+      "seed": 20261115,
+      "model": "r",
+      "images": 729,
+      "variant_inferences": 2916,
+      "seconds": 13.046971797943115
+    },
+    {
+      "seed": 20261116,
+      "model": "e",
+      "images": 729,
+      "variant_inferences": 2916,
+      "seconds": 6.612762928009033
+    },
+    {
+      "seed": 20261116,
+      "model": "r",
+      "images": 729,
+      "variant_inferences": 2916,
+      "seconds": 12.616688013076782
+    },
+    {
+      "seed": 20261117,
+      "model": "e",
+      "images": 729,
+      "variant_inferences": 2916,
+      "seconds": 6.516415596008301
+    },
+    {
+      "seed": 20261117,
+      "model": "r",
+      "images": 729,
+      "variant_inferences": 2916,
+      "seconds": 12.620996952056885
+    }
+  ],
+  "predictions_sha256": "c6d3fed33d7e8f102148dc48c07c6bc2e379df45d3b1dd80b6be60e6aa5fe770",
+  "region_metrics_sha256": "11140dec6eaf68c45aae3ea36dd470afdaadc212d07922f492bb0b6f75393a4c",
+  "feature_sha256": "ecc54211324108cbe3649b40b818b95405a5a280a4feefa0d6aa235de02c648b",
+  "protocol_sha256": "d46b16192db0580b3854c4ec35c8efeae0787e2189cdbcc838db0a07670f76d1",
+  "geometry_accepted": false,
+  "execution_settings": {
+    "input_memory_format": "contiguous NCHW, matching ImageRows",
+    "normalization": "CPU before CUDA transfer, matching ImageRows",
+    "convolution_tf32": true,
+    "cudnn_benchmark": false,
+    "cudnn_deterministic": false
+  },
+  "interpretation": "exploratory region sensitivity; geometry acceptance failed",
+  "inference_role": "boundary only",
+  "protected_test_inference": 0
+}

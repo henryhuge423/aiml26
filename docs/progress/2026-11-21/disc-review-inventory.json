@@ -1,0 +1,18 @@
+{
+  "images": 78,
+  "groups": 78,
+  "roles": {
+    "quality_matched_positive": 26,
+    "shared_miss": 26,
+    "negative_control": 26
+  },
+  "reviewer_labels_available": false,
+  "shared_miss_definition": "both architectures miss in at least two matched seeds; validation-selected weights",
+  "matching": "positive controls nearest whole-image quality, without reusing linked groups",
+  "quality_match_mean_absolute_difference": 0.003101461208783661,
+  "quality_match_max_absolute_difference": 0.030856937170028687,
+  "worksheet": "runs/research_followup_20261121/disc_visibility_review/blinded-worksheet.csv",
+  "worksheet_sha256": "eb35932bdb161a1fd72cd28b9b3587a530ee3ce96194c38852ed91c34f534f46",
+  "analysis_key_sha256": "8687a818e628d2f00691ac9f73109651e42e07770cb4faa7d89404c6cffb52da",
+  "protected_test_inference": false
+}

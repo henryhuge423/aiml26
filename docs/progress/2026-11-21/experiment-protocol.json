@@ -1,0 +1,90 @@
+{
+  "status": "next_stage_protocol; clinical resource limits and reader annotations pending",
+  "primary_population": "AIROGS referral-defined screening; patient-level outcomes for prospective work",
+  "protected_test_inference": false,
+  "primary_endpoint": "final missed referable patients per 1000 screened after actual review decisions",
+  "secondary_endpoints": [
+    "final false positives",
+    "direct referrals",
+    "manual reviews",
+    "retakes",
+    "unassessable patients",
+    "compute"
+  ],
+  "development_capacity": 0.1,
+  "seeds": [
+    20261115,
+    20261116,
+    20261117
+  ],
+  "primary_candidate": "stacked classification with uncertainty review",
+  "primary_controls": [
+    "E classifier uncertainty",
+    "R classifier uncertainty",
+    "same classifier negative-call priority",
+    "same quotas with second-model negative ranking"
+  ],
+  "secondary_controls": [
+    "negative-only second-model priority",
+    "20% shortlist"
+  ],
+  "test_policy_requirements": [
+    "weight hashes",
+    "disease thresholds",
+    "review cutoff or site capacity rule",
+    "tie order",
+    "primary population",
+    "referral limit",
+    "human action definition"
+  ],
+  "next_experiments": [
+    {
+      "name": "blinded disc visibility",
+      "inputs": "prepared development packet",
+      "measurements": [
+        "disc fully visible",
+        "cup assessable",
+        "rim assessable",
+        "local focus",
+        "disc pixel size"
+      ],
+      "design": "two independent readers; quality-matched positive controls; adjudicate disagreements"
+    },
+    {
+      "name": "information and resolution",
+      "arms": [
+        "global320",
+        "higher-resolution global",
+        "disc320",
+        "matched center/random crop",
+        "global+disc"
+      ],
+      "controls": [
+        "same training cases",
+        "same effective batch",
+        "same optimizer updates",
+        "report compute separately"
+      ],
+      "dependency": "localization annotations and supported information-deficit mechanism"
+    },
+    {
+      "name": "screening model selection",
+      "arms": [
+        "five-source AUROC selection",
+        "AIROGS sensitivity at 95% specificity"
+      ],
+      "calibration": "group cross-validation on model-validation photos only"
+    },
+    {
+      "name": "real acquisition",
+      "design": "consecutive patients; first and repeat photos; independent clinical reference",
+      "dependency": "target-site acquisition and clinical reference"
+    }
+  ],
+  "stopping_rules": [
+    "do not add a model without incremental benefit over matched single-model allocation",
+    "do not prioritize disc branch without assessability or resolution evidence",
+    "do not expand retakes without improved assessability and referral outcomes"
+  ],
+  "source_results_sha256": "0fccdb11d910c8a60e0c3674795585c65574399b97f67c04cc6ace5a447a2aad"
+}

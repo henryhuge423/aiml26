@@ -1,0 +1,36 @@
+{
+  "status": "ready",
+  "executed_at_utc": "2026-11-22T20:01:40.230151+00:00",
+  "command": [
+    "tools/prepare_disc_locator_20261122.py"
+  ],
+  "protocol_sha256": "d46b16192db0580b3854c4ec35c8efeae0787e2189cdbcc838db0a07670f76d1",
+  "project_manifest_sha256": "6761e6d8076999de2e0bee2e5fb7832d490d16afac9341228e21499926fcad66",
+  "training_images": 517,
+  "training_related_groups": 517,
+  "camera_counts": {
+    "Remidio": 426,
+    "Forus": 47,
+    "Bosch": 44
+  },
+  "patient_id_unknown": 517,
+  "training_role": "project train and official Train",
+  "validation_or_development_training_images": 0,
+  "protected_test_training_images": 0,
+  "protected_test_inference": 0,
+  "annotation_source": "https://doi.org/10.6084/m9.figshare.20123135.v2",
+  "reference": "official Disc/Majority consensus mask, foreground > 0",
+  "source_archive_size": 8629271653,
+  "source_archive_verification": "exact HTTP ranges and ZIP member CRC32; per-output SHA256",
+  "prior_association_audit_sha256": {
+    "data/audit/data_expansion_20261113/local_decisions.csv": "8b433e554c1e7d4543054d2cf553c83fda54bbfdc3e59f9819976d380a78c60f",
+    "data/audit/data_expansion_20261113/local_summary.json": "c1431e0f0dadde66ce4116da464bb81220ab71a0c8697e138c7fbfa89b18ad3d",
+    "data/audit/data_expansion_20261113/final_confirmed_edges.csv": "930775bd294d2d74db8e6f3cdb01acb4e5d631159590918d8e3bdff3dbf68802"
+  },
+  "approximate_overlap_policy": "only previously admitted frozen project training rows; existing ambiguous associations excluded by release",
+  "geometric_acceptance": "pending independent official Test acquisition and association audit",
+  "outputs_sha256": {
+    "data/prepared/disc_locator_20261122/train_manifest.csv": "3ea315ab033ce913cc86e7d0a9153ae8ca8685cf509fa9e7341f4c7f06309413",
+    "data/prepared/disc_locator_20261122/train320.pt": "cf71c1d194659449cc84618bfd588222d3e40908dad59e59534003ab984956af"
+  }
+}

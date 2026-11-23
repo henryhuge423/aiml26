@@ -4,6 +4,16 @@
 
 Eye Sentinel 研究如何结合眼底照片的青光眼分类分数和图像质量分数，选择需要人工复核的照片。项目将比较质量引导复核与另一疾病模型按不确定性选择相同数量照片的方案，评价复核后自动结果的错误率与青光眼漏诊。
 
+## 当前进度 · 2026 年 11 月 22 日
+
+视盘局部质量与 JustRAIGS 本轮实验已全部完成：517 张训练图完成定位器训练，229 张独立几何验收未通过；1,540 张测量、17,496 次失焦变体推理、26 对真实照片及 78 名额排序已分析。视盘指标平均少捕获 1 张历史漏判，95% 区间 −3 至 +1.67；JustRAIGS 可靠匹配 8 张，主要征象缺少明确缺如对照。本轮不进入疾病重训或独立疾病测试，25 项测试与数值复核通过。[完整实验结果](docs/progress/2026-11-22/disc-experiment-results.zh.md) · [中文 PDF](docs/progress/2026-11-22/disc-experiment-results.zh.pdf) · [English PDF](docs/progress/2026-11-22/disc-experiment-results.en.pdf) · [首轮训练记录](docs/progress/2026-11-22/disc-experiment-startup.zh.md)。
+
+## 当前进度 · 2026 年 11 月 21 日
+
+已补齐两个 ResNet-50 种子，两架构各完成三个同协议种子。在 773 张 AIROGS 开发图、每组 78 张复核下，E 不确定性、E 判阴优先、双模型判阴优先的平均剩余漏诊为 27.3、12.7、7.3 张。报告区分名额分配与第二模型增量，并呈现误报和阅片替换后的结果。[研究分析](docs/progress/2026-11-21/research-synthesis.zh.md) · [中文 PDF](docs/progress/2026-11-21/research-synthesis.zh.pdf) · [English PDF](docs/progress/2026-11-21/research-synthesis.en.pdf)。已准备 78 张盲法视盘检查图；预留测试尚未推理。
+
+联合分类加不确定性使平均漏诊从 27.3 降至 15.7，误报从 12.3 降至 7.7，为下一轮独立评价的优先候选。
+
 ## 当前进度 · 2026 年 11 月 18 日
 
 同协议 ResNet-50 已完成 2,400 次更新。两套架构在相同开发照片、同来源验证校准和等量复核下的漏诊、误报及配对区间见[同协议模型对照](docs/progress/2026-11-18/backbone-comparison.zh.md)（[中文 PDF](docs/progress/2026-11-18/backbone-comparison.zh.pdf) · [English PDF](docs/progress/2026-11-18/backbone-comparison.en.pdf)）。
@@ -31,6 +41,8 @@ Eye Sentinel 研究如何结合眼底照片的青光眼分类分数和图像质�
 - [文档导航](docs/README.md)：当前操作文档、研究材料和历史记录。
 - [进度报告索引](docs/progress/README.md)：按日期阅读中英文报告、PDF 和图表。
 - [当前运行手册](docs/operations/training-runbook.md)与[下一步清单](docs/operations/next-steps.md)。
+- [工具入口](tools/README.md)、[公共模块](training/README.md)与[配置目录](configs/README.md)。
+- [运行结果目录](runs/README.md)与[视盘实验只读复算](docs/operations/disc-experiment-runbook.md)。
 - [项目提案](proposal-1106.pdf)与[完整目录说明](docs/DIRECTORY.md)。
 
 ## 数据与代码
