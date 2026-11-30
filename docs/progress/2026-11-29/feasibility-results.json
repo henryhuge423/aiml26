@@ -1,0 +1,466 @@
+{
+  "date": "2026-11-29",
+  "status": "completed_light_feasibility",
+  "quality": {
+    "quality_threshold": {
+      "threshold": 0.7544249594211578,
+      "calibration_balanced_accuracy": 1.0,
+      "calibration_pair_ids": [
+        "00110",
+        "00086",
+        "00087",
+        "00010",
+        "00031",
+        "00097",
+        "00108",
+        "00059",
+        "00084",
+        "00057",
+        "00103",
+        "00100",
+        "00102",
+        "00004",
+        "00106",
+        "00070",
+        "00074",
+        "00071",
+        "00053",
+        "00098",
+        "00047",
+        "00111",
+        "00095",
+        "00080",
+        "00078",
+        "00082",
+        "00017",
+        "00033",
+        "00030",
+        "00101",
+        "00014",
+        "00022",
+        "00114",
+        "00044",
+        "00015",
+        "00069",
+        "00008",
+        "00065",
+        "00013",
+        "00012",
+        "00089",
+        "00011",
+        "00073",
+        "00054",
+        "00076",
+        "00104",
+        "00079",
+        "00107",
+        "00060",
+        "00046",
+        "00083",
+        "00090",
+        "00040",
+        "00055",
+        "00035",
+        "00117",
+        "00067",
+        "00036",
+        "00026",
+        "00034"
+      ],
+      "replay_pair_ids": [
+        "00052",
+        "00093",
+        "00049",
+        "00038",
+        "00068",
+        "00032",
+        "00050",
+        "00081",
+        "00075",
+        "00099",
+        "00077",
+        "00043",
+        "00042",
+        "00094",
+        "00025",
+        "00037",
+        "00062",
+        "00027",
+        "00005",
+        "00006",
+        "00063",
+        "00061",
+        "00116",
+        "00003",
+        "00072",
+        "00020",
+        "00007",
+        "00115",
+        "00066",
+        "00105",
+        "00045",
+        "00113",
+        "00119",
+        "00051",
+        "00088",
+        "00016",
+        "00091",
+        "00018",
+        "00028",
+        "00041",
+        "00112",
+        "00058",
+        "00048",
+        "00085",
+        "00092",
+        "00024",
+        "00029",
+        "00096",
+        "00039",
+        "00118",
+        "00056",
+        "00120",
+        "00023",
+        "00109",
+        "00001",
+        "00009",
+        "00064",
+        "00002",
+        "00021",
+        "00019"
+      ],
+      "split_note": "All pairs were explored previously. This split is a replay, not independent validation."
+    },
+    "hint_cutoffs": {
+      "mean_luminance": [
+        0.2684044033288956,
+        0.34597710371017454
+      ],
+      "green_laplacian_variance": [
+        0.00114282737486056,
+        0.0019690302433446
+      ],
+      "green_contrast_std": [
+        0.08485869765281673,
+        0.11874589994549746
+      ]
+    },
+    "cohorts": {
+      "within_source_replay": {
+        "n_pairs": 60,
+        "sources": [
+          "Real Fundus"
+        ],
+        "q": {
+          "higher_reference_selected": 60.0,
+          "rate": 1.0,
+          "ties": 0,
+          "exact_95pct": [
+            0.9403705077136653,
+            1.0
+          ]
+        },
+        "sharpness": {
+          "higher_reference_selected": 60.0,
+          "rate": 1.0,
+          "ties": 0,
+          "exact_95pct": [
+            0.9403705077136653,
+            1.0
+          ]
+        },
+        "contrast": {
+          "higher_reference_selected": 40.0,
+          "rate": 0.6666666666666666,
+          "ties": 0,
+          "exact_95pct": [
+            0.5331273252571361,
+            0.7831305545688297
+          ]
+        },
+        "low_first": {
+          "retakes": 60,
+          "accepted_reference_high": 57,
+          "accepted_reference_low": 0,
+          "unresolved": 3,
+          "quality_false_rejection_of_reference_high": 0
+        },
+        "high_first": {
+          "retakes": 3,
+          "accepted_reference_high": 57,
+          "accepted_reference_low": 0,
+          "unresolved": 3,
+          "quality_false_rejection_of_reference_high": 3
+        },
+        "random_first_expected": {
+          "retakes": 31.5,
+          "accepted_reference_high": 57.0,
+          "accepted_reference_low": 0.0,
+          "unresolved": 3.0
+        },
+        "low_capture_hint_counts_nonexclusive": {
+          "check_focus_or_opacity": 60,
+          "check_contrast_or_illumination": 13,
+          "check_exposure_dark": 12,
+          "check_exposure_bright": 12
+        }
+      },
+      "calibration": {
+        "n_pairs": 60,
+        "sources": [
+          "Real Fundus"
+        ],
+        "q": {
+          "higher_reference_selected": 60.0,
+          "rate": 1.0,
+          "ties": 0,
+          "exact_95pct": [
+            0.9403705077136653,
+            1.0
+          ]
+        },
+        "sharpness": {
+          "higher_reference_selected": 60.0,
+          "rate": 1.0,
+          "ties": 0,
+          "exact_95pct": [
+            0.9403705077136653,
+            1.0
+          ]
+        },
+        "contrast": {
+          "higher_reference_selected": 44.0,
+          "rate": 0.7333333333333333,
+          "ties": 0,
+          "exact_95pct": [
+            0.6033896599745044,
+            0.8392535484095796
+          ]
+        },
+        "low_first": {
+          "retakes": 60,
+          "accepted_reference_high": 60,
+          "accepted_reference_low": 0,
+          "unresolved": 0,
+          "quality_false_rejection_of_reference_high": 0
+        },
+        "high_first": {
+          "retakes": 0,
+          "accepted_reference_high": 60,
+          "accepted_reference_low": 0,
+          "unresolved": 0,
+          "quality_false_rejection_of_reference_high": 0
+        },
+        "random_first_expected": {
+          "retakes": 30.0,
+          "accepted_reference_high": 60.0,
+          "accepted_reference_low": 0.0,
+          "unresolved": 0.0
+        },
+        "low_capture_hint_counts_nonexclusive": {
+          "check_focus_or_opacity": 60,
+          "check_contrast_or_illumination": 17,
+          "check_exposure_dark": 14,
+          "check_exposure_bright": 9
+        }
+      },
+      "cross_source_replay": {
+        "n_pairs": 18,
+        "sources": [
+          "HRF same-eye"
+        ],
+        "q": {
+          "higher_reference_selected": 16.0,
+          "rate": 0.8888888888888888,
+          "ties": 0,
+          "exact_95pct": [
+            0.6528795613909626,
+            0.9862487843356355
+          ]
+        },
+        "sharpness": {
+          "higher_reference_selected": 17.0,
+          "rate": 0.9444444444444444,
+          "ties": 0,
+          "exact_95pct": [
+            0.7270564003267911,
+            0.998594443832626
+          ]
+        },
+        "contrast": {
+          "higher_reference_selected": 8.0,
+          "rate": 0.4444444444444444,
+          "ties": 0,
+          "exact_95pct": [
+            0.21530150738736786,
+            0.6924283410013173
+          ]
+        },
+        "low_first": {
+          "retakes": 18,
+          "accepted_reference_high": 0,
+          "accepted_reference_low": 0,
+          "unresolved": 18,
+          "quality_false_rejection_of_reference_high": 0
+        },
+        "high_first": {
+          "retakes": 18,
+          "accepted_reference_high": 0,
+          "accepted_reference_low": 0,
+          "unresolved": 18,
+          "quality_false_rejection_of_reference_high": 18
+        },
+        "random_first_expected": {
+          "retakes": 18.0,
+          "accepted_reference_high": 0.0,
+          "accepted_reference_low": 0.0,
+          "unresolved": 18.0
+        },
+        "low_capture_hint_counts_nonexclusive": {
+          "check_focus_or_opacity": 18,
+          "check_exposure_dark": 16,
+          "check_contrast_or_illumination": 16
+        }
+      }
+    }
+  },
+  "registration": {
+    "n_pairs": 12,
+    "accepted": 4,
+    "preview_pair_ids": [
+      "00003",
+      "00009"
+    ],
+    "median_inlier_fraction_accepted": 0.7025862068965517,
+    "median_reprojection_pixels_accepted": 0.7091436982154846,
+    "note": "Engineering alignment gate only; residuals are fitted-inlier residuals, not independent anatomical validation. Fusion adds no spatial resolution."
+  },
+  "cost_sensitivity": {
+    "cases": 45,
+    "units": "illustrative relative loss units, not money",
+    "example": [
+      {
+        "auto_risk": 12.0,
+        "retake_cost": 1.0,
+        "specialist_cost": 10.0,
+        "retake_success_probability": 0.0,
+        "residual_risk_after_success": 2.0,
+        "action": "refer",
+        "expected_loss": 10.0,
+        "retake_expected_loss": 11.0
+      },
+      {
+        "auto_risk": 12.0,
+        "retake_cost": 1.0,
+        "specialist_cost": 10.0,
+        "retake_success_probability": 0.25,
+        "residual_risk_after_success": 2.0,
+        "action": "retake",
+        "expected_loss": 9.0,
+        "retake_expected_loss": 9.0
+      },
+      {
+        "auto_risk": 12.0,
+        "retake_cost": 1.0,
+        "specialist_cost": 10.0,
+        "retake_success_probability": 0.5,
+        "residual_risk_after_success": 2.0,
+        "action": "retake",
+        "expected_loss": 7.0,
+        "retake_expected_loss": 7.0
+      },
+      {
+        "auto_risk": 12.0,
+        "retake_cost": 1.0,
+        "specialist_cost": 10.0,
+        "retake_success_probability": 0.75,
+        "residual_risk_after_success": 2.0,
+        "action": "retake",
+        "expected_loss": 5.0,
+        "retake_expected_loss": 5.0
+      },
+      {
+        "auto_risk": 12.0,
+        "retake_cost": 1.0,
+        "specialist_cost": 10.0,
+        "retake_success_probability": 1.0,
+        "residual_risk_after_success": 2.0,
+        "action": "retake",
+        "expected_loss": 3.0,
+        "retake_expected_loss": 3.0
+      }
+    ],
+    "formula": "retake_loss = c_r + rho*r_success + (1-rho)*c_specialist",
+    "break_even_vs_specialist": "rho > c_r/(c_specialist-r_success), when r_success < c_specialist",
+    "retake_oracle_assumed": false,
+    "empirical_recoverability_estimated": false
+  },
+  "data_availability": {
+    "grape": {
+      "images": 631,
+      "patients": 144,
+      "eye_groups": 263,
+      "eye_groups_with_multiple_visits": 196,
+      "disease_label_counts": {
+        "1": 631
+      },
+      "visit_counts": {
+        "1": 263,
+        "3": 111,
+        "2": 108,
+        "4": 70,
+        "5": 40,
+        "6": 24,
+        "7": 10,
+        "8": 3,
+        "9": 2
+      },
+      "manifest_sha256": "636e19657ec6c506a7b130864978cf29a4f221fd56fb5d9436c7fb3288895da6",
+      "suitable_for_immediate_retake": false
+    },
+    "funpiq": {
+      "mask_counts": {
+        "EyeQ": 100,
+        "BRSET": 100,
+        "mBRSET": 100
+      },
+      "eyeq_original_filename_matches": 100,
+      "matched_original_official_splits": {
+        "train": 0,
+        "test": 100
+      },
+      "imported_manifest_sha256": "eba09d379bc4124ad2338b5ce98cd02b12cd5fc00b0c43a10933bd2176108855",
+      "labels": {
+        "0": "background",
+        "1": "good",
+        "2": "usable",
+        "3": "bad"
+      },
+      "artifact_type_labels_present": false,
+      "matching_note": "Filename matches only; coordinate system, identity links, and source split need separate audit."
+    },
+    "airogs_development": {
+      "n": 773,
+      "q_eyeq_quantiles": {
+        "0.0": 0.0275265984237194,
+        "0.1": 0.33956930637359617,
+        "0.5": 0.643481433391571,
+        "0.9": 0.8429174780845642,
+        "1.0": 0.9503929018974304
+      },
+      "expert_overall_quality_annotations": 0,
+      "baseline_sha256": "126b9468dd11a6e3047e6c6e130588ef83d4607fdf9ea2ee3d6de9f21d6e43fb"
+    }
+  },
+  "quality_checkpoint_sha256": "96b2b32a0d9bc5b765e12f343d989ae1572ea5c4d4de3d4d198b93facb42a146",
+  "quality_model": "formal_v3 quality_student validation-selected best checkpoint; not EyeQ v1",
+  "new_training_runs": 0,
+  "new_disease_inference": 0,
+  "reserved_test_inference": 0,
+  "source_hashes": {
+    "runs/degradation_pilot_20261111/real_pairs_quality.csv": "70377d44abbd476772321bf4f3a26c86353131049b9a1b626b3b341f4d766555",
+    "docs/progress/2026-11-13/training-results/degradation-pair-statistics.csv": "483ac7e5cb5e6e6eb3e849918e8ef20ddec05cb3c453a2ae813cc0ba91bf7fa3",
+    "data/external/real_fundus/Real_Fundus.zip": "3ea1624b89c8fbe4563c0e74a11202ff31e4007481bbdbea4494d6332b1d5926",
+    "data/external_quality/HRF_allQuality.zip": "e0818e5e5c938025e76a3f3474afa785f7b734616da1daf721cbd7fe6d86ca78"
+  }
+}

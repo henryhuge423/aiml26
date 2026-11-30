@@ -2,7 +2,9 @@
 
 [English](README.en.md) | 中文
 
-最新实验见[11 月 22 日完整视盘质量与 JustRAIGS 结果](progress/2026-11-22/disc-experiment-results.zh.md)：五阶段已完成，定位和捕获收益未达预设门槛，本轮不进入疾病重训。首轮训练快照保持原有内容。
+最新研究见[11 月 29 日老师建议的可行性评估](progress/2026-11-29/capture-feasibility.zh.md)：完成选图、重拍、配准及成本轻量任务，优先研究重拍价值与采集停止；固定 q 门槛跨来源失效。
+
+此前实验见[11 月 22 日完整视盘质量与 JustRAIGS 结果](progress/2026-11-22/disc-experiment-results.zh.md)：五阶段已完成，定位和捕获收益未达预设门槛，本轮不进入疾病重训。首轮训练快照保持原有内容。
 
 前一轮的复核名额分配、三种子架构对照与理论推导见[11 月 21 日实验与研究分析](progress/2026-11-21/README.md)。
 

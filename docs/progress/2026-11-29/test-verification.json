@@ -1,0 +1,11 @@
+{
+  "command": "python -m pytest tests/test_retake_policy.py tests/test_review_policy.py -q",
+  "result": "14 passed in 0.48s",
+  "exit_code": 0,
+  "source_sha256": {
+    "training/retake_policy.py": "8d2cf89481d66b23b9773b38e6b988db895b1f94f4e54cf8ed9708d4399baee7",
+    "training/review_policy.py": "31e663478585fed84724f930eed4eb667c7a8d0e3ffe576f82484ccb4ca09458",
+    "tests/test_retake_policy.py": "3030a215ca276b28bf97baab72290db55b412b8e3ac705401810439a14432d79",
+    "tests/test_review_policy.py": "09a0ad8f32b047b0d1bcdc1bdb192860869af3b3ab2eb316304e97c4138aae5d"
+  }
+}

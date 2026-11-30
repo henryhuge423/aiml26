@@ -1,0 +1,36 @@
+{
+  "date": "2026-11-29",
+  "status": "proposed_next_experiment_not_executed",
+  "question": "Can action-specific recoverability and diagnostic-region visibility improve capture stopping and final screening at fixed resource cost?",
+  "current_deliverable": "Completed light feasibility; no clinical performance or algorithmic novelty claim",
+  "stage_1": {
+    "data": "Existing HRF 18 and Real Fundus 60 replay pairs; already explored development resources",
+    "labels_required": ["disc coverage", "cup/rim assessability", "possible artifact cause", "information recovered between captures"],
+    "readers": "Two independent blinded readers with preserved disagreement",
+    "baselines": ["always two captures", "sharpness selection", "q selection", "task-assessability selection"],
+    "outcomes": ["reference-better image selection", "reader assessability improvement", "retake count", "unresolved capture count"],
+    "split": "Preserve known patient/image association groups; freeze cutoffs on development sources; obtain new cases for independent acceptance"
+  },
+  "stage_2": {
+    "new_data_required": "Consecutive same-eye captures with device, timestamp, performed action, failed retakes and independent diagnosis; both positive and negative disease cases",
+    "model_baseline": "Logistic regression or small classifier for recoverability, compared with simple sharpness and q",
+    "policy": "At most one retake; retain the best observed capture; failed quality gate routes to assessment",
+    "comparators": ["fixed-q routing", "disease-uncertainty routing", "action-value three-way routing"],
+    "ablations": ["regional information", "action information", "capture history"],
+    "primary_endpoint": "Patient-level final missed disease at fixed total resource cost",
+    "secondary_endpoints": ["false positives", "clinical referrals", "specialist assessments", "retakes", "unresolved patients"],
+    "costs": "Site-specific capture, assessment, referral and error costs; do not treat raw disease scores as calibrated target-population probabilities"
+  },
+  "expansion_criteria_to_freeze_before_new_evaluation": {
+    "paired_stage": "Paired interval for net diagnostic-assessability improvement versus sharpness excludes zero, with consistent directions across sources",
+    "clinical_stage": "Fewer final misses at equal cost, without exceeding a prespecified referral ceiling",
+    "local_disease_branch": "New independent localization acceptance required",
+    "multiframe_super_resolution": "Stable same-eye registration and independent anatomical-consistency acceptance required"
+  },
+  "data_constraints": {
+    "grape": "Longitudinal positive-only local cohort; not immediate retake data",
+    "funpiq_eyeq": "All 100 filename-matched originals are official EyeQ test; availability audit only, not training or policy development",
+    "funpiq_labels": "Pixel quality grades, not artifact/action labels",
+    "fellow_eyes": "Keep anatomy and eye diagnosis separate; combine only at patient decision level"
+  }
+}

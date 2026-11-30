@@ -1,0 +1,273 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\PassOptionsToPackage{space}{xeCJK}
+\documentclass[
+  10pt,
+  letterpaper,
+]{article}
+\usepackage{xcolor}
+\usepackage[margin=0.76in]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{Cambria}
+  \setmonofont[]{Consolas}
+  \ifXeTeX
+    \usepackage{xeCJK}
+    \setCJKmainfont[]{Microsoft YaHei}
+  \fi
+  \ifLuaTeX
+    \usepackage[]{luatexja-fontspec}
+    \setmainjfont[]{Microsoft YaHei}
+  \fi
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{视盘细节值得补拍或补传吗？}\label{ux89c6ux76d8ux7ec6ux8282ux503cux5f97ux8865ux62cdux6216ux8865ux4f20ux5417}
+
+2026 年 11 月 30 日 · 青光眼筛查可行性研究 ·
+\href{disc-actions.en.md}{English}
+
+\textbf{建议保留视盘方向，优先研究同一只眼再拍一次能否补回看不清的盘缘或视杯。}
+本轮找到了两个不同的结果。在专家勾画的区域内，多传局部细节确实能更好地还原原图。在有青光眼标签的开发集上，同样的带宽用于发送整图，现有分类器却判得更准。这一区别决定了值得验证的下一步。
+
+\subsubsection{局部质量能提前识别哪些照片会判错？}\label{ux5c40ux90e8ux8d28ux91cfux80fdux63d0ux524dux8bc6ux522bux54eaux4e9bux7167ux7247ux4f1aux5224ux9519}
+
+11 月 22 日，既有定位器在 229 张有专家轮廓的 Chákṣu 照片上，169
+张通过裁剪验收（73.8\%，目标 90\%）。在另一来源 AIROGS-light-v2 的 773
+张开发照片中，每次给 78 个复核名额，加入预测视盘指标后平均少捕获 1
+个历史漏诊，配对区间为 −3.00 至
++1.67。因此，``定位准确的视盘本身有无价值''仍值得独立检验。\href{../2026-11-22/disc-experiment-results.zh.md}{既有定位与疾病实验}
+
+这次用归档的逐图风险排序重算了错误识别 AUROC。数值 0.5
+相当于随机排序。单独用整图质量分为 \textbf{0.532}，单独用预测视盘锐度为
+\textbf{0.500}。疾病分数拟合的错误风险为
+\textbf{0.881}，加入整图质量分后为
+\textbf{0.880}，再加入局部亮度、对比度与锐度后为
+\textbf{0.879}。最后一步增量为 \textbf{−0.0015}，配对 95\% 区间
+\textbf{{[}−0.0049, +0.0020{]}}。保留风险最低的 695/773
+张时，后两种方法平均留下 34.7 和 35.7 个错误。
+
+\begin{figure}
+\centering
+\includegraphics[width=0.94\linewidth,height=\textheight,keepaspectratio,alt={五个保留比例下的开发集风险。纵轴是保留照片中的错误百分比，三次训练等权平均。}]{risk-coverage.zh.png}
+\caption{五个保留比例下的开发集风险。纵轴是保留照片中的错误百分比，三次训练等权平均。}
+\end{figure}
+
+整图质量分的第 10、50、90 百分位为
+0.340、0.643、0.843。预测视盘的对数锐度对应为
+−8.70、−7.74、−6.99。两种分数量纲不同，整图和局部锐度的计算分辨率也不同。要检验老师提出的``可判读质量范围过窄''，需要在这批照片中盲评盘缘与视杯是否可判，并与连续采集的现场照片按同一量表比较。
+
+\newpage
+
+\subsection{8 KiB
+带宽能保住多少视盘细节？}\label{kib-ux5e26ux5bbdux80fdux4fddux4f4fux591aux5c11ux89c6ux76d8ux7ec6ux8282}
+
+用同一张照片构造两种传输包。整图方案发送一张 320 像素 JPEG。局部方案发送
+192 像素整图缩略图和从 512 像素画布截出的局部
+JPEG，裁剪边长约两个盘径，局部最多分得有效字节的
+40\%，余额给缩略图。每包计入 16 字节头部，逐图上限 8,192
+字节。接收端只用收到的内容重建。这个预算是工程情景假设，现场链路尚未测量。
+
+\textbf{专家轮廓提供了定位准确时的参照。} 在既有图像关联筛查后保留的 229
+张 Chákṣu 几何评价照片上，用官方多数专家轮廓圈定真实视盘，在 512
+像素参考画布上计算 RGB 平均绝对误差（0--255
+灰阶单位）。三类相机的盘内平均误差变化方向一致。\href{https://pmc.ncbi.nlm.nih.gov/articles/PMC9898274/}{数据与标注说明}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lrrrr@{}}
+\toprule\noalign{}
+实际传输方案 & 平均字节 & 真视盘内误差 & 盘外眼底误差 & 盘内优于整图 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+均匀压缩整图 & 7,986 & 3.03 & 1.74 & 参照 \\
+缩略图＋专家定位视盘 & 7,994 & 2.13 & 2.01 & 229/229 \\
+缩略图＋自动定位区域 & 7,992 & 2.18 & 2.02 & 223/229 \\
+\end{longtable}
+}
+
+专家定位使盘内误差平均降低约
+30\%，同时盘外误差增加。自动定位即使只覆盖部分视盘也可能改善平均像素误差，因此
+223/229 不能充当定位通过率。盘缘缺刻能否被识别还需要阅片验证。
+
+\textbf{疾病判读用另一批照片检验。} AIROGS-light-v2 有 767
+张用于拟合规则和设门槛，773 张开发评价图包含 380 张应转诊、393
+张无需转诊。冻结 EfficientNet-B0 的三个种子，均取第 2,400
+次更新。所有方案用同一张图配对比较。20
+张缺少合格的视盘与盘外对照区域，均回退到整图。下表用原图验证阴性分数的第
+95 百分位作为各自种子的固定判阳门槛。小数是三次训练的均值。
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lrrrr@{}}
+\toprule\noalign{}
+发给冻结模型的内容 & 平均字节 & 漏诊 / 380 & 误报 / 393 & 疾病 AUROC \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+原图直接推理 & --- & 46.3 & 19.3 & 0.976 \\
+均匀压缩整图 & 8,078 & 17.7 & 115.0 & 0.929 \\
+局部方案的底图单独到达 & 4,994 & 16.7 & 195.3 & 0.867 \\
+同一底图再加预测视盘 & 8,108 & 20.7 & 173.0 & 0.876 \\
+缩略图＋等大小盘外区域 & 8,104 & 21.7 & 163.3 & 0.879 \\
+\end{longtable}
+}
+
+同一底图加视盘，平均纠正 34.7 个错误，引入 16.3 个，净减少 \textbf{18.3
+个}（95\% 区间 9.3--28.3）。其中漏诊反而增加 4.0
+个。与同一预算上限的整图相比，视盘方案总错误多 \textbf{61.0
+个}（48.0--74.4）。与盘外方案相比多 8.7 个（−1.3 至
++19.0），未显示视盘特异优势。分别在压缩后的验证阴性图上重设门槛，整图为
+151.0 漏诊、18.0 误报，视盘方案为 202.7 漏诊、22.7
+误报。两种门槛下均应同时看漏诊与误报。
+
+\newpage
+
+\subsection{采集与计算预算下，质量应决定什么？}\label{ux91c7ux96c6ux4e0eux8ba1ux7b97ux9884ux7b97ux4e0bux8d28ux91cfux5e94ux51b3ux5b9aux4ec0ux4e48}
+
+\textbf{两张实拍照片中选哪张。} 对已探索的 Real Fundus 回放组 60
+对与跨来源 HRF 同眼 18 对，逐张定位、计算预测视盘裁剪的对数锐度，78
+对均取得两个测量。选择局部较清楚的一张分别选中参考好图
+\textbf{60/60、17/18}；整图锐度逐对作出完全相同的选择，学习得到的整图质量分为
+\textbf{60/60、16/18}。HRF 主要含锐度问题。此前从 Real Fundus
+拟合的绝对质量门槛拒绝了全部 18 张 HRF
+参考好图。配对选图可行，固定门槛用来停止重拍有明显的跨设备风险。这些配对缺少已连接的青光眼诊断和现场动作。\href{https://www5.cs.fau.de/research/data/fundus-images/}{HRF
+官方数据} ·
+\href{../2026-11-29/capture-feasibility.zh.md}{既有重拍与成本研究}
+
+\textbf{每五张只允许一张调用第二模型。} 在 767
+张验证图上，用岭回归预测由 EfficientNet-B0 改用 ResNet-50
+可减少的分类错误，每种策略在开发集恰好调用 155/773
+次。输入疾病分数时，平均漏诊 40.0、误报
+18.3；再加入局部质量与预测盘径后为 40.3、20.0，总错误差
+\textbf{+2.0}（−2.7 至 +7.0）。全部留给第一模型为
+46.3、19.3，全部调用第二模型为
+47.3、18.7。这是用现有第二模型验证分配规则，专门的高分辨率视盘分支仍待检验；未测设备延时。
+
+\textbf{由质量决定发哪种传输包。}
+用相同验证集拟合``选视盘包可减少多少错误''，设备端可用原图疾病分数。只用疾病分数与再加入局部指标相比，加入局部指标平均少
+0.3 个错误（−3.0 至 +2.7）；与所有照片一律发送均匀压缩整图相比，多 1.7
+个（−2.0 至
++5.7）。两种选择器均为固定正则强度的岭回归，预测收益为正才发局部包。评价等权计数漏诊与误报，实际筛查应另设漏诊约束。
+
+11 月 29 日的成本回放还给出一个可操作的比较。假设直接交给专家的成本为
+10，一次重拍成本为 1，重拍成功后的剩余损失为
+2，失败后仍交给专家。重拍优于立即交给专家所需的成功率为 1/(10−2)，即超过
+12.5\%；自动判读也要参与比较。已有好坏配对特意包含一张好图，无法估计这个概率。它最值得用现场数据来测。
+
+\newpage
+
+\subsection{下一项值得投入的验证}\label{ux4e0bux4e00ux9879ux503cux5f97ux6295ux5165ux7684ux9a8cux8bc1}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{视盘可判读性和一次重拍（建议 1、2）。} 先用现有 78
+  对，打乱照片次序、隐藏来源好坏标签和模型分数，让两名阅片者分别标注视盘完整性、上下盘缘、视杯边界是否可判，以及无法判断的原因。逐眼配对统计``不可判变可判''和反向变化，比较整图锐度选图、局部选图及固定拍两张。报告阅片一致性与分来源配对区间。已有好坏配对只能检验可恢复信息，现场成功率需要连续首拍、重拍及失败记录。
+\item
+  \textbf{伪影提示和三路决策（建议 3、4）。}
+  先验证``视盘被截断，重新居中''与``视盘区失焦，重新对焦''两项。两种原因可同时存在，持续混浊另记。采集时记录眼别、设备、操作者、动作、时间，最多重拍一次。比较直接判读、判读或转交、加入一次重拍的策略；按患者报告每百人重拍、转交、最终漏诊与误报，扫描重拍和转交成本。要把改善归因于提示，需要有提示与常规重拍的对照，并保留失败尝试。
+\item
+  \textbf{多图融合与超分辨率（建议 5）。}
+  同眼最佳单张和预测分数平均可作基线。既有工程测试仅 4/12
+  对通过配准门槛；像素融合须先验证盘缘与血管分叉对齐。左右眼可合并为患者级转交决定，不能叠成同眼影像。
+\end{enumerate}
+
+\textbf{建议的创新命题}是预测哪一次采集动作能恢复哪一项诊断结构，在限一次重拍时，与简单锐度规则比较净恢复率，再检验同等转交负担下的漏诊。若两名阅片者也看不到可判读性的配对净改善，就把这一阴性结果作为结论。既有工作已经研究过按青光眼可判读性评质量，以及压缩对杯盘比测量的影响。\href{https://pmc.ncbi.nlm.nih.gov/articles/PMC10829806/}{Chuter
+等} · \href{https://pubmed.ncbi.nlm.nih.gov/10793995/}{Beauregard 等}
+
+如先检验传输路线，可在相同设备屏幕上随机展示均匀整图、整图缩略＋专家视盘、整图缩略＋自动视盘，记录相对于原始高分辨率照片的盘缘判读一致率和盘外异常遗漏。同一眼的版本分开阅读，掩盖编码方式，按眼配对。若专家位置在相同字节预算下也没有提高目标结构的可判读性，优先结束该编码方案；若有提升，再检验自动定位能否保留收益。
+
+\textbf{可直接开始的盲评。} \href{reader-instructions.md}{阅片说明}配有
+156
+张匿名原分辨率照片、两份次序不同的评分表，配对键单独存放。\href{../../../tools/prepare_capture_readers_20261130.py}{准备脚本}逐像素核对匿名副本。建议在收表前锁定主要终点为上下盘缘均可判（两项均为
+Y），N 或 U
+计为未达标，空白单列。按来源和阅片者分别计算参考差图到好图的正向与反向变化，报告分歧；这项离线比较中，参考好坏不代表实际拍摄次序。专家评分尚未取得。
+
+\subsubsection{复现与不确定性}\label{ux590dux73b0ux4e0eux4e0dux786eux5b9aux6027}
+
+以上区间在 772 个已知关联组上配对重采样 2,000
+次，保持三个种子、拟合和已作出的决策固定；图片数不等于患者数。疾病测试集未作推理。逐图原图重算与归档分数最大绝对差小于
+0.00004，无判阳改变。可运行\href{../../../tools/disc_transmission_20261130.py}{传输与实拍脚本}的
+geometry、disease、pairs
+三项，再运行\href{../../../tools/analyze_disc_actions_20261130.py}{分析脚本}。\href{summary.json}{汇总与配对区间}
+· \href{decision-metrics.csv}{逐种子决策结果} ·
+\href{capture-disc-pairs.csv}{实拍配对结果}
+
+\end{document}

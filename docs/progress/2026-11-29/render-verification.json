@@ -1,0 +1,86 @@
+{
+  "zh": {
+    "pages": 6,
+    "all_pages_rendered": true,
+    "layout_warnings": [],
+    "page_inventory": [
+      {
+        "page": 1,
+        "characters": 687,
+        "images": 0
+      },
+      {
+        "page": 2,
+        "characters": 830,
+        "images": 0
+      },
+      {
+        "page": 3,
+        "characters": 871,
+        "images": 1
+      },
+      {
+        "page": 4,
+        "characters": 726,
+        "images": 1
+      },
+      {
+        "page": 5,
+        "characters": 723,
+        "images": 1
+      },
+      {
+        "page": 6,
+        "characters": 969,
+        "images": 0
+      }
+    ],
+    "artifact_sha256": {
+      "md": "7e7297a1bcfef87e59d0a4b6227330633a06b262aaa66251d73d72be254ae9d2",
+      "tex": "72786effb2b676b2b2e74ea3eeefbfc1b41e1105f5b77b24f9895d902e87e223",
+      "pdf": "f222b028d883e6ecb9358aab9ef467c3ec073733e232fef4e6d1ba3ee900c57c"
+    }
+  },
+  "en": {
+    "pages": 6,
+    "all_pages_rendered": true,
+    "layout_warnings": [],
+    "page_inventory": [
+      {
+        "page": 1,
+        "characters": 2179,
+        "images": 0
+      },
+      {
+        "page": 2,
+        "characters": 2517,
+        "images": 0
+      },
+      {
+        "page": 3,
+        "characters": 2270,
+        "images": 1
+      },
+      {
+        "page": 4,
+        "characters": 2131,
+        "images": 1
+      },
+      {
+        "page": 5,
+        "characters": 2133,
+        "images": 1
+      },
+      {
+        "page": 6,
+        "characters": 3163,
+        "images": 0
+      }
+    ],
+    "artifact_sha256": {
+      "md": "39f0a232f53efc69dbd5b002e5b878569997595184e091647d2b36994a9fa7b9",
+      "tex": "9a7019dfb10c130f2eb4b517f726225268f318f7c37c74070f2ea903c2e3e63d",
+      "pdf": "d8a611b4ef64453729c6eb9f2ac4320002736b2fc7865da99e1b57487a854944"
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "status": "passed",
+  "pair_records": 138,
+  "registration_pairs": 12,
+  "cost_scenarios": 45,
+  "masks_checked": 300,
+  "pdf_pages": {
+    "zh": 6,
+    "en": 6
+  },
+  "broken_local_links": [],
+  "checks": [
+    "paired counts and bounded-retake replay",
+    "cost decisions",
+    "input fingerprints",
+    "annotation roles",
+    "primary sources",
+    "PDF hashes and layout",
+    "local links"
+  ],
+  "targeted_test_command": "python -m pytest tests/test_retake_policy.py tests/test_review_policy.py -q",
+  "targeted_test_result": "14 passed in 0.48s",
+  "visual_review": {
+    "both_languages_read": true,
+    "all_12_pdf_pages_reviewed": true,
+    "all_5_report_figures_reviewed": true
+  },
+  "artifact_sha256": {
+    "annotation-availability.csv": "46b398b046593e7347e95c92f06721edab49d814005978b1acec82d726024914",
+    "capture-cost.en.png": "b37bb8863b70e4e5fa49517ee2a11bef220697e53e4dd58c702649a7b139581c",
+    "capture-cost.zh.png": "fb4a662d3d4fc6ed4a58c87a79641aa8f488363aec0c9337a0a9f896e83de271",
+    "capture-feasibility.en.md": "39f0a232f53efc69dbd5b002e5b878569997595184e091647d2b36994a9fa7b9",
+    "capture-feasibility.en.pdf": "d8a611b4ef64453729c6eb9f2ac4320002736b2fc7865da99e1b57487a854944",
+    "capture-feasibility.en.tex": "9a7019dfb10c130f2eb4b517f726225268f318f7c37c74070f2ea903c2e3e63d",
+    "capture-feasibility.zh.md": "7e7297a1bcfef87e59d0a4b6227330633a06b262aaa66251d73d72be254ae9d2",
+    "capture-feasibility.zh.pdf": "f222b028d883e6ecb9358aab9ef467c3ec073733e232fef4e6d1ba3ee900c57c",
+    "capture-feasibility.zh.tex": "72786effb2b676b2b2e74ea3eeefbfc1b41e1105f5b77b24f9895d902e87e223",
+    "capture-protocol.json": "8b2c6352070103bbba4f8851dc218e46a22d19eadf5f0cc4e818bfb4c53eed7f",
+    "capture-quality.en.png": "474b5d5527e0bdcbe5a47dd9bd810af97e95cea116876fdf98b8f7e2791e6ce2",
+    "capture-quality.zh.png": "be8bee4641b5567dcea5ca9c1e21c6de1b039107ac2e47ef6d3d987d1ee4efd5",
+    "cost-sensitivity.csv": "9556f226d7c30730b71c8b3610ce3ae959f7d5ba7012f7a41d6b47db1b2b41f7",
+    "feasibility-results.json": "302cb39022065c26fc69a77f5041b5b4e4aca2f62ecb73cb707f7a02a6b09447",
+    "paired-replay.csv": "41407c6d7c7e90245d57d89be93fae4188a17fbc4224b01a5864f6b28f85be61",
+    "README.en.md": "95fb1620db069b861e2a7f8fb1fd3936792c888cf7fd3c524cc57859746f187c",
+    "README.md": "ec0670b3e6899dfa7265a6f05b7764567542cb11a2b0e8b6a8143145099fa0c1",
+    "registration-examples.png": "d3fa9a34ff297d12a3178979520009d2d0f69fae9a060384d37b501381db0b93",
+    "registration.csv": "4481dbca8202e06e222fd32efc3de6add3475f2ccdd139f6cfcc35a958544f31",
+    "render-verification.json": "ce1b3a774b8d336f3d8f4a640cbbe8086887b773c5433ed1167115ccf7b350c2",
+    "source-review.json": "209af84ecf45df412dca7ec33d985f090311d1c634ce068ba88deea82ca7f939",
+    "test-verification.json": "27ffd41fc5e55e186e7699e89dbad03700b15f9ecb9624b50f4ce585e2b21f01"
+  }
+}

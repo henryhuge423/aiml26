@@ -1,0 +1,326 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\PassOptionsToPackage{space}{xeCJK}
+\documentclass[
+  10pt,
+]{article}
+\usepackage{xcolor}
+\usepackage[margin=0.65in]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{Cambria}
+  \setmonofont[]{Consolas}
+  \ifXeTeX
+    \usepackage{xeCJK}
+    \setCJKmainfont[]{Microsoft YaHei}
+  \fi
+  \ifLuaTeX
+    \usepackage[]{luatexja-fontspec}
+    \setmainjfont[]{Microsoft YaHei}
+  \fi
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\usepackage{float}
+\setCJKmonofont{Microsoft YaHei}
+\renewcommand{\figurename}{图}
+\begin{document}
+
+\section{老师建议的可行性评估：重拍决策与轻量实验}\label{ux8001ux5e08ux5efaux8baeux7684ux53efux884cux6027ux8bc4ux4f30ux91cdux62cdux51b3ux7b56ux4e0eux8f7bux91cfux5b9eux9a8c}
+
+2026 年 11 月 29 日 · \href{capture-feasibility.en.md}{English} ·
+\href{capture-feasibility.zh.pdf}{中文 PDF}
+
+\subsection{建议的主线与本轮结论}\label{ux5efaux8baeux7684ux4e3bux7ebfux4e0eux672cux8f6eux7ed3ux8bba}
+
+\textbf{优先组合建议
+1、3、4：研究一次重拍能否补回诊断信息，以及何时应停止采集并转交专家。}
+建议 5 中的多图选优适合作为基线；超分辨率投入较大，先不作为主线。建议 2
+已在 11 月 22 日完成一轮，当前定位与收益门槛均未通过。
+
+老师接受严谨的阴性结果，同时要求提高创新性。这个要求合理，但更复杂的模型本身不能补足创新论证。本轮真实照片实验支持``质量可以用于选图''，同时发现绝对门槛跨来源失效；并未证明学习得到的
+q
+比简单锐度更有用。下一步应把研究对象从当前图像的质量，推进到\textbf{采取具体采集动作后，预计能够恢复多少诊断信息}。
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+老师的建议
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+可行性与现有依据
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+推荐处理
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1. 实时迭代采集 & 真实同眼质量对可回放两次采集；缺少视频和动作记录 &
+高优先级，先做一次重拍与停止规则 \\
+2. 视盘局部质量 & 既有独立定位验收和固定名额排序未通过 &
+暂停当前方案；更换定位须另设协议 \\
+3. 伪影类型与操作提示 & 可做曝光、锐度提示；无法从这些指标确定伪影成因 &
+先做提示原型，补充原因与动作标注 \\
+4. 自动判读／重拍／转交专家 &
+已实现一次重拍的成本决策；真实重拍收益尚未知 &
+高优先级，作为完整流程的核心 \\
+5. 多图选择、融合、超分辨率 & 选优容易；12 对配准仅 4 对通过当前工程门槛
+& 选优为必做基线，融合与超分辨率降级 \\
+\end{longtable}
+
+本轮完成数据可用性核查、配对选图、一次重拍回放、规则提示、配准与融合示例、45
+个成本情景及代码验证。没有新增训练或疾病推理，预留疾病测试推理为 0。
+
+\newpage
+
+\subsection{数据能回答什么，创新论证应到哪里}\label{ux6570ux636eux80fdux56deux7b54ux4ec0ux4e48ux521bux65b0ux8bbaux8bc1ux5e94ux5230ux54eaux91cc}
+
+\textbf{Real Fundus：120 对真实高低质量照片。}
+原论文介绍该临床恢复数据；本轮复用已归档质量分及图像指标。\href{https://arxiv.org/abs/2201.00466}{RFormer
+原文}没有为本分析提供青光眼参考诊断。已有配对能检验选图，不能代表指导操作后必然取得好图。
+
+\textbf{HRF 质量子集：18 名受试者的 18 对同眼照片。}
+\href{https://www5.cs.fau.de/research/data/fundus-images/}{官方说明}明确记录差图后重复检查，主要问题是局部或全局锐度下降。这比纵向随访更接近重拍。它不是另一个
+45 张、带疾病类别的 HRF 分割子集，本轮未建立两者诊断标签连接。
+
+\textbf{GRAPE 本地审计清单：631 张、144 人、263 个眼组。} 196
+个眼组有多次随访，但本地疾病标签全部为阳性；跨随访照片可能反映病情变化。因此不将其作为即时重拍序列，也不将双眼合成同一眼的超分辨率输入。双眼可在患者转诊层面归并，但左右眼诊断与结构须分别保留。
+
+\textbf{FunPiQ：本地有 EyeQ、BRSET、mBRSET 各 100 张像素质量掩膜。}
+类别为背景、good、usable、bad，没有``失焦／过暗／遮挡''原因标签。100 张
+EyeQ 掩膜均能连接到本地导入原图文件名，但全部来自官方 EyeQ
+test；本轮仅核查文件与标注可用性，没有模型评价，不将这批图改作训练或门槛开发。掩膜坐标与图像关联仍须独立核对；本轮未建立另外两来源的原图连接。
+
+老师对实际质量范围狭窄的解释仍是待验证假设。AIROGS 开发 773 张的 q\_eyeq
+第 10／50／90 百分位为
+0.340／0.643／0.843，但该清单没有专家整体质量标注。分数有数值变化，并不能说明诊断可判读性变化充足，也不能证明它能预测错误。
+
+\href{https://github.com/HzFu/EyeQ}{EyeQ}已研究三等级质量分类；\href{https://arxiv.org/abs/2606.25915}{FunPiQ
+原文}已研究基于解剖可见性的局部质量；RFormer
+已研究真实眼底恢复及下游结构分析。因而``换成局部质量''或``加恢复模型''都不足以单独构成创新。本轮核查是针对性原始来源阅读，没有作``首次提出''的判断。
+
+\newpage
+
+\subsection{配对选图与一次重拍：排序可用，绝对门槛不迁移}\label{ux914dux5bf9ux9009ux56feux4e0eux4e00ux6b21ux91cdux62cdux6392ux5e8fux53efux7528ux7eddux5bf9ux95e8ux69dbux4e0dux8fc1ux79fb}
+
+质量分使用历史 \textbf{formal\_v3 quality\_student 按验证标准选中的 best
+权重}，不是 EyeQ v1，也不是最终轮权重的新比较。锐度为绿色通道 Laplacian
+方差，对比度为绿色通道标准差，沿用归档的 320×320 测量。
+
+120 对 Real Fundus 按固定哈希顺序分成 60 对校准与 60
+对回放。全部配对此前已经用于探索，这次拆分是可复现回放，\textbf{不是新的独立验证}。门槛只用校准对的高低质量标签，以平衡准确率最大化选取；同分时取候选门槛中位数。HRF
+的 18 对不参与本轮门槛拟合。
+
+\begin{longtable}[]{@{}lrr@{}}
+\toprule\noalign{}
+选图规则 & Real Fundus 回放，60 对 & HRF 跨来源回放，18 对 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+选择 q 较高图 & 60/60 & 16/18 \\
+选择锐度较高图 & 60/60 & 17/18 \\
+选择对比度较高图 & 40/60 & 8/18 \\
+随机选择一张，期望值 & 30/60 & 9/18 \\
+\end{longtable}
+
+q 的配对选优率为 100\% 与 88.9\%，二项精确 95\% 区间为 {[}94.0\%,
+100\%{]} 与 {[}65.3\%, 98.6\%{]}；区间以配对独立为前提，Real Fundus
+本轮没有患者 ID。HRF 中锐度多选对 1 对，两方法共同失败 1 对，没有 q
+单独成功的配对。当前不支持学习质量模型优于简单锐度。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth,height=\textheight,keepaspectratio,alt={每条线连接同一对的低质量与高质量分数；虚线是只用 Real Fundus 校准的门槛。}]{capture-quality.zh.png}
+\caption{每条线连接同一对的低质量与高质量分数；虚线是只用 Real Fundus
+校准的门槛。}
+\end{figure}
+
+门槛为
+\textbf{q≥0.7544}。流程保留历史最好图，未达门槛时最多重拍一次，再不达标则转交质量评估。在
+Real Fundus 60 对中，若差图先拍，重拍 60 次，57 对保留参考好图并通过、3
+对仍不通过。若两种首拍顺序等概率，期望重拍 31.5 次，相对固定拍两张的 60
+次减少 28.5 次；参考好图通过数仍为 57，而无门槛的两图选优为 60。
+
+HRF 参考好图的 q 为 0.290--0.431，全部低于门槛：18
+对均重拍且最终不通过。这是停止规则的跨来源失败。通过质量门槛不等于诊断正确；``转交质量评估''也不等于已测得真实专家转诊或避免转诊。
+
+\newpage
+
+\subsection{三路决策：质量必须预测重拍价值}\label{ux4e09ux8defux51b3ux7b56ux8d28ux91cfux5fc5ux987bux9884ux6d4bux91cdux62cdux4ef7ux503c}
+
+一次重拍的决策已实现。令当前自动判读的预期损失为
+\(L_A\)，专家评估综合成本为 \(C_S\)，重拍成本为 \(C_R\)。令 \(\rho\)
+为重拍后得到可用图像的概率，\(R_{good}\)
+为成功重拍后的剩余诊断损失；失败后交给专家。则
+
+\[L_R=C_R+\rho R_{good}+(1-\rho)C_S.\]
+
+系统比较 \(L_A,L_R,C_S\)，选择自动判读、重拍或专家评估。若
+\(R_{good}<C_S\)，重拍优于直接专家评估的条件为
+
+\[\rho>\frac{C_R}{C_S-R_{good}}.\]
+
+例如取
+\(L_A=12,C_S=10,C_R=1,R_{good}=2\)，单位仅为相对损失：重拍成功概率超过
+12.5\% 后，重拍优于直接专家评估；\(\rho=0,0.25,0.5,1\)
+时，最小损失分别为
+10、9、7、3。当前自动风险很低时，即使重拍能成功，也可能直接判读更合算。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth,height=\textheight,keepaspectratio,alt={45 个假设情景中的最小预期损失；三面板表示成功重拍后仍可能保留不同诊断风险。当前自动损失固定为 12，专家综合成本为 10。}]{capture-cost.zh.png}
+\caption{45
+个假设情景中的最小预期损失；三面板表示成功重拍后仍可能保留不同诊断风险。当前自动损失固定为
+12，专家综合成本为 10。}
+\end{figure}
+
+这些是成本敏感性分析，不是临床效果。\(L_A\)
+可以由校准后的疾病概率与漏诊、误报代价计算，但当前筛查模型原分数不能直接视为目标人群概率。\(\rho\)
+与 \(R_{good}\)
+应由同眼采集及参考诊断估计；既有高低质量对不包含重复失败序列，无法据此估计现场成功率。主示例保留非零剩余损失；图中的零风险仅为乐观极限对照。
+
+这使 q 有了明确工作：帮助估计\textbf{可修复程度和采集动作的价值}。仅将低
+q
+固定映射成重拍，还没有完成这一步。低质量也可能来自无法靠重新对焦解决的介质混浊；动作效果须由操作后图像和阅片验证。
+
+专家质量／诊断评估、判阳后的临床转诊、重拍次数应分别计数。正式流程以患者为单位报告最终漏诊、误报、转诊和成本；本轮图片级回放没有提供这些终点。
+
+\newpage
+
+\subsection{操作提示与多图融合的轻量验证}\label{ux64cdux4f5cux63d0ux793aux4e0eux591aux56feux878dux5408ux7684ux8f7bux91cfux9a8cux8bc1}
+
+规则提示使用 Real Fundus 校准好图指标的第 10、90
+百分位：亮度越界提示检查曝光，锐度过低提示检查对焦或混浊，对比度过低提示检查照明。只在
+q 未通过时生成提示，可同时出现多项。
+
+60 张 Real Fundus 回放差图全部触发锐度提示，12 张偏暗、12 张偏亮、13
+张低对比度。HRF 18 张差图也全部触发锐度提示，但同时有 16 张被判偏暗、16
+张低对比度。来源尺度差异同样影响规则；没有原因标签，因此这些计数不代表伪影分类准确率。当前指标不足以支持``睁大眼睛''这类遮挡专门指令，原型只输出检查建议。
+
+配准取 Real Fundus 回放清单按原有配对 ID 顺序的前 12
+对，不根据结果挑选。图像补边缩到 768×768，以 SIFT 特征、0.75 比值筛选和
+3 像素 RANSAC 拟合单应变换。工程门槛为至少 12
+个内点、内点比例≥50\%、有效重叠≥50\%、投影面积比 0.5--2。
+
+\textbf{4/12 对通过门槛。} 通过组内点比例中位数为
+70.3\%，配对内中位重投影误差的中位数为 0.709
+像素。误差只来自参与拟合的内点，不能当作独立的视盘或血管对齐验收。其余 8
+对不足以支持当前自动融合流程。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\linewidth,height=\textheight,keepaspectratio,alt={Real Fundus 00003、00009。每行从左至右为差图、好图、配准差图、q 加权融合；后两列为工程展示。}]{registration-examples.png}
+\caption{Real Fundus 00003、00009。每行从左至右为差图、好图、配准差图、q
+加权融合；后两列为工程展示。}
+\end{figure}
+
+示例按裁剪覆盖保留好图，对重叠区域以归一化 q
+权重融合。它没有提高空间分辨率，且好图本身已作为输入；不以融合图对好图的相似度作为诊断收益证据。超分辨率还需足够稳定的同眼配准、互补采样与独立结构评价。跨眼图像不能这样叠加。现阶段优先比较单张、最佳单张及预测分数融合。
+
+\newpage
+
+\subsection{下一轮可检验的创新与具体任务}\label{ux4e0bux4e00ux8f6eux53efux68c0ux9a8cux7684ux521bux65b0ux4e0eux5177ux4f53ux4efbux52a1}
+
+建议题目：\textbf{有限采集预算下，面向青光眼筛查的重拍价值估计与停止决策。}
+研究假设是：相比当前质量分，结合缺失的诊断区域、可执行的采集动作与已有拍摄历史，能更准确估计下一张图的收益，并在固定资源下减少最终错误。该方向是否构成充分创新，仍需扩大相关工作核查。
+
+\textbf{任务一：先证明采集基线的局限。} 本轮已完成 138
+对选图和固定门槛回放。下一轮按设备及已知患者分组，比较固定拍两张、锐度选优、q
+选优、任务可判读性选优；停止门槛在开发来源冻结。现有配对只能支持两张图比较，不宣称已经实现视频或多步强化学习。
+
+\textbf{任务二：小样本标注动作与可恢复性。} 对已有 HRF 18 对和 Real
+Fundus 60
+对回放图，请两名阅片者盲法标注视盘完整性、盘缘／视杯可判读性、可能伪影原因，以及两次拍摄是否确实补回信息。原因与质量等级分别记录。轻量模型先用逻辑回归或小型分类器，对照简单锐度；不从已有差／好配对虚构实际执行的动作。真实采集补充动作、时间、设备和失败重拍，覆盖阳性与阴性。
+
+\textbf{任务三：把可恢复性接入成本流程。} 比较固定 q
+门槛、只按疾病不确定性、与估计动作收益的三路策略；最多一次重拍，保留历史最好图。消融比较有／无区域信息、有／无动作信息、有／无采集历史。主要终点为固定总成本下、独立参考诊断确定的最终漏诊；同时限制误报与转诊负担。现有配对阶段先评价参考好图选择、盲法可判读性改善和重拍量。
+
+扩大投入的条件应在新评价前冻结：相对简单锐度选优，诊断可判读性净改善的配对区间下界大于
+0，并在不同来源方向一致；正式诊断评价再要求同成本漏诊减少且转诊不超过预设资源上限。定位恢复独立验收前，不扩展当前局部疾病分支；配准成功与解剖一致性验收前，不训练多帧超分辨率。
+
+本轮更值得向老师汇报的发现是：\textbf{配对选图与采集停止需要不同证据；好图已存在，不等于现场能够拍到；简单锐度仍是强基线。}
+这三个结果可以直接转化为新的、允许失败的研究问题。
+
+\subsection{复现与交付}\label{ux590dux73b0ux4e0eux4ea4ux4ed8}
+
+\href{feasibility-results.json}{机器结果}、\href{paired-replay.csv}{逐对记录}、\href{registration.csv}{配准记录}、\href{cost-sensitivity.csv}{成本情景}、\href{annotation-availability.csv}{标注可用性}、\href{source-review.json}{原始来源核查}及\href{capture-protocol.json}{下一轮协议}同目录归档。运行
+\href{../../../tools/research_capture_feasibility_20261129.py}{轻量实验脚本}即可重算数据结果；\href{../../../training/retake_policy.py}{成本与停止决策}通过
+14 项针对性及既有复核测试。中英文正文、全部图表与 PDF
+页面均已复核；LaTeX 原稿保留。既有报告、训练与数据路径未修改。
+
+\end{document}

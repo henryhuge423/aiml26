@@ -2,6 +2,8 @@
 
 English | [中文](README.md)
 
+The [November 29 feasibility review](progress/2026-11-29/capture-feasibility.en.md) completes light selection, retake, registration, and cost tasks. Prioritize retake value and acquisition stopping; fixed q cutoffs failed across sources.
+
 The [November 22 completed disc-quality and JustRAIGS results](progress/2026-11-22/disc-experiment-results.en.md) close all five stages. Geometry and capture-benefit criteria failed; this approach does not advance to disease retraining. The initial training snapshot is preserved.
 
 The preceding [November 21 research synthesis](progress/2026-11-21/README.en.md) covers review allocation, three-seed architecture controls, and decision theory.
