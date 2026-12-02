@@ -1,0 +1,344 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\PassOptionsToPackage{space}{xeCJK}
+\documentclass[
+  10pt,
+]{article}
+\usepackage{xcolor}
+\usepackage[margin=0.65in]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{Cambria}
+  \setmonofont[]{Consolas}
+  \ifXeTeX
+    \usepackage{xeCJK}
+    \setCJKmainfont[]{Microsoft YaHei}
+  \fi
+  \ifLuaTeX
+    \usepackage[]{luatexja-fontspec}
+    \setmainjfont[]{Microsoft YaHei}
+  \fi
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\usepackage{float}
+\setCJKmonofont{Microsoft YaHei}
+\begin{document}
+
+\section{Active image acquisition for glaucoma screening: from local
+quality to action
+value}\label{active-image-acquisition-for-glaucoma-screening-from-local-quality-to-action-value}
+
+December 1, 2026 · \href{active-capture.zh.md}{中文} ·
+\href{active-capture.en.pdf}{English PDF}
+
+\textbf{The research objective is to let AI identify where optic-disc
+detail is lost, choose what to adjust for the next photograph, and
+predict the benefit of that adjustment.} This round trained action-value
+models, completed equal-capacity and disease-replay experiments, and
+packaged the workflow as an interactive website. Existing public
+contours, real same-eye pairs and controlled degradation support
+automatic training and evaluation by the group.
+
+\subsection{A concrete innovation
+claim}\label{a-concrete-innovation-claim}
+
+Community fundus acquisition requires actionable guidance about how to
+obtain a more useful next photograph. The system turns the current image
+into three outputs: the disc region needing attention, an executable
+acquisition adjustment, and the expected detail recovered by each
+adjustment. After another capture, it compares photographs, retains the
+better input and updates the screening score.
+
+The project connects \textbf{local quality around screening-relevant
+structures, action-specific information gain, and decisions within a
+chosen capture budget}. Superior and inferior rim neighborhoods and the
+disc center define the target regions. Refocusing, adjusting exposure
+and changing eye opening or framing define the actions. The gain model
+selects promising next adjustments. The website presents the complete
+sequence, while experiments compare information recovery and
+classification changes at equal numbers of additional captures.
+
+For action \(a\), the model learns
+
+\[G_a(I)=E[Q(I_{next})-Q(I)\mid I,a].\]
+
+Here, \(Q\) measures local detail retention and \(G_a\) predicts the
+adjustment's gain. The system can choose the largest expected gain or
+include acquisition cost in allocation. Quality and guidance are
+computed automatically. Users can finish the current analysis or take
+additional photographs; image observations are optional.
+
+\textbf{Presentation statement:} We study active acquisition for
+glaucoma screening, learning the information value of the next capture
+action from local optic-disc detail and improving acquisition quality
+and screening inputs under a limited capture budget.
+
+\newpage
+
+\subsection{Automatic training and evaluation with existing
+annotations}\label{automatic-training-and-evaluation-with-existing-annotations}
+
+Existing Chákṣu majority disc contours provide centers and diameters.
+These define superior and inferior rim neighborhoods and a central
+region. The preceding segmenter qualified 221 crops among 229 geometric
+evaluation images and supplies localization for this experiment.
+
+Action training used 414 Chákṣu images and held out 103 images using the
+existing image-association groups. Twelve scenarios per photograph cover
+unchanged images, single defocus, exposure and obstruction, and mixed
+degradation. This produced 4,968 training and 1,236 held-out scenarios.
+A simulated adjustment removes only its matching component, retaining
+other degradation. The original image supplies a spatially matched
+reference and an automatic before/after target.
+
+Detail retention uses structural similarity, SSIM, which combines
+luminance, contrast and local structure. Superior and inferior
+neighborhoods each receive weight 0.4, and the center receives 0.2.
+Multiplying the 0--1 index by 100 gives a 0--100 score. Twenty-eight
+brightness, sharpness and pixel-distribution features from four regions
+predict three regional SSIM values and three action-specific SSIM
+changes. Six gradient boosting regressors each completed a fixed 150
+iterations.
+
+\subsubsection{Which strategy recovers more detail at equal capture
+capacity?}\label{which-strategy-recovers-more-detail-at-equal-capture-capacity}
+
+Each strategy received exactly 742 adjustments among the 1,236 held-out
+scenarios:
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2667}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2667}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2667}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Strategy
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Adjustments
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Mean detail gain
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Mean detail after adjustment
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Low-quality priority, always refocus & 742 & +1.86 points & 59.90 \\
+Select action by defect type & 742 & +17.42 points & 75.45 \\
+Allocate and select by predicted gain & 742 & \textbf{+23.23 points} &
+\textbf{81.27} \\
+Ideal reference with known actual gains & 742 & +23.96 points & 81.99 \\
+\end{longtable}
+
+Mean first-capture detail was 58.04. Gain-based selection recovered
+\textbf{5.82 more points} than defect-type selection, with paired
+association-group 95\% interval \textbf{{[}5.02, 6.60{]}}. At capacities
+of 371 and 1,113 adjustments, increments were 4.91 and 9.91 points.
+Adjustment counts match exactly at each capacity; differences arise from
+allocation and action selection.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth,height=\textheight,keepaspectratio,alt={Left: mean detail gain at different capacities on 1,236 held-out scenarios. Right: classification errors in local degradation replay on 773 AIROGS development photographs; each adjustment strategy uses 464 capture opportunities.}]{active-results.en.png}
+\caption{Left: mean detail gain at different capacities on 1,236
+held-out scenarios. Right: classification errors in local degradation
+replay on 773 AIROGS development photographs; each adjustment strategy
+uses 464 capture opportunities.}
+\end{figure}
+
+\newpage
+
+\subsection{Connecting information gain to disease
+screening}\label{connecting-information-gain-to-disease-screening}
+
+Disease replay used 773 AIROGS-light-v2 development photographs: 380
+referable and 393 nonreferable. Each image received one fixed local
+degradation scenario. The same region was compared before adjustment and
+after refocusing, exposure correction or obstruction correction. The
+disease model retained the seed-20261115 EfficientNet-B0 checkpoint at
+update 2,400. Threshold 0.599103 is the negative-score 95th percentile
+on 767 validation images.
+
+Each strategy used exactly 464 adjustments, retaining first-capture
+predictions for other images:
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2667}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2667}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2667}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Input or acquisition strategy
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Misses
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+False positives
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Total errors
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Complete reference with shared local resizing & 53 & 16 & 69 \\
+Locally degraded first capture & 208 & 14 & 222 \\
+Low-quality priority, always refocus & 190 & 15 & 205 \\
+Select action by defect type & 147 & 19 & 166 \\
+Allocate and select by predicted gain & \textbf{147} & \textbf{17} &
+\textbf{164} \\
+\end{longtable}
+
+Gain-based selection reduced total errors by 58 and misses by 61
+relative to degraded first captures. It reduced total errors by 41
+versus always refocusing. Compared with defect-type selection, it
+produced two fewer errors and recovered 6.12 more points of local detail
+on average. The replay demonstrates that allocating captures to targeted
+adjustments can recover information used by the existing screening
+classifier.
+
+\subsubsection{Real same-eye photographs support selection and
+demonstration}\label{real-same-eye-photographs-support-selection-and-demonstration}
+
+A paired preference calibrator used the existing 60 Real Fundus
+calibration pairs. Whole-image q, global sharpness and three regional
+sharpness values fit a positive-weight paired ranking model. Replay on
+the other 60 Real Fundus pairs and 18 HRF same-eye pairs selected the
+reference better photograph in \textbf{60/60 and 17/18} pairs. These are
+previously used replay splits.
+
+The website's image-preference score comes from real-pair calibration
+and compares photographs. Expected detail gain comes from the action
+model and compares adjustments. Regional bars show standardized local
+edge variation. Each corresponds to its own training target, and expert
+confirmations are not required to continue the page.
+
+Current action-gain and disease-improvement measurements come from
+controlled local degradation experiments. Real pairs support image
+selection and workflow replay. This provides a complete route for the
+group to train, compare and demonstrate the system now, then extend the
+action set and acquisition sequences.
+
+\newpage
+
+\subsection{Portable website and automatic acquisition
+workbench}\label{portable-website-and-automatic-acquisition-workbench}
+
+The homepage explains the study through an interactive example: analyze
+the first image, compare the three action values, drag the comparison
+between same-eye photographs, and inspect quality and screening results.
+An evidence section presents equal-capacity experiments; a methods
+section explains local regions, action value and the acquisition loop.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth,height=\textheight,keepaspectratio,alt={Real same-eye photographs and action values in the interactive website. The pair is from Real Fundus, and the trained model computes the action values on the right.}]{active-website.png}
+\caption{Real same-eye photographs and action values in the interactive
+website. The pair is from Real Fundus, and the trained model computes
+the action values on the right.}
+\end{figure}
+
+\textbf{Portable website:}
+\href{../../../site/index.html}{site/index.html} opens directly in a
+browser. HTML, CSS, JavaScript, image previews and model demonstration
+data are contained in the directory, suitable for class presentation or
+static hosting.
+
+\textbf{Automatic workbench:} The local homepage is
+\url{http://127.0.0.1:8000}, with uploads at
+\url{http://127.0.0.1:8000/capture}. Users can analyze the current image
+or allow one, two or three additional captures. Every photograph
+automatically produces local quality, action suggestions and a disease
+score. The workbench compares changes, retains a better image, restores
+records after refresh and exports JSON. Image observations are optional.
+
+Thirty-five relevant tests passed. Browser verification covers portable
+and served pages, three real uploads, screening without ratings,
+retention of a better second photograph, closure, reload, export and
+mobile layout. See the
+\href{../../operations/active-capture-runbook.en.md}{active-acquisition
+runbook}. Previous reports, checkpoints and data paths remain available.
+
+The next experiments can extend three directions directly: finer local
+defect maps with a sharpness baseline; sequential action selection
+across degradation combinations and costs; and adding action-value
+targets to a local disease branch to compare structural information with
+classification benefit. The central measurable question remains:
+\textbf{at equal acquisition resources, how much useful information does
+the model's next recommended action recover?}
+
+\end{document}

@@ -1,0 +1,37 @@
+{
+  "status": "passed",
+  "languages": [
+    "zh",
+    "en"
+  ],
+  "reviewed_pdf_pages": 12,
+  "reviewed_figures": 6,
+  "local_links_checked": true,
+  "render": {
+    "zh": {
+      "pages": 6,
+      "overfull_boxes": 0,
+      "missing_characters": 0
+    },
+    "en": {
+      "pages": 6,
+      "overfull_boxes": 0,
+      "missing_characters": 0
+    }
+  },
+  "tests_passed": 12,
+  "artifacts": {
+    "budget.en.png": "41edcf1a1462e41cd11ae8c2d44c304a9a7042e8ae87acea80217e1076c77ea1",
+    "budget.zh.png": "f17590ad1c8a8537560b36ef61bb54322d2825fdd8bb7e5129770d3d65001617",
+    "cost-tradeoff.en.png": "bad4cd1d91a37e2b161e2ebb3ccf6ad0ad7a738e15a052d283f3e1df9fbbea46",
+    "cost-tradeoff.zh.png": "6ee3c0b9cc584af34c6ba7738fa6b86c549ebb3dbad95cfd23002133c1e33271",
+    "multiview-acquisition.en.md": "ae7becfc6037a635c0daa282c03f03bb92e9ed8bcc22ed800c3f7ff7892a385b",
+    "multiview-acquisition.en.pdf": "4ceb7ea0140b195e01d27fdfbb64d45a7a67401a226709c171ad6af2e9d03719",
+    "multiview-acquisition.en.tex": "1876eae85d4cf8fe6abd80b08a79cc1bf6824fcb37deed1327c467066e43eaf5",
+    "multiview-acquisition.zh.md": "6c12b7d01e78f31a1532fe269534d4e6b8485373db518d02d0d85b2858fc40a9",
+    "multiview-acquisition.zh.pdf": "a8172d8af46a5445bd0c52e80c66c002f7ef50d281832ba955dbb1fe6fd5d25e",
+    "multiview-acquisition.zh.tex": "c9deefa3e210d53f62449a40d8902838c7dd0d96717912c43b66d9b1e13d8d44",
+    "robust-first-view.en.png": "4c8fbad55a0c5a8414857f6b259c8dcded9c6a082927a05036f2989ac1ae3d73",
+    "robust-first-view.zh.png": "5f869dfd8d66b17a15ea3b35c807e2a0472ecda40237310fb98121696d2d72f0"
+  }
+}

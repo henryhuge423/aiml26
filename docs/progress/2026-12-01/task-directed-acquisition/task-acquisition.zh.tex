@@ -1,0 +1,280 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\PassOptionsToPackage{space}{xeCJK}
+\documentclass[
+  10pt,
+]{article}
+\usepackage{xcolor}
+\usepackage[margin=0.65in]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{Cambria}
+  \setmonofont[]{Consolas}
+  \ifXeTeX
+    \usepackage{xeCJK}
+    \setCJKmainfont[]{Microsoft YaHei}
+  \fi
+  \ifLuaTeX
+    \usepackage[]{luatexja-fontspec}
+    \setmainjfont[]{Microsoft YaHei}
+  \fi
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\usepackage{float}
+\setCJKmonofont{Microsoft YaHei}
+\renewcommand{\figurename}{图}
+\begin{document}
+
+\section{面向青光眼筛查的主动采集：学习下一次拍摄的任务价值}\label{ux9762ux5411ux9752ux5149ux773cux7b5bux67e5ux7684ux4e3bux52a8ux91c7ux96c6ux5b66ux4e60ux4e0bux4e00ux6b21ux62cdux6444ux7684ux4efbux52a1ux4ef7ux503c}
+
+2026 年 12 月 1 日 · \href{task-acquisition.en.md}{English} ·
+\href{task-acquisition.zh.pdf}{中文 PDF}
+
+\textbf{我们让模型学习：当前这张眼底照片，下一步怎样调整，能最有效地改善筛查判断。}
+在此前留出的 770 张 AIROGS 测试图的局部退化回放中，相同 462
+次追加拍摄，单动作任务策略把总错误从细节策略的 152 降至
+136；连续任务策略从 144 降至 108。开发集的对应单动作增量为少 37
+个错误。本轮完成六种输入与目标组合、三个随机种子的 54
+个动作回归头，并把一次调整扩展到连续拍摄与按成本停止。
+
+\subsection{主线：把有限拍摄资源用于能够改善判断的动作}\label{ux4e3bux7ebfux628aux6709ux9650ux62cdux6444ux8d44ux6e90ux7528ux4e8eux80fdux591fux6539ux5584ux5224ux65adux7684ux52a8ux4f5c}
+
+社区筛查中的相机、操作者时间和受检者配合都是采集资源。系统定位视盘，观察上下盘缘邻域与中央细节，对重新对焦、调整曝光、调整睁眼与取景三种动作分别估计收益，再把拍摄机会分配给预计最有用的动作。收到新图后，系统重新评估剩余动作；预算决定能拍多少次，成本决定是否值得继续。
+
+这条研究主线可以讲成一个完整故事：\textbf{从一张被动输入的照片，走向能主动争取诊断信息的筛查系统。}
+前一轮模型已经能预测局部细节恢复；本轮把训练目标推进到疾病判断的改善，并评价相同资源下的实际分类变化。
+
+\[V_a(I)=E[L(y,p(I))-L(y,p(I_{next}))\mid I,a].\]
+
+其中 \(I\) 是当前图像，\(a\) 是拍摄调整，\(p\) 是疾病模型分数，\(y\)
+是训练时的转诊标签，\(L\) 是分类损失。Brier 损失为
+\((p-y)^2\)，同时评价预测方向和置信程度；另一种目标直接学习判阳阈值下错误是否被纠正。执行时输入只有当前图像特征与分数。
+
+贡献落在三个可测量的环节：任务相关区域提供动作依据；动作前后差异提供收益监督；连续重评估把收益转化为有限资源下的采集策略。已有定位、真实同眼选图与自动工作台可以承接这些模型。
+
+\newpage
+
+\subsection{训练：同一疾病模型上的动作价值学习}\label{ux8badux7ec3ux540cux4e00ux75beux75c5ux6a21ux578bux4e0aux7684ux52a8ux4f5cux4ef7ux503cux5b66ux4e60}
+
+数据使用 AIROGS-light-v2。原疾病模型验证分区的 \textbf{767
+张图}在本轮用于训练采集策略，每张构造失焦、曝光、遮挡和三项混合四种情景，共
+\textbf{3,068 个情景、24,544
+个累积动作状态}。一幅图最多依次执行三种不同调整，八个状态覆盖它们的全部组合。每种动作只移除对应的局部退化，其余成分保持；原图提供配对参考。
+
+策略内部按已知图像关联组划分：536 张用于候选训练，231
+张用于选择输入与目标。内部评价每个情景最多一次调整，预算为情景数的
+60\%；按总错误、再按 Brier 分数选定 \textbf{局部特征 + 分数 +
+模型表征，预测Brier 改善}，随后在全部 767
+张策略训练图上重拟合。开发集结果不参与这次选择。
+
+\begin{longtable}[]{@{}llr@{}}
+\toprule\noalign{}
+当前图像输入 & 收益目标 & 内部评价错误数 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+局部特征 & Brier 改善 & 165 \\
+局部特征 & 分类错误减少 & 172 \\
+局部特征 + 疾病分数 & Brier 改善 & 155 \\
+局部特征 + 疾病分数 & 分类错误减少 & 154 \\
+局部特征 + 分数 + 模型表征 & Brier 改善 & 150 \\
+局部特征 + 分数 + 模型表征 & 分类错误减少 & 150 \\
+\end{longtable}
+
+局部输入为四个区域的 28
+项亮度、锐度与像素分布特征。分数输入使用疾病概率的对数几率。模型表征是疾病网络当前图像的
+1,280 维池化特征，仅在相应训练组内拟合主成分分析，压缩到 32
+维。六种组合各训练三种动作、三个种子，每个回归头完成固定 \textbf{150
+次梯度提升迭代}；每个种子抽取 85\% 状态行拟合，最终平均三个种子。
+
+疾病网络固定为 seed 20261115、第 \textbf{2,400 次更新}的
+EfficientNet-B0；本轮训练采集策略，疾病网络提供固定表征与预测。转诊阈值沿用
+0.599103，来自原验证阴性分数第 95 百分位。
+
+\newpage
+
+\subsection{相同拍摄次数下的筛查结果}\label{ux76f8ux540cux62cdux6444ux6b21ux6570ux4e0bux7684ux7b5bux67e5ux7ed3ux679c}
+
+评价使用 \textbf{773 张 AIROGS 开发图：380 张应转诊、393 张无需转诊，772
+个已知关联组}。每张沿用前一轮固定退化情景和相同视盘位置；首拍与三种单动作分数重新计算并核对，因此前后实验可直接比较。这是已有开发队列上的受控采集回放。
+
+\begin{longtable}[]{@{}lrrrrr@{}}
+\toprule\noalign{}
+策略 & 拍摄次数 & 漏判 & 误报 & 总错误 & Brier 分数 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+退化首拍 & 0 & 208 & 14 & 222 & 0.1773 \\
+质量低优先、统一对焦 & 464 & 190 & 15 & 205 & 0.1707 \\
+按缺陷类型 & 464 & 147 & 19 & 166 & 0.1229 \\
+不确定性结合缺陷类型 & 464 & 139 & 19 & 158 & 0.1188 \\
+按局部细节收益 & 464 & 147 & 17 & 164 & 0.1245 \\
+按筛查收益（内部选定） & 464 & 112 & 15 & 127 & 0.1014 \\
+\end{longtable}
+
+本轮筛查收益策略相对局部细节策略的总错误差为 \textbf{-37
+个}，按图像关联组配对重采样的 95\% 区间为 \textbf{{[}-51.0,
+-23.0{]}}。三个单独拟合种子在 464 次拍摄下的错误数为 \textbf{128 / 127 /
+129}；主表使用三个种子的平均收益预测。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\linewidth,height=\textheight,keepaspectratio,alt={左：每张图最多一次调整时的拍摄预算与分类错误。右：每次调整后重新评估，允许同一张图执行多种动作。两图均使用同一 773 张 AIROGS 开发图；虚线为共同缩放处理的完整参考图错误数。}]{acquisition-results.zh.png}
+\caption{左：每张图最多一次调整时的拍摄预算与分类错误。右：每次调整后重新评估，允许同一张图执行多种动作。两图均使用同一
+773 张 AIROGS 开发图；虚线为共同缩放处理的完整参考图错误数。}
+\end{figure}
+
+这些结果把局部信息与筛查任务连接起来：相同拍摄次数可以因选择对象、动作和执行顺序而产生不同结果。既有细节模型仍提供结构恢复依据，新模型增加对分类收益的预测。
+
+\newpage
+
+\subsection{留出测试：在新图像上复现动作价值}\label{ux7559ux51faux6d4bux8bd5ux5728ux65b0ux56feux50cfux4e0aux590dux73b0ux52a8ux4f5cux4ef7ux503c}
+
+采集策略、三个种子模型、转诊阈值与拍摄预算先记录到协议，再运行原冻结数据中此前留出的
+\textbf{770 张 AIROGS 测试图：385 张应转诊、385 张无需转诊，770
+个关联组}。它们与策略训练和开发图的已知关联组均不交叉。测试仅运行内部选定的策略与既有对照，未用于拟合或改选模型。
+
+\begin{longtable}[]{@{}lrrrrr@{}}
+\toprule\noalign{}
+策略 & 拍摄次数 & 涉及图像 & 漏判 & 误报 & 总错误 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+退化首拍 & 0 & 0 & 199 & 17 & 216 \\
+单动作：细节收益 & 462 & 462 & 133 & 19 & 152 \\
+单动作：筛查收益 & 462 & 462 & 115 & 21 & 136 \\
+连续：细节收益 & 462 & 404 & 127 & 17 & 144 \\
+连续：筛查收益 & 462 & 354 & 83 & 25 & 108 \\
+\end{longtable}
+
+单动作策略相对细节收益少 \textbf{16 个总错误}，配对关联组 95\% 区间为
+\textbf{{[}-29, -2{]}} 个错误差。连续策略少 \textbf{36 个总错误}，区间
+\textbf{{[}-53, -20{]}}；漏判由 127 降至 83，误报由 17 变为
+25。两策略均使用 462
+次机会，连续任务策略将其中部分机会用于同一张图的后续调整。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\linewidth,height=\textheight,keepaspectratio,alt={770 张留出 AIROGS 测试图上的拍摄预算与错误。左为每张最多一次调整，右为每次调整后重新评估；虚线是共同缩放处理的完整参考图。每一预算下的策略拍摄次数相同。}]{reserved-test.zh.png}
+\caption{770 张留出 AIROGS
+测试图上的拍摄预算与错误。左为每张最多一次调整，右为每次调整后重新评估；虚线是共同缩放处理的完整参考图。每一预算下的策略拍摄次数相同。}
+\end{figure}
+
+测试复现了主线：当前图像中的任务信息可以帮助预测更值得尝试的调整；连续观察进一步改善预算分配。这里的动作仍是局部退化的受控修正，实拍动作监督是下一轮训练方向。\href{../../../../runs/task_capture_test_20261201/evaluation-summary.json}{测试汇总}与\href{../../../../runs/task_capture_test_20261201/selected-decisions.csv}{逐图结果}保存完整记录。
+
+\newpage
+
+\subsection{连续采集、研究定位与下一轮训练}\label{ux8fdeux7eedux91c7ux96c6ux7814ux7a76ux5b9aux4f4dux4e0eux4e0bux4e00ux8f6eux8badux7ec3}
+
+连续策略每次选择当前预计收益最高的图像和动作，执行后重算该图的剩余收益；同一种动作每张图最多执行一次。下表给出同一队列、完全相同追加次数的结果。
+
+\begin{longtable}[]{@{}rrrr@{}}
+\toprule\noalign{}
+追加预算 & 细节收益：错误 & 筛查收益：错误 & 筛查收益：漏判 / 误报 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+464 & 163 & 107 & 87 / 20 \\
+696 & 131 & 83 & 66 / 17 \\
+928 & 102 & 72 & 55 / 17 \\
+1392 & 70 & 70 & 54 / 16 \\
+\end{longtable}
+
+在 928 次追加拍摄下，任务策略得到 72 个错误，细节策略得到 102
+个。按成本停止的回放另记录成本 0、0.01、0.025、0.05、0.1
+下的拍摄量与分类结果；这些成本单位是预计分类损失减少。完整数值见\href{../../../../runs/task_capture_20261201/evaluation-summary.json}{评价汇总}。动作效果目前来自可控局部退化；真实同眼照片已支持选图，下一步把实际调整记录加入动作价值训练。
+
+已有工作为本项目提供明确背景：Shen 等的可解释质量评价、Liu
+等的多维质量与实时指导、Wang
+等的婴儿眼底采集反馈，建立了图像质量诊断与现场反馈的方法。我们的研究贡献集中于
+\textbf{学习动作对疾病判断的预计收益，并在相同采集资源和连续观察下评价策略}。汇报应围绕这个问题展开，展示动作、收益与筛查变化之间的证据。
+
+下一轮优先做三项训练扩展：将局部区域表征、疾病分类与动作收益联合训练，让空间特征直接为动作提供依据；加入部分改善、曝光过调和新遮挡等实际拍摄变化，学习有不确定性的动作结果；把短期收益扩展到两步规划，寻找需要连续调整才能显现的诊断信息。真实拍摄试验记录动作、设备参数和前后图，直接补充动作监督。
+
+\textbf{汇报用一句话：我们研究会主动获取信息的青光眼筛查，让模型预测下一次拍摄怎样改变判断，并把有限拍摄机会用在最有价值的调整上。}
+
+相关工作：\href{https://doi.org/10.1016/j.media.2020.101654}{Shen et
+al., 2020}；\href{https://doi.org/10.1016/j.xpro.2023.102565}{Liu et
+al., 2023}；\href{https://doi.org/10.1038/s41598-025-10859-5}{Wang et
+al.,
+2025}。\href{../../../../configs/task_capture_20261201/protocol.json}{协议}
+· \href{../../../operations/task-capture-runbook.md}{运行说明} ·
+\href{../active-capture.zh.md}{前一轮主动采集}。
+
+\end{document}

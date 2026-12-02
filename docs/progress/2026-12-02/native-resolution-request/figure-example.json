@@ -1,0 +1,11 @@
+{
+  "sample_id": "exp13:6138c3995d62f466dd2d714f",
+  "source": "papila",
+  "label": 1,
+  "original_width": 2576,
+  "original_height": 1934,
+  "disc_native": 461.8290137811347,
+  "disc_thumbnail": 57.37006382374344,
+  "native_prediction": 0.5323032736778259,
+  "low_prediction": 0.4952574372291565
+}

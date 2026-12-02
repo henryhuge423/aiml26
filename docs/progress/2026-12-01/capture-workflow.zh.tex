@@ -1,0 +1,312 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\PassOptionsToPackage{space}{xeCJK}
+\documentclass[
+  10pt,
+]{article}
+\usepackage{xcolor}
+\usepackage[margin=0.65in]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{Cambria}
+  \setmonofont[]{Consolas}
+  \ifXeTeX
+    \usepackage{xeCJK}
+    \setCJKmainfont[]{Microsoft YaHei}
+  \fi
+  \ifLuaTeX
+    \usepackage[]{luatexja-fontspec}
+    \setmainjfont[]{Microsoft YaHei}
+  \fi
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\usepackage{float}
+\setCJKmonofont{Microsoft YaHei}
+\renewcommand{\figurename}{图}
+\begin{document}
+
+\section{一次重拍、视盘局部质量与完整采集流程}\label{ux4e00ux6b21ux91cdux62cdux89c6ux76d8ux5c40ux90e8ux8d28ux91cfux4e0eux5b8cux6574ux91c7ux96c6ux6d41ux7a0b}
+
+2026 年 12 月 1 日 · \href{capture-workflow.en.md}{English} ·
+\href{capture-workflow.zh.pdf}{中文 PDF}
+
+\textbf{本轮完成了可运行的重拍与筛查原型，以及两项训练和配对复算。}
+视盘定位的合格裁剪由 169/229 增至
+221/229；定位改善后，局部指标仍未提高既有疾病模型的错误识别。应用已接入真实模型，支持首拍、针对性建议、一次重拍、同眼选图、判读确认与记录导出。专家可判读性评分与现场指导重拍效果仍待取得。
+
+\subsection{q
+应满足什么要求}\label{q-ux5e94ux6ee1ux8db3ux4ec0ux4e48ux8981ux6c42}
+
+\href{../2026-11-30/disc-actions.zh.md}{11 月 30
+日分析}支持同眼选图，但整图 q 和局部锐度没有改善疾病错误排序。此前从
+Real Fundus 拟合的 q≥0.7544 门槛拒绝了全部 18 张 HRF
+参考好图，因此本轮没有把这个门槛接入采集停止规则。
+
+质量现在分别记录以下信息，每项承担明确的工作：
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{视盘位置与覆盖。}
+  自动分割给出视盘位置，按约两个盘径裁剪，检查裁剪是否越界、其中眼底前景比例是否达到
+  90\%。这是局部测量的工程条件；操作者另行确认整个视盘是否在视野内。
+\item
+  \textbf{局部清晰度。} 在同样大小的 128×128 裁剪上计算绿色通道
+  Laplacian
+  方差的对数，数值越高表示该测量下的边缘变化越强。两张同眼照片都有可靠局部区域时用于选图；任一局部区域不可测或覆盖不足时，对两张照片统一使用
+  320×320 整图锐度。它不独立证明结构可判。
+\item
+  \textbf{曝光与可见缺陷。}
+  记录亮度、对比度、暗像素与高亮饱和比例，结合本轮退化识别模型提供对焦、取景、曝光或遮挡建议。允许多项提示出现，但模型训练标签是单项人工加入的退化，提示不能确定实际成因。
+\item
+  \textbf{目标结构可判读性。}
+  整个视盘、上方神经视网膜盘缘、下方盘缘和视杯边界各记录
+  Y、N、U。应用要求四项均为 Y 才展示保留照片的疾病判阳或判阴；N 或 U
+  进入重拍或人工评估。明显异常但清楚可见的结构仍可填 Y。
+\end{enumerate}
+
+首拍有缺陷提示或明确不可判时建议重拍；尚未确认时先要求观察原图。最多补拍一次，历史照片始终保留。确认可判读的照片优先，其后比较同眼锐度；相同分数保留较早照片。预算用尽或操作者结束采集后仍不能判读，提交人工评估。合成缺陷提示本身不会否定操作者的可判读确认。
+
+\newpage
+
+\subsection{两项训练及定位验收}\label{ux4e24ux9879ux8badux7ec3ux53caux5b9aux4f4dux9a8cux6536}
+
+\textbf{视盘分割代替中心与盘径回归。} 复用既有、已审查的 517 张 Chákṣu
+项目训练照片及官方多数专家视盘轮廓，按已知图像关联组确定性划分为 414
+张训练、103
+张留出验证，组间没有交叉。患者身份仍未知，因此这不是患者独立性证明。新模型使用
+ImageNet 初始化的 EfficientNet-B0 编码器与多尺度分割层，输入
+224×224；同步改变图像与掩膜的位置、尺度和翻转，并改变图像亮度。AdamW
+学习率 0.0002，批量 8；损失结合前景加权二元交叉熵与 Dice
+重叠损失。共训练 30 轮、1,560 次更新。
+
+选模只看这 103 张留出图的平均软 Dice。Dice
+衡量预测区域与专家区域的重叠，越接近 1
+越一致；``软''表示使用逐像素连续预测值。\textbf{第 29 轮被选中，验证
+Dice 为 0.9667；最终第 30 轮为 0.9633。} 后续均使用第 29 轮权重。
+
+在已于 11 月 22 日检查过的 229 张 Chákṣu 官方 Test
+几何照片上复算，合格裁剪须完整位于原图内并覆盖至少 95\%
+的专家视盘区域。这是重复开发评价，不是新增独立验收集。
+
+\begin{longtable}[]{@{}lrrr@{}}
+\toprule\noalign{}
+相机来源 & 图像数 & 旧合格裁剪 & 新合格裁剪 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Bosch & 39 & 32 & 39 \\
+Forus & 24 & 16 & 24 \\
+Remidio & 166 & 121 & 158 \\
+合计 & 229 & 169（73.8\%） & 221（96.5\%） \\
+\end{longtable}
+
+归一化中心误差的第 90 百分位由 0.8278 个真实盘径降至 0.0263。全部 229
+张均得到位置；仍有 8 张裁剪越界，均来自
+Remidio。新模型通过原有几何门槛，仍需在新设备连续采集中检验。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth,height=\textheight,keepaspectratio,alt={左：同一批几何图的合格裁剪比例，虚线为 90\% 门槛。右：103 张训练内留出图的验证软 Dice；标记为选中的第 29 轮。}]{training-geometry.zh.png}
+\caption{左：同一批几何图的合格裁剪比例，虚线为 90\% 门槛。右：103
+张训练内留出图的验证软 Dice；标记为选中的第 29 轮。}
+\end{figure}
+
+\textbf{局部退化识别。} 从上述每张原图的专家位置取 128×128
+裁剪，生成原样、失焦、过暗、过亮和条带遮挡五种版本；原样只表示``未新增退化''，不代表专家确认质量合格。用七项亮度与锐度特征训练梯度提升分类器，训练
+2,070 个裁剪，按同一关联组留出 515 个裁剪，平衡准确率为
+99.0\%。这衡量对所加入退化的识别，真实伪影成因与操作效果尚未验证。
+
+\newpage
+
+\subsection{定位改善后，局部质量是否有实际增量}\label{ux5b9aux4f4dux6539ux5584ux540eux5c40ux90e8ux8d28ux91cfux662fux5426ux6709ux5b9eux9645ux589eux91cf}
+
+重新测量 AIROGS-light-v2 的 767 张验证图和 773 张开发图。三个
+EfficientNet-B0 疾病种子均沿用第 2,400
+次更新权重及原有判阳门槛；没有疾病重训。错误风险模型只在 767
+张验证图拟合，开发图包括 380 张应转诊与 393 张无需转诊，每次固定复核 78
+张。下表是三个种子的均值；错误 AUROC 衡量能否把错误排到前面，0.5
+相当于随机排序。
+
+\begin{longtable}[]{@{}lrrr@{}}
+\toprule\noalign{}
+错误风险输入 & 错误 AUROC & 捕获漏诊 & 复核后剩余总错误 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+疾病分数 & 0.8809 & 25.67 & 34.00 \\
+疾病分数＋整图 q & 0.8804 & 25.33 & 34.67 \\
+疾病分数＋新局部指标 & 0.8810 & 25.00 & 35.33 \\
+疾病分数＋整图 q＋新局部指标 & 0.8801 & 24.00 & 36.33 \\
+疾病分数＋盘外指标 & 0.8764 & 24.00 & 36.00 \\
+\end{longtable}
+
+加入新局部指标后，比``疾病分数＋整图 q''平均少捕获 \textbf{1.33
+个漏诊}，配对 95\% 区间为 \textbf{{[}−3.33, +0.67{]}}；错误 AUROC 增量为
+−0.00025，区间 {[}−0.00361, +0.00380{]}。区间在 772 个已知关联组上重采样
+2,000
+次，保持三个种子的模型、拟合与排序固定；不是重新拟合后的不确定性。原有预留疾病测试没有推理。
+
+\textbf{这次结果削弱了``只要修好定位，简单局部质量就能改善疾病错误排序''的解释。}
+视盘定位可以用于采集，但当前局部亮度、对比度与锐度不构成疾病分支重训的收益依据。视盘结构是否可判、具体采集动作能否恢复结构，仍是不同问题。
+
+\subsubsection{78
+对实拍与建议的适用范围}\label{ux5bf9ux5b9eux62cdux4e0eux5efaux8baeux7684ux9002ux7528ux8303ux56f4}
+
+复用已探索的 Real Fundus 60 对和 HRF 同眼 18
+对，每对包含一张参考较差图与一张参考较好图。
+
+\begin{longtable}[]{@{}lrr@{}}
+\toprule\noalign{}
+选中参考较好图的规则 & Real Fundus，60 对 & HRF，18 对 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+整图 q 较高 & 60/60 & 16/18 \\
+整图锐度较高 & 60/60 & 17/18 \\
+新局部选图＋缺失时整图回退 & 60/60 & 17/18 \\
+\end{longtable}
+
+Real Fundus 的 57 对可同时得到局部测量；3
+对统一回退到整图锐度，最终恢复到 60/60。HRF
+无需回退。结果仍未显示局部质量优于简单整图锐度。
+
+缺陷提示出现在 Real Fundus 的 43/60 张参考差图与 19/60 张参考好图，HRF
+对应为 13/18 与
+1/18。参考好坏不等于真实缺陷成因，因此这些不是伪影检出的敏感度与误报率；它们说明提示尚不能代替可判读性标注。照片对没有完整的重复失败序列和已连接的青光眼参考诊断，不能估计现场成功重拍概率或最终漏诊。
+
+\newpage
+
+\subsection{前端与完整流程}\label{ux524dux7aefux4e0eux5b8cux6574ux6d41ux7a0b}
+
+应用页面以同一只眼为一次记录：填写信息，上传首拍，查看视盘区域与建议，记录重拍动作，比较照片，打开原图确认结构，结束并导出。当前采用中文界面，桌面与手机宽度均已检查。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth,height=\textheight,keepaspectratio,alt={真实同眼照片回放的前端。左图为参考差图，右图为参考好图；绿色框表示自动定位区域。此截图尚未填写操作者的四项确认，因而显示待人工评估。}]{frontend-retake.png}
+\caption{真实同眼照片回放的前端。左图为参考差图，右图为参考好图；绿色框表示自动定位区域。此截图尚未填写操作者的四项确认，因而显示待人工评估。}
+\end{figure}
+
+后端保存照片、操作者观察、动作、时间、质量指标、模型分数及权重哈希。记录绑定受检者、眼别和设备；第二次上传须记录重拍动作，第三张被拒绝。关闭后的记录不能再上传或修改判读。更差重拍可以保留首拍；刷新恢复当前记录；JSON
+导出保留全部尝试。
+
+应用使用真实本地模型：本轮第 29 轮分割权重、本轮退化分类器、formal\_v3
+验证选中的整图 q 权重，以及 seed 20261115、第 2,400
+次更新的疾病权重。疾病判阳门槛 0.599103 来自 767 张 AIROGS
+验证图的阴性分数第 95
+百分位；这个研究门槛不代表现场人群已经校准，模型分数也不是患病概率。
+
+项目根目录执行 \texttt{./tools/serve\_capture\_app.ps1}，然后打开
+\url{http://127.0.0.1:8000}。应用默认使用
+CPU。安装与复算命令、权重位置及本地记录路径见\href{../../operations/capture-runbook.md}{操作手册}。
+
+\newpage
+
+\subsection{验证、研究边界与下一项数据}\label{ux9a8cux8bc1ux7814ux7a76ux8fb9ux754cux4e0eux4e0bux4e00ux9879ux6570ux636e}
+
+\textbf{32 项相关测试通过。}
+覆盖一次重拍上限、未确认不判阴、更差重拍保留首拍、局部缺失时统一回退、无效上传不消耗预算、判读修改、关闭状态、持久化与导出，并复查既有视盘与成本策略。Chromium
+还完成真实图片首拍与重拍、四项确认、结束、刷新恢复和 JSON
+下载；手机页面无横向溢出，浏览器无运行错误。浏览器验证使用的全 Y
+仅为流程测试输入，未写入专家评分表。
+
+CPU 推理检查使用 8 张 AIROGS 验证图和 4 张 Real Fundus
+回放图。疾病输入张量与训练公共数据读取器完全相同；CPU 与归档 GPU
+分数的最大绝对差分别为疾病 0.000305、整图 q 0.000125，8
+张疾病照片的判阳状态均未改变。8 张图的平均完整 CPU 推理耗时为 0.305
+秒，包含定位、质量与疾病计算，排除首次权重加载和网络上传；这是本机小样本测量。
+
+\textbf{下一项关键数据是结构评分与连续采集记录。} 已有两份 156
+张匿名照片的独立盲评表仍全部空白。新增评分分析程序已可运行：主要终点沿用上下盘缘均为
+Y，N/U
+为未达标，空白单列；按来源与阅片者报告正向恢复、反向损失、净恢复区间、配对检验与阅片一致性，不填补缺失观察。前端四项均
+Y 的停止条件比这个研究主要终点更严格。
+
+现场评价应保留连续首拍、一次重拍及失败照片，记录实际动作和时间，并比较``针对性提示''与``常规重拍''。由两名阅片者独立判读，主要看净结构恢复；随后连接疾病参考诊断，比较同等人工评估负担下的漏诊、误报与每人采集成本。已有配对选图结果只回答哪张参考更清楚，不能把已配好的好图当作提示带来的重拍成功。
+
+11 月 29 日的三路成本函数仍可用于情景分析，但应用没有把 q
+当作重拍成功概率，也没有给现场成功率填入假设数值。待连续采集数据可估计成功概率及成功后的剩余诊断损失，再比较直接判读、一次重拍与人工评估的预期成本。
+
+本轮完成了重拍工程流程、必要定位与退化训练，以及局部质量增量的开发检验。下一步投入应集中于专家结构可判读性和真实指导重拍；现有证据仍不支持为简单局部指标增加疾病训练或局部传输分支。
+
+逐图结果与运行汇总位于
+\href{../../../runs/capture_20261201/README.md}{本轮运行目录}，训练配置、冻结权重哈希和历史结果保持分开。原始照片、权重与完整本地记录不进入
+Git；本报告的 Markdown、PDF、LaTeX 与图表同目录交付。
+
+\end{document}

@@ -1,0 +1,372 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\PassOptionsToPackage{space}{xeCJK}
+\documentclass[
+  10pt,
+]{article}
+\usepackage{xcolor}
+\usepackage[margin=0.65in]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{Cambria}
+  \setmonofont[]{Consolas}
+  \ifXeTeX
+    \usepackage{xeCJK}
+    \setCJKmainfont[]{Microsoft YaHei}
+  \fi
+  \ifLuaTeX
+    \usepackage[]{luatexja-fontspec}
+    \setmainjfont[]{Microsoft YaHei}
+  \fi
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\usepackage{float}
+\setCJKmonofont{Microsoft YaHei}
+\begin{document}
+
+\section{Thirty-percent local reading reproduces all-native glaucoma
+classifications}\label{thirty-percent-local-reading-reproduces-all-native-glaucoma-classifications}
+
+December 2, 2026 · Shared conditional updates with separate data and
+computation resources
+
+This result is verified by actual execution. On \textbf{6,217
+expansion-evaluation photographs} and \textbf{6,965 disease-evaluation
+photographs}, only \textbf{1,866 / 2,090 local-reader calls},
+approximately 30\% of cases, reproduce every binary classification from
+all-native local reading. Errors are \textbf{1,170 / 802}, respectively
+\textbf{64 / 52 fewer} than the same shared global baseline.
+
+The system starts with a 320-pixel thumbnail and original dimensions,
+then learns what a local representation adds to the global judgment.
+Existing thumbnail pixels can be read again locally; original detail is
+acquired when needed. Both inputs share the local encoder and
+conditional update, while reader calls and native data have separate
+costs. This connects data acquisition and interpretation to one
+diagnostic objective.
+
+The main operating point reads the 30\% of cases whose shared global
+scores are closest to 0.5. Every photograph retains its global judgment.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.99\linewidth,height=\textheight,keepaspectratio,alt={Form the shared global judgment, allocate local-read slots, then reuse received pixels or request a native packet before the same conditional update.}]{workflow.en.png}
+\caption{Form the shared global judgment, allocate local-read slots,
+then reuse received pixels or request a native packet before the same
+conditional update.}
+\end{figure}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1579}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2105}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2105}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2105}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2105}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Information processing
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Expansion errors
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Disease errors
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Local calls
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Native packets (two scopes)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Shared global judgment & 1,234 & 854 & 0 & 0 / 0 \\
+Sparse thumbnail reading & 1,179 & 819 & 30\% & 0 / 0 \\
+Sparse native supplementation & 1,170 & 802 & 30\% & 1,396 / 1,707 \\
+All-native reading & 1,170 & 802 & 100\% & 5,246 / 6,202 \\
+\end{longtable}
+
+Packet counts in the final column follow the two evaluation scopes. The
+same full-field input reuse rule applies to sparse and all-native
+processing. Additional native packets decrease by \textbf{73.39\% /
+72.48\%} and additional local calls by approximately \textbf{70\%}.
+These are additional resources; common whole-image processing is counted
+separately.
+
+\newpage
+
+\textbf{Local evidence is learned as an update to an available
+judgment.} The global model supplies a base score and available
+descriptors; ResNet-50 supplies the local representation after a paid
+call. The conditional head learns their relationship. Without a local
+call, the local term is zero and the same shared global baseline is
+used.
+
+\[z_0=\operatorname{logit}(p_{B0})+g_\theta(x_0),\qquad z_v=z_0+a_v\Delta_\theta(x_0,e_v).\]
+
+Here \(x_0\) contains thumbnail statistics, global features, predicted
+geometry, original dimensions and distilled quality; \(e_v\) is the
+representation obtained by a local call; \(a_v\) marks its availability.
+Native and low-resolution inputs use the same \(\Delta_\theta\), with no
+separate resolution identity label.
+
+The crop spans 1.25 predicted disc diameters and is displayed at
+320×320, with a disc roughly 256 pixels across. The native crop uses
+original detail and the low-resolution crop uses the received thumbnail;
+both cover the same physical extent. Localization fallbacks retain the
+whole field and all sources remain in the workflow.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.99\linewidth,height=\textheight,keepaspectratio,alt={A positive PAPILA example: source 2576×1934; predicted disc scales in original and thumbnail approximately 462 / 57 pixels. Low-resolution prediction 0.495, native prediction 0.532; native pixels retain finer vessel and tissue boundaries.}]{pixel-example.en.png}
+\caption{A positive PAPILA example: source 2576×1934; predicted disc
+scales in original and thumbnail approximately 462 / 57 pixels.
+Low-resolution prediction 0.495, native prediction 0.532; native pixels
+retain finer vessel and tissue boundaries.}
+\end{figure}
+
+A full-field request produces exactly the same 320-pixel image as the
+received thumbnail. Its existing pixels can be read directly, at zero
+native-packet cost and the same local-call cost. This follows from the
+known processing operation and retains these cases. Final inputs, caches
+and actual inference share Pillow 13.0 / JPEG 8.0 decoding and
+resampling.
+
+\newpage
+
+\textbf{Computing existing pixels and acquiring native detail provide
+two effective operating points.} Thirty-percent thumbnail reading with
+no native transmission also reproduces every all-thumbnail
+classification, at \textbf{1,179 / 819 errors}. Native detail then
+reduces errors by a further \textbf{9 / 17}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.99\linewidth,height=\textheight,keepaspectratio,alt={Budget curves use uncertainty of the shared global score; dashed lines mark 30\% calls. Both input types share the diagnostic update, and each 30\% point preserves its corresponding all-read classifications.}]{pixel-budget.en.png}
+\caption{Budget curves use uncertainty of the shared global score;
+dashed lines mark 30\% calls. Both input types share the diagnostic
+update, and each 30\% point preserves its corresponding all-read
+classifications.}
+\end{figure}
+
+\begin{longtable}[]{@{}lrrr@{}}
+\toprule\noalign{}
+Scope / processing & Errors & Misses & False positives \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Expansion / Global & 1,234 & 567 & 667 \\
+Expansion / Thumbnail & 1,179 & 597 & 582 \\
+Expansion / Native & 1,170 & 581 & 589 \\
+Disease / Global & 854 & 354 & 500 \\
+Disease / Thumbnail & 819 & 384 & 435 \\
+Disease / Native & 802 & 358 & 444 \\
+\end{longtable}
+
+Positive labels follow each source's published glaucoma or
+referable-glaucoma labels; negatives use the corresponding controls. A
+miss is a positive classified negative; a false positive is the reverse.
+The reported error count weights misses and false positives equally.
+Relative to thumbnail reading, native detail yields 16 / 26 fewer misses
+and +7 / +9 false-positive changes.
+
+Each native packet has 320×320×3 eight-bit values, or 307,200 raw RGB
+bytes. Actual additional native payloads are \textbf{409.0 / 500.1 MiB};
+common thumbnails are counted separately. Equivalence means per-photo
+binary classification at the fixed 0.5 threshold. Unread cases retain
+global probabilities, so probability metrics need not match all-read
+processing.
+
+\newpage
+
+\textbf{Every disease-training source supports the shared update.} The
+pool contains 15,480 actual source photographs from 15 sources, with
+2,046 validation photographs. KEH and its identical GFID/Harvard copy
+are counted once.
+
+\begin{longtable}[]{@{}lr@{}}
+\toprule\noalign{}
+Training source & Photographs \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+AIROGS light-v2 & 7,198 \\
+LAG & 2,887 \\
+ODIR-5K & 2,185 \\
+Kaggle Eye Diseases & 955 \\
+KEH & 918 \\
+CHAKSU & 517 \\
+GRAPE & 317 \\
+BEH & 200 \\
+FIVES & 176 \\
+CRFO & 43 \\
+MSHF & 30 \\
+Fundus-AVSeg & 21 \\
+HRF & 16 \\
+LES-AV & 14 \\
+AIROGS original RG & 3 \\
+\end{longtable}
+
+The global EfficientNet-B0 uses the previously selected robust
+representation. The local ResNet-50 receives 4,000 updates with update
+2,500 selected, then 2,000 updates at the finer crop extent with update
+2,000 selected. Both encoders are frozen for the canonical
+conditional-head training. Sampling uses 50\% global-only, 25\%
+native-local and 25\% thumbnail-local states. The head's final update is
+\textbf{1,600}; mean validation Brier over the three states selects
+\textbf{update 600}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.99\linewidth,height=\textheight,keepaspectratio,alt={Complete conditional-head validation curve; the dashed line marks the selected update and the final update is retained separately. Brier is the mean squared probability error against binary labels; lower is better.}]{training.en.png}
+\caption{Complete conditional-head validation curve; the dashed line
+marks the selected update and the final update is retained separately.
+Brier is the mean squared probability error against binary labels; lower
+is better.}
+\end{figure}
+
+FIQS continuous-quality, EyeQ ordered grades and FunPiQ pixel
+annotations on 100 EyeQ images provide supervision distilled into
+available global descriptors and thumbnail statistics. Online selection
+uses lightweight quality predictions. Chákṣu contours from 414 training
+and 103 validation photographs support disc localization. The existing
+78 Real Fundus and HRF capture pairs provide quality and image-selection
+context.
+
+\newpage
+
+\textbf{Source results show how native information depends on image
+supply.} The table gives errors when every case receives a local read.
+Native and thumbnail conditions share the physical extent, local encoder
+and conditional update.
+
+\begin{longtable}[]{@{}lrrr@{}}
+\toprule\noalign{}
+Source & Images & Thumbnail errors & Native errors \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Third-party mirror & 1,004 & 361 & 361 \\
+LAG & 963 & 55 & 54 \\
+AIROGS light-v2 & 768 & 68 & 71 \\
+HYGD & 737 & 159 & 151 \\
+ACRIMA & 705 & 178 & 178 \\
+RIM-ONE DL & 485 & 151 & 154 \\
+PAPILA & 420 & 62 & 61 \\
+ODIR-5K & 330 & 28 & 26 \\
+KEH & 305 & 37 & 35 \\
+FIVES & 145 & 38 & 38 \\
+Kaggle Eye Diseases & 133 & 4 & 5 \\
+GRAPE & 108 & 8 & 7 \\
+BEH & 67 & 15 & 15 \\
+Fundus-AVSeg & 15 & 3 & 3 \\
+CRFO & 13 & 9 & 8 \\
+MSHF & 9 & 1 & 1 \\
+HRF & 6 & 1 & 1 \\
+LES-AV & 4 & 1 & 1 \\
+\end{longtable}
+
+Expansion evaluation includes RIM-ONE DL and an explicitly identified
+third-party mirror. Disease evaluation also covers development and
+original reserved images; the scopes share 4,728 original photographs
+and describe different coverage. Actual reader-training and validation
+photos have no overlap with evaluation. These datasets have been
+explored previously; this is a retrospective multi-source computational
+experiment.
+
+Actual sparse execution calls R50 only for selected cases and opens
+original files only for non-equivalent native requests. Per-photo checks
+confirm zero classification differences from the corresponding all-read
+modes. Pixel checks cover 1,848 photographs, including all 1,813 source
+images eligible for full-field reuse. All selection inputs are available
+from thumbnails and known dimensions.
+
+Foundations for multi-scale fundus interpretation and task-driven
+zooming include \href{https://doi.org/10.1109/TMI.2018.2837012}{Fu et
+al., DE-Net, 2018},
+\href{https://doi.org/10.1007/978-3-030-01240-3_4}{Recasens et al.,
+Learning to Zoom, 2018} and \href{https://arxiv.org/abs/2010.05300}{Wang
+et al., Glance and Focus, 2020}. This contribution prices computation on
+existing pixels separately from original-detail acquisition, trains
+their shared global-context update, and demonstrates resource efficiency
+through actual per-photo execution.
+
+See the \href{../../../operations/native-roi-runbook.en.md}{runbook} and
+\href{../../../../runs/native_roi_20261202/canonical_conditioned/}{run
+records} for training, budgets, per-photo decisions and numerical
+checks.
+
+\end{document}

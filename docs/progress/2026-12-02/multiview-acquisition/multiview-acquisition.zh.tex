@@ -1,0 +1,354 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\PassOptionsToPackage{space}{xeCJK}
+\documentclass[
+  10pt,
+]{article}
+\usepackage{xcolor}
+\usepackage[margin=0.65in]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{Cambria}
+  \setmonofont[]{Consolas}
+  \ifXeTeX
+    \usepackage{xeCJK}
+    \setCJKmainfont[]{Microsoft YaHei}
+  \fi
+  \ifLuaTeX
+    \usepackage[]{luatexja-fontspec}
+    \setmainjfont[]{Microsoft YaHei}
+  \fi
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\usepackage{float}
+\setCJKmonofont{Microsoft YaHei}
+\renewcommand{\figurename}{图}
+\begin{document}
+
+\section{用有限拍摄预算提高筛查价值：诊断任务驱动的眼底主动采集}\label{ux7528ux6709ux9650ux62cdux6444ux9884ux7b97ux63d0ux9ad8ux7b5bux67e5ux4ef7ux503cux8bcaux65adux4efbux52a1ux9a71ux52a8ux7684ux773cux5e95ux4e3bux52a8ux91c7ux96c6}
+
+2026 年 12 月 2 日 · \href{multiview-acquisition.en.md}{English} ·
+\href{multiview-acquisition.zh.pdf}{中文 PDF}
+
+\textbf{研究主线：让有限的拍摄机会获得更多诊断信息。}
+系统从当前观察预测调整焦点、照明或反光之后的筛查收益；拿到新照片后，把已有照片一并用于判断，再决定下一次拍摄如何分配。这把拍摄动作、照片中的疾病证据和筛查判断接成一个可训练流程。
+
+\subsection{已完成的推进}\label{ux5df2ux5b8cux6210ux7684ux63a8ux8fdb}
+
+本轮提取并使用联合训练集全部 \textbf{15,480 张图、15
+个疾病来源}，重新训练三个诊断证据模型。动作模型使用 \textbf{1,882
+张原验证照片、两个部分改善条件、3,764 个情景}。每个情景有 \textbf{16
+种实际观察历史}，保留动作顺序与过程中看过的照片。评价使用原跨来源队列的
+\textbf{6,217 张图、18 个来源}。
+
+之前在 770 张 AIROGS 留出测试图的局部退化回放中，同样追加 462
+次拍摄，连续任务策略错误 108，细节策略错误
+144。本轮进一步研究部分改善、动作失败、持续混浊以及旧照片中的信息能否被利用。
+
+方法创新围绕\textbf{动作的诊断收益}展开：把分类后果直接作为拍摄动作的训练监督，结合连续观察与不同数据集的疾病、质量和几何信息，让有限机会用于更值得获取的证据。预算直接决定可用拍摄次数。
+
+同样追加 3,735
+次拍摄，在持续混浊条件下，新诊断头配合细节动作使错误由旧系统的 1,884
+变为 1,705；部分改善条件下由 1,378 变为
+1,409。这个比较包含诊断学习与阈值的共同变化。新模型内的历史融合分别少 5
+个、多 16
+个错误，说明目前主要可用增量在诊断表征与动作目标，历史融合可继续改进。
+
+另行训练的新主干在这套 6,217 张图的退化首拍上、统一阈值 0.5
+且不加拍时，部分改善条件少 \textbf{122 个错误}，持续混浊条件少
+\textbf{150
+个错误}。它改善了退化图的诊断表征，动作学习则决定追加拍摄资源的用途。
+
+在同一个融合模型中，直接按分类错误训练动作，使部分改善条件下、相同 3,735
+次加拍的错误从 \textbf{1,404 降到
+1,372}。提高漏判权重还能调整漏判与误报的分配。这是本轮对诊断任务驱动采集的直接推进。
+
+\newpage
+
+\subsection{等量拍摄：诊断、融合与动作各带来什么}\label{ux7b49ux91cfux62cdux6444ux8bcaux65adux878dux5408ux4e0eux52a8ux4f5cux5404ux5e26ux6765ux4ec0ux4e48}
+
+每种条件均评价同一组 6,217 张图，各来源分别分配约每张 0.6 次加拍，合计
+\textbf{3,735 次}。表中的新证据模型统一用概率 0.5 判阳性；旧模型保留阈值
+0.599103。前两行展示旧系统，其余行在同一个新模型内比较证据与动作。
+
+\begin{longtable}[]{@{}lrr@{}}
+\toprule\noalign{}
+策略 & 部分改善：错误（漏判 / 误报） & 持续混浊：错误（漏判 / 误报） \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+旧模型＋细节动作 & 1378 (647 / 731) & 1884 (1508 / 376) \\
+旧模型＋任务动作 & 1327 (610 / 717) & 1883 (1485 / 398) \\
+最新照片＋细节动作 & 1409 (559 / 850) & 1705 (881 / 824) \\
+概率平均＋细节动作 & 1413 (557 / 856) & 1734 (897 / 837) \\
+证据融合＋细节动作 & 1404 (542 / 862) & 1721 (869 / 852) \\
+最新照片＋任务动作 & 1409 (562 / 847) & 1712 (909 / 803) \\
+证据融合＋任务动作 & 1394 (547 / 847) & 1752 (921 / 831) \\
+\end{longtable}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.99\linewidth,height=\textheight,keepaspectratio,alt={同等拍摄预算下的分类错误率；每种条件均为 6,217 张跨来源图像。}]{budget.zh.png}
+\caption{同等拍摄预算下的分类错误率；每种条件均为 6,217 张跨来源图像。}
+\end{figure}
+
+\begin{itemize}
+\item
+  \textbf{同序列的证据融合}：部分改善 -5 个错误，95\% 区间 {[}-0.37,
+  +0.21{]} 个百分点；持续混浊 +16 个错误，95\% 区间 {[}-0.16, +0.64{]}
+  个百分点.
+\item
+  \textbf{融合后的动作价值}：部分改善 -10 个错误，95\% 区间 {[}-0.63,
+  +0.29{]} 个百分点；持续混浊 +31 个错误，95\% 区间 {[}+0.00, +1.02{]}
+  个百分点.
+\item
+  \textbf{融合与动作学习的联合效果}：部分改善 -15 个错误，95\% 区间
+  {[}-0.70, +0.19{]} 个百分点；持续混浊 +40 个错误，95\% 区间 {[}+0.11,
+  +1.18{]} 个百分点.
+\end{itemize}
+
+差值均为候选减对照；负数表示减少错误。配对区间按已有图像关联组重采样
+2,000
+次，保持拍摄队列固定。相同细节动作下的三种新证据策略采用完全相同的逐图拍摄顺序。
+
+\newpage
+
+\subsection{按筛查目标学习拍摄机会的用途}\label{ux6309ux7b5bux67e5ux76eeux6807ux5b66ux4e60ux62cdux6444ux673aux4f1aux7684ux7528ux9014}
+
+进一步训练 \textbf{18 个动作回归头}，直接预测``漏判权重 × 漏判 +
+误报''的减少，另加 0.1 倍连续 Brier 信号。权重 1、2、4
+表示三种明确的研究目标。模型、概率阈值和总拍摄次数保持一致；变化来自动作收益目标。
+
+\begin{longtable}[]{@{}lrr@{}}
+\toprule\noalign{}
+证据策略 / 漏判权重 & 部分改善：漏判 / 误报 & 持续混浊：漏判 / 误报 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+最新照片 / 1 & 553 / 832 & 905 / 818 \\
+最新照片 / 2 & 537 / 872 & 878 / 856 \\
+最新照片 / 4 & 527 / 898 & 856 / 908 \\
+证据融合 / 1 & 565 / 807 & 937 / 790 \\
+证据融合 / 2 & 547 / 859 & 912 / 837 \\
+证据融合 / 4 & 525 / 864 & 884 / 867 \\
+\end{longtable}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\linewidth,height=\textheight,keepaspectratio,alt={相同 3,735 次加拍下的漏判与误报。点旁数字为漏判权重；每种条件包含 6,217 张图。}]{cost-tradeoff.zh.png}
+\caption{相同 3,735
+次加拍下的漏判与误报。点旁数字为漏判权重；每种条件包含 6,217 张图。}
+\end{figure}
+
+在融合模型中，按等权分类错误学习动作使部分改善条件的错误从细节动作的
+\textbf{1,404 降到 1,372}，少 32 个；配对 95\% 错误率差区间为
+{[}−1.04，−0.03{]} 个百分点。持续混浊时，错误由 1,721 变为
+1,727。提高漏判权重从 1 到 4，使融合策略的漏判从 \textbf{565 降到
+525}、从 \textbf{937 降到 884}；对应误报从 807 到 864、从 790 到 867。
+
+这说明拍摄模型能响应具体筛查目标，在相同资源下改变漏判与误报的分配。目标权重是可调的研究设定；完整三权重、两证据策略与五种预算都保存在结果中。
+
+\newpage
+
+\subsection{现有数据怎样进入研究}\label{ux73b0ux6709ux6570ux636eux600eux6837ux8fdbux5165ux7814ux7a76}
+
+\begin{longtable}[]{@{}lrrr@{}}
+\toprule\noalign{}
+疾病来源 & 新证据训练 & 动作训练 & 动作评价 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+ACRIMA & 0 & 0 & 705 \\
+ODIR-5K & 2,185 & 277 & 330 \\
+Kaggle Eye Diseases & 955 & 144 & 133 \\
+AIROGS-Light & 7,198 & 767 & 768 \\
+AIROGS original RG & 3 & 0 & 0 \\
+BEH & 200 & 33 & 67 \\
+CHAKSU & 517 & 0 & 0 \\
+CRFO & 43 & 0 & 13 \\
+FIVES & 176 & 27 & 145 \\
+Fundus-AVSeg & 21 & 0 & 15 \\
+GRAPE & 317 & 0 & 108 \\
+HRF & 16 & 0 & 6 \\
+HYGD & 0 & 0 & 737 \\
+KEH & 918 & 153 & 305 \\
+LAG & 2,887 & 481 & 963 \\
+LES-AV & 14 & 0 & 4 \\
+MSHF & 30 & 0 & 9 \\
+PAPILA & 0 & 0 & 420 \\
+Glaucoma mirror & 0 & 0 & 1,004 \\
+RIM-ONE DL & 0 & 0 & 485 \\
+\textbf{合计} & \textbf{15,480} & \textbf{1,882} & \textbf{6,217} \\
+\end{longtable}
+
+疾病来源保留各自标签含义：AIROGS
+表示转诊需求，其他来源包括青光眼诊断和视神经病变。新证据训练使用来源与类别的平方根反比采样，使小来源也能参与更新。PAPILA、ACRIMA、HYGD、RIM-ONE
+DL 与镜像队列承担评价；Chaksu 同时提供训练疾病照片和视盘轮廓监督。
+
+质量与几何数据提供另外几类监督。FIQS 的人工质量分数、EyeQ
+的质量等级已有训练模型；FunPiQ 的 100
+张像素标注训练了本轮使用的像素质量特征。Chaksu 轮廓定位器的训练与选择为
+414 / 103 张，另有 229 张几何评价。Real Fundus 的 60
+对实拍用于既有质量排序校准，HRF 的 18 对用于跨来源排序回放。可靠匹配的 8
+张 JustRAIGS 保留结构征象信息，可用于解释模型关注的区域。
+
+GFID / Harvard 复制数据与 KEH 官方文件一致，按 KEH 使用；原 AIROGS 5,000
+张候选图与 Light 来自同一母库，保留的 3 张独立 RG
+图进入本轮疾病训练。来源复制版本与原图池分别记录，避免把相同图像当作额外训练规模。
+
+\newpage
+
+\subsection{新主干在退化首拍上能做什么}\label{ux65b0ux4e3bux5e72ux5728ux9000ux5316ux9996ux62cdux4e0aux80fdux505aux4ec0ux4e48}
+
+完成 1,200 次额外训练后，使用选中的额外第 \textbf{600} 次更新，在同一 18
+来源、6,217
+张图的退化首拍上推理，\textbf{不追加拍摄}。训练使用解析生成的全图失焦、照明、光斑与持续色雾；本表评价仍使用
+CoFe / ArcNet 作者代码的情景。
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2727}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3636}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3636}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+阈值规则 / 主干
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+部分改善：错误（漏判 / 误报）
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+持续混浊：错误（漏判 / 误报）
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+统一 0.5 / 旧 & 1505 (666 / 839) & 1885 (1309 / 576) \\
+统一 0.5 / 新 & 1383 (685 / 698) & 1735 (1012 / 723) \\
+原验证校准 / 旧 & 1468 (779 / 689) & 1960 (1542 / 418) \\
+原验证校准 / 新 & 1394 (1006 / 388) & 1825 (1511 / 314) \\
+\end{longtable}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\linewidth,height=\textheight,keepaspectratio,alt={原验证阴性 95\% 分位数校准后，旧／新主干在同一退化首拍上的漏判与误报；每种条件均为 6,217 张图。}]{robust-first-view.zh.png}
+\caption{原验证阴性 95\%
+分位数校准后，旧／新主干在同一退化首拍上的漏判与误报；每种条件均为 6,217
+张图。}
+\end{figure}
+
+两套主干分别用原 AIROGS 验证阴性分数的 95\% 分位数定阈值，旧为
+0.599103，新为
+\textbf{0.714355}。阈值只使用原验证照片拟合。校准比较中的新减旧错误为
+\textbf{-74、-135}；同时给出统一 0.5
+阈值的结果，以呈现主干与校准的作用。
+
+这条训练线提供新的诊断表征。本报告的动作比较使用此前固定主干和新证据模型；下一轮将重新提取这套主干的动作特征，并训练拍摄收益。
+
+\newpage
+
+\subsection{新方法与正在发展的创新点}\label{ux65b0ux65b9ux6cd5ux4e0eux6b63ux5728ux53d1ux5c55ux7684ux521bux65b0ux70b9}
+
+每次观察的疾病特征、概率和像素质量共同描述当前证据。融合网络读取最新与历史平均特征、各次预测的范围与差异、已尝试动作。训练时以
+30\% 概率去掉旧照片，使同一个网络也能完成只用最新照片的对照。
+
+在内部 30\% 关联组留出上，按分来源 Brier 损失选中第 \textbf{400}
+次更新，再拟合三个种子。Brier
+是预测概率与标签的平方差。动作模型的训练目标来自三折关联组交叉拟合，表示加入一次新观察后的
+Brier 下降。运行时只读取已经取得的照片，按预计收益分配下一次拍摄。
+
+另一条训练线已经完成 \textbf{1,200 次额外更新}，从旧疾病模型第 2,400
+次更新初始化。训练使用 15,480 张训练图的干净与退化成对观察。2,046
+张原验证图用于选择；选中额外第 \textbf{600} 次更新，最后为第 1,200
+次额外更新。在相同干净验证图上，14 个来源的平均 Brier 从旧模型的
+\textbf{0.0839} 变为
+\textbf{0.0599}；各来源在这个平均值中权重相同。该模型为后续重新生成动作特征提供新的主干。
+
+本轮动作结果来自 CoFe / ArcNet
+作者代码生成的部分改善回放，复用先前已评价队列；另一条主干训练的验证结果来自原始干净验证图。这两组结果分别对应采集策略与疾病训练。下一步把新的鲁棒特征接入同一采集流程，并扩展到更多真实同眼照片，观察任务收益如何随连续拍摄积累。
+
+论文可以围绕``\textbf{诊断信息驱动的主动拍摄}''展开：疾病数据使模型识别什么信息有用，质量数据描述哪些信息被遮蔽，动作模型学习怎样获得这些信息，连续证据融合保留已经付出拍摄成本的观察。已有眼底质量反馈与动态特征获取研究提供背景，本文的具体研究对象是眼底拍摄动作及其对筛查判断的影响。
+
+相关研究：\href{https://doi.org/10.1038/s41598-025-10859-5}{眼底质量反馈，Wang
+等，2025}；\href{https://doi.org/10.1109/TNNLS.2018.2880403}{动态特征获取，Kachuee
+等，2019}；\href{https://arxiv.org/abs/2005.05594}{CoFe-Net}；\href{https://github.com/liamheng/Annotation-free-Fundus-Image-Enhancement}{ArcNet}。
+
+\href{../../../operations/multiview-acquisition-runbook.md}{运行手册} ·
+\href{../../../../runs/multiview_acquisition_20261202/evaluation-summary.json}{完整结果}
+·
+\href{../../../../runs/multiview_acquisition_20261202/verification.json}{逐图复算}
+
+\end{document}

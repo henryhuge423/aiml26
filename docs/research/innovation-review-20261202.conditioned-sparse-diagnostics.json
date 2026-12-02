@@ -1,0 +1,694 @@
+{
+  "status": "complete",
+  "evidence_status": "Exploratory prior cached experiment; prepared local crops and global thumbnails used different Pillow/JPEG environments. Cached agreement is not final actual-execution equivalence evidence.",
+  "selection": "Only initial global-only uncertainty, stable descending rank, ceil(0.3*N)",
+  "threshold": 0.5,
+  "selected_conditioned_update": 600,
+  "records": [
+    {
+      "scope": "publication_evaluation",
+      "photos": 6217,
+      "calls": 1866,
+      "extra_call_reduction_fraction": 0.6998552356442014,
+      "native_packets": 1866,
+      "additional_raw_rgb_bytes": 573235200,
+      "cheap": {
+        "errors": 1232,
+        "fn": 566,
+        "fp": 666,
+        "brier": 0.15226397965724334,
+        "auc": 0.8755101829996906
+      },
+      "all_native": {
+        "errors": 1172,
+        "fn": 585,
+        "fp": 587,
+        "brier": 0.14815648295251987,
+        "auc": 0.8799165724303853
+      },
+      "all_low": {
+        "errors": 1179,
+        "fn": 598,
+        "fp": 581,
+        "brier": 0.14897497859470119,
+        "auc": 0.8787843140231176
+      },
+      "sparse_native": {
+        "errors": 1172,
+        "fn": 585,
+        "fp": 587,
+        "brier": 0.14821258373324572,
+        "auc": 0.8788875101298732
+      },
+      "sparse_low": {
+        "errors": 1179,
+        "fn": 598,
+        "fp": 581,
+        "brier": 0.14901228410742448,
+        "auc": 0.8780262073839081
+      },
+      "native_changes": 224,
+      "low_changes": 227,
+      "missed_native_changes": 0,
+      "missed_low_changes": 0,
+      "native_class_differences": 0,
+      "low_class_differences": 0,
+      "native_probability_differences": 4351,
+      "low_probability_differences": 4351,
+      "native_vs_cheap": {
+        "errors_delta": -60,
+        "corrects_second": 142,
+        "new_first_errors": 82,
+        "error_rate_delta": -0.009650957053241113,
+        "paired_error_rate_delta_ci95": [
+          -0.014471162416256218,
+          -0.004941127173745137
+        ]
+      },
+      "native_vs_low": {
+        "errors_delta": -7,
+        "corrects_second": 34,
+        "new_first_errors": 27,
+        "error_rate_delta": -0.0011259449895447966,
+        "paired_error_rate_delta_ci95": [
+          -0.003572748330617845,
+          0.0012955518046817724
+        ]
+      },
+      "full_field_fallback": {
+        "photos": 971,
+        "sparse_calls": 472,
+        "identical_native_and_low_probabilities": true,
+        "native_packets_needed_if_fallback_uses_existing_thumbnail": 1394
+      },
+      "source": [
+        {
+          "source": "DATASET_101/ACRIMA",
+          "images": 705,
+          "sparse_calls": 356,
+          "cheap_errors": 220,
+          "native_errors": 182,
+          "low_errors": 182,
+          "native_minus_low_errors": 0,
+          "sparse_native_class_differences": 0,
+          "sparse_low_class_differences": 0
+        },
+        {
+          "source": "DATASET_101/ODIR-5K",
+          "images": 330,
+          "sparse_calls": 47,
+          "cheap_errors": 27,
+          "native_errors": 26,
+          "low_errors": 28,
+          "native_minus_low_errors": -2,
+          "sparse_native_class_differences": 0,
+          "sparse_low_class_differences": 0
+        },
+        {
+          "source": "Kaggle-Eye_diseases_classification",
+          "images": 133,
+          "sparse_calls": 15,
+          "cheap_errors": 3,
+          "native_errors": 5,
+          "low_errors": 4,
+          "native_minus_low_errors": 1,
+          "sparse_native_class_differences": 0,
+          "sparse_low_class_differences": 0
+        },
+        {
+          "source": "airogs-light-v2",
+          "images": 768,
+          "sparse_calls": 185,
+          "cheap_errors": 78,
+          "native_errors": 70,
+          "low_errors": 69,
+          "native_minus_low_errors": 1,
+          "sparse_native_class_differences": 0,
+          "sparse_low_class_differences": 0
+        },
+        {
+          "source": "beh",
+          "images": 67,
+          "sparse_calls": 15,
+          "cheap_errors": 14,
+          "native_errors": 15,
+          "low_errors": 15,
+          "native_minus_low_errors": 0,
+          "sparse_native_class_differences": 0,
+          "sparse_low_class_differences": 0
+        },
+        {
+          "source": "crfo",
+          "images": 13,
+          "sparse_calls": 6,
+          "cheap_errors": 7,
+          "native_errors": 8,
+          "low_errors": 9,
+          "native_minus_low_errors": -1,
+          "sparse_native_class_differences": 0,
+          "sparse_low_class_differences": 0
+        },
+        {
+          "source": "fives",
+          "images": 145,
+          "sparse_calls": 23,
+          "cheap_errors": 35,
+          "native_errors": 39,
+          "low_errors": 37,
+          "native_minus_low_errors": 2,
+          "sparse_native_class_differences": 0,
+          "sparse_low_class_differences": 0
+        },
+        {
+          "source": "fundus_avseg",
+          "images": 15,
+          "sparse_calls": 5,
+          "cheap_errors": 5,
+          "native_errors": 3,
+          "low_errors": 3,
+          "native_minus_low_errors": 0,
+          "sparse_native_class_differences": 0,
+          "sparse_low_class_differences": 0
+        },
+        {
+          "source": "glaucoma_third_party_mirror",
+          "images": 1004,
+          "sparse_calls": 304,
+          "cheap_errors": 363,
+          "native_errors": 359,
+          "low_errors": 360,
+          "native_minus_low_errors": -1,
+          "sparse_native_class_differences": 0,
+          "sparse_low_class_differences": 0
+        },
+        {
+          "source": "grape",
+          "images": 108,
+          "sparse_calls": 11,
+          "cheap_errors": 9,
+          "native_errors": 8,
+          "low_errors": 8,
+          "native_minus_low_errors": 0,
+          "sparse_native_class_differences": 0,
+          "sparse_low_class_differences": 0
+        },
+        {
+          "source": "hrf",
+          "images": 6,
+          "sparse_calls": 3,
+          "cheap_errors": 2,
+          "native_errors": 1,
+          "low_errors": 1,
+          "native_minus_low_errors": 0,
+          "sparse_native_class_differences": 0,
+          "sparse_low_class_differences": 0
+        },
+        {
+          "source": "hygd-1.1.0",
+          "images": 737,
+          "sparse_calls": 253,
+          "cheap_errors": 149,
+          "native_errors": 151,
+          "low_errors": 160,
+          "native_minus_low_errors": -9,
+          "sparse_native_class_differences": 0,
+          "sparse_low_class_differences": 0
+        },
+        {
+          "source": "keh",
+          "images": 305,
+          "sparse_calls": 83,
+          "cheap_errors": 33,
+          "native_errors": 35,
+          "low_errors": 37,
+          "native_minus_low_errors": -2,
+          "sparse_native_class_differences": 0,
+          "sparse_low_class_differences": 0
+        },
+        {
+          "source": "lag_part1",
+          "images": 963,
+          "sparse_calls": 131,
+          "cheap_errors": 58,
+          "native_errors": 55,
+          "low_errors": 56,
+          "native_minus_low_errors": -1,
+          "sparse_native_class_differences": 0,
+          "sparse_low_class_differences": 0
+        },
+        {
+          "source": "les_av",
+          "images": 4,
+          "sparse_calls": 2,
+          "cheap_errors": 2,
+          "native_errors": 1,
+          "low_errors": 1,
+          "native_minus_low_errors": 0,
+          "sparse_native_class_differences": 0,
+          "sparse_low_class_differences": 0
+        },
+        {
+          "source": "mshf",
+          "images": 9,
+          "sparse_calls": 0,
+          "cheap_errors": 1,
+          "native_errors": 1,
+          "low_errors": 1,
+          "native_minus_low_errors": 0,
+          "sparse_native_class_differences": 0,
+          "sparse_low_class_differences": 0
+        },
+        {
+          "source": "papila",
+          "images": 420,
+          "sparse_calls": 86,
+          "cheap_errors": 60,
+          "native_errors": 61,
+          "low_errors": 59,
+          "native_minus_low_errors": 2,
+          "sparse_native_class_differences": 0,
+          "sparse_low_class_differences": 0
+        },
+        {
+          "source": "rim_one_dl",
+          "images": 485,
+          "sparse_calls": 341,
+          "cheap_errors": 166,
+          "native_errors": 152,
+          "low_errors": 149,
+          "native_minus_low_errors": 3,
+          "sparse_native_class_differences": 0,
+          "sparse_low_class_differences": 0
+        }
+      ],
+      "actual_resolution": [
+        {
+          "stratum": "original<=320",
+          "images": 512,
+          "native_errors": 68,
+          "low_errors": 70
+        },
+        {
+          "stratum": "320<original<=1024",
+          "images": 2853,
+          "native_errors": 433,
+          "low_errors": 429
+        },
+        {
+          "stratum": "original>1024",
+          "images": 2852,
+          "native_errors": 671,
+          "low_errors": 680
+        }
+      ],
+      "initial_uncertainty_curve": [
+        {
+          "fraction": 0.1,
+          "calls": 622,
+          "native_errors": 1192,
+          "low_errors": 1190,
+          "native_class_differences": 42,
+          "low_class_differences": 45
+        },
+        {
+          "fraction": 0.2,
+          "calls": 1244,
+          "native_errors": 1174,
+          "low_errors": 1180,
+          "native_class_differences": 4,
+          "low_class_differences": 5
+        },
+        {
+          "fraction": 0.3,
+          "calls": 1866,
+          "native_errors": 1172,
+          "low_errors": 1179,
+          "native_class_differences": 0,
+          "low_class_differences": 0
+        },
+        {
+          "fraction": 0.5,
+          "calls": 3109,
+          "native_errors": 1172,
+          "low_errors": 1179,
+          "native_class_differences": 0,
+          "low_class_differences": 0
+        },
+        {
+          "fraction": 0.6,
+          "calls": 3731,
+          "native_errors": 1172,
+          "low_errors": 1179,
+          "native_class_differences": 0,
+          "low_class_differences": 0
+        },
+        {
+          "fraction": 1,
+          "calls": 6217,
+          "native_errors": 1172,
+          "low_errors": 1179,
+          "native_class_differences": 0,
+          "low_class_differences": 0
+        }
+      ]
+    },
+    {
+      "scope": "disease_evaluation",
+      "photos": 6965,
+      "calls": 2090,
+      "extra_call_reduction_fraction": 0.6999282124910265,
+      "native_packets": 2090,
+      "additional_raw_rgb_bytes": 642048000,
+      "cheap": {
+        "errors": 853,
+        "fn": 353,
+        "fp": 500,
+        "brier": 0.0921061401020389,
+        "auc": 0.9487149320675468
+      },
+      "all_native": {
+        "errors": 808,
+        "fn": 364,
+        "fp": 444,
+        "brier": 0.08904142749104343,
+        "auc": 0.9524784548314421
+      },
+      "all_low": {
+        "errors": 825,
+        "fn": 386,
+        "fp": 439,
+        "brier": 0.08964139586154297,
+        "auc": 0.9517086224080479
+      },
+      "sparse_native": {
+        "errors": 808,
+        "fn": 364,
+        "fp": 444,
+        "brier": 0.08922550915688886,
+        "auc": 0.9513041398666607
+      },
+      "sparse_low": {
+        "errors": 825,
+        "fn": 386,
+        "fp": 439,
+        "brier": 0.08979220738786296,
+        "auc": 0.9508011972079894
+      },
+      "native_changes": 177,
+      "low_changes": 182,
+      "missed_native_changes": 0,
+      "missed_low_changes": 0,
+      "native_class_differences": 0,
+      "low_class_differences": 0,
+      "native_probability_differences": 4875,
+      "low_probability_differences": 4875,
+      "native_vs_cheap": {
+        "errors_delta": -45,
+        "corrects_second": 111,
+        "new_first_errors": 66,
+        "error_rate_delta": -0.006460875807609476,
+        "paired_error_rate_delta_ci95": [
+          -0.010306323308776151,
+          -0.002722662593237607
+        ]
+      },
+      "native_vs_low": {
+        "errors_delta": -17,
+        "corrects_second": 38,
+        "new_first_errors": 21,
+        "error_rate_delta": -0.002440775305096913,
+        "paired_error_rate_delta_ci95": [
+          -0.004608975261495705,
+          -0.0002812212013812124
+        ]
+      },
+      "full_field_fallback": {
+        "photos": 763,
+        "sparse_calls": 384,
+        "identical_native_and_low_probabilities": true,
+        "native_packets_needed_if_fallback_uses_existing_thumbnail": 1706
+      },
+      "source": [
+        {
+          "source": "DATASET_101/ACRIMA",
+          "images": 705,
+          "sparse_calls": 438,
+          "cheap_errors": 220,
+          "native_errors": 182,
+          "low_errors": 182,
+          "native_minus_low_errors": 0,
+          "sparse_native_class_differences": 0,
+          "sparse_low_class_differences": 0
+        },
+        {
+          "source": "DATASET_101/ODIR-5K",
+          "images": 635,
+          "sparse_calls": 108,
+          "cheap_errors": 52,
+          "native_errors": 49,
+          "low_errors": 50,
+          "native_minus_low_errors": -1,
+          "sparse_native_class_differences": 0,
+          "sparse_low_class_differences": 0
+        },
+        {
+          "source": "Kaggle-Eye_diseases_classification",
+          "images": 275,
+          "sparse_calls": 38,
+          "cheap_errors": 11,
+          "native_errors": 13,
+          "low_errors": 12,
+          "native_minus_low_errors": 1,
+          "sparse_native_class_differences": 0,
+          "sparse_low_class_differences": 0
+        },
+        {
+          "source": "airogs-light-v2",
+          "images": 1543,
+          "sparse_calls": 486,
+          "cheap_errors": 136,
+          "native_errors": 124,
+          "low_errors": 131,
+          "native_minus_low_errors": -7,
+          "sparse_native_class_differences": 0,
+          "sparse_low_class_differences": 0
+        },
+        {
+          "source": "beh",
+          "images": 100,
+          "sparse_calls": 29,
+          "cheap_errors": 19,
+          "native_errors": 20,
+          "low_errors": 20,
+          "native_minus_low_errors": 0,
+          "sparse_native_class_differences": 0,
+          "sparse_low_class_differences": 0
+        },
+        {
+          "source": "chaksu",
+          "images": 258,
+          "sparse_calls": 0,
+          "cheap_errors": 0,
+          "native_errors": 0,
+          "low_errors": 0,
+          "native_minus_low_errors": 0,
+          "sparse_native_class_differences": 0,
+          "sparse_low_class_differences": 0
+        },
+        {
+          "source": "crfo",
+          "images": 18,
+          "sparse_calls": 9,
+          "cheap_errors": 9,
+          "native_errors": 10,
+          "low_errors": 11,
+          "native_minus_low_errors": -1,
+          "sparse_native_class_differences": 0,
+          "sparse_low_class_differences": 0
+        },
+        {
+          "source": "fives",
+          "images": 181,
+          "sparse_calls": 40,
+          "cheap_errors": 38,
+          "native_errors": 42,
+          "low_errors": 40,
+          "native_minus_low_errors": 2,
+          "sparse_native_class_differences": 0,
+          "sparse_low_class_differences": 0
+        },
+        {
+          "source": "fundus_avseg",
+          "images": 18,
+          "sparse_calls": 7,
+          "cheap_errors": 5,
+          "native_errors": 4,
+          "low_errors": 4,
+          "native_minus_low_errors": 0,
+          "sparse_native_class_differences": 0,
+          "sparse_low_class_differences": 0
+        },
+        {
+          "source": "grape",
+          "images": 143,
+          "sparse_calls": 22,
+          "cheap_errors": 11,
+          "native_errors": 12,
+          "low_errors": 12,
+          "native_minus_low_errors": 0,
+          "sparse_native_class_differences": 0,
+          "sparse_low_class_differences": 0
+        },
+        {
+          "source": "hrf",
+          "images": 10,
+          "sparse_calls": 7,
+          "cheap_errors": 4,
+          "native_errors": 3,
+          "low_errors": 3,
+          "native_minus_low_errors": 0,
+          "sparse_native_class_differences": 0,
+          "sparse_low_class_differences": 0
+        },
+        {
+          "source": "hygd-1.1.0",
+          "images": 737,
+          "sparse_calls": 342,
+          "cheap_errors": 149,
+          "native_errors": 151,
+          "low_errors": 160,
+          "native_minus_low_errors": -9,
+          "sparse_native_class_differences": 0,
+          "sparse_low_class_differences": 0
+        },
+        {
+          "source": "keh",
+          "images": 458,
+          "sparse_calls": 159,
+          "cheap_errors": 52,
+          "native_errors": 54,
+          "low_errors": 56,
+          "native_minus_low_errors": -2,
+          "sparse_native_class_differences": 0,
+          "sparse_low_class_differences": 0
+        },
+        {
+          "source": "lag_part1",
+          "images": 1444,
+          "sparse_calls": 286,
+          "cheap_errors": 83,
+          "native_errors": 80,
+          "low_errors": 82,
+          "native_minus_low_errors": -2,
+          "sparse_native_class_differences": 0,
+          "sparse_low_class_differences": 0
+        },
+        {
+          "source": "les_av",
+          "images": 6,
+          "sparse_calls": 2,
+          "cheap_errors": 3,
+          "native_errors": 2,
+          "low_errors": 2,
+          "native_minus_low_errors": 0,
+          "sparse_native_class_differences": 0,
+          "sparse_low_class_differences": 0
+        },
+        {
+          "source": "mshf",
+          "images": 14,
+          "sparse_calls": 1,
+          "cheap_errors": 1,
+          "native_errors": 1,
+          "low_errors": 1,
+          "native_minus_low_errors": 0,
+          "sparse_native_class_differences": 0,
+          "sparse_low_class_differences": 0
+        },
+        {
+          "source": "papila",
+          "images": 420,
+          "sparse_calls": 116,
+          "cheap_errors": 60,
+          "native_errors": 61,
+          "low_errors": 59,
+          "native_minus_low_errors": 2,
+          "sparse_native_class_differences": 0,
+          "sparse_low_class_differences": 0
+        }
+      ],
+      "actual_resolution": [
+        {
+          "stratum": "original<=320",
+          "images": 708,
+          "native_errors": 81,
+          "low_errors": 83
+        },
+        {
+          "stratum": "320<original<=1024",
+          "images": 3734,
+          "native_errors": 376,
+          "low_errors": 384
+        },
+        {
+          "stratum": "original>1024",
+          "images": 2523,
+          "native_errors": 351,
+          "low_errors": 358
+        }
+      ],
+      "initial_uncertainty_curve": [
+        {
+          "fraction": 0.1,
+          "calls": 697,
+          "native_errors": 814,
+          "low_errors": 827,
+          "native_class_differences": 14,
+          "low_class_differences": 20
+        },
+        {
+          "fraction": 0.2,
+          "calls": 1393,
+          "native_errors": 810,
+          "low_errors": 827,
+          "native_class_differences": 2,
+          "low_class_differences": 2
+        },
+        {
+          "fraction": 0.3,
+          "calls": 2090,
+          "native_errors": 808,
+          "low_errors": 825,
+          "native_class_differences": 0,
+          "low_class_differences": 0
+        },
+        {
+          "fraction": 0.5,
+          "calls": 3483,
+          "native_errors": 808,
+          "low_errors": 825,
+          "native_class_differences": 0,
+          "low_class_differences": 0
+        },
+        {
+          "fraction": 0.6,
+          "calls": 4179,
+          "native_errors": 808,
+          "low_errors": 825,
+          "native_class_differences": 0,
+          "low_class_differences": 0
+        },
+        {
+          "fraction": 1,
+          "calls": 6965,
+          "native_errors": 808,
+          "low_errors": 825,
+          "native_class_differences": 0,
+          "low_class_differences": 0
+        }
+      ]
+    }
+  ],
+  "equivalence": "Classification agreement on these evaluated photographs at threshold 0.5; probability vectors are separately measured",
+  "resources": "Additional R50 calls and native packets; common thumbnail, global encoder, locator and descriptor costs are separate"
+}

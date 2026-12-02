@@ -1,0 +1,148 @@
+{
+  "status": "complete",
+  "train_images": 15480,
+  "validation_images": 2046,
+  "selected_updates": 600,
+  "direct_results": [
+    {
+      "scope": "publication_evaluation",
+      "policy": "cheap",
+      "images": 6217,
+      "errors": 1232,
+      "fn": 566,
+      "fp": 666,
+      "brier": 0.15226397965724334,
+      "auc": 0.8755101829996906
+    },
+    {
+      "scope": "publication_evaluation",
+      "policy": "native",
+      "images": 6217,
+      "errors": 1172,
+      "fn": 585,
+      "fp": 587,
+      "brier": 0.14815648295251987,
+      "auc": 0.8799165724303853
+    },
+    {
+      "scope": "publication_evaluation",
+      "policy": "low",
+      "images": 6217,
+      "errors": 1179,
+      "fn": 598,
+      "fp": 581,
+      "brier": 0.14897497859470119,
+      "auc": 0.8787843140231176
+    },
+    {
+      "scope": "disease_evaluation",
+      "policy": "cheap",
+      "images": 6965,
+      "errors": 853,
+      "fn": 353,
+      "fp": 500,
+      "brier": 0.0921061401020389,
+      "auc": 0.9487149320675468
+    },
+    {
+      "scope": "disease_evaluation",
+      "policy": "native",
+      "images": 6965,
+      "errors": 808,
+      "fn": 364,
+      "fp": 444,
+      "brier": 0.08904142749104343,
+      "auc": 0.9524784548314421
+    },
+    {
+      "scope": "disease_evaluation",
+      "policy": "low",
+      "images": 6965,
+      "errors": 825,
+      "fn": 386,
+      "fp": 439,
+      "brier": 0.08964139586154297,
+      "auc": 0.9517086224080479
+    }
+  ],
+  "final_updates": 1600,
+  "curve": [
+    {
+      "update": 200,
+      "validation_brier": 0.06043755526127848,
+      "errors": [
+        160,
+        156,
+        157
+      ]
+    },
+    {
+      "update": 400,
+      "validation_brier": 0.05949533613504295,
+      "errors": [
+        162,
+        162,
+        160
+      ]
+    },
+    {
+      "update": 600,
+      "validation_brier": 0.05887491144923695,
+      "errors": [
+        162,
+        161,
+        160
+      ]
+    },
+    {
+      "update": 800,
+      "validation_brier": 0.059230435600785745,
+      "errors": [
+        163,
+        158,
+        158
+      ]
+    },
+    {
+      "update": 1000,
+      "validation_brier": 0.05975281254661451,
+      "errors": [
+        164,
+        162,
+        159
+      ]
+    },
+    {
+      "update": 1200,
+      "validation_brier": 0.05940891977259121,
+      "errors": [
+        160,
+        158,
+        161
+      ]
+    },
+    {
+      "update": 1400,
+      "validation_brier": 0.05969206661022564,
+      "errors": [
+        163,
+        161,
+        160
+      ]
+    },
+    {
+      "update": 1600,
+      "validation_brier": 0.05974617818640465,
+      "errors": [
+        162,
+        159,
+        156
+      ]
+    }
+  ],
+  "manifest_path": "data/prepared/native_roi_refined_20261202/manifest.csv",
+  "interpretation": "shared native/low residual update conditioned on global descriptors; masked update is a strong cheap-only baseline",
+  "training_availability": "50% global-only; 25% native; 25% low-resolution, sampled over all disease training sources",
+  "best_model_sha256": "b6a94a58478434105a9bfbcd1d536af6b6520f2f84b222f67bc2cbcd7ae9ebc9",
+  "evidence_sha256": "8db4d0273d0e57ab256eff2d5950da96a2bb4570f2572d9d9b09341549b1c818"
+}

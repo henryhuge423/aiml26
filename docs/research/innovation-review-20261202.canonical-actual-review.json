@@ -1,0 +1,85 @@
+{
+  "status": "complete",
+  "records": [
+    {
+      "scope": "publication_evaluation",
+      "mode": "native",
+      "photos": 6217,
+      "patient_r50_calls": 1866,
+      "native_packets": 1396,
+      "all_patient_r50_calls": 6217,
+      "all_native_packets": 5246,
+      "patient_call_reduction": 0.6998552356442014,
+      "native_packet_reduction": 0.7338924895158216,
+      "actual_errors": 1170,
+      "all_native_errors": 1170,
+      "classification_differences": 0,
+      "all_native_changes": 218,
+      "changed_cases_actually_read": 218
+    },
+    {
+      "scope": "disease_evaluation",
+      "mode": "native",
+      "photos": 6965,
+      "patient_r50_calls": 2090,
+      "native_packets": 1707,
+      "all_patient_r50_calls": 6965,
+      "all_native_packets": 6202,
+      "patient_call_reduction": 0.6999282124910265,
+      "native_packet_reduction": 0.7247662044501774,
+      "actual_errors": 802,
+      "all_native_errors": 802,
+      "classification_differences": 0,
+      "all_native_changes": 172,
+      "changed_cases_actually_read": 172
+    }
+  ],
+  "reference": "Canonical conditioned all-native outputs; shared 0.5 threshold",
+  "actual_summary": {
+    "status": "complete",
+    "records": [
+      {
+        "scope": "publication_evaluation",
+        "images": 6217,
+        "actual_patient_r50_calls": 1866,
+        "actual_native_packets": 1396,
+        "selected_existing_thumbnail_reads": 470,
+        "full_r50_calls": 6217,
+        "full_native_packets_after_same_equivalence_rule": 5246,
+        "additional_raw_rgb_bytes": 428851200,
+        "elapsed_seconds": 94.34998512268066,
+        "errors": 1170,
+        "fn": 581,
+        "fp": 589,
+        "brier": 0.1482376330737305,
+        "auc": 0.8788106137459323,
+        "initial_probability_max_delta": 5.960464477539063e-08,
+        "classification_differences_from_full_read": 0,
+        "selected_probability_max_delta": 6.350874900817871e-05
+      },
+      {
+        "scope": "disease_evaluation",
+        "images": 6965,
+        "actual_patient_r50_calls": 2090,
+        "actual_native_packets": 1707,
+        "selected_existing_thumbnail_reads": 383,
+        "full_r50_calls": 6965,
+        "full_native_packets_after_same_equivalence_rule": 6202,
+        "additional_raw_rgb_bytes": 524390400,
+        "elapsed_seconds": 61.84123468399048,
+        "errors": 802,
+        "fn": 358,
+        "fp": 444,
+        "brier": 0.08925684191585834,
+        "auc": 0.9512365585180739,
+        "initial_probability_max_delta": 5.960464477539063e-08,
+        "classification_differences_from_full_read": 0,
+        "selected_probability_max_delta": 2.384185791015625e-07
+      }
+    ],
+    "code_sha256": "34747d32828b74c15e9934cafce06ffa77bbd6267918b6be8af92df59e065835",
+    "execution": "initial cached global descriptors only; actual R50 inference on selected cases; original files read only for non-equivalent native requests",
+    "cost_rule": "same full-field equivalence reuse is applied to sparse and all-native processing"
+  },
+  "interpretation": "Real selected-case R50 execution is checked by photo identity, classification and matched full-field data reuse."
+}

@@ -1,0 +1,14 @@
+{
+  "status": "complete",
+  "unique_photos": 25980,
+  "manifest_path": "data/prepared/native_roi_canonical_20261202/manifest.csv",
+  "pillow_version": "13.0.0",
+  "jpeg_version": "8.0",
+  "libjpeg_turbo_version": "3.1.3",
+  "local_encoder_sha256": "65ee0c0789fe6aab05b9617e62f4c89fb6061d9fac715bc7dff72e78baf84a57",
+  "global_evidence": "unchanged serving-environment base thumbnail descriptors",
+  "crop": "1.25 disc diameters; full-field fallback; same antialiased canonical decoder for native and low views",
+  "evidence_sha256": "5a318a095204ec6aa5fc8cc4de034d1b04cb17c219a729139dbcf43461eb2373",
+  "manifest_sha256": "88b87271eee61ad06a3713aad2a94e13a8f90b052821f3e51460b78e975400f0",
+  "elapsed_seconds": 587.0023474693298
+}

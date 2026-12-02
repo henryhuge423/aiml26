@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "photos_checked": 1848,
+  "all_equivalent_photos": 1813,
+  "all_free_packet_inputs_verified": true,
+  "global_preview_exact": true,
+  "low_from_received_global_exact": true,
+  "pillow": "13.0.0",
+  "jpeg": "8.0",
+  "turbo": "3.1.3"
+}

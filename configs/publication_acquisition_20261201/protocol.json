@@ -1,0 +1,23 @@
+{
+  "run_dir": "runs/publication_acquisition_20261201",
+  "manifest": "data/prepared/publication_acquisition_20261201/manifest.csv",
+  "seed": 20261201,
+  "training_sources": ["airogs-light-v2", "lag_part1", "keh", "DATASET_101/ODIR-5K", "Kaggle-Eye_diseases_classification", "beh", "fives"],
+  "training_domains": ["cofe_ideal", "cofe_partial", "arcnet_partial"],
+  "evaluation_domains": ["cofe_partial", "arcnet_partial"],
+  "action_failure_probability": 0.2,
+  "residual_component_strength": [0.25, 0.5],
+  "actions": ["refocus", "illumination", "reflection"],
+  "disease_checkpoint": "configs/capture_20261201/app-models.json",
+  "quality_checkpoint": "runs/pixel_quality_20261201/best.pt",
+  "pca_components": 64,
+  "internal_validation_fraction": 0.3,
+  "model_seeds": [20261201, 20261202, 20261203],
+  "budgets_per_image": [0.3, 0.6, 0.9, 1.2, 1.8],
+  "primary_budget_per_image": 0.6,
+  "policy_models": ["one_step_tree", "joint_value_network", "two_step_value_network"],
+  "primary_comparison": "task-directed acquisition versus learned detail-directed acquisition at equal extra-capture counts",
+  "evaluation": "source-specific outcomes and patient/image-association-group intervals; common frozen disease threshold",
+  "rim_protocol": "standalone external evaluation of unique original RIM-ONE-DL images; preserve author split metadata; no RIM fitting",
+  "mirror_protocol": "identified third-party glaucoma corpus; remove confirmed training overlap; report mirror source explicitly"
+}

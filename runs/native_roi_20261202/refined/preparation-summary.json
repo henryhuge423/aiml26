@@ -1,0 +1,10 @@
+{
+  "status": "complete",
+  "photos": 25980,
+  "records": 32590,
+  "crop": "1.25 predicted disc diameters; full-field fallback retains all available anatomy",
+  "resampling": "antialiased PIL bilinear resize with matching fractional physical extents",
+  "rationale": "Increase delivered native disc sampling to about 256 pixels; preserve already-cropped inputs and localization failures",
+  "base": "data/prepared/native_roi_20261202/manifest.csv",
+  "elapsed_seconds": 730.8379564285278
+}

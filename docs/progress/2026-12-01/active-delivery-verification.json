@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "models_verified": 6,
+  "training_sources_verified": true,
+  "local_links": 46,
+  "matched_adjustments": 742,
+  "detail_gain_increment_points": 5.815024841735049,
+  "disease_adjustments": 464,
+  "disease_errors_before": 222,
+  "disease_errors_after": 164,
+  "report_pages": {
+    "zh": 4,
+    "en": 4
+  },
+  "portable_website": true,
+  "automatic_workflow": true,
+  "visual_review_complete": true,
+  "report_sha256": {
+    "zh.md": "02173d7f164a1f1276f54c05278d7a2a91804d33ef27bfa5f1cd5e7e04e76991",
+    "zh.tex": "80d15e688e05b3c2b99f6240a1cf6bb7d7dfeea52c80ce783ec68413e68b7030",
+    "zh.pdf": "c768adea55484b80c5eef08ce5bd3fa4e3a6d96a0bab25e58bcd0d8be8996804",
+    "en.md": "6046567c71517c40882119177b3f1689ee01056142a0ab339741cefd215b3fe8",
+    "en.tex": "9cbc72d79fd0f0b054bed6ccd264a71d1d045d3bc5425d84b9d2eacdaf45fe0d",
+    "en.pdf": "749491591af6c7e77c57c61ca3f6a5d1117874e0db8d0cd627e218f0e7a929bf"
+  }
+}

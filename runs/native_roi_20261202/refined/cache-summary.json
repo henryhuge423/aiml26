@@ -1,0 +1,27 @@
+{
+  "status": "complete",
+  "unique_photos": 25980,
+  "local_sha256": "65ee0c0789fe6aab05b9617e62f4c89fb6061d9fac715bc7dff72e78baf84a57",
+  "evidence_sha256": "07e187ec199e71c366134639a73270c955b95d8f80be7d6e7a0e1c443e11a216",
+  "manifest_sha256": "d028dbe8e8c75f2493d50b0f62f444886208689495d805f7bad4a971873d4ec3",
+  "manifest_path": "data/prepared/native_roi_refined_20261202/manifest.csv",
+  "inherited_global_evidence": {
+    "status": "complete",
+    "unique_photos": 25980,
+    "primary_sha256": "843b9a6225682a444a806d37a8589930ef3f04047fe2c908171f912ef482b4d8",
+    "local_sha256": "52481c1277518fa011439c544d0d2fa7e2e8a6ca31af955188607ee4bddb5524",
+    "quality_sha256": "686b208ef3ff8eb53956a8cd0755f49008837504c920872160591ec2954c77ce",
+    "manifest_sha256": "5cd7fef3034a87b526108ea39d9b0955fa7c6cd7c4802bd2de53264f4a219349",
+    "evidence_sha256": "a8d76dac2359ce15fbcf3fadc8794c0091291fe9ff28c001770687c775be2bd4",
+    "code_sha256": "3329c95bd71b14f3260a7d7d92548ca0410a842d842dc8ec970151b771fc97a8",
+    "elapsed_seconds": 1655.9370601177216,
+    "views": "All three views derived from the chosen same native photo; no simulated quality restoration",
+    "global_quality_teachers": {
+      "runs/formal_v3/quality_student/best.pt": "96b2b32a0d9bc5b765e12f343d989ae1572ea5c4d4de3d4d198b93facb42a146",
+      "runs/eyeq_quality_v1/quality_student/best.pt": "409521ae01d5f132060d69aaa27799cf44cf26cec6aa26e9e45bc8716b931f7a"
+    }
+  },
+  "quality_region": "original 2-disc-diameter neighborhood; fixed global quality teacher supervision reused",
+  "crop": "1.25 diameters; full-field fallback; antialiased matching physical boxes",
+  "elapsed_seconds": 629.2575786113739
+}

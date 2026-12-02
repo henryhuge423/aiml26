@@ -1,0 +1,462 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\PassOptionsToPackage{space}{xeCJK}
+\documentclass[
+  10pt,
+]{article}
+\usepackage{xcolor}
+\usepackage[margin=0.65in]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{Cambria}
+  \setmonofont[]{Consolas}
+  \ifXeTeX
+    \usepackage{xeCJK}
+    \setCJKmainfont[]{Microsoft YaHei}
+  \fi
+  \ifLuaTeX
+    \usepackage[]{luatexja-fontspec}
+    \setmainjfont[]{Microsoft YaHei}
+  \fi
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\usepackage{float}
+\setCJKmonofont{Microsoft YaHei}
+\begin{document}
+
+\section{Improving screening value with limited capture budgets:
+task-directed fundus
+acquisition}\label{improving-screening-value-with-limited-capture-budgets-task-directed-fundus-acquisition}
+
+December 2, 2026 · \href{multiview-acquisition.zh.md}{中文} ·
+\href{multiview-acquisition.en.pdf}{English PDF}
+
+\textbf{Research direction: obtain more diagnostic information from a
+limited number of captures.} The system predicts screening benefit from
+adjusting focus, illumination or reflection. After receiving another
+photograph, it combines the observations already obtained and
+reallocates the next capture. Camera actions, disease evidence and
+screening decisions form a trainable workflow.
+
+\subsection{Completed progress}\label{completed-progress}
+
+This round extracts and uses all \textbf{15,480 photographs from 15
+disease training sources} to fit three diagnostic evidence models.
+Acquisition fitting uses \textbf{1,882 original validation photographs,
+two partial-correction conditions and 3,764 episodes}. Each episode
+supports \textbf{16 observed histories}, retaining action order and the
+photographs seen along the way. Evaluation uses the existing
+\textbf{6,217-image, 18-source} cross-source cohort.
+
+Previously, local-degradation replay on 770 reserved AIROGS test
+photographs yielded 108 errors with sequential task value and 144 with
+detail value, at the same 462 additional captures. This round extends
+the study to partial correction, action failures, persistent haze and
+the information retained in earlier photographs.
+
+The method centers on \textbf{diagnostic value of actions}:
+classification consequences directly supervise camera-action learning,
+while sequential observations and disease, quality and geometric
+information from different datasets support evidence acquisition.
+Capture budgets determine available opportunities directly.
+
+At the same 3,735 additional captures, the new diagnostic head with
+detail actions changes errors from 1,884 to 1,705 under persistent haze
+and from 1,378 to 1,409 under partial correction. This comparison
+includes both diagnostic learning and the threshold change. Within the
+new model, observed-history fusion yields five fewer and 16 more errors,
+respectively. The useful development direction currently centers on
+diagnostic representations and action objectives, while fusion remains a
+component to improve.
+
+The separately trained backbone makes \textbf{122 fewer errors under
+partial correction and 150 fewer under persistent haze} on the same
+6,217-image first observations at a common 0.5 threshold and no retakes.
+It improves diagnostic representations under degradation; action
+learning determines how additional capture resources are used.
+
+Within the same fusion model, training actions directly on
+classification errors changes partial-correction errors from
+\textbf{1,404 to 1,372} at the same 3,735 additional captures.
+Increasing miss weight also changes the balance of misses and false
+positives. This directly advances task-directed acquisition in this
+round.
+
+\newpage
+
+\subsection{Equal captures: diagnosis, memory and
+actions}\label{equal-captures-diagnosis-memory-and-actions}
+
+Each condition evaluates the same 6,217 photographs. Source-specific
+allocations provide roughly 0.6 additional captures per photograph,
+totaling \textbf{3,735 captures}. New evidence models use a common
+probability threshold of 0.5; prior models retain 0.599103. The first
+two rows describe the previous system. The remaining rows compare
+evidence and actions within the same new model.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2727}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3636}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3636}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Policy
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Partial correction: errors (misses / false positives)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Persistent haze: errors (misses / false positives)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Prior model + detail & 1378 (647 / 731) & 1884 (1508 / 376) \\
+Prior model + task & 1327 (610 / 717) & 1883 (1485 / 398) \\
+Current view + detail & 1409 (559 / 850) & 1705 (881 / 824) \\
+Mean probability + detail & 1413 (557 / 856) & 1734 (897 / 837) \\
+Evidence fusion + detail & 1404 (542 / 862) & 1721 (869 / 852) \\
+Current view + task & 1409 (562 / 847) & 1712 (909 / 803) \\
+Evidence fusion + task & 1394 (547 / 847) & 1752 (921 / 831) \\
+\end{longtable}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.99\linewidth,height=\textheight,keepaspectratio,alt={Classification error at matched capture budgets; each condition uses 6,217 cross-source photographs.}]{budget.en.png}
+\caption{Classification error at matched capture budgets; each condition
+uses 6,217 cross-source photographs.}
+\end{figure}
+
+\begin{itemize}
+\item
+  \textbf{Fusion under the same queue}：partial correction -5 errors;
+  95\% interval {[}-0.37, +0.21{]} percentage points; persistent haze
+  +16 errors; 95\% interval {[}-0.16, +0.64{]} percentage points.
+\item
+  \textbf{Action value after fusion}：partial correction -10 errors;
+  95\% interval {[}-0.63, +0.29{]} percentage points; persistent haze
+  +31 errors; 95\% interval {[}+0.00, +1.02{]} percentage points.
+\item
+  \textbf{Combined memory and action learning}：partial correction -15
+  errors; 95\% interval {[}-0.70, +0.19{]} percentage points; persistent
+  haze +40 errors; 95\% interval {[}+0.11, +1.18{]} percentage points.
+\end{itemize}
+
+Differences are candidate minus control; negative values mean fewer
+errors. Paired intervals resample known image-association groups 2,000
+times with fixed allocations. The three new evidence strategies under
+detail-directed actions share exactly the same per-image acquisition
+order.
+
+\newpage
+
+\subsection{Learning capture allocation for explicit screening
+objectives}\label{learning-capture-allocation-for-explicit-screening-objectives}
+
+An additional \textbf{18 action regression heads} predict reductions in
+``miss weight × misses + false positives,'' with a continuous Brier term
+weighted by 0.1. Weights 1, 2 and 4 specify three research objectives.
+Evidence models, probability thresholds and total capture counts are
+fixed; the action-value objective changes.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2727}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3636}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3636}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Evidence / miss weight
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Partial correction: misses / false positives
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Persistent haze: misses / false positives
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Current view / 1 & 553 / 832 & 905 / 818 \\
+Current view / 2 & 537 / 872 & 878 / 856 \\
+Current view / 4 & 527 / 898 & 856 / 908 \\
+Evidence fusion / 1 & 565 / 807 & 937 / 790 \\
+Evidence fusion / 2 & 547 / 859 & 912 / 837 \\
+Evidence fusion / 4 & 525 / 864 & 884 / 867 \\
+\end{longtable}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\linewidth,height=\textheight,keepaspectratio,alt={Misses and false positives at the same 3,735 additional captures. Numbers indicate miss weights; each condition uses 6,217 photographs.}]{cost-tradeoff.en.png}
+\caption{Misses and false positives at the same 3,735 additional
+captures. Numbers indicate miss weights; each condition uses 6,217
+photographs.}
+\end{figure}
+
+For fusion, actions trained on equal-weight classification errors reduce
+partial-correction errors from detail allocation's \textbf{1,404 to
+1,372}, a difference of 32; the paired 95\% error-rate interval is
+{[}−1.04, −0.03{]} percentage points. Under persistent haze, errors
+change from 1,721 to 1,727. Raising miss weight from 1 to 4 changes
+fusion misses from \textbf{565 to 525} and \textbf{937 to 884}, while
+false positives change from 807 to 864 and 790 to 867, respectively.
+
+Capture models can therefore respond to an explicit screening objective
+and change the allocation of misses and false positives at fixed
+resources. Weights are adjustable research settings. Results retain all
+three weights, both evidence strategies and five budgets.
+
+\newpage
+
+\subsection{Roles of the available
+datasets}\label{roles-of-the-available-datasets}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2667}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2667}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2667}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Disease source
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+New evidence fitting
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Action fitting
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Acquisition evaluation
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+ACRIMA & 0 & 0 & 705 \\
+ODIR-5K & 2,185 & 277 & 330 \\
+Kaggle Eye Diseases & 955 & 144 & 133 \\
+AIROGS-Light & 7,198 & 767 & 768 \\
+AIROGS original RG & 3 & 0 & 0 \\
+BEH & 200 & 33 & 67 \\
+CHAKSU & 517 & 0 & 0 \\
+CRFO & 43 & 0 & 13 \\
+FIVES & 176 & 27 & 145 \\
+Fundus-AVSeg & 21 & 0 & 15 \\
+GRAPE & 317 & 0 & 108 \\
+HRF & 16 & 0 & 6 \\
+HYGD & 0 & 0 & 737 \\
+KEH & 918 & 153 & 305 \\
+LAG & 2,887 & 481 & 963 \\
+LES-AV & 14 & 0 & 4 \\
+MSHF & 30 & 0 & 9 \\
+PAPILA & 0 & 0 & 420 \\
+Glaucoma mirror & 0 & 0 & 1,004 \\
+RIM-ONE DL & 0 & 0 & 485 \\
+\textbf{Total} & \textbf{15,480} & \textbf{1,882} & \textbf{6,217} \\
+\end{longtable}
+
+Disease sources retain their label definitions: AIROGS labels referral
+need, while other sources include glaucoma diagnosis and optic
+neuropathy. Inverse-square-root source-class sampling lets smaller
+sources contribute to updates. PAPILA, ACRIMA, HYGD, RIM-ONE DL and the
+mirror corpus provide evaluation. Chaksu contributes disease training
+photographs and disc contours.
+
+Quality and geometry provide additional supervision. Existing models use
+FIQS human quality scores and EyeQ grades. The 100 FunPiQ pixel
+annotations train the frozen quality features used in this fusion model.
+Chaksu disc localization uses 414 fitting and 103 selection photographs,
+with 229 separate geometric evaluation photographs. The 60 Real Fundus
+pairs provide existing quality-ranking calibration; 18 HRF pairs provide
+cross-source ranking replay. Eight reliably matched JustRAIGS
+photographs retain structural signs for interpreting regions of
+interest.
+
+The GFID / Harvard copy matches official KEH files and is used under
+KEH. The original 5,000-image AIROGS candidate pool shares the Light
+parent source; three retained independent RG photographs enter disease
+training. Copy releases and original-image pools retain their source
+identities and image counts.
+
+\newpage
+
+\subsection{What the new backbone does on degraded first
+observations}\label{what-the-new-backbone-does-on-degraded-first-observations}
+
+After 1,200 additional training updates, the selected additional update
+\textbf{600} runs on the same 6,217-image, 18-source degraded first
+observations, with \textbf{no additional captures}. Training uses
+analytic full-field blur, illumination, reflections and persistent
+colored haze. This table evaluates the CoFe / ArcNet authors' replay
+scenarios.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2727}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3636}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3636}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Threshold rule / backbone
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Partial: errors (misses / false positives)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Haze: errors (misses / false positives)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Common 0.5 / prior & 1505 (666 / 839) & 1885 (1309 / 576) \\
+Common 0.5 / new & 1383 (685 / 698) & 1735 (1012 / 723) \\
+Validation calibration / prior & 1468 (779 / 689) & 1960 (1542 / 418) \\
+Validation calibration / new & 1394 (1006 / 388) & 1825 (1511 / 314) \\
+\end{longtable}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\linewidth,height=\textheight,keepaspectratio,alt={Misses and false positives on the same first observations after calibration to original validation negatives' 95th percentiles; each condition uses 6,217 photographs.}]{robust-first-view.en.png}
+\caption{Misses and false positives on the same first observations after
+calibration to original validation negatives' 95th percentiles; each
+condition uses 6,217 photographs.}
+\end{figure}
+
+Each backbone is calibrated to the original AIROGS validation negatives'
+95th percentile: 0.599103 for the prior model and \textbf{0.714355} for
+the new one. Only original validation photographs fit thresholds.
+New-minus-prior calibrated error counts are \textbf{-74 and -135}.
+Common 0.5-threshold results also show the roles of representation and
+calibration.
+
+This training line provides new diagnostic representations. Acquisition
+comparisons in this report use the prior fixed backbone and new evidence
+model; subsequent work extracts action features from the new backbone
+and trains capture value.
+
+\newpage
+
+\subsection{Method and developing
+contribution}\label{method-and-developing-contribution}
+
+Disease representations, probabilities and pixel quality describe each
+observation. The fusion network reads current and mean observed
+representations, the range and dispersion of observed predictions, and
+attempted actions. Dropping past photographs with probability 30\%
+during fitting lets the same network support a current-only comparison.
+
+An internal 30\% association-group holdout selects update \textbf{400}
+by mean source-specific Brier loss, followed by three-seed fitting.
+Brier is the squared difference between a probability and its label.
+Acquisition regressors learn three-fold group-out-of-fold Brier
+reductions from adding an observation. At inference, only already
+acquired photographs enter the model; predicted benefit ranks the next
+capture.
+
+A separate training line completed \textbf{1,200 additional updates},
+initialized from the prior disease model at update 2,400. It uses
+clean/degraded pairs from the 15,480-image training split and selects on
+the original 2,046 validation photographs. The selected checkpoint is
+additional update \textbf{600}; the final checkpoint is additional
+update 1,200. On the same clean validation photographs, mean Brier
+across 14 sources changes from the prior model's \textbf{0.0839} to
+\textbf{0.0599}, weighting each source equally. This model supplies a
+new backbone for subsequent acquisition feature extraction.
+
+Acquisition results use partial-correction replay generated with the
+CoFe / ArcNet authors' code on the previously evaluated cohort. The
+separate backbone line validates on the original clean validation
+photographs. These results describe acquisition policy and disease
+training, respectively. The next step connects the new robust
+representations to the same acquisition workflow and extends the study
+to more real same-eye photographs, measuring how diagnostic value
+accumulates across captures.
+
+The paper can center on \textbf{diagnostic-information-driven active
+photography}: disease labels teach which evidence matters, quality
+labels describe obscured information, acquisition models learn how to
+obtain it, and evidence fusion retains observations whose capture cost
+has already been paid. Fundus quality feedback and dynamic feature
+acquisition provide context; the concrete study concerns fundus camera
+actions and their effects on screening decisions.
+
+Related work: \href{https://doi.org/10.1038/s41598-025-10859-5}{fundus
+quality feedback, Wang et al., 2025};
+\href{https://doi.org/10.1109/TNNLS.2018.2880403}{dynamic feature
+acquisition, Kachuee et al., 2019};
+\href{https://arxiv.org/abs/2005.05594}{CoFe-Net};
+\href{https://github.com/liamheng/Annotation-free-Fundus-Image-Enhancement}{ArcNet}.
+
+\href{../../../operations/multiview-acquisition-runbook.en.md}{Runbook}
+·
+\href{../../../../runs/multiview_acquisition_20261202/evaluation-summary.json}{Complete
+results} ·
+\href{../../../../runs/multiview_acquisition_20261202/verification.json}{Per-image
+verification}
+
+\end{document}

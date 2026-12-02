@@ -1,0 +1,180 @@
+{
+  "status": "complete",
+  "policy_validation_photos": 2046,
+  "reader_train_unique_actual_photos": 15480,
+  "raw_fixed_readout": true,
+  "manifest_path": "data/prepared/native_roi_refined_20261202/manifest.csv",
+  "selected_risk": {
+    "leaves": 3,
+    "minimum": 40,
+    "auxiliary_train_weight": 0,
+    "mode": "absolute_gain"
+  },
+  "selection": [
+    {
+      "leaves": 3,
+      "minimum": 40,
+      "auxiliary_train_weight": 0,
+      "mode": "absolute_gain",
+      "errors": [
+        53,
+        52,
+        52
+      ],
+      "primary_two_resource_errors": 51
+    },
+    {
+      "leaves": 7,
+      "minimum": 40,
+      "auxiliary_train_weight": 0,
+      "mode": "absolute_gain",
+      "errors": [
+        53,
+        54,
+        53
+      ],
+      "primary_two_resource_errors": 54
+    },
+    {
+      "leaves": 15,
+      "minimum": 40,
+      "auxiliary_train_weight": 0,
+      "mode": "absolute_gain",
+      "errors": [
+        55,
+        53,
+        53
+      ],
+      "primary_two_resource_errors": 53
+    },
+    {
+      "leaves": 31,
+      "minimum": 40,
+      "auxiliary_train_weight": 0,
+      "mode": "absolute_gain",
+      "errors": [
+        55,
+        53,
+        53
+      ],
+      "primary_two_resource_errors": 52
+    },
+    {
+      "leaves": 7,
+      "minimum": 80,
+      "auxiliary_train_weight": 0,
+      "mode": "absolute_gain",
+      "errors": [
+        53,
+        54,
+        54
+      ],
+      "primary_two_resource_errors": 54
+    },
+    {
+      "leaves": 7,
+      "minimum": 40,
+      "auxiliary_train_weight": 0.25,
+      "mode": "absolute_gain",
+      "errors": [
+        53,
+        53,
+        54
+      ],
+      "primary_two_resource_errors": 54
+    },
+    {
+      "leaves": 15,
+      "minimum": 40,
+      "auxiliary_train_weight": 0.25,
+      "mode": "absolute_gain",
+      "errors": [
+        53,
+        54,
+        54
+      ],
+      "primary_two_resource_errors": 54
+    },
+    {
+      "leaves": 15,
+      "minimum": 40,
+      "auxiliary_train_weight": 1,
+      "mode": "absolute_gain",
+      "errors": [
+        52,
+        52,
+        52
+      ],
+      "primary_two_resource_errors": 53
+    },
+    {
+      "leaves": 7,
+      "minimum": 40,
+      "auxiliary_train_weight": 0,
+      "mode": "incremental_pixels",
+      "errors": [
+        54,
+        53,
+        54
+      ],
+      "primary_two_resource_errors": 54
+    },
+    {
+      "leaves": 15,
+      "minimum": 40,
+      "auxiliary_train_weight": 0,
+      "mode": "incremental_pixels",
+      "errors": [
+        54,
+        55,
+        55
+      ],
+      "primary_two_resource_errors": 55
+    },
+    {
+      "leaves": 31,
+      "minimum": 40,
+      "auxiliary_train_weight": 0,
+      "mode": "incremental_pixels",
+      "errors": [
+        54,
+        55,
+        56
+      ],
+      "primary_two_resource_errors": 55
+    },
+    {
+      "leaves": 15,
+      "minimum": 40,
+      "auxiliary_train_weight": 0.25,
+      "mode": "incremental_pixels",
+      "errors": [
+        54,
+        54,
+        53
+      ],
+      "primary_two_resource_errors": 53
+    }
+  ],
+  "selection_objective": "minimum internal-hold classification errors at C=0.6, B=0.3; single-resource curve errors break ties",
+  "auxiliary_supervision": "ordinary reader-training photos optionally supervise request benefit; weight selected using separate validation photos",
+  "information": "thumbnail descriptors, global embedding, original dimensions, distilled quality; no native ROI scores or texture",
+  "quality_distillation": [
+    {
+      "alpha": 10,
+      "validation_teacher_mae": 0.06633936613798141
+    },
+    {
+      "alpha": 100,
+      "validation_teacher_mae": 0.06648526340723038
+    },
+    {
+      "alpha": 1000,
+      "validation_teacher_mae": 0.06807344406843185
+    }
+  ],
+  "quality_teacher_sources": "FIQS, EyeQ ordinal teacher, FunPiQ/EyeQ dense masks; ridge student uses only already-computed descriptors",
+  "teacher": "three-fold photo-association-group out-of-fold shared calibration and diagnostic fusion",
+  "code_sha256": "beb71346d37ecb7ab85ef0f607c8744f643c73f19e41c689192cce7ab601d6e6",
+  "model_sha256": "dd89a072a2b48512edc55e6705e2b7c8f3a48ab50f64e84612a4dee33a9853f4"
+}

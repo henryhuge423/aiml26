@@ -1,0 +1,28 @@
+{
+  "status": "complete",
+  "selected_update": 2500,
+  "final_update": 4000,
+  "initial_global_update": 2400,
+  "train_images": 15480,
+  "validation_images": 2046,
+  "source_draws": {
+    "Kaggle-Eye_diseases_classification": 3071,
+    "airogs-light-v2": 8496,
+    "lag_part1": 5302,
+    "keh": 3024,
+    "DATASET_101/ODIR-5K": 4261,
+    "beh": 1367,
+    "chaksu": 1594,
+    "fives": 1348,
+    "fundus_avseg": 464,
+    "grape": 1243,
+    "airogs_original_rg": 113,
+    "crfo": 587,
+    "mshf": 369,
+    "hrf": 417,
+    "les_av": 344
+  },
+  "best_macro_brier": 0.10734336728282842,
+  "elapsed_seconds": 950.6789400577545,
+  "best_sha256": "52481c1277518fa011439c544d0d2fa7e2e8a6ca31af955188607ee4bddb5524"
+}

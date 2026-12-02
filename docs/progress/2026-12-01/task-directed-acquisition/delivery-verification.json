@@ -1,0 +1,21 @@
+{
+  "status": "passed",
+  "regression_heads": 54,
+  "development_images": 773,
+  "reserved_test_images": 770,
+  "bilingual_pages": {
+    "zh": 5,
+    "en": 5
+  },
+  "local_links": 88,
+  "numerical_verification": true,
+  "visual_review_complete": true,
+  "report_sha256": {
+    "zh.md": "944882109b723faa50c0441b3e29ee25ae8f19e2c8772f031de708fd0d26d0d5",
+    "zh.tex": "3831c7a04e15e63d85cced1c4be28864ea8c72075403ab95b5d177608556fa9b",
+    "zh.pdf": "4cc691b0cd82f49663758c6eb88d5356c97443141db75eefdbb1c5aaba36d221",
+    "en.md": "d0014141f20ac5ec657e97207f7a89a05c57f8796e41909eaabf957c9bc2ad82",
+    "en.tex": "4cc645d21fd381427a25bb09a01cde92475efe3f7357f5f61ea694c52aead254",
+    "en.pdf": "b00ed17f0ac2849927c8f69bda0561929242917c7e68f21026f5af369ace7d44"
+  }
+}

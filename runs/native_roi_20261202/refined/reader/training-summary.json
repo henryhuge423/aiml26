@@ -1,0 +1,30 @@
+{
+  "status": "complete",
+  "selected_update": 2000,
+  "final_update": 2000,
+  "initial_global_update": 2400,
+  "initial_checkpoint": "runs/native_roi_20261202/reader/best.pt",
+  "initial_checkpoint_update": 2500,
+  "train_images": 15480,
+  "validation_images": 2046,
+  "source_draws": {
+    "Kaggle-Eye_diseases_classification": 1140,
+    "airogs-light-v2": 3267,
+    "lag_part1": 1977,
+    "keh": 1121,
+    "DATASET_101/ODIR-5K": 1575,
+    "beh": 536,
+    "chaksu": 578,
+    "fives": 478,
+    "fundus_avseg": 167,
+    "grape": 471,
+    "airogs_original_rg": 45,
+    "crfo": 211,
+    "mshf": 151,
+    "hrf": 154,
+    "les_av": 129
+  },
+  "best_macro_brier": 0.12638155802852788,
+  "elapsed_seconds": 1285.944041967392,
+  "best_sha256": "65ee0c0789fe6aab05b9617e62f4c89fb6061d9fac715bc7dff72e78baf84a57"
+}

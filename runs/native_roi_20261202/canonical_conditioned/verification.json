@@ -1,0 +1,1065 @@
+{
+  "status": "passed",
+  "finite_cache": true,
+  "pixel_checks": [
+    {
+      "sample_id": "g:50bcf0c222bc07a7603e6b68",
+      "source": "DATASET_101/ACRIMA",
+      "actual_source_sha256": "50bcf0c222bc07a7603e6b68d727af438cc34652337337c7bb2e601e7915ee1b"
+    },
+    {
+      "sample_id": "g:095052adfeebf0c1d1f1d7ce",
+      "source": "DATASET_101/ODIR-5K",
+      "actual_source_sha256": "095052adfeebf0c1d1f1d7cec1ed3b4aceccc76dc5432d9e802dd3828d2b4340"
+    },
+    {
+      "sample_id": "g:04227c1927ad9af50ab8c550",
+      "source": "Kaggle-Eye_diseases_classification",
+      "actual_source_sha256": "04227c1927ad9af50ab8c550b29525c4796d07f3665e9211372cc69dc6e22cfc"
+    },
+    {
+      "sample_id": "g:00089405a485d6058df17fc3",
+      "source": "airogs-light-v2",
+      "actual_source_sha256": "00089405a485d6058df17fc32b74591ca5458a3473a66811953e4caa6954f8ab"
+    },
+    {
+      "sample_id": "exp13:5002f6f841b8fde02b26fc6c",
+      "source": "airogs_original_rg",
+      "actual_source_sha256": "5d22a7a4ec7dbfef4e822f10a958c87db8f1b3eeb2b15a51ed3a67f0b113c89d"
+    },
+    {
+      "sample_id": "exp13:7268d0d451c086a850f92b7e",
+      "source": "beh",
+      "actual_source_sha256": "219f954517f78c0badbad0332718a02a5d4ffceb8e5e1ca41517aceb71b43f8a"
+    },
+    {
+      "sample_id": "exp13:3b8dd542cd30543ea2798fe9",
+      "source": "chaksu",
+      "actual_source_sha256": "983a12c022d20e1e781428407d29962a57f8170693e75806b5be43b0d0883698"
+    },
+    {
+      "sample_id": "exp13:27678585226a31a47de04b5d",
+      "source": "crfo",
+      "actual_source_sha256": "9eaabf43e805f9f7113c364b4e88a0f506b201302ed07e4631e82c1b1bde5c0f"
+    },
+    {
+      "sample_id": "exp13:08b962dbef85713c9392a96c",
+      "source": "fives",
+      "actual_source_sha256": "7542cb771eae64ce8813c2e2a332eec35de97dd3f431d3bd1661b3eed5795af6"
+    },
+    {
+      "sample_id": "exp13:d82fed99ae74de7d85c06574",
+      "source": "fundus_avseg",
+      "actual_source_sha256": "a23a8d9c3c5ca8b795a6a3cc27cdb7f5cfa3f8178142d17c8547a0000371b83f"
+    },
+    {
+      "sample_id": "extra:f623170709808f96528df22d",
+      "source": "glaucoma_third_party_mirror",
+      "actual_source_sha256": "f623170709808f96528df22df20bb98e0b87e67fdfe490a9c2f711cff1011995"
+    },
+    {
+      "sample_id": "exp13:117eb6132ec80585fa053e90",
+      "source": "grape",
+      "actual_source_sha256": "f05f9776d9d9ea77d444583c6c2d39a508fe5d902210cbb31f81377a42a0ae2f"
+    },
+    {
+      "sample_id": "exp13:7b8c9860c64ec8a27adb2714",
+      "source": "hrf",
+      "actual_source_sha256": "7a0a23da6ddd2d7168f6f8cff2b9b8620b260ad1093ca679b7cacc6ebe33dbd1"
+    },
+    {
+      "sample_id": "g:5a9f73434ad5ed608683d996",
+      "source": "hygd-1.1.0",
+      "actual_source_sha256": "5a9f73434ad5ed608683d9962d93f8229121014e14e2ee7e373d31909502517f"
+    },
+    {
+      "sample_id": "exp13:810df5fc994c25bccd340d09",
+      "source": "keh",
+      "actual_source_sha256": "ae6efa8b448e234934e0abd98cddd09347c41ac94121557b5f2ebea9fd64615b"
+    },
+    {
+      "sample_id": "exp13:0014cb87b00fedce90454bef",
+      "source": "lag_part1",
+      "actual_source_sha256": "a32b56c2232a0c5a0f1a4408cb7051d13fd163d84c9f5efc517c501b6569f690"
+    },
+    {
+      "sample_id": "exp13:0a5c11c889c28ae81070dd0b",
+      "source": "les_av",
+      "actual_source_sha256": "6cd449b290e965fab862b0d2feef3bdb72df68424d68094d5044b506d07054b3"
+    },
+    {
+      "sample_id": "exp13:722694cc163f82f2d8ea5d41",
+      "source": "mshf",
+      "actual_source_sha256": "bcd359d40e32377da3ef2d5e59da09574e41de393334876df7db5153c1d3d349"
+    },
+    {
+      "sample_id": "exp13:017a56a5d30fd7dba89bf324",
+      "source": "papila",
+      "actual_source_sha256": "3923f02e89795932aaeae5f8596e3b47939a9fe0dd86b7ebff7f1ab8d62906d6"
+    },
+    {
+      "sample_id": "extra:2bde9b75c95aceb7681f5408",
+      "source": "rim_one_dl",
+      "actual_source_sha256": "2bde9b75c95aceb7681f5408b8373e7d60b3dfbf2b53b51a2924b8cd4eceb787"
+    },
+    {
+      "sample_id": "exp13:058c4f1e15c1155ae4de1ce9",
+      "source": "grape",
+      "actual_source_sha256": "56846985cc7f2b6b47ac1d16a7af307b7f98ad6e49990649cf7afaab56dff295"
+    },
+    {
+      "sample_id": "exp13:05c318e91a843fcfe74a0fa0",
+      "source": "beh",
+      "actual_source_sha256": "3d5fb71fbfb268e89ff9ab6901e3ef8bb61f4cc5c37eac78d9f2d4319667a795"
+    },
+    {
+      "sample_id": "exp13:148765e5bb42ee1576217d7b",
+      "source": "grape",
+      "actual_source_sha256": "2302cc05c83b4bc54d89b3913a32bf9156a1c8aca9a15dd53494346f35d600c2"
+    },
+    {
+      "sample_id": "exp13:177126e316d1f41c258d04ca",
+      "source": "grape",
+      "actual_source_sha256": "4cdc46c09d65a92ba63e84f5452aa5ad82f603be1d7ec4239a3163e06fa17980"
+    }
+  ],
+  "identity": {
+    "unique_actual_training_photos": 15480,
+    "overlap_by_role": {
+      "disease_evaluation": 0,
+      "policy_validation": 0,
+      "publication_evaluation": 0,
+      "validation": 0
+    },
+    "unique_actual_by_role": {
+      "disease_evaluation": 6965,
+      "policy_validation": 1882,
+      "publication_evaluation": 6217,
+      "train": 15480,
+      "validation": 2046
+    }
+  },
+  "unrequested_native_scores_do_not_change_policy_inputs": true,
+  "same_roi_scores_have_same_shared_diagnosis": true,
+  "budgets_checked": 154,
+  "diagnoses_recomputed": [
+    {
+      "scope": "disease_evaluation",
+      "policy": "distilled_quality",
+      "errors": 815,
+      "photos": 6965
+    },
+    {
+      "scope": "disease_evaluation",
+      "policy": "high_quality",
+      "errors": 842,
+      "photos": 6965
+    },
+    {
+      "scope": "disease_evaluation",
+      "policy": "joint_value",
+      "errors": 833,
+      "photos": 6965
+    },
+    {
+      "scope": "disease_evaluation",
+      "policy": "quality",
+      "errors": 816,
+      "photos": 6965
+    },
+    {
+      "scope": "disease_evaluation",
+      "policy": "random",
+      "errors": 831,
+      "photos": 6965
+    },
+    {
+      "scope": "disease_evaluation",
+      "policy": "same_cases_resolution_supply",
+      "errors": 822,
+      "photos": 6965
+    },
+    {
+      "scope": "disease_evaluation",
+      "policy": "same_cases_uncertainty_resolution",
+      "errors": 821,
+      "photos": 6965
+    },
+    {
+      "scope": "disease_evaluation",
+      "policy": "staged_value",
+      "errors": 833,
+      "photos": 6965
+    },
+    {
+      "scope": "disease_evaluation",
+      "policy": "uncertainty",
+      "errors": 802,
+      "photos": 6965
+    },
+    {
+      "scope": "disease_evaluation",
+      "policy": "uncertainty_then_pixel_value",
+      "errors": 814,
+      "photos": 6965
+    },
+    {
+      "scope": "disease_evaluation",
+      "policy": "uncertainty_then_resolution",
+      "errors": 806,
+      "photos": 6965
+    },
+    {
+      "scope": "publication_evaluation",
+      "policy": "distilled_quality",
+      "errors": 1178,
+      "photos": 6217
+    },
+    {
+      "scope": "publication_evaluation",
+      "policy": "high_quality",
+      "errors": 1222,
+      "photos": 6217
+    },
+    {
+      "scope": "publication_evaluation",
+      "policy": "joint_value",
+      "errors": 1204,
+      "photos": 6217
+    },
+    {
+      "scope": "publication_evaluation",
+      "policy": "quality",
+      "errors": 1176,
+      "photos": 6217
+    },
+    {
+      "scope": "publication_evaluation",
+      "policy": "random",
+      "errors": 1204,
+      "photos": 6217
+    },
+    {
+      "scope": "publication_evaluation",
+      "policy": "same_cases_resolution_supply",
+      "errors": 1193,
+      "photos": 6217
+    },
+    {
+      "scope": "publication_evaluation",
+      "policy": "same_cases_uncertainty_resolution",
+      "errors": 1195,
+      "photos": 6217
+    },
+    {
+      "scope": "publication_evaluation",
+      "policy": "staged_value",
+      "errors": 1205,
+      "photos": 6217
+    },
+    {
+      "scope": "publication_evaluation",
+      "policy": "uncertainty",
+      "errors": 1170,
+      "photos": 6217
+    },
+    {
+      "scope": "publication_evaluation",
+      "policy": "uncertainty_then_pixel_value",
+      "errors": 1180,
+      "photos": 6217
+    },
+    {
+      "scope": "publication_evaluation",
+      "policy": "uncertainty_then_resolution",
+      "errors": 1166,
+      "photos": 6217
+    }
+  ],
+  "resolution_by_source": [
+    {
+      "role": "disease_evaluation",
+      "source": "DATASET_101/ACRIMA",
+      "photos": 705,
+      "fallback": 509,
+      "median_original_side": 424.0,
+      "measured_photos": 196,
+      "median_measured_disc_native": 49.680649944369364,
+      "median_measured_disc_thumbnail": 35.43182455235505,
+      "median_crop_side_native": 352.0
+    },
+    {
+      "role": "disease_evaluation",
+      "source": "DATASET_101/ODIR-5K",
+      "photos": 635,
+      "fallback": 33,
+      "median_original_side": 2592.0,
+      "measured_photos": 602,
+      "median_measured_disc_native": 254.03240367388707,
+      "median_measured_disc_thumbnail": 33.11941689430088,
+      "median_crop_side_native": 324.0
+    },
+    {
+      "role": "disease_evaluation",
+      "source": "Kaggle-Eye_diseases_classification",
+      "photos": 275,
+      "fallback": 21,
+      "median_original_side": 512.0,
+      "measured_photos": 254,
+      "median_measured_disc_native": 46.52067592975854,
+      "median_measured_disc_thumbnail": 44.28797865958897,
+      "median_crop_side_native": 68.8
+    },
+    {
+      "role": "disease_evaluation",
+      "source": "airogs-light-v2",
+      "photos": 1543,
+      "fallback": 14,
+      "median_original_side": 512.0,
+      "measured_photos": 1529,
+      "median_measured_disc_native": 74.76650919499491,
+      "median_measured_disc_thumbnail": 46.72906824687182,
+      "median_crop_side_native": 92.8
+    },
+    {
+      "role": "disease_evaluation",
+      "source": "beh",
+      "photos": 100,
+      "fallback": 2,
+      "median_original_side": 841.5,
+      "measured_photos": 98,
+      "median_measured_disc_native": 116.87248565794141,
+      "median_measured_disc_thumbnail": 41.43625218294491,
+      "median_crop_side_native": 147.9546875
+    },
+    {
+      "role": "disease_evaluation",
+      "source": "chaksu",
+      "photos": 258,
+      "fallback": 0,
+      "median_original_side": 3264.0,
+      "measured_photos": 258,
+      "median_measured_disc_native": 414.3408301574723,
+      "median_measured_disc_thumbnail": 41.220603013761774,
+      "median_crop_side_native": 520.2
+    },
+    {
+      "role": "disease_evaluation",
+      "source": "crfo",
+      "photos": 18,
+      "fallback": 0,
+      "median_original_side": 2032.0,
+      "measured_photos": 18,
+      "median_measured_disc_native": 276.51143591257284,
+      "median_measured_disc_thumbnail": 44.944255036573196,
+      "median_crop_side_native": 346.07500000000005
+    },
+    {
+      "role": "disease_evaluation",
+      "source": "fives",
+      "photos": 181,
+      "fallback": 0,
+      "median_original_side": 2048.0,
+      "measured_photos": 181,
+      "median_measured_disc_native": 311.28478098980446,
+      "median_measured_disc_thumbnail": 48.63824702965695,
+      "median_crop_side_native": 390.4
+    },
+    {
+      "role": "disease_evaluation",
+      "source": "fundus_avseg",
+      "photos": 18,
+      "fallback": 0,
+      "median_original_side": 1280.0,
+      "measured_photos": 18,
+      "median_measured_disc_native": 200.65682782309213,
+      "median_measured_disc_thumbnail": 43.203809699860365,
+      "median_crop_side_native": 250.0
+    },
+    {
+      "role": "disease_evaluation",
+      "source": "grape",
+      "photos": 143,
+      "fallback": 0,
+      "median_original_side": 1611.0,
+      "measured_photos": 143,
+      "median_measured_disc_native": 259.5061566375947,
+      "median_measured_disc_thumbnail": 46.83793052194648,
+      "median_crop_side_native": 325.7875
+    },
+    {
+      "role": "disease_evaluation",
+      "source": "hrf",
+      "photos": 10,
+      "fallback": 0,
+      "median_original_side": 3504.0,
+      "measured_photos": 10,
+      "median_measured_disc_native": 400.55982724773486,
+      "median_measured_disc_thumbnail": 36.58080614134565,
+      "median_crop_side_native": 503.7
+    },
+    {
+      "role": "disease_evaluation",
+      "source": "hygd-1.1.0",
+      "photos": 737,
+      "fallback": 20,
+      "median_original_side": 1894.0,
+      "measured_photos": 717,
+      "median_measured_disc_native": 262.3643907060021,
+      "median_measured_disc_thumbnail": 44.10793607000138,
+      "median_crop_side_native": 329.0
+    },
+    {
+      "role": "disease_evaluation",
+      "source": "keh",
+      "photos": 458,
+      "fallback": 127,
+      "median_original_side": 240.0,
+      "measured_photos": 331,
+      "median_measured_disc_native": 34.1253090623865,
+      "median_measured_disc_thumbnail": 45.500412083182,
+      "median_crop_side_native": 49.5
+    },
+    {
+      "role": "disease_evaluation",
+      "source": "lag_part1",
+      "photos": 1444,
+      "fallback": 33,
+      "median_original_side": 500.0,
+      "measured_photos": 1411,
+      "median_measured_disc_native": 89.04925996185705,
+      "median_measured_disc_thumbnail": 56.991526375588506,
+      "median_crop_side_native": 112.5
+    },
+    {
+      "role": "disease_evaluation",
+      "source": "les_av",
+      "photos": 6,
+      "fallback": 0,
+      "median_original_side": 1620.0,
+      "measured_photos": 6,
+      "median_measured_disc_native": 248.19148490014595,
+      "median_measured_disc_thumbnail": 49.02547849879426,
+      "median_crop_side_native": 311.34375
+    },
+    {
+      "role": "disease_evaluation",
+      "source": "mshf",
+      "photos": 14,
+      "fallback": 0,
+      "median_original_side": 1534.0,
+      "measured_photos": 14,
+      "median_measured_disc_native": 232.8399308502951,
+      "median_measured_disc_thumbnail": 48.571563149996365,
+      "median_crop_side_native": 290.021875
+    },
+    {
+      "role": "disease_evaluation",
+      "source": "papila",
+      "photos": 420,
+      "fallback": 4,
+      "median_original_side": 2576.0,
+      "measured_photos": 416,
+      "median_measured_disc_native": 412.7225776614722,
+      "median_measured_disc_thumbnail": 51.26988542378537,
+      "median_crop_side_native": 515.2
+    },
+    {
+      "role": "policy_validation",
+      "source": "DATASET_101/ODIR-5K",
+      "photos": 277,
+      "fallback": 11,
+      "median_original_side": 2584.0,
+      "measured_photos": 266,
+      "median_measured_disc_native": 253.41500659351067,
+      "median_measured_disc_thumbnail": 33.42554239388366,
+      "median_crop_side_native": 316.8
+    },
+    {
+      "role": "policy_validation",
+      "source": "Kaggle-Eye_diseases_classification",
+      "photos": 144,
+      "fallback": 15,
+      "median_original_side": 512.0,
+      "measured_photos": 129,
+      "median_measured_disc_native": 65.4942218568247,
+      "median_measured_disc_thumbnail": 44.95143109506864,
+      "median_crop_side_native": 86.4
+    },
+    {
+      "role": "policy_validation",
+      "source": "airogs-light-v2",
+      "photos": 767,
+      "fallback": 15,
+      "median_original_side": 512.0,
+      "measured_photos": 752,
+      "median_measured_disc_native": 73.77908715653622,
+      "median_measured_disc_thumbnail": 46.111929472835136,
+      "median_crop_side_native": 92.8
+    },
+    {
+      "role": "policy_validation",
+      "source": "beh",
+      "photos": 33,
+      "fallback": 1,
+      "median_original_side": 857.0,
+      "measured_photos": 32,
+      "median_measured_disc_native": 116.91147758442511,
+      "median_measured_disc_thumbnail": 40.36219704088742,
+      "median_crop_side_native": 147.71875
+    },
+    {
+      "role": "policy_validation",
+      "source": "fives",
+      "photos": 27,
+      "fallback": 0,
+      "median_original_side": 2048.0,
+      "measured_photos": 27,
+      "median_measured_disc_native": 293.7879862250037,
+      "median_measured_disc_thumbnail": 45.90437284765684,
+      "median_crop_side_native": 364.8
+    },
+    {
+      "role": "policy_validation",
+      "source": "keh",
+      "photos": 153,
+      "fallback": 39,
+      "median_original_side": 240.0,
+      "measured_photos": 114,
+      "median_measured_disc_native": 35.634450717378456,
+      "median_measured_disc_thumbnail": 47.512600956504606,
+      "median_crop_side_native": 50.25
+    },
+    {
+      "role": "policy_validation",
+      "source": "lag_part1",
+      "photos": 481,
+      "fallback": 15,
+      "median_original_side": 500.0,
+      "measured_photos": 466,
+      "median_measured_disc_native": 88.78706704819369,
+      "median_measured_disc_thumbnail": 56.82372291084396,
+      "median_crop_side_native": 110.9375
+    },
+    {
+      "role": "publication_evaluation",
+      "source": "DATASET_101/ACRIMA",
+      "photos": 705,
+      "fallback": 509,
+      "median_original_side": 424.0,
+      "measured_photos": 196,
+      "median_measured_disc_native": 49.680649944369364,
+      "median_measured_disc_thumbnail": 35.43182455235505,
+      "median_crop_side_native": 352.0
+    },
+    {
+      "role": "publication_evaluation",
+      "source": "DATASET_101/ODIR-5K",
+      "photos": 330,
+      "fallback": 17,
+      "median_original_side": 2592.0,
+      "measured_photos": 313,
+      "median_measured_disc_native": 252.961520477002,
+      "median_measured_disc_thumbnail": 33.62494186946387,
+      "median_crop_side_native": 322.0
+    },
+    {
+      "role": "publication_evaluation",
+      "source": "Kaggle-Eye_diseases_classification",
+      "photos": 133,
+      "fallback": 11,
+      "median_original_side": 512.0,
+      "measured_photos": 122,
+      "median_measured_disc_native": 46.059812085696606,
+      "median_measured_disc_thumbnail": 45.34587693495185,
+      "median_crop_side_native": 68.8
+    },
+    {
+      "role": "publication_evaluation",
+      "source": "airogs-light-v2",
+      "photos": 768,
+      "fallback": 4,
+      "median_original_side": 512.0,
+      "measured_photos": 764,
+      "median_measured_disc_native": 74.36215537681153,
+      "median_measured_disc_thumbnail": 46.476347110507206,
+      "median_crop_side_native": 92.8
+    },
+    {
+      "role": "publication_evaluation",
+      "source": "beh",
+      "photos": 67,
+      "fallback": 2,
+      "median_original_side": 837.0,
+      "measured_photos": 65,
+      "median_measured_disc_native": 121.88595178964444,
+      "median_measured_disc_thumbnail": 41.84141935942002,
+      "median_crop_side_native": 153.03125
+    },
+    {
+      "role": "publication_evaluation",
+      "source": "crfo",
+      "photos": 13,
+      "fallback": 0,
+      "median_original_side": 2032.0,
+      "measured_photos": 13,
+      "median_measured_disc_native": 267.04220629452686,
+      "median_measured_disc_thumbnail": 44.85218479273398,
+      "median_crop_side_native": 336.55
+    },
+    {
+      "role": "publication_evaluation",
+      "source": "fives",
+      "photos": 145,
+      "fallback": 0,
+      "median_original_side": 2048.0,
+      "measured_photos": 145,
+      "median_measured_disc_native": 309.6048724436091,
+      "median_measured_disc_thumbnail": 48.37576131931392,
+      "median_crop_side_native": 384.0
+    },
+    {
+      "role": "publication_evaluation",
+      "source": "fundus_avseg",
+      "photos": 15,
+      "fallback": 0,
+      "median_original_side": 1280.0,
+      "measured_photos": 15,
+      "median_measured_disc_native": 193.2923723293514,
+      "median_measured_disc_thumbnail": 43.203809699860365,
+      "median_crop_side_native": 240.0
+    },
+    {
+      "role": "publication_evaluation",
+      "source": "glaucoma_third_party_mirror",
+      "photos": 1004,
+      "fallback": 40,
+      "median_original_side": 3004.0,
+      "measured_photos": 964,
+      "median_measured_disc_native": 393.71362721007245,
+      "median_measured_disc_thumbnail": 42.378111348088986,
+      "median_crop_side_native": 497.5375
+    },
+    {
+      "role": "publication_evaluation",
+      "source": "grape",
+      "photos": 108,
+      "fallback": 0,
+      "median_original_side": 1611.0,
+      "measured_photos": 108,
+      "median_measured_disc_native": 259.04129861548915,
+      "median_measured_disc_thumbnail": 46.476306739904,
+      "median_crop_side_native": 323.35625000000005
+    },
+    {
+      "role": "publication_evaluation",
+      "source": "hrf",
+      "photos": 6,
+      "fallback": 0,
+      "median_original_side": 3504.0,
+      "measured_photos": 6,
+      "median_measured_disc_native": 415.65926638497683,
+      "median_measured_disc_thumbnail": 37.959750354792405,
+      "median_crop_side_native": 520.125
+    },
+    {
+      "role": "publication_evaluation",
+      "source": "hygd-1.1.0",
+      "photos": 737,
+      "fallback": 20,
+      "median_original_side": 1894.0,
+      "measured_photos": 717,
+      "median_measured_disc_native": 262.3643907060021,
+      "median_measured_disc_thumbnail": 44.10793607000138,
+      "median_crop_side_native": 329.0
+    },
+    {
+      "role": "publication_evaluation",
+      "source": "keh",
+      "photos": 305,
+      "fallback": 78,
+      "median_original_side": 240.0,
+      "measured_photos": 227,
+      "median_measured_disc_native": 33.253699713001694,
+      "median_measured_disc_thumbnail": 44.33826628400226,
+      "median_crop_side_native": 47.25
+    },
+    {
+      "role": "publication_evaluation",
+      "source": "lag_part1",
+      "photos": 963,
+      "fallback": 25,
+      "median_original_side": 500.0,
+      "measured_photos": 938,
+      "median_measured_disc_native": 89.34547500561831,
+      "median_measured_disc_thumbnail": 57.18110400359572,
+      "median_crop_side_native": 112.5
+    },
+    {
+      "role": "publication_evaluation",
+      "source": "les_av",
+      "photos": 4,
+      "fallback": 0,
+      "median_original_side": 1620.0,
+      "measured_photos": 4,
+      "median_measured_disc_native": 245.52337740514264,
+      "median_measured_disc_thumbnail": 48.498444919534336,
+      "median_crop_side_native": 308.8125
+    },
+    {
+      "role": "publication_evaluation",
+      "source": "mshf",
+      "photos": 9,
+      "fallback": 0,
+      "median_original_side": 1534.0,
+      "measured_photos": 9,
+      "median_measured_disc_native": 235.34541813928865,
+      "median_measured_disc_thumbnail": 49.09422021158563,
+      "median_crop_side_native": 292.41875
+    },
+    {
+      "role": "publication_evaluation",
+      "source": "papila",
+      "photos": 420,
+      "fallback": 4,
+      "median_original_side": 2576.0,
+      "measured_photos": 416,
+      "median_measured_disc_native": 412.7225776614722,
+      "median_measured_disc_thumbnail": 51.26988542378537,
+      "median_crop_side_native": 515.2
+    },
+    {
+      "role": "publication_evaluation",
+      "source": "rim_one_dl",
+      "photos": 485,
+      "fallback": 261,
+      "median_original_side": 462.0,
+      "measured_photos": 224,
+      "median_measured_disc_native": 57.2384511766049,
+      "median_measured_disc_thumbnail": 35.95782634843888,
+      "median_crop_side_native": 318.0
+    },
+    {
+      "role": "train",
+      "source": "DATASET_101/ODIR-5K",
+      "photos": 2185,
+      "fallback": 149,
+      "median_original_side": 2584.0,
+      "measured_photos": 2036,
+      "median_measured_disc_native": 250.54386039988276,
+      "median_measured_disc_thumbnail": 33.785487462673345,
+      "median_crop_side_native": 323.9625
+    },
+    {
+      "role": "train",
+      "source": "Kaggle-Eye_diseases_classification",
+      "photos": 955,
+      "fallback": 70,
+      "median_original_side": 512.0,
+      "measured_photos": 885,
+      "median_measured_disc_native": 58.6409870518968,
+      "median_measured_disc_thumbnail": 44.538828124428505,
+      "median_crop_side_native": 78.4
+    },
+    {
+      "role": "train",
+      "source": "airogs-light-v2",
+      "photos": 7198,
+      "fallback": 93,
+      "median_original_side": 512.0,
+      "measured_photos": 7105,
+      "median_measured_disc_native": 74.59192282901066,
+      "median_measured_disc_thumbnail": 46.61995176813166,
+      "median_crop_side_native": 92.8
+    },
+    {
+      "role": "train",
+      "source": "airogs_original_rg",
+      "photos": 3,
+      "fallback": 0,
+      "median_original_side": 4928.0,
+      "measured_photos": 3,
+      "median_measured_disc_native": 443.0293091648726,
+      "median_measured_disc_thumbnail": 34.63223427878316,
+      "median_crop_side_native": 554.4
+    },
+    {
+      "role": "train",
+      "source": "beh",
+      "photos": 200,
+      "fallback": 0,
+      "median_original_side": 3380.0,
+      "measured_photos": 200,
+      "median_measured_disc_native": 358.8379786999484,
+      "median_measured_disc_thumbnail": 40.47236366468931,
+      "median_crop_side_native": 448.90625
+    },
+    {
+      "role": "train",
+      "source": "chaksu",
+      "photos": 517,
+      "fallback": 0,
+      "median_original_side": 3264.0,
+      "measured_photos": 517,
+      "median_measured_disc_native": 409.03164271465977,
+      "median_measured_disc_thumbnail": 40.94943809646488,
+      "median_crop_side_native": 510.0
+    },
+    {
+      "role": "train",
+      "source": "crfo",
+      "photos": 43,
+      "fallback": 2,
+      "median_original_side": 2032.0,
+      "measured_photos": 41,
+      "median_measured_disc_native": 271.6171379289102,
+      "median_measured_disc_thumbnail": 43.17432910297829,
+      "median_crop_side_native": 342.9
+    },
+    {
+      "role": "train",
+      "source": "fives",
+      "photos": 176,
+      "fallback": 0,
+      "median_original_side": 2048.0,
+      "measured_photos": 176,
+      "median_measured_disc_native": 311.7033434768261,
+      "median_measured_disc_thumbnail": 48.703647418254086,
+      "median_crop_side_native": 390.4
+    },
+    {
+      "role": "train",
+      "source": "fundus_avseg",
+      "photos": 21,
+      "fallback": 0,
+      "median_original_side": 1280.0,
+      "measured_photos": 21,
+      "median_measured_disc_native": 193.2923723293514,
+      "median_measured_disc_thumbnail": 45.27599437918081,
+      "median_crop_side_native": 240.0
+    },
+    {
+      "role": "train",
+      "source": "grape",
+      "photos": 317,
+      "fallback": 1,
+      "median_original_side": 1611.0,
+      "measured_photos": 316,
+      "median_measured_disc_native": 261.8551024725091,
+      "median_measured_disc_thumbnail": 45.66102623826336,
+      "median_crop_side_native": 327.234375
+    },
+    {
+      "role": "train",
+      "source": "hrf",
+      "photos": 16,
+      "fallback": 0,
+      "median_original_side": 3504.0,
+      "measured_photos": 16,
+      "median_measured_disc_native": 397.96599848397256,
+      "median_measured_disc_thumbnail": 36.34392680218927,
+      "median_crop_side_native": 498.225
+    },
+    {
+      "role": "train",
+      "source": "keh",
+      "photos": 918,
+      "fallback": 238,
+      "median_original_side": 240.0,
+      "measured_photos": 680,
+      "median_measured_disc_native": 35.49853479192895,
+      "median_measured_disc_thumbnail": 47.331379722571924,
+      "median_crop_side_native": 51.75
+    },
+    {
+      "role": "train",
+      "source": "lag_part1",
+      "photos": 2887,
+      "fallback": 95,
+      "median_original_side": 500.0,
+      "measured_photos": 2792,
+      "median_measured_disc_native": 88.2779526299449,
+      "median_measured_disc_thumbnail": 56.49788968316474,
+      "median_crop_side_native": 110.9375
+    },
+    {
+      "role": "train",
+      "source": "les_av",
+      "photos": 14,
+      "fallback": 0,
+      "median_original_side": 1620.0,
+      "measured_photos": 14,
+      "median_measured_disc_native": 260.1816935807952,
+      "median_measured_disc_thumbnail": 51.10758963775583,
+      "median_crop_side_native": 324.0
+    },
+    {
+      "role": "train",
+      "source": "mshf",
+      "photos": 30,
+      "fallback": 4,
+      "median_original_side": 1534.0,
+      "measured_photos": 26,
+      "median_measured_disc_native": 229.4575426900676,
+      "median_measured_disc_thumbnail": 47.86598022217838,
+      "median_crop_side_native": 290.021875
+    },
+    {
+      "role": "validation",
+      "source": "DATASET_101/ODIR-5K",
+      "photos": 277,
+      "fallback": 11,
+      "median_original_side": 2584.0,
+      "measured_photos": 266,
+      "median_measured_disc_native": 253.41500659351067,
+      "median_measured_disc_thumbnail": 33.42554239388366,
+      "median_crop_side_native": 316.8
+    },
+    {
+      "role": "validation",
+      "source": "Kaggle-Eye_diseases_classification",
+      "photos": 144,
+      "fallback": 15,
+      "median_original_side": 512.0,
+      "measured_photos": 129,
+      "median_measured_disc_native": 65.4942218568247,
+      "median_measured_disc_thumbnail": 44.95143109506864,
+      "median_crop_side_native": 86.4
+    },
+    {
+      "role": "validation",
+      "source": "airogs-light-v2",
+      "photos": 767,
+      "fallback": 15,
+      "median_original_side": 512.0,
+      "measured_photos": 752,
+      "median_measured_disc_native": 73.77908715653622,
+      "median_measured_disc_thumbnail": 46.111929472835136,
+      "median_crop_side_native": 92.8
+    },
+    {
+      "role": "validation",
+      "source": "beh",
+      "photos": 33,
+      "fallback": 1,
+      "median_original_side": 857.0,
+      "measured_photos": 32,
+      "median_measured_disc_native": 116.91147758442511,
+      "median_measured_disc_thumbnail": 40.36219704088742,
+      "median_crop_side_native": 147.71875
+    },
+    {
+      "role": "validation",
+      "source": "chaksu",
+      "photos": 86,
+      "fallback": 0,
+      "median_original_side": 3264.0,
+      "measured_photos": 86,
+      "median_measured_disc_native": 417.5237356296228,
+      "median_measured_disc_thumbnail": 42.15972220537726,
+      "median_crop_side_native": 520.2
+    },
+    {
+      "role": "validation",
+      "source": "crfo",
+      "photos": 6,
+      "fallback": 1,
+      "median_original_side": 1612.0,
+      "measured_photos": 5,
+      "median_measured_disc_native": 213.51757351660484,
+      "median_measured_disc_thumbnail": 42.38562253431362,
+      "median_crop_side_native": 308.11875
+    },
+    {
+      "role": "validation",
+      "source": "fives",
+      "photos": 27,
+      "fallback": 0,
+      "median_original_side": 2048.0,
+      "measured_photos": 27,
+      "median_measured_disc_native": 293.7879862250037,
+      "median_measured_disc_thumbnail": 45.90437284765684,
+      "median_crop_side_native": 364.8
+    },
+    {
+      "role": "validation",
+      "source": "fundus_avseg",
+      "photos": 3,
+      "fallback": 0,
+      "median_original_side": 1280.0,
+      "measured_photos": 3,
+      "median_measured_disc_native": 191.11958575552205,
+      "median_measured_disc_thumbnail": 43.39494540454344,
+      "median_crop_side_native": 240.0
+    },
+    {
+      "role": "validation",
+      "source": "grape",
+      "photos": 58,
+      "fallback": 0,
+      "median_original_side": 1611.0,
+      "measured_photos": 58,
+      "median_measured_disc_native": 231.3440607428833,
+      "median_measured_disc_thumbnail": 43.63631983644436,
+      "median_crop_side_native": 286.959375
+    },
+    {
+      "role": "validation",
+      "source": "hrf",
+      "photos": 4,
+      "fallback": 0,
+      "median_original_side": 3504.0,
+      "measured_photos": 4,
+      "median_measured_disc_native": 404.22579722310934,
+      "median_measured_disc_thumbnail": 36.91559791991867,
+      "median_crop_side_native": 509.17499999999995
+    },
+    {
+      "role": "validation",
+      "source": "keh",
+      "photos": 153,
+      "fallback": 39,
+      "median_original_side": 240.0,
+      "measured_photos": 114,
+      "median_measured_disc_native": 35.634450717378456,
+      "median_measured_disc_thumbnail": 47.512600956504606,
+      "median_crop_side_native": 50.25
+    },
+    {
+      "role": "validation",
+      "source": "lag_part1",
+      "photos": 481,
+      "fallback": 15,
+      "median_original_side": 500.0,
+      "measured_photos": 466,
+      "median_measured_disc_native": 88.78706704819369,
+      "median_measured_disc_thumbnail": 56.82372291084396,
+      "median_crop_side_native": 110.9375
+    },
+    {
+      "role": "validation",
+      "source": "les_av",
+      "photos": 2,
+      "fallback": 0,
+      "median_original_side": 1620.0,
+      "measured_photos": 2,
+      "median_measured_disc_native": 233.01591971675322,
+      "median_measured_disc_thumbnail": 46.02783599343273,
+      "median_crop_side_native": 291.09375
+    },
+    {
+      "role": "validation",
+      "source": "mshf",
+      "photos": 5,
+      "fallback": 0,
+      "median_original_side": 1534.0,
+      "measured_photos": 5,
+      "median_measured_disc_native": 241.9657993236677,
+      "median_measured_disc_thumbnail": 50.47526452644959,
+      "median_crop_side_native": 302.00625
+    }
+  ],
+  "selected_update": 600,
+  "final_update": 1600,
+  "code_sha256": "ef6477b8594365c6350c751d5ba48d0479e81e2279bc4d302ecda9e3028ec6e8"
+}

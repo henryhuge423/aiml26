@@ -20,13 +20,17 @@ RUN=ROOT/'runs/native_roi_20261202'
 
 
 def main():
+    global RUN
     parser=argparse.ArgumentParser()
     parser.add_argument('--wait-for-policy',action='store_true')
+    parser.add_argument('--run',default='runs/native_roi_20261202')
     args=parser.parse_args()
+    RUN=ROOT/args.run
     if args.wait_for_policy:
         while not (RUN/'evaluation-summary.json').exists():time.sleep(5)
     model=joblib.load(RUN/'request-models.joblib')
-    manifest=pd.read_csv(ROOT/'data/prepared/native_roi_20261202/manifest.csv',keep_default_na=False)
+    training=json.loads((RUN/'request-training-summary.json').read_text())
+    manifest=pd.read_csv(ROOT/training.get('manifest_path','data/prepared/native_roi_20261202/manifest.csv'),keep_default_na=False,low_memory=False)
     index=pd.read_csv(RUN/'evidence-index.csv',keep_default_na=False)
     lookup={s:i for i,s in enumerate(index.sha256)}
     manifest['evidence_index']=manifest.sha256.map(lookup)
@@ -58,6 +62,7 @@ def main():
                 uncertainty_then_pixel_value=staged_resolution(forecast,read_count,native_count,uncertainty),
                 uncertainty_then_resolution=staged_resolution(forecast,read_count,native_count,uncertainty,ratio),
                 quality=staged_resolution(forecast,read_count,native_count,quality,quality),
+                high_quality=staged_resolution(forecast,read_count,native_count,-quality,-quality),
                 distilled_quality=staged_resolution(forecast,read_count,native_count,distilled_quality,distilled_quality),
                 random=staged_resolution(forecast,read_count,native_count,rng.random(len(rows)),rng.random(len(rows))))
             joint_cases=(joint>0)

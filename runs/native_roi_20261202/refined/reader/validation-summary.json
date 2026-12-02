@@ -1,0 +1,933 @@
+{
+  "curve": [
+    {
+      "update": 500,
+      "macro_brier": 0.1432153188041902,
+      "records": [
+        {
+          "source": "DATASET_101/ODIR-5K",
+          "resolution": "native",
+          "images": 277,
+          "brier": 0.105982326148721,
+          "errors": 38,
+          "auc": 0.8694196428571428
+        },
+        {
+          "source": "DATASET_101/ODIR-5K",
+          "resolution": "low",
+          "images": 277,
+          "brier": 0.11205150334611748,
+          "errors": 39,
+          "auc": 0.8564918154761905
+        },
+        {
+          "source": "Kaggle-Eye_diseases_classification",
+          "resolution": "native",
+          "images": 144,
+          "brier": 0.11320291384532134,
+          "errors": 23,
+          "auc": 0.9176587301587301
+        },
+        {
+          "source": "Kaggle-Eye_diseases_classification",
+          "resolution": "low",
+          "images": 144,
+          "brier": 0.12320301225542431,
+          "errors": 24,
+          "auc": 0.9066468253968254
+        },
+        {
+          "source": "airogs-light-v2",
+          "resolution": "native",
+          "images": 767,
+          "brier": 0.11274305875857177,
+          "errors": 119,
+          "auc": 0.929054191881417
+        },
+        {
+          "source": "airogs-light-v2",
+          "resolution": "low",
+          "images": 767,
+          "brier": 0.11644773659035265,
+          "errors": 127,
+          "auc": 0.9210817977833684
+        },
+        {
+          "source": "beh",
+          "resolution": "native",
+          "images": 33,
+          "brier": 0.19129295074636696,
+          "errors": 9,
+          "auc": 0.6775000000000001
+        },
+        {
+          "source": "beh",
+          "resolution": "low",
+          "images": 33,
+          "brier": 0.17585121160267259,
+          "errors": 9,
+          "auc": 0.7749999999999999
+        },
+        {
+          "source": "chaksu",
+          "resolution": "native",
+          "images": 86,
+          "brier": 0.008230492489421395,
+          "errors": 0,
+          "auc": null
+        },
+        {
+          "source": "chaksu",
+          "resolution": "low",
+          "images": 86,
+          "brier": 0.02208488406152588,
+          "errors": 2,
+          "auc": null
+        },
+        {
+          "source": "crfo",
+          "resolution": "native",
+          "images": 6,
+          "brier": 0.21100694499909878,
+          "errors": 3,
+          "auc": 1.0
+        },
+        {
+          "source": "crfo",
+          "resolution": "low",
+          "images": 6,
+          "brier": 0.32919157048066455,
+          "errors": 3,
+          "auc": 0.75
+        },
+        {
+          "source": "fives",
+          "resolution": "native",
+          "images": 27,
+          "brier": 0.18441714854540164,
+          "errors": 6,
+          "auc": 0.8626373626373627
+        },
+        {
+          "source": "fives",
+          "resolution": "low",
+          "images": 27,
+          "brier": 0.18025628613799605,
+          "errors": 6,
+          "auc": 0.8406593406593407
+        },
+        {
+          "source": "fundus_avseg",
+          "resolution": "native",
+          "images": 3,
+          "brier": 0.027437430423257563,
+          "errors": 0,
+          "auc": 1.0
+        },
+        {
+          "source": "fundus_avseg",
+          "resolution": "low",
+          "images": 3,
+          "brier": 0.11162687100780506,
+          "errors": 1,
+          "auc": 1.0
+        },
+        {
+          "source": "grape",
+          "resolution": "native",
+          "images": 58,
+          "brier": 0.09214387300970225,
+          "errors": 10,
+          "auc": null
+        },
+        {
+          "source": "grape",
+          "resolution": "low",
+          "images": 58,
+          "brier": 0.12324450821776328,
+          "errors": 9,
+          "auc": null
+        },
+        {
+          "source": "hrf",
+          "resolution": "native",
+          "images": 4,
+          "brier": 0.31243664398789406,
+          "errors": 2,
+          "auc": 0.5
+        },
+        {
+          "source": "hrf",
+          "resolution": "low",
+          "images": 4,
+          "brier": 0.24219437316060066,
+          "errors": 2,
+          "auc": 0.75
+        },
+        {
+          "source": "keh",
+          "resolution": "native",
+          "images": 153,
+          "brier": 0.1682085948088434,
+          "errors": 38,
+          "auc": 0.8625641025641025
+        },
+        {
+          "source": "keh",
+          "resolution": "low",
+          "images": 153,
+          "brier": 0.1760155305011924,
+          "errors": 40,
+          "auc": 0.8591452991452992
+        },
+        {
+          "source": "lag_part1",
+          "resolution": "native",
+          "images": 481,
+          "brier": 0.09692792532441218,
+          "errors": 64,
+          "auc": 0.9319431800940677
+        },
+        {
+          "source": "lag_part1",
+          "resolution": "low",
+          "images": 481,
+          "brier": 0.1008657734001605,
+          "errors": 73,
+          "auc": 0.9262536033985738
+        },
+        {
+          "source": "les_av",
+          "resolution": "native",
+          "images": 2,
+          "brier": 0.002294965088367462,
+          "errors": 0,
+          "auc": 1.0
+        },
+        {
+          "source": "les_av",
+          "resolution": "low",
+          "images": 2,
+          "brier": 0.011666007339954376,
+          "errors": 0,
+          "auc": 1.0
+        },
+        {
+          "source": "mshf",
+          "resolution": "native",
+          "images": 5,
+          "brier": 0.2592212915420532,
+          "errors": 3,
+          "auc": null
+        },
+        {
+          "source": "mshf",
+          "resolution": "low",
+          "images": 5,
+          "brier": 0.29978309869766234,
+          "errors": 2,
+          "auc": null
+        }
+      ],
+      "native_errors": 315,
+      "low_errors": 337
+    },
+    {
+      "update": 1000,
+      "macro_brier": 0.13649283389115563,
+      "records": [
+        {
+          "source": "DATASET_101/ODIR-5K",
+          "resolution": "native",
+          "images": 277,
+          "brier": 0.11039704261186126,
+          "errors": 35,
+          "auc": 0.8885788690476191
+        },
+        {
+          "source": "DATASET_101/ODIR-5K",
+          "resolution": "low",
+          "images": 277,
+          "brier": 0.10113190499045652,
+          "errors": 40,
+          "auc": 0.8720238095238095
+        },
+        {
+          "source": "Kaggle-Eye_diseases_classification",
+          "resolution": "native",
+          "images": 144,
+          "brier": 0.10142190980648517,
+          "errors": 21,
+          "auc": 0.9338293650793651
+        },
+        {
+          "source": "Kaggle-Eye_diseases_classification",
+          "resolution": "low",
+          "images": 144,
+          "brier": 0.11623114977401706,
+          "errors": 22,
+          "auc": 0.9257936507936508
+        },
+        {
+          "source": "airogs-light-v2",
+          "resolution": "native",
+          "images": 767,
+          "brier": 0.0920179095456868,
+          "errors": 99,
+          "auc": 0.9479261576120215
+        },
+        {
+          "source": "airogs-light-v2",
+          "resolution": "low",
+          "images": 767,
+          "brier": 0.1019958479400423,
+          "errors": 111,
+          "auc": 0.9405283198476915
+        },
+        {
+          "source": "beh",
+          "resolution": "native",
+          "images": 33,
+          "brier": 0.16965032392942125,
+          "errors": 9,
+          "auc": 0.78
+        },
+        {
+          "source": "beh",
+          "resolution": "low",
+          "images": 33,
+          "brier": 0.1565312795190204,
+          "errors": 9,
+          "auc": 0.8200000000000001
+        },
+        {
+          "source": "chaksu",
+          "resolution": "native",
+          "images": 86,
+          "brier": 0.004260898133738629,
+          "errors": 0,
+          "auc": null
+        },
+        {
+          "source": "chaksu",
+          "resolution": "low",
+          "images": 86,
+          "brier": 0.007536057957677549,
+          "errors": 0,
+          "auc": null
+        },
+        {
+          "source": "crfo",
+          "resolution": "native",
+          "images": 6,
+          "brier": 0.18655453187723955,
+          "errors": 1,
+          "auc": 0.875
+        },
+        {
+          "source": "crfo",
+          "resolution": "low",
+          "images": 6,
+          "brier": 0.34462087663511437,
+          "errors": 2,
+          "auc": 0.625
+        },
+        {
+          "source": "fives",
+          "resolution": "native",
+          "images": 27,
+          "brier": 0.19440967505107876,
+          "errors": 7,
+          "auc": 0.8461538461538461
+        },
+        {
+          "source": "fives",
+          "resolution": "low",
+          "images": 27,
+          "brier": 0.18215602351119742,
+          "errors": 7,
+          "auc": 0.8626373626373627
+        },
+        {
+          "source": "fundus_avseg",
+          "resolution": "native",
+          "images": 3,
+          "brier": 0.045034209887186684,
+          "errors": 0,
+          "auc": 1.0
+        },
+        {
+          "source": "fundus_avseg",
+          "resolution": "low",
+          "images": 3,
+          "brier": 0.0816030316054821,
+          "errors": 0,
+          "auc": 1.0
+        },
+        {
+          "source": "grape",
+          "resolution": "native",
+          "images": 58,
+          "brier": 0.08617466026595955,
+          "errors": 8,
+          "auc": null
+        },
+        {
+          "source": "grape",
+          "resolution": "low",
+          "images": 58,
+          "brier": 0.11512634148901521,
+          "errors": 12,
+          "auc": null
+        },
+        {
+          "source": "hrf",
+          "resolution": "native",
+          "images": 4,
+          "brier": 0.24805940687656403,
+          "errors": 2,
+          "auc": 0.5
+        },
+        {
+          "source": "hrf",
+          "resolution": "low",
+          "images": 4,
+          "brier": 0.20470032468438148,
+          "errors": 2,
+          "auc": 0.75
+        },
+        {
+          "source": "keh",
+          "resolution": "native",
+          "images": 153,
+          "brier": 0.16368361682922036,
+          "errors": 36,
+          "auc": 0.8594017094017095
+        },
+        {
+          "source": "keh",
+          "resolution": "low",
+          "images": 153,
+          "brier": 0.17044010139233934,
+          "errors": 38,
+          "auc": 0.8565811965811966
+        },
+        {
+          "source": "lag_part1",
+          "resolution": "native",
+          "images": 481,
+          "brier": 0.09645719005287581,
+          "errors": 60,
+          "auc": 0.9374241389773934
+        },
+        {
+          "source": "lag_part1",
+          "resolution": "low",
+          "images": 481,
+          "brier": 0.09707955780254925,
+          "errors": 60,
+          "auc": 0.9324742072523138
+        },
+        {
+          "source": "les_av",
+          "resolution": "native",
+          "images": 2,
+          "brier": 0.00011644282494671643,
+          "errors": 0,
+          "auc": 1.0
+        },
+        {
+          "source": "les_av",
+          "resolution": "low",
+          "images": 2,
+          "brier": 0.00020142749417573214,
+          "errors": 0,
+          "auc": 1.0
+        },
+        {
+          "source": "mshf",
+          "resolution": "native",
+          "images": 5,
+          "brier": 0.30831616222858427,
+          "errors": 3,
+          "auc": null
+        },
+        {
+          "source": "mshf",
+          "resolution": "low",
+          "images": 5,
+          "brier": 0.3358914442360401,
+          "errors": 2,
+          "auc": null
+        }
+      ],
+      "native_errors": 281,
+      "low_errors": 305
+    },
+    {
+      "update": 1500,
+      "macro_brier": 0.1323077463407963,
+      "records": [
+        {
+          "source": "DATASET_101/ODIR-5K",
+          "resolution": "native",
+          "images": 277,
+          "brier": 0.10028585271849551,
+          "errors": 35,
+          "auc": 0.8878348214285714
+        },
+        {
+          "source": "DATASET_101/ODIR-5K",
+          "resolution": "low",
+          "images": 277,
+          "brier": 0.0949357816343748,
+          "errors": 35,
+          "auc": 0.8834635416666666
+        },
+        {
+          "source": "Kaggle-Eye_diseases_classification",
+          "resolution": "native",
+          "images": 144,
+          "brier": 0.10938918619558062,
+          "errors": 22,
+          "auc": 0.9263888888888889
+        },
+        {
+          "source": "Kaggle-Eye_diseases_classification",
+          "resolution": "low",
+          "images": 144,
+          "brier": 0.14608769245677422,
+          "errors": 31,
+          "auc": 0.9067460317460317
+        },
+        {
+          "source": "airogs-light-v2",
+          "resolution": "native",
+          "images": 767,
+          "brier": 0.10564848983616422,
+          "errors": 112,
+          "auc": 0.944448221935133
+        },
+        {
+          "source": "airogs-light-v2",
+          "resolution": "low",
+          "images": 767,
+          "brier": 0.1123606552557661,
+          "errors": 117,
+          "auc": 0.944811994288434
+        },
+        {
+          "source": "beh",
+          "resolution": "native",
+          "images": 33,
+          "brier": 0.16384930773446368,
+          "errors": 7,
+          "auc": 0.695
+        },
+        {
+          "source": "beh",
+          "resolution": "low",
+          "images": 33,
+          "brier": 0.14877295207506078,
+          "errors": 7,
+          "auc": 0.7949999999999999
+        },
+        {
+          "source": "chaksu",
+          "resolution": "native",
+          "images": 86,
+          "brier": 0.0005716348574536164,
+          "errors": 0,
+          "auc": null
+        },
+        {
+          "source": "chaksu",
+          "resolution": "low",
+          "images": 86,
+          "brier": 0.0011972095371336347,
+          "errors": 0,
+          "auc": null
+        },
+        {
+          "source": "crfo",
+          "resolution": "native",
+          "images": 6,
+          "brier": 0.16603268186251322,
+          "errors": 1,
+          "auc": 0.875
+        },
+        {
+          "source": "crfo",
+          "resolution": "low",
+          "images": 6,
+          "brier": 0.4089969526976347,
+          "errors": 4,
+          "auc": 0.875
+        },
+        {
+          "source": "fives",
+          "resolution": "native",
+          "images": 27,
+          "brier": 0.2139497067364573,
+          "errors": 7,
+          "auc": 0.7802197802197802
+        },
+        {
+          "source": "fives",
+          "resolution": "low",
+          "images": 27,
+          "brier": 0.21177954602292934,
+          "errors": 7,
+          "auc": 0.7417582417582419
+        },
+        {
+          "source": "fundus_avseg",
+          "resolution": "native",
+          "images": 3,
+          "brier": 0.003116335181402974,
+          "errors": 0,
+          "auc": 1.0
+        },
+        {
+          "source": "fundus_avseg",
+          "resolution": "low",
+          "images": 3,
+          "brier": 0.0003028796454600524,
+          "errors": 0,
+          "auc": 1.0
+        },
+        {
+          "source": "grape",
+          "resolution": "native",
+          "images": 58,
+          "brier": 0.05682773123784312,
+          "errors": 4,
+          "auc": null
+        },
+        {
+          "source": "grape",
+          "resolution": "low",
+          "images": 58,
+          "brier": 0.12426557881629159,
+          "errors": 11,
+          "auc": null
+        },
+        {
+          "source": "hrf",
+          "resolution": "native",
+          "images": 4,
+          "brier": 0.3041931092739105,
+          "errors": 2,
+          "auc": 0.5
+        },
+        {
+          "source": "hrf",
+          "resolution": "low",
+          "images": 4,
+          "brier": 0.2270614542067051,
+          "errors": 2,
+          "auc": 0.75
+        },
+        {
+          "source": "keh",
+          "resolution": "native",
+          "images": 153,
+          "brier": 0.14093183698988077,
+          "errors": 34,
+          "auc": 0.9026495726495727
+        },
+        {
+          "source": "keh",
+          "resolution": "low",
+          "images": 153,
+          "brier": 0.15022741529895794,
+          "errors": 35,
+          "auc": 0.9010256410256411
+        },
+        {
+          "source": "lag_part1",
+          "resolution": "native",
+          "images": 481,
+          "brier": 0.10453204508470004,
+          "errors": 66,
+          "auc": 0.9368362160521925
+        },
+        {
+          "source": "lag_part1",
+          "resolution": "low",
+          "images": 481,
+          "brier": 0.11362150624829695,
+          "errors": 67,
+          "auc": 0.9265001517220451
+        },
+        {
+          "source": "les_av",
+          "resolution": "native",
+          "images": 2,
+          "brier": 1.8027640180662274e-05,
+          "errors": 0,
+          "auc": 1.0
+        },
+        {
+          "source": "les_av",
+          "resolution": "low",
+          "images": 2,
+          "brier": 7.14988709660247e-06,
+          "errors": 0,
+          "auc": 1.0
+        },
+        {
+          "source": "mshf",
+          "resolution": "native",
+          "images": 5,
+          "brier": 0.18988912105560302,
+          "errors": 2,
+          "auc": null
+        },
+        {
+          "source": "mshf",
+          "resolution": "low",
+          "images": 5,
+          "brier": 0.30576505735516546,
+          "errors": 2,
+          "auc": null
+        }
+      ],
+      "native_errors": 292,
+      "low_errors": 318
+    },
+    {
+      "update": 2000,
+      "macro_brier": 0.12638155802852788,
+      "records": [
+        {
+          "source": "DATASET_101/ODIR-5K",
+          "resolution": "native",
+          "images": 277,
+          "brier": 0.09087006870368247,
+          "errors": 31,
+          "auc": 0.8760230654761905
+        },
+        {
+          "source": "DATASET_101/ODIR-5K",
+          "resolution": "low",
+          "images": 277,
+          "brier": 0.08908191747862446,
+          "errors": 34,
+          "auc": 0.8798363095238095
+        },
+        {
+          "source": "Kaggle-Eye_diseases_classification",
+          "resolution": "native",
+          "images": 144,
+          "brier": 0.12434019611507788,
+          "errors": 23,
+          "auc": 0.9139880952380952
+        },
+        {
+          "source": "Kaggle-Eye_diseases_classification",
+          "resolution": "low",
+          "images": 144,
+          "brier": 0.1354013162500543,
+          "errors": 26,
+          "auc": 0.910515873015873
+        },
+        {
+          "source": "airogs-light-v2",
+          "resolution": "native",
+          "images": 767,
+          "brier": 0.09870788293550124,
+          "errors": 103,
+          "auc": 0.9514618888964438
+        },
+        {
+          "source": "airogs-light-v2",
+          "resolution": "low",
+          "images": 767,
+          "brier": 0.10891216959936338,
+          "errors": 117,
+          "auc": 0.9454749439042632
+        },
+        {
+          "source": "beh",
+          "resolution": "native",
+          "images": 33,
+          "brier": 0.17234302238925733,
+          "errors": 7,
+          "auc": 0.745
+        },
+        {
+          "source": "beh",
+          "resolution": "low",
+          "images": 33,
+          "brier": 0.15485008107420958,
+          "errors": 7,
+          "auc": 0.82
+        },
+        {
+          "source": "chaksu",
+          "resolution": "native",
+          "images": 86,
+          "brier": 7.496323912283676e-05,
+          "errors": 0,
+          "auc": null
+        },
+        {
+          "source": "chaksu",
+          "resolution": "low",
+          "images": 86,
+          "brier": 0.0004911986102048235,
+          "errors": 0,
+          "auc": null
+        },
+        {
+          "source": "crfo",
+          "resolution": "native",
+          "images": 6,
+          "brier": 0.12545610669379434,
+          "errors": 2,
+          "auc": 1.0
+        },
+        {
+          "source": "crfo",
+          "resolution": "low",
+          "images": 6,
+          "brier": 0.4246161856766169,
+          "errors": 4,
+          "auc": 1.0
+        },
+        {
+          "source": "fives",
+          "resolution": "native",
+          "images": 27,
+          "brier": 0.2081041289057221,
+          "errors": 7,
+          "auc": 0.8461538461538461
+        },
+        {
+          "source": "fives",
+          "resolution": "low",
+          "images": 27,
+          "brier": 0.21014875702018831,
+          "errors": 7,
+          "auc": 0.8571428571428571
+        },
+        {
+          "source": "fundus_avseg",
+          "resolution": "native",
+          "images": 3,
+          "brier": 0.001325684620193594,
+          "errors": 0,
+          "auc": 1.0
+        },
+        {
+          "source": "fundus_avseg",
+          "resolution": "low",
+          "images": 3,
+          "brier": 0.011213315345230512,
+          "errors": 0,
+          "auc": 1.0
+        },
+        {
+          "source": "grape",
+          "resolution": "native",
+          "images": 58,
+          "brier": 0.09674368419780813,
+          "errors": 7,
+          "auc": null
+        },
+        {
+          "source": "grape",
+          "resolution": "low",
+          "images": 58,
+          "brier": 0.11472100180027814,
+          "errors": 12,
+          "auc": null
+        },
+        {
+          "source": "hrf",
+          "resolution": "native",
+          "images": 4,
+          "brier": 0.2506480822339654,
+          "errors": 1,
+          "auc": 0.75
+        },
+        {
+          "source": "hrf",
+          "resolution": "low",
+          "images": 4,
+          "brier": 0.2593870684504509,
+          "errors": 2,
+          "auc": 0.75
+        },
+        {
+          "source": "keh",
+          "resolution": "native",
+          "images": 153,
+          "brier": 0.17433107264900713,
+          "errors": 37,
+          "auc": 0.9075213675213675
+        },
+        {
+          "source": "keh",
+          "resolution": "low",
+          "images": 153,
+          "brier": 0.1860522171614632,
+          "errors": 40,
+          "auc": 0.9056410256410257
+        },
+        {
+          "source": "lag_part1",
+          "resolution": "native",
+          "images": 481,
+          "brier": 0.10493948397208837,
+          "errors": 69,
+          "auc": 0.937395691093916
+        },
+        {
+          "source": "lag_part1",
+          "resolution": "low",
+          "images": 481,
+          "brier": 0.10928878160933704,
+          "errors": 69,
+          "auc": 0.9309475041723562
+        },
+        {
+          "source": "les_av",
+          "resolution": "native",
+          "images": 2,
+          "brier": 2.2273925424087793e-05,
+          "errors": 0,
+          "auc": 1.0
+        },
+        {
+          "source": "les_av",
+          "resolution": "low",
+          "images": 2,
+          "brier": 0.0002754931338131428,
+          "errors": 0,
+          "auc": 1.0
+        },
+        {
+          "source": "mshf",
+          "resolution": "native",
+          "images": 5,
+          "brier": 0.07645463943481445,
+          "errors": 0,
+          "auc": null
+        },
+        {
+          "source": "mshf",
+          "resolution": "low",
+          "images": 5,
+          "brier": 0.20988283157348633,
+          "errors": 3,
+          "auc": null
+        }
+      ],
+      "native_errors": 287,
+      "low_errors": 321
+    }
+  ],
+  "best_macro_brier": 0.12638155802852788
+}

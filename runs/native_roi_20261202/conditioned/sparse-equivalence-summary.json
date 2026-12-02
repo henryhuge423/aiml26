@@ -1,0 +1,35 @@
+{
+  "status": "complete",
+  "records": [
+    {
+      "scope": "disease_evaluation",
+      "photos": 6965,
+      "calls": 2090,
+      "changed_diagnoses_with_all_native": 177,
+      "changed_cases_selected": 177,
+      "class_differences_from_all_native": 0,
+      "cheap_errors": 853,
+      "all_native_errors": 808,
+      "sparse_errors": 808,
+      "all_low_errors": 825,
+      "sparse_low_errors": 825,
+      "sparse_low_class_differences": 0,
+      "low_changed_diagnoses": 182
+    },
+    {
+      "scope": "publication_evaluation",
+      "photos": 6217,
+      "calls": 1866,
+      "changed_diagnoses_with_all_native": 224,
+      "changed_cases_selected": 224,
+      "class_differences_from_all_native": 0,
+      "cheap_errors": 1232,
+      "all_native_errors": 1172,
+      "sparse_errors": 1172,
+      "all_low_errors": 1179,
+      "sparse_low_errors": 1179,
+      "sparse_low_class_differences": 0,
+      "low_changed_diagnoses": 227
+    }
+  ]
+}

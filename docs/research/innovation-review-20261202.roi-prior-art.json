@@ -33,23 +33,8 @@
     "date": [
       "2020/10/11"
     ],
-    "crossref": [
-      {
-        "title": [
-          "Review for \"Spatial-Spectral Fusion BiFormer: A Novel Dynamic Routing Approach for Hyperspectral Image Classification\""
-        ],
-        "DOI": "10.1109/tgrs.2025.3534790/v3/review2",
-        "published": {
-          "date-parts": [
-            [
-              2025,
-              1,
-              18
-            ]
-          ]
-        },
-        "URL": "https://doi.org/10.1109/tgrs.2025.3534790/v3/review2"
-      }
-    ]
+    "verified_url": "https://arxiv.org/abs/2010.05300",
+    "crossref": [],
+    "crossref_note": "The returned Crossref candidate was an unrelated 2025 hyperspectral-paper review and was rejected. Cite the verified arXiv record above."
   }
 ]

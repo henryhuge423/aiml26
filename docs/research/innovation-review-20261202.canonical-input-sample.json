@@ -1,0 +1,614 @@
+{
+  "pillow": "13.0.0",
+  "jpeg": "8.0",
+  "turbo": "3.1.3",
+  "samples": 67,
+  "global_mismatches": 0,
+  "low_mismatches": 0,
+  "fallback_native_low_mismatches": 0,
+  "records": [
+    {
+      "source": "DATASET_101/ACRIMA",
+      "sha256": "01b7c12176583876fb11208780e4c5644f3ff7ec680022d2d21867d48d2e0c9a",
+      "fallback": false,
+      "global_equal": true,
+      "global_max_absolute_difference": 0,
+      "low_from_received_global_equal": true,
+      "native_low_equal": false
+    },
+    {
+      "source": "DATASET_101/ACRIMA",
+      "sha256": "0246a6b74a67bd529e302fc152fde414953d33dc28d7e447e0a535bacc11983e",
+      "fallback": false,
+      "global_equal": true,
+      "global_max_absolute_difference": 0,
+      "low_from_received_global_equal": true,
+      "native_low_equal": false
+    },
+    {
+      "source": "DATASET_101/ACRIMA",
+      "sha256": "0024a239d087f3afb5586570d43a21825ac2e527f74cfe93c30312d0010b035c",
+      "fallback": true,
+      "global_equal": true,
+      "global_max_absolute_difference": 0,
+      "low_from_received_global_equal": true,
+      "native_low_equal": true
+    },
+    {
+      "source": "DATASET_101/ACRIMA",
+      "sha256": "00314cd505da1763ac8724eb0055dfaabf0a9d85f27fdef1d2c5b9eed28d2295",
+      "fallback": true,
+      "global_equal": true,
+      "global_max_absolute_difference": 0,
+      "low_from_received_global_equal": true,
+      "native_low_equal": true
+    },
+    {
+      "source": "DATASET_101/ODIR-5K",
+      "sha256": "001ae688399f9eb383ade18834f74494c06a1aae11fc815c061f506332e4486d",
+      "fallback": false,
+      "global_equal": true,
+      "global_max_absolute_difference": 0,
+      "low_from_received_global_equal": true,
+      "native_low_equal": false
+    },
+    {
+      "source": "DATASET_101/ODIR-5K",
+      "sha256": "00bb50f8fb53672120fee28c773e39c5ddb7573ac8b69221dbeb6b180b0fd041",
+      "fallback": false,
+      "global_equal": true,
+      "global_max_absolute_difference": 0,
+      "low_from_received_global_equal": true,
+      "native_low_equal": false
+    },
+    {
+      "source": "DATASET_101/ODIR-5K",
+      "sha256": "1e4d9f28f5d6db974f5f732b1a82db1b2638ccee81af8eb4f7173f2019e21287",
+      "fallback": true,
+      "global_equal": true,
+      "global_max_absolute_difference": 0,
+      "low_from_received_global_equal": true,
+      "native_low_equal": true
+    },
+    {
+      "source": "DATASET_101/ODIR-5K",
+      "sha256": "4977a674990a8a0475c0e58e6fa2f0a73e634e4bb0468bee06c889608ed64f75",
+      "fallback": true,
+      "global_equal": true,
+      "global_max_absolute_difference": 0,
+      "low_from_received_global_equal": true,
+      "native_low_equal": true
+    },
+    {
+      "source": "Kaggle-Eye_diseases_classification",
+      "sha256": "04227c1927ad9af50ab8c550b29525c4796d07f3665e9211372cc69dc6e22cfc",
+      "fallback": false,
+      "global_equal": true,
+      "global_max_absolute_difference": 0,
+      "low_from_received_global_equal": true,
+      "native_low_equal": false
+    },
+    {
+      "source": "Kaggle-Eye_diseases_classification",
+      "sha256": "06e1bc8e9ee58152a7e48f86de116daa952ff6650d5debab1910c889a91a1dbf",
+      "fallback": false,
+      "global_equal": true,
+      "global_max_absolute_difference": 0,
+      "low_from_received_global_equal": true,
+      "native_low_equal": false
+    },
+    {
+      "source": "Kaggle-Eye_diseases_classification",
+      "sha256": "1791d5b13fc4b99d6da6b76a8dfd6c8903ee65a8061f259a9f93e95c9aac7098",
+      "fallback": true,
+      "global_equal": true,
+      "global_max_absolute_difference": 0,
+      "low_from_received_global_equal": true,
+      "native_low_equal": true
+    },
+    {
+      "source": "Kaggle-Eye_diseases_classification",
+      "sha256": "28e8898066a1bab8e7ad9336ff66a4f0d0f60dc66cc9b1efab2c75d214f8c111",
+      "fallback": true,
+      "global_equal": true,
+      "global_max_absolute_difference": 0,
+      "low_from_received_global_equal": true,
+      "native_low_equal": true
+    },
+    {
+      "source": "airogs-light-v2",
+      "sha256": "00089405a485d6058df17fc32b74591ca5458a3473a66811953e4caa6954f8ab",
+      "fallback": false,
+      "global_equal": true,
+      "global_max_absolute_difference": 0,
+      "low_from_received_global_equal": true,
+      "native_low_equal": false
+    },
+    {
+      "source": "airogs-light-v2",
+      "sha256": "00224f2224255b21a3b0c30b424c8ba7a4cc75ad6b46b5d8f541d409bc88fcde",
+      "fallback": false,
+      "global_equal": true,
+      "global_max_absolute_difference": 0,
+      "low_from_received_global_equal": true,
+      "native_low_equal": false
+    },
+    {
+      "source": "airogs-light-v2",
+      "sha256": "0663af9f35d58ffaa12b249dc3b419632e6f0b84ed61f6cc35d775cc51ac56ef",
+      "fallback": true,
+      "global_equal": true,
+      "global_max_absolute_difference": 0,
+      "low_from_received_global_equal": true,
+      "native_low_equal": true
+    },
+    {
+      "source": "airogs-light-v2",
+      "sha256": "1100b2bb9909ab8a92c9a58eceb87db6b87d4c073efb3ed31042a6aadb222052",
+      "fallback": true,
+      "global_equal": true,
+      "global_max_absolute_difference": 0,
+      "low_from_received_global_equal": true,
+      "native_low_equal": true
+    },
+    {
+      "source": "airogs_original_rg",
+      "sha256": "5d22a7a4ec7dbfef4e822f10a958c87db8f1b3eeb2b15a51ed3a67f0b113c89d",
+      "fallback": false,
+      "global_equal": true,
+      "global_max_absolute_difference": 0,
+      "low_from_received_global_equal": true,
+      "native_low_equal": false
+    },
+    {
+      "source": "airogs_original_rg",
+      "sha256": "e622c149796a9322f9337cd9f6f2b67206fc866528938cf05e2f05d65f797460",
+      "fallback": false,
+      "global_equal": true,
+      "global_max_absolute_difference": 0,
+      "low_from_received_global_equal": true,
+      "native_low_equal": false
+    },
+    {
+      "source": "beh",
+      "sha256": "3d5fb71fbfb268e89ff9ab6901e3ef8bb61f4cc5c37eac78d9f2d4319667a795",
+      "fallback": false,
+      "global_equal": true,
+      "global_max_absolute_difference": 0,
+      "low_from_received_global_equal": true,
+      "native_low_equal": false
+    },
+    {
+      "source": "beh",
+      "sha256": "3b748bd800c147e1b272907ab0abdd511f10fb06c25fddaac726417b441bcc82",
+      "fallback": false,
+      "global_equal": true,
+      "global_max_absolute_difference": 0,
+      "low_from_received_global_equal": true,
+      "native_low_equal": false
+    },
+    {
+      "source": "beh",
+      "sha256": "2647764851d8dc660b81899b6aaba7351b1bb7cdaed17913135b4f098cc7e683",
+      "fallback": true,
+      "global_equal": true,
+      "global_max_absolute_difference": 0,
+      "low_from_received_global_equal": true,
+      "native_low_equal": true
+    },
+    {
+      "source": "beh",
+      "sha256": "4031570e4cc2c14f1f47c26cf2b63e9fb28a34c55a52c3eff464bbfd4acd0356",
+      "fallback": true,
+      "global_equal": true,
+      "global_max_absolute_difference": 0,
+      "low_from_received_global_equal": true,
+      "native_low_equal": true
+    },
+    {
+      "source": "chaksu",
+      "sha256": "d459b15b995a481e14052896395f4a532d261853e9da4e3d82d7f4649c9b9a9e",
+      "fallback": false,
+      "global_equal": true,
+      "global_max_absolute_difference": 0,
+      "low_from_received_global_equal": true,
+      "native_low_equal": false
+    },
+    {
+      "source": "chaksu",
+      "sha256": "c2c942c168ff2665fb7b027cf5291d4d843514bea4a9d7465287dfd0fe6e1230",
+      "fallback": false,
+      "global_equal": true,
+      "global_max_absolute_difference": 0,
+      "low_from_received_global_equal": true,
+      "native_low_equal": false
+    },
+    {
+      "source": "crfo",
+      "sha256": "0d272d6700fabc6c17310e288cb5981f94f46802d6092506bf4650f7f9d3bc99",
+      "fallback": false,
+      "global_equal": true,
+      "global_max_absolute_difference": 0,
+      "low_from_received_global_equal": true,
+      "native_low_equal": false
+    },
+    {
+      "source": "crfo",
+      "sha256": "9eaabf43e805f9f7113c364b4e88a0f506b201302ed07e4631e82c1b1bde5c0f",
+      "fallback": false,
+      "global_equal": true,
+      "global_max_absolute_difference": 0,
+      "low_from_received_global_equal": true,
+      "native_low_equal": false
+    },
+    {
+      "source": "crfo",
+      "sha256": "4124741f32d01631df870138907654f6e51f31a115b8505aabf6cf18b60ffe73",
+      "fallback": true,
+      "global_equal": true,
+      "global_max_absolute_difference": 0,
+      "low_from_received_global_equal": true,
+      "native_low_equal": true
+    },
+    {
+      "source": "crfo",
+      "sha256": "01d554d074c26205b9fea8810f7d6f29279736853e28b3375cffa7a3d7f48531",
+      "fallback": true,
+      "global_equal": true,
+      "global_max_absolute_difference": 0,
+      "low_from_received_global_equal": true,
+      "native_low_equal": true
+    },
+    {
+      "source": "fives",
+      "sha256": "7542cb771eae64ce8813c2e2a332eec35de97dd3f431d3bd1661b3eed5795af6",
+      "fallback": false,
+      "global_equal": true,
+      "global_max_absolute_difference": 0,
+      "low_from_received_global_equal": true,
+      "native_low_equal": false
+    },
+    {
+      "source": "fives",
+      "sha256": "c2c5f031755831faad4c342d913b452d8a469f69823d2ced8664a16968149500",
+      "fallback": false,
+      "global_equal": true,
+      "global_max_absolute_difference": 0,
+      "low_from_received_global_equal": true,
+      "native_low_equal": false
+    },
+    {
+      "source": "fundus_avseg",
+      "sha256": "f317aac6ca7e1bb5395e8fc00324a9bd8df417f63967e4fbe0d34c1e2f791e4b",
+      "fallback": false,
+      "global_equal": true,
+      "global_max_absolute_difference": 0,
+      "low_from_received_global_equal": true,
+      "native_low_equal": false
+    },
+    {
+      "source": "fundus_avseg",
+      "sha256": "9b02499639311282bae908b5747ae12509e46191d2ab0f5adcb47adff3f2ce48",
+      "fallback": false,
+      "global_equal": true,
+      "global_max_absolute_difference": 0,
+      "low_from_received_global_equal": true,
+      "native_low_equal": false
+    },
+    {
+      "source": "glaucoma_third_party_mirror",
+      "sha256": "0069e24ea3b43e5507a9aa82cb940dea236ceec481cef232bbead696215b5004",
+      "fallback": false,
+      "global_equal": true,
+      "global_max_absolute_difference": 0,
+      "low_from_received_global_equal": true,
+      "native_low_equal": false
+    },
+    {
+      "source": "glaucoma_third_party_mirror",
+      "sha256": "00738fdbc4ccc81d332cdecc023a14b1e4f16bd64a1173b7fa7d9e2c203d7446",
+      "fallback": false,
+      "global_equal": true,
+      "global_max_absolute_difference": 0,
+      "low_from_received_global_equal": true,
+      "native_low_equal": false
+    },
+    {
+      "source": "glaucoma_third_party_mirror",
+      "sha256": "0e44d8265acfa196e184b3f0f1ebd2253dcac47834bab1fbc34fb6ccfa163350",
+      "fallback": true,
+      "global_equal": true,
+      "global_max_absolute_difference": 0,
+      "low_from_received_global_equal": true,
+      "native_low_equal": true
+    },
+    {
+      "source": "glaucoma_third_party_mirror",
+      "sha256": "17ea0d98ff05e9614c0e1aae592dec98c8acba9a52af8d9c4d8d87e3342f8e82",
+      "fallback": true,
+      "global_equal": true,
+      "global_max_absolute_difference": 0,
+      "low_from_received_global_equal": true,
+      "native_low_equal": true
+    },
+    {
+      "source": "grape",
+      "sha256": "e5a373c39bf8df359d382faf0553ba3edfcfe9d03dc54ceba1f187c071101cf9",
+      "fallback": false,
+      "global_equal": true,
+      "global_max_absolute_difference": 0,
+      "low_from_received_global_equal": true,
+      "native_low_equal": false
+    },
+    {
+      "source": "grape",
+      "sha256": "56846985cc7f2b6b47ac1d16a7af307b7f98ad6e49990649cf7afaab56dff295",
+      "fallback": false,
+      "global_equal": true,
+      "global_max_absolute_difference": 0,
+      "low_from_received_global_equal": true,
+      "native_low_equal": false
+    },
+    {
+      "source": "grape",
+      "sha256": "8aa60663c36fa62a7ce7c4767e46f37820ed6d635625894d14bcedb4b74e0806",
+      "fallback": true,
+      "global_equal": true,
+      "global_max_absolute_difference": 0,
+      "low_from_received_global_equal": true,
+      "native_low_equal": true
+    },
+    {
+      "source": "hrf",
+      "sha256": "7a0a23da6ddd2d7168f6f8cff2b9b8620b260ad1093ca679b7cacc6ebe33dbd1",
+      "fallback": false,
+      "global_equal": true,
+      "global_max_absolute_difference": 0,
+      "low_from_received_global_equal": true,
+      "native_low_equal": false
+    },
+    {
+      "source": "hrf",
+      "sha256": "731aecf6ce2423d775a9f61d5b532ef0fe46ae57354421460bb1012709406b4b",
+      "fallback": false,
+      "global_equal": true,
+      "global_max_absolute_difference": 0,
+      "low_from_received_global_equal": true,
+      "native_low_equal": false
+    },
+    {
+      "source": "hygd-1.1.0",
+      "sha256": "00461efc205d89ecaabb236a8e91f30e30fc4ed53a42f8f9011d70edaabda2c0",
+      "fallback": false,
+      "global_equal": true,
+      "global_max_absolute_difference": 0,
+      "low_from_received_global_equal": true,
+      "native_low_equal": false
+    },
+    {
+      "source": "hygd-1.1.0",
+      "sha256": "00dcbe789f851e74e8b09c867d72c93ae0da5fa9902047523f783a7cd0cf2a7f",
+      "fallback": false,
+      "global_equal": true,
+      "global_max_absolute_difference": 0,
+      "low_from_received_global_equal": true,
+      "native_low_equal": false
+    },
+    {
+      "source": "hygd-1.1.0",
+      "sha256": "07890fd1e7af9bfe8c7373bea7d888d03c675b8eec3dba8815426ad0d0d72a3d",
+      "fallback": true,
+      "global_equal": true,
+      "global_max_absolute_difference": 0,
+      "low_from_received_global_equal": true,
+      "native_low_equal": true
+    },
+    {
+      "source": "hygd-1.1.0",
+      "sha256": "19f569bfa344e11abc6ea15557690a231a2db8c73ab3b0595fccc2aeb04bf233",
+      "fallback": true,
+      "global_equal": true,
+      "global_max_absolute_difference": 0,
+      "low_from_received_global_equal": true,
+      "native_low_equal": true
+    },
+    {
+      "source": "keh",
+      "sha256": "9a7ca54cbb1ecabc81971e308354b42bb64923b73ec37d816711f6cecd9d59a7",
+      "fallback": false,
+      "global_equal": true,
+      "global_max_absolute_difference": 0,
+      "low_from_received_global_equal": true,
+      "native_low_equal": false
+    },
+    {
+      "source": "keh",
+      "sha256": "a7a4de04211f114375955f19c1eb3dc5e31f5912cabf5282bff955d400ce1755",
+      "fallback": false,
+      "global_equal": true,
+      "global_max_absolute_difference": 0,
+      "low_from_received_global_equal": true,
+      "native_low_equal": false
+    },
+    {
+      "source": "keh",
+      "sha256": "07800913f63c4c0ad05cce1becf8482c9ec25abb4e415505e2e3592e101b328b",
+      "fallback": true,
+      "global_equal": true,
+      "global_max_absolute_difference": 0,
+      "low_from_received_global_equal": true,
+      "native_low_equal": true
+    },
+    {
+      "source": "keh",
+      "sha256": "c64bb39218695aa1a29b92ad8ae82f0aac14412e8363a33fdc4954db751d0b25",
+      "fallback": true,
+      "global_equal": true,
+      "global_max_absolute_difference": 0,
+      "low_from_received_global_equal": true,
+      "native_low_equal": true
+    },
+    {
+      "source": "lag_part1",
+      "sha256": "a32b56c2232a0c5a0f1a4408cb7051d13fd163d84c9f5efc517c501b6569f690",
+      "fallback": false,
+      "global_equal": true,
+      "global_max_absolute_difference": 0,
+      "low_from_received_global_equal": true,
+      "native_low_equal": false
+    },
+    {
+      "source": "lag_part1",
+      "sha256": "7ecf03a6ab3b9796e0cee575fb92c93173edf1c2f1ada0b170d75d2e1e28ab80",
+      "fallback": false,
+      "global_equal": true,
+      "global_max_absolute_difference": 0,
+      "low_from_received_global_equal": true,
+      "native_low_equal": false
+    },
+    {
+      "source": "lag_part1",
+      "sha256": "54197796beec76cd7c54d85f859cafc812988e2b2e383e0150963ad1d0ac4480",
+      "fallback": true,
+      "global_equal": true,
+      "global_max_absolute_difference": 0,
+      "low_from_received_global_equal": true,
+      "native_low_equal": true
+    },
+    {
+      "source": "lag_part1",
+      "sha256": "b6c509ce8531113bf3e163202dd91b53f4797da7b41a47a721ee49c74a34addb",
+      "fallback": true,
+      "global_equal": true,
+      "global_max_absolute_difference": 0,
+      "low_from_received_global_equal": true,
+      "native_low_equal": true
+    },
+    {
+      "source": "les_av",
+      "sha256": "6cd449b290e965fab862b0d2feef3bdb72df68424d68094d5044b506d07054b3",
+      "fallback": false,
+      "global_equal": true,
+      "global_max_absolute_difference": 0,
+      "low_from_received_global_equal": true,
+      "native_low_equal": false
+    },
+    {
+      "source": "les_av",
+      "sha256": "b309ac5d9c863b03e90eaadfbc327d20de8fbd6f2d4598c03e1e5e6e23129000",
+      "fallback": false,
+      "global_equal": true,
+      "global_max_absolute_difference": 0,
+      "low_from_received_global_equal": true,
+      "native_low_equal": false
+    },
+    {
+      "source": "mshf",
+      "sha256": "bcd359d40e32377da3ef2d5e59da09574e41de393334876df7db5153c1d3d349",
+      "fallback": false,
+      "global_equal": true,
+      "global_max_absolute_difference": 0,
+      "low_from_received_global_equal": true,
+      "native_low_equal": false
+    },
+    {
+      "source": "mshf",
+      "sha256": "70ac1701366495ed08fa3617dcb0d85a6f1db689786ae59272c4baa52329e3c0",
+      "fallback": false,
+      "global_equal": true,
+      "global_max_absolute_difference": 0,
+      "low_from_received_global_equal": true,
+      "native_low_equal": false
+    },
+    {
+      "source": "mshf",
+      "sha256": "c8f481535099f017507e291b3a8564d3e20dc63112c8fd0c3ddb8c936c7d9f62",
+      "fallback": true,
+      "global_equal": true,
+      "global_max_absolute_difference": 0,
+      "low_from_received_global_equal": true,
+      "native_low_equal": true
+    },
+    {
+      "source": "mshf",
+      "sha256": "50f6bc5b25b2a2ecf1dc9987e760cdb1f4a414a4e98bf86e7230866659120f7f",
+      "fallback": true,
+      "global_equal": true,
+      "global_max_absolute_difference": 0,
+      "low_from_received_global_equal": true,
+      "native_low_equal": true
+    },
+    {
+      "source": "papila",
+      "sha256": "3923f02e89795932aaeae5f8596e3b47939a9fe0dd86b7ebff7f1ab8d62906d6",
+      "fallback": false,
+      "global_equal": true,
+      "global_max_absolute_difference": 0,
+      "low_from_received_global_equal": true,
+      "native_low_equal": false
+    },
+    {
+      "source": "papila",
+      "sha256": "3e7817b7b539fadcd08db9250c6e68c27bcc71cafdb4568534e24194ca35e8db",
+      "fallback": false,
+      "global_equal": true,
+      "global_max_absolute_difference": 0,
+      "low_from_received_global_equal": true,
+      "native_low_equal": false
+    },
+    {
+      "source": "papila",
+      "sha256": "0df59d98a009181a5fd5d0b001557995cdd8f853322334ffb987e2eaee16616e",
+      "fallback": true,
+      "global_equal": true,
+      "global_max_absolute_difference": 0,
+      "low_from_received_global_equal": true,
+      "native_low_equal": true
+    },
+    {
+      "source": "papila",
+      "sha256": "9da26827bbd143bb6a72a2ccf80a7ddfb0524a0e2a99752c813c08db90755296",
+      "fallback": true,
+      "global_equal": true,
+      "global_max_absolute_difference": 0,
+      "low_from_received_global_equal": true,
+      "native_low_equal": true
+    },
+    {
+      "source": "rim_one_dl",
+      "sha256": "01c84dd795e945d858d3d8ddd6358ee7f75d7b7ccd9a855cc2d90fcc5e154141",
+      "fallback": false,
+      "global_equal": true,
+      "global_max_absolute_difference": 0,
+      "low_from_received_global_equal": true,
+      "native_low_equal": false
+    },
+    {
+      "source": "rim_one_dl",
+      "sha256": "036ce5df70c7e9e41a1e94377e7a62b839dfcde48f0e40bf22cfd9f3f2e39032",
+      "fallback": false,
+      "global_equal": true,
+      "global_max_absolute_difference": 0,
+      "low_from_received_global_equal": true,
+      "native_low_equal": false
+    },
+    {
+      "source": "rim_one_dl",
+      "sha256": "006abffaa7125b52386038e8482c9b3e8c77a991e0491a9d0166ad66e4f58c40",
+      "fallback": true,
+      "global_equal": true,
+      "global_max_absolute_difference": 0,
+      "low_from_received_global_equal": true,
+      "native_low_equal": true
+    },
+    {
+      "source": "rim_one_dl",
+      "sha256": "009de9b207d82a4d38207c43eab65221cf8615ea08f4fca07fffcb842a24c69c",
+      "fallback": true,
+      "global_equal": true,
+      "global_max_absolute_difference": 0,
+      "low_from_received_global_equal": true,
+      "native_low_equal": true
+    }
+  ]
+}

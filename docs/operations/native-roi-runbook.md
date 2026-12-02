@@ -4,6 +4,27 @@
 
 本轮用同一张照片构建 320 像素全图、从原始分辨率取得的视盘裁剪，以及从 320 像素全图取得的同范围裁剪。后两种图交给同一个 ResNet-50；诊断组合也共享参数。由此可以测量新像素的作用，并分别配置局部读取次数和原生裁剪数据。
 
+最终主结果见 [三成读取复现全量判读](../progress/2026-12-02/native-resolution-request/native-resolution.zh.md)。正式运行目录是 `runs/native_roi_20261202/canonical_conditioned/`；`refined` 和早期 `conditioned` 是保留的探索记录。
+
+主实验使用已完成的稳健全图与局部编码器权重，重新在统一像素流程中训练条件更新头。所有最终图像、低分裁剪与实际执行均使用 `.envs/training` 的 Pillow 13.0 / JPEG 8.0 / Turbo 3.1.3；图像生成不能改用默认 Python。已有编码器作为预训练，权重及原训练阶段校验值记录在运行摘要中。
+
+```powershell
+.\tools\training_python.cmd tools/run_canonical_roi_20261202.py
+.\tools\training_python.cmd tools/run_sparse_native_inference_20261202.py --mode native
+.\tools\training_python.cmd tools/run_sparse_native_inference_20261202.py --mode low
+.\tools\training_python.cmd tools/verify_canonical_pixels_20261202.py
+.\tools\training_python.cmd tools/verify_sparse_native_20261202.py
+.\tools\training_python.cmd tools/verify_native_roi_20261202.py --run runs/native_roi_20261202/canonical_conditioned
+.\tools\training_python.cmd tools/prepare_native_report_example_20261202.py
+python tools/report_sparse_native_20261202.py
+```
+
+报告渲染使用默认 Python，但只读取已生成的无损 PNG；它不从原始 JPEG 生成模型输入。实际推理将图像转成连续 NCHW 后按 32 张批处理，用与缓存一致的 CUDA 混合精度。
+
+最终局部范围为 1.25 倍预测视盘直径，显示约 256 像素视盘。定位回退保留完整图幅；该情况下原生包与已接收全图逐像素相同，可以只调用局部模型、无需补传。主操作点按初始共享全图分数的不确定性排序，选约 30% 局部调用，记录实际原生包数；输入等价复用同时适用于全量对照。
+
+以下命令说明此前的编码器训练与探索流程，历史输出保留。
+
 在仓库根目录，使用现有训练环境依次执行：
 
 ```powershell

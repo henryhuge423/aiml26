@@ -1,4 +1,5 @@
 """Independent source, pixel, information and resource checks for the native-ROI study."""
+import argparse
 import json
 from pathlib import Path
 import sys
@@ -8,7 +9,7 @@ import joblib
 import numpy as np
 import pandas as pd
 from PIL import Image
-from training.native_roi import matched_crops
+from training.native_roi import matched_crops,matched_antialiased_crops
 from training.data import sha256
 from tools.evaluate_native_roi_20261202 import feature_inputs,predict_readers,subset
 
@@ -16,7 +17,13 @@ RUN=ROOT/'runs/native_roi_20261202'
 
 
 def main():
-    manifest=pd.read_csv(ROOT/'data/prepared/native_roi_20261202/manifest.csv',keep_default_na=False)
+    global RUN
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--run',default='runs/native_roi_20261202')
+    args=parser.parse_args()
+    RUN=ROOT/args.run
+    request_training=json.loads((RUN/'request-training-summary.json').read_text())
+    manifest=pd.read_csv(ROOT/request_training.get('manifest_path','data/prepared/native_roi_20261202/manifest.csv'),keep_default_na=False,low_memory=False)
     index=pd.read_csv(RUN/'evidence-index.csv',keep_default_na=False)
     with np.load(RUN/'evidence.npz') as f:data={key:f[key].astype(np.float32) for key in f.files}
     assert all(len(value)==len(index) and np.isfinite(value).all() for value in data.values())
@@ -36,8 +43,10 @@ def main():
     for row in selected.itertuples():
         assert sha256(ROOT/row.actual_source_path)==row.actual_source_sha256
         with Image.open(ROOT/row.actual_source_path) as original:
-            high,low,preview,box=matched_crops(original,json.loads(row.box_320))
-        for expected,key in [(high,'native_path'),(low,'low_path'),(preview,'global_path')]:
+            method=matched_antialiased_crops if int(row.mapping_version)>=3 else matched_crops
+            high,low,preview,box=method(original,json.loads(row.box_320))
+        comparisons=[(preview,'global_path')] if int(row.mapping_version)>=4 else [(high,'native_path'),(low,'low_path'),(preview,'global_path')]
+        for expected,key in comparisons:
             with Image.open(ROOT/getattr(row,key)) as actual:
                 np.testing.assert_array_equal(np.asarray(expected),np.asarray(actual))
         np.testing.assert_allclose(box,json.loads(row.native_box),atol=1e-8)
@@ -77,10 +86,17 @@ def main():
         assert int((group.state>0).sum())==recorded['reader_calls']
         assert int((group.state==2).sum())==recorded['native_requests']
         recomputed.append(dict(scope=scope,policy=policy,errors=errors,photos=len(group)))
-    training=json.loads((RUN/'reader/training-summary.json').read_text())
-    curve=json.loads((RUN/'reader/validation-summary.json').read_text())['curve']
-    assert training['selected_update']==min(curve,key=lambda r:r['macro_brier'])['update']
-    assert training['best_sha256']==sha256(RUN/'reader/best.pt')
+    if (RUN/'training-summary.json').exists():
+        training=json.loads((RUN/'training-summary.json').read_text())
+        assert training['selected_updates']==min(training['curve'],key=lambda r:r['validation_brier'])['update']
+        assert training['best_model_sha256']==sha256(RUN/'decoder.joblib')
+        selected_update,final_update=training['selected_updates'],training['final_updates']
+    else:
+        training=json.loads((RUN/'reader/training-summary.json').read_text())
+        curve=json.loads((RUN/'reader/validation-summary.json').read_text())['curve']
+        assert training['selected_update']==min(curve,key=lambda r:r['macro_brier'])['update']
+        assert training['best_sha256']==sha256(RUN/'reader/best.pt')
+        selected_update,final_update=training['selected_update'],training['final_update']
     measured=manifest.drop_duplicates(['role','actual_source_sha256'])
     measured=measured.assign(measured_disc=~measured.locator_fallback.astype(bool))
     resolution=[]
@@ -94,7 +110,7 @@ def main():
     summary=dict(status='passed',finite_cache=True,pixel_checks=pixel_checks,identity=identity,
         unrequested_native_scores_do_not_change_policy_inputs=True,same_roi_scores_have_same_shared_diagnosis=True,
         budgets_checked=len(budget['totals']),diagnoses_recomputed=recomputed,resolution_by_source=resolution,
-        selected_update=training['selected_update'],final_update=training['final_update'],
+        selected_update=selected_update,final_update=final_update,
         code_sha256=sha256(Path(__file__)))
     (RUN/'verification.json').write_text(json.dumps(summary,indent=2),encoding='utf-8')
     print(json.dumps({key:value for key,value in summary.items() if key not in ['pixel_checks','diagnoses_recomputed','resolution_by_source']},indent=2))

@@ -1,6 +1,6 @@
 import numpy as np
 from PIL import Image
-from training.native_roi import physical_box, matched_crops
+from training.native_roi import physical_box, matched_crops, matched_antialiased_crops
 
 
 def test_thumbnail_box_maps_to_original_with_integer_padding():
@@ -22,3 +22,19 @@ def test_no_extra_resolution_at_320():
     photo=Image.fromarray(rng.integers(0,256,(320,320,3),dtype=np.uint8))
     high,low,_,_=matched_crops(photo,(80,80,240,240))
     np.testing.assert_array_equal(np.asarray(high),np.asarray(low))
+
+
+def test_refined_full_field_has_no_additional_pixels():
+    rng=np.random.default_rng(3)
+    photo=Image.fromarray(rng.integers(0,256,(501,643,3),dtype=np.uint8))
+    high,low,preview,_=matched_antialiased_crops(photo,(0,0,320,320))
+    np.testing.assert_array_equal(np.asarray(high),np.asarray(low))
+    np.testing.assert_array_equal(np.asarray(high),np.asarray(preview))
+
+
+def test_refined_fractional_extent_and_small_original():
+    rng=np.random.default_rng(4)
+    photo=Image.fromarray(rng.integers(0,256,(320,320,3),dtype=np.uint8))
+    high,low,_,box=matched_antialiased_crops(photo,(80.2,90.3,240.1,230.7))
+    np.testing.assert_array_equal(np.asarray(high),np.asarray(low))
+    assert box==(80.2,90.3,240.1,230.7)

@@ -1,0 +1,596 @@
+{
+  "status": "complete",
+  "selected_updates": 200,
+  "selection": [
+    {
+      "update": 200,
+      "spo_plus_loss": 0.015505912713706493,
+      "validation_errors": 54,
+      "validation_brier": 0.06555864122435975
+    },
+    {
+      "update": 400,
+      "spo_plus_loss": 0.008305258117616177,
+      "validation_errors": 56,
+      "validation_brier": 0.0659736283514079
+    },
+    {
+      "update": 600,
+      "spo_plus_loss": 0.010138616897165775,
+      "validation_errors": 54,
+      "validation_brier": 0.06560254076435161
+    },
+    {
+      "update": 800,
+      "spo_plus_loss": 0.008397121913731098,
+      "validation_errors": 55,
+      "validation_brier": 0.0656368469195158
+    }
+  ],
+  "totals": [
+    {
+      "scope": "publication_evaluation",
+      "policy": "decision_loss",
+      "read_fraction": 0.3,
+      "native_fraction": 0.1,
+      "images": 6217,
+      "reader_calls": 1866,
+      "native_requests": 622,
+      "errors": 1283,
+      "fn": 566,
+      "fp": 717,
+      "brier": 0.14717408528575854,
+      "auc": 0.8776967493331782
+    },
+    {
+      "scope": "publication_evaluation",
+      "policy": "pointwise_value",
+      "read_fraction": 0.3,
+      "native_fraction": 0.1,
+      "images": 6217,
+      "reader_calls": 1866,
+      "native_requests": 622,
+      "errors": 1287,
+      "fn": 566,
+      "fp": 721,
+      "brier": 0.14738723486128383,
+      "auc": 0.8776593815907421
+    },
+    {
+      "scope": "publication_evaluation",
+      "policy": "decision_loss",
+      "read_fraction": 0.6,
+      "native_fraction": 0.1,
+      "images": 6217,
+      "reader_calls": 3731,
+      "native_requests": 622,
+      "errors": 1290,
+      "fn": 568,
+      "fp": 722,
+      "brier": 0.14717879692127642,
+      "auc": 0.8777946749543999
+    },
+    {
+      "scope": "publication_evaluation",
+      "policy": "pointwise_value",
+      "read_fraction": 0.6,
+      "native_fraction": 0.1,
+      "images": 6217,
+      "reader_calls": 3731,
+      "native_requests": 622,
+      "errors": 1286,
+      "fn": 567,
+      "fp": 719,
+      "brier": 0.1472395096419067,
+      "auc": 0.8778235572151261
+    },
+    {
+      "scope": "publication_evaluation",
+      "policy": "decision_loss",
+      "read_fraction": 0.6,
+      "native_fraction": 0.3,
+      "images": 6217,
+      "reader_calls": 3731,
+      "native_requests": 1866,
+      "errors": 1286,
+      "fn": 566,
+      "fp": 720,
+      "brier": 0.14766971922049482,
+      "auc": 0.8775112282423816
+    },
+    {
+      "scope": "publication_evaluation",
+      "policy": "pointwise_value",
+      "read_fraction": 0.6,
+      "native_fraction": 0.3,
+      "images": 6217,
+      "reader_calls": 3731,
+      "native_requests": 1866,
+      "errors": 1288,
+      "fn": 568,
+      "fp": 720,
+      "brier": 0.14763695219835044,
+      "auc": 0.8775541299946283
+    },
+    {
+      "scope": "publication_evaluation",
+      "policy": "decision_loss",
+      "read_fraction": 0.6,
+      "native_fraction": 0.6,
+      "images": 6217,
+      "reader_calls": 3731,
+      "native_requests": 3731,
+      "errors": 1287,
+      "fn": 569,
+      "fp": 718,
+      "brier": 0.14773220372285123,
+      "auc": 0.877445399878062
+    },
+    {
+      "scope": "publication_evaluation",
+      "policy": "pointwise_value",
+      "read_fraction": 0.6,
+      "native_fraction": 0.6,
+      "images": 6217,
+      "reader_calls": 3731,
+      "native_requests": 3731,
+      "errors": 1290,
+      "fn": 570,
+      "fp": 720,
+      "brier": 0.14781400600637903,
+      "auc": 0.8772637789465606
+    },
+    {
+      "scope": "publication_evaluation",
+      "policy": "decision_loss",
+      "read_fraction": 1,
+      "native_fraction": 0.1,
+      "images": 6217,
+      "reader_calls": 6217,
+      "native_requests": 622,
+      "errors": 1338,
+      "fn": 536,
+      "fp": 802,
+      "brier": 0.15012301962031688,
+      "auc": 0.8761024801640006
+    },
+    {
+      "scope": "publication_evaluation",
+      "policy": "pointwise_value",
+      "read_fraction": 1,
+      "native_fraction": 0.1,
+      "images": 6217,
+      "reader_calls": 6217,
+      "native_requests": 622,
+      "errors": 1339,
+      "fn": 535,
+      "fp": 804,
+      "brier": 0.15013314706639685,
+      "auc": 0.876185015967463
+    },
+    {
+      "scope": "publication_evaluation",
+      "policy": "decision_loss",
+      "read_fraction": 1,
+      "native_fraction": 0.3,
+      "images": 6217,
+      "reader_calls": 6217,
+      "native_requests": 1866,
+      "errors": 1335,
+      "fn": 533,
+      "fp": 802,
+      "brier": 0.150474562813416,
+      "auc": 0.8758366895785212
+    },
+    {
+      "scope": "publication_evaluation",
+      "policy": "pointwise_value",
+      "read_fraction": 1,
+      "native_fraction": 0.3,
+      "images": 6217,
+      "reader_calls": 6217,
+      "native_requests": 1866,
+      "errors": 1334,
+      "fn": 532,
+      "fp": 802,
+      "brier": 0.15054985831388354,
+      "auc": 0.8758803291987428
+    },
+    {
+      "scope": "publication_evaluation",
+      "policy": "decision_loss",
+      "read_fraction": 1,
+      "native_fraction": 0.6,
+      "images": 6217,
+      "reader_calls": 6217,
+      "native_requests": 3731,
+      "errors": 1334,
+      "fn": 534,
+      "fp": 800,
+      "brier": 0.15067423625956158,
+      "auc": 0.8755937201954043
+    },
+    {
+      "scope": "publication_evaluation",
+      "policy": "pointwise_value",
+      "read_fraction": 1,
+      "native_fraction": 0.6,
+      "images": 6217,
+      "reader_calls": 6217,
+      "native_requests": 3731,
+      "errors": 1335,
+      "fn": 533,
+      "fp": 802,
+      "brier": 0.15070056882950641,
+      "auc": 0.8756116925510753
+    },
+    {
+      "scope": "disease_evaluation",
+      "policy": "decision_loss",
+      "read_fraction": 0.3,
+      "native_fraction": 0.1,
+      "images": 6965,
+      "reader_calls": 2090,
+      "native_requests": 697,
+      "errors": 868,
+      "fn": 369,
+      "fp": 499,
+      "brier": 0.08954614827010578,
+      "auc": 0.9497332191698747
+    },
+    {
+      "scope": "disease_evaluation",
+      "policy": "pointwise_value",
+      "read_fraction": 0.3,
+      "native_fraction": 0.1,
+      "images": 6965,
+      "reader_calls": 2090,
+      "native_requests": 697,
+      "errors": 867,
+      "fn": 370,
+      "fp": 497,
+      "brier": 0.08956321468152192,
+      "auc": 0.9497380374309333
+    },
+    {
+      "scope": "disease_evaluation",
+      "policy": "decision_loss",
+      "read_fraction": 0.6,
+      "native_fraction": 0.1,
+      "images": 6965,
+      "reader_calls": 4179,
+      "native_requests": 697,
+      "errors": 872,
+      "fn": 369,
+      "fp": 503,
+      "brier": 0.08937729016030664,
+      "auc": 0.9500280967466599
+    },
+    {
+      "scope": "disease_evaluation",
+      "policy": "pointwise_value",
+      "read_fraction": 0.6,
+      "native_fraction": 0.1,
+      "images": 6965,
+      "reader_calls": 4179,
+      "native_requests": 697,
+      "errors": 866,
+      "fn": 368,
+      "fp": 498,
+      "brier": 0.08929442886584345,
+      "auc": 0.9502060372224492
+    },
+    {
+      "scope": "disease_evaluation",
+      "policy": "decision_loss",
+      "read_fraction": 0.6,
+      "native_fraction": 0.3,
+      "images": 6965,
+      "reader_calls": 4179,
+      "native_requests": 2090,
+      "errors": 866,
+      "fn": 367,
+      "fp": 499,
+      "brier": 0.08946167197784485,
+      "auc": 0.949921089453237
+    },
+    {
+      "scope": "disease_evaluation",
+      "policy": "pointwise_value",
+      "read_fraction": 0.6,
+      "native_fraction": 0.3,
+      "images": 6965,
+      "reader_calls": 4179,
+      "native_requests": 2090,
+      "errors": 865,
+      "fn": 367,
+      "fp": 498,
+      "brier": 0.08935641354236983,
+      "auc": 0.9500580956589898
+    },
+    {
+      "scope": "disease_evaluation",
+      "policy": "decision_loss",
+      "read_fraction": 0.6,
+      "native_fraction": 0.6,
+      "images": 6965,
+      "reader_calls": 4179,
+      "native_requests": 4179,
+      "errors": 867,
+      "fn": 372,
+      "fp": 495,
+      "brier": 0.08921324161523381,
+      "auc": 0.9501739015160847
+    },
+    {
+      "scope": "disease_evaluation",
+      "policy": "pointwise_value",
+      "read_fraction": 0.6,
+      "native_fraction": 0.6,
+      "images": 6965,
+      "reader_calls": 4179,
+      "native_requests": 4179,
+      "errors": 867,
+      "fn": 371,
+      "fp": 496,
+      "brier": 0.08926526202088968,
+      "auc": 0.9501433998286877
+    },
+    {
+      "scope": "disease_evaluation",
+      "policy": "decision_loss",
+      "read_fraction": 1,
+      "native_fraction": 0.1,
+      "images": 6965,
+      "reader_calls": 6965,
+      "native_requests": 697,
+      "errors": 891,
+      "fn": 332,
+      "fp": 559,
+      "brier": 0.09089988725190994,
+      "auc": 0.9491200011798454
+    },
+    {
+      "scope": "disease_evaluation",
+      "policy": "pointwise_value",
+      "read_fraction": 1,
+      "native_fraction": 0.1,
+      "images": 6965,
+      "reader_calls": 6965,
+      "native_requests": 697,
+      "errors": 890,
+      "fn": 332,
+      "fp": 558,
+      "brier": 0.09080781274883351,
+      "auc": 0.9492425526024224
+    },
+    {
+      "scope": "disease_evaluation",
+      "policy": "decision_loss",
+      "read_fraction": 1,
+      "native_fraction": 0.3,
+      "images": 6965,
+      "reader_calls": 6965,
+      "native_requests": 2090,
+      "errors": 883,
+      "fn": 329,
+      "fp": 554,
+      "brier": 0.09103531250984477,
+      "auc": 0.9489477169235595
+    },
+    {
+      "scope": "disease_evaluation",
+      "policy": "pointwise_value",
+      "read_fraction": 1,
+      "native_fraction": 0.3,
+      "images": 6965,
+      "reader_calls": 6965,
+      "native_requests": 2090,
+      "errors": 884,
+      "fn": 329,
+      "fp": 555,
+      "brier": 0.0908767332064574,
+      "auc": 0.9491632817335282
+    },
+    {
+      "scope": "disease_evaluation",
+      "policy": "decision_loss",
+      "read_fraction": 1,
+      "native_fraction": 0.6,
+      "images": 6965,
+      "reader_calls": 6965,
+      "native_requests": 4179,
+      "errors": 881,
+      "fn": 328,
+      "fp": 553,
+      "brier": 0.09092013054224346,
+      "auc": 0.9490191109830711
+    },
+    {
+      "scope": "disease_evaluation",
+      "policy": "pointwise_value",
+      "read_fraction": 1,
+      "native_fraction": 0.6,
+      "images": 6965,
+      "reader_calls": 6965,
+      "native_requests": 4179,
+      "errors": 881,
+      "fn": 328,
+      "fp": 553,
+      "brier": 0.09087561523934802,
+      "auc": 0.9491162303668432
+    }
+  ],
+  "paired": [
+    {
+      "scope": "publication_evaluation",
+      "read_fraction": 0.3,
+      "native_fraction": 0.1,
+      "errors_delta": -4,
+      "groups": 5339,
+      "error_rate_delta": -0.0006433971368827409,
+      "interval_95": [
+        -0.001614732823296787,
+        0.0003220145261125735
+      ]
+    },
+    {
+      "scope": "publication_evaluation",
+      "read_fraction": 0.6,
+      "native_fraction": 0.1,
+      "errors_delta": 4,
+      "groups": 5339,
+      "error_rate_delta": 0.0006433971368827409,
+      "interval_95": [
+        -0.00031924148938218506,
+        0.0016051364365971107
+      ]
+    },
+    {
+      "scope": "publication_evaluation",
+      "read_fraction": 0.6,
+      "native_fraction": 0.3,
+      "errors_delta": -2,
+      "groups": 5339,
+      "error_rate_delta": -0.00032169856844137045,
+      "interval_95": [
+        -0.0014449069774764753,
+        0.000653371129241706
+      ]
+    },
+    {
+      "scope": "publication_evaluation",
+      "read_fraction": 0.6,
+      "native_fraction": 0.6,
+      "errors_delta": -3,
+      "groups": 5339,
+      "error_rate_delta": -0.00048254785266205565,
+      "interval_95": [
+        -0.0012724669953873072,
+        0.00016103254156714134
+      ]
+    },
+    {
+      "scope": "publication_evaluation",
+      "read_fraction": 1,
+      "native_fraction": 0.1,
+      "errors_delta": -1,
+      "groups": 5339,
+      "error_rate_delta": -0.00016084928422068523,
+      "interval_95": [
+        -0.0008143987779693855,
+        0.00048615078246624883
+      ]
+    },
+    {
+      "scope": "publication_evaluation",
+      "read_fraction": 1,
+      "native_fraction": 0.3,
+      "errors_delta": 1,
+      "groups": 5339,
+      "error_rate_delta": 0.00016084928422068523,
+      "interval_95": [
+        -0.00048379683880845053,
+        0.00081157304446771
+      ]
+    },
+    {
+      "scope": "publication_evaluation",
+      "read_fraction": 1,
+      "native_fraction": 0.6,
+      "errors_delta": -1,
+      "groups": 5339,
+      "error_rate_delta": -0.00016084928422068523,
+      "interval_95": [
+        -0.0008008040679103279,
+        0.00032462657986657577
+      ]
+    },
+    {
+      "scope": "disease_evaluation",
+      "read_fraction": 0.3,
+      "native_fraction": 0.1,
+      "errors_delta": 1,
+      "groups": 5950,
+      "error_rate_delta": 0.00014357501794687725,
+      "interval_95": [
+        -0.0005751568854534192,
+        0.0008659289437538184
+      ]
+    },
+    {
+      "scope": "disease_evaluation",
+      "read_fraction": 0.6,
+      "native_fraction": 0.1,
+      "errors_delta": 6,
+      "groups": 5950,
+      "error_rate_delta": 0.0008614501076812635,
+      "interval_95": [
+        0.0,
+        0.0017532633727717639
+      ]
+    },
+    {
+      "scope": "disease_evaluation",
+      "read_fraction": 0.6,
+      "native_fraction": 0.3,
+      "errors_delta": 1,
+      "groups": 5950,
+      "error_rate_delta": 0.00014357501794687725,
+      "interval_95": [
+        -0.0007316497155079331,
+        0.0011425470320446556
+      ]
+    },
+    {
+      "scope": "disease_evaluation",
+      "read_fraction": 0.6,
+      "native_fraction": 0.6,
+      "errors_delta": 0,
+      "groups": 5950,
+      "error_rate_delta": 0.0,
+      "interval_95": [
+        -0.0004315956820370722,
+        0.00043023243328767734
+      ]
+    },
+    {
+      "scope": "disease_evaluation",
+      "read_fraction": 1,
+      "native_fraction": 0.1,
+      "errors_delta": 1,
+      "groups": 5950,
+      "error_rate_delta": 0.00014357501794687725,
+      "interval_95": [
+        -0.00028856177337616617,
+        0.0005876029250246755
+      ]
+    },
+    {
+      "scope": "disease_evaluation",
+      "read_fraction": 1,
+      "native_fraction": 0.3,
+      "errors_delta": -1,
+      "groups": 5950,
+      "error_rate_delta": -0.00014357501794687725,
+      "interval_95": [
+        -0.000701421063433569,
+        0.0002889348778372637
+      ]
+    },
+    {
+      "scope": "disease_evaluation",
+      "read_fraction": 1,
+      "native_fraction": 0.6,
+      "errors_delta": 0,
+      "groups": 5950,
+      "error_rate_delta": 0.0,
+      "interval_95": [
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "method": "SPO+ structured loss for the same call/native-packet assignment; neural residual on the shared pointwise gain forecasts",
+  "training": "internal selection on photo association groups; no external evaluation labels used for fitting"
+}

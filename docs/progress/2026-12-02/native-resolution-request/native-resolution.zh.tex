@@ -1,0 +1,304 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\PassOptionsToPackage{space}{xeCJK}
+\documentclass[
+  10pt,
+]{article}
+\usepackage{xcolor}
+\usepackage[margin=0.65in]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{Cambria}
+  \setmonofont[]{Consolas}
+  \ifXeTeX
+    \usepackage{xeCJK}
+    \setCJKmainfont[]{Microsoft YaHei}
+  \fi
+  \ifLuaTeX
+    \usepackage[]{luatexja-fontspec}
+    \setmainjfont[]{Microsoft YaHei}
+  \fi
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\usepackage{float}
+\setCJKmonofont{Microsoft YaHei}
+\renewcommand{\figurename}{图}
+\begin{document}
+
+\section{用三成局部读取复现全量原生判读}\label{ux7528ux4e09ux6210ux5c40ux90e8ux8bfbux53d6ux590dux73b0ux5168ux91cfux539fux751fux5224ux8bfb}
+
+2026 年 12 月 2 日 · 青光眼筛查中的共享条件更新与数据、计算配置
+
+本轮取得一个实际执行验证的结果：在 \textbf{6,217 张扩展评价图}和
+\textbf{6,965 张疾病评价图}上，仅追加 \textbf{1,866 / 2,090
+次局部模型调用}，即约 30\%
+的病例，便逐图复现全量原生局部判读的二分类输出。错误为 \textbf{1,170 /
+802}，相对同一共享全图基线少 \textbf{64 / 52}。
+
+系统先获得 320
+像素全图和原图尺寸，在全图判断上学习局部表征带来的修正。已有缩略图可供再次局部计算；需要细节时才取得原生局部包。两种输入共用局部编码器和条件诊断更新，模型调用与原生数据分别计费。该方法将数据获取和已有数据的解读连接到同一诊断目标。
+
+主操作点按共享全图分数距 0.5 的距离排序，读取最近的 30\%
+病例；每一张图仍保留全图判断。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.99\linewidth,height=\textheight,keepaspectratio,alt={先形成共享全图判断，再按名额选择局部读取；可复用已有图或请求原生包，最终使用相同的条件更新。}]{workflow.zh.png}
+\caption{先形成共享全图判断，再按名额选择局部读取；可复用已有图或请求原生包，最终使用相同的条件更新。}
+\end{figure}
+
+\begin{longtable}[]{@{}lrrrr@{}}
+\toprule\noalign{}
+信息处理 & 扩展评价错误 & 疾病评价错误 & 局部调用 & 原生包（两范围） \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+共享全图判断 & 1,234 & 854 & 0 & 0 / 0 \\
+稀疏低分局部计算 & 1,179 & 819 & 30\% & 0 / 0 \\
+稀疏原生信息补充 & 1,170 & 802 & 30\% & 1,396 / 1,707 \\
+全量原生判读 & 1,170 & 802 & 100\% & 5,246 / 6,202 \\
+\end{longtable}
+
+两个范围的原生包数在最后一列依次列出。相同的全图输入复用规则同时用于稀疏和全量策略；新原生包分别减少
+\textbf{73.39\% / 72.48\%}，追加局部调用约减少
+\textbf{70\%}。这些比例指追加资源，共同的全图处理另计。
+
+\newpage
+
+\textbf{局部信息是在已有判断上学习的更新。}
+全图模型提供基础分数和可得描述，局部 ResNet-50
+在调用后提供表征。条件头学习两者的关系；尚未调用局部分支时，局部项为零，使用同一共享全图基线。
+
+\[z_0=\operatorname{logit}(p_{B0})+g_\theta(x_0),\qquad z_v=z_0+a_v\Delta_\theta(x_0,e_v).\]
+
+这里 \(x_0\)
+是缩略图统计、全图表征、预测位置、原图尺寸和蒸馏质量信息；\(e_v\)
+是实际调用获得的局部表征；\(a_v\)
+表示局部信息是否可用。原生和低分输入使用相同的
+\(\Delta_\theta\)，没有专门的分辨率身份标签。
+
+局部区域边长为预测视盘直径的 1.25 倍，显示为 320×320；包内视盘约占 256
+像素。原生包从原始照片提取，低分包从已经收到的全图裁出，两者对应同一物理范围。定位回退保留完整图幅，所有来源继续参与。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.99\linewidth,height=\textheight,keepaspectratio,alt={PAPILA 的阳性例图：源照片 2576×1934，原图与缩略图中的预测视盘尺度约 462 / 57 像素。低分局部预测 0.495，原生局部预测 0.532；原生包保留更清楚的细血管和组织边界。}]{pixel-example.zh.png}
+\caption{PAPILA 的阳性例图：源照片
+2576×1934，原图与缩略图中的预测视盘尺度约 462 / 57 像素。低分局部预测
+0.495，原生局部预测 0.532；原生包保留更清楚的细血管和组织边界。}
+\end{figure}
+
+请求框覆盖全图时，原生处理得到的 320
+图与已接收缩略图逐像素相同，可直接计算已有图，原生包成本为零。该规则来自可知的处理流程，保持同样的局部模型调用，不剔除对应病例。最终输入、缓存及实际推理采用同一
+Pillow 13.0 / JPEG 8.0 解码和重采样版本。
+
+\newpage
+
+\textbf{计算已有像素与获取原生信息形成两个有效操作点。} 30\%
+的低分局部计算、零原生补传，同样逐图复现全量低分判读，错误为
+\textbf{1,179 / 819}。继续使用原生细节后，分别再少 \textbf{9 / 17}
+个错误。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.99\linewidth,height=\textheight,keepaspectratio,alt={预算曲线采用共享全图分数的不确定性排序；虚线为 30\% 调用。两种数据输入共用同一诊断更新，30\% 点分别保留各自全量的分类结果。}]{pixel-budget.zh.png}
+\caption{预算曲线采用共享全图分数的不确定性排序；虚线为 30\%
+调用。两种数据输入共用同一诊断更新，30\% 点分别保留各自全量的分类结果。}
+\end{figure}
+
+\begin{longtable}[]{@{}lrrr@{}}
+\toprule\noalign{}
+范围 / 处理 & 错误 & 漏判 & 误报 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+扩展 / 全图 & 1,234 & 567 & 667 \\
+扩展 / 低分局部 & 1,179 & 597 & 582 \\
+扩展 / 原生局部 & 1,170 & 581 & 589 \\
+疾病 / 全图 & 854 & 354 & 500 \\
+疾病 / 低分局部 & 819 & 384 & 435 \\
+疾病 / 原生局部 & 802 & 358 & 444 \\
+\end{longtable}
+
+阳性采用各来源公开的青光眼或可转诊青光眼标签，阴性采用对应对照；漏判指阳性判阴性，误报指阴性判阳性。报告的总错误对漏判和误报等权计数。原生相较低分局部，漏判少
+16 / 26，误报相差 +7 / +9。
+
+每个原生包按 320×320×3 个 8 位像素计，即 307,200 字节原始
+RGB。实际稀疏原生负载为 \textbf{409.0 / 500.1
+MiB}，共同缩略图另计。等价性定义为固定 0.5
+阈值的逐图分类；未读取病例保留全图概率，因此概率指标不要求与全量处理相同。
+
+\newpage
+
+\textbf{全部疾病训练来源共同支持这份诊断更新。} 训练池有 15,480
+张实际源照片、15 个来源，验证为 2,046 张。下表列出训练池，不将 KEH
+与其相同的 GFID/Harvard 副本重复计数。
+
+\begin{longtable}[]{@{}lr@{}}
+\toprule\noalign{}
+训练来源 & 照片数 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+AIROGS light-v2 & 7,198 \\
+LAG & 2,887 \\
+ODIR-5K & 2,185 \\
+Kaggle Eye Diseases & 955 \\
+KEH & 918 \\
+CHAKSU & 517 \\
+GRAPE & 317 \\
+BEH & 200 \\
+FIVES & 176 \\
+CRFO & 43 \\
+MSHF & 30 \\
+Fundus-AVSeg & 21 \\
+HRF & 16 \\
+LES-AV & 14 \\
+AIROGS original RG & 3 \\
+\end{longtable}
+
+全图 EfficientNet-B0 使用此前选中的稳健表示；局部 ResNet-50 先完成 4,000
+次更新，选第 2,500 次，再以精细范围完成 2,000 次更新，选第 2,000
+次。冻结这两个编码器后，在统一像素流程中学习共享条件头：训练抽样包含
+50\% 全图状态、25\% 原生局部、25\% 低分局部。条件头最终更新
+\textbf{1,600 次}，按三种状态的验证平均 Brier 选 \textbf{第 600 次}。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.99\linewidth,height=\textheight,keepaspectratio,alt={条件头完整验证曲线；虚线标记所选更新，最后更新独立保留。Brier 为预测概率与二元标签差的平方平均，越低表示概率预测越准确。}]{training.zh.png}
+\caption{条件头完整验证曲线；虚线标记所选更新，最后更新独立保留。Brier
+为预测概率与二元标签差的平方平均，越低表示概率预测越准确。}
+\end{figure}
+
+FIQS 连续质量、EyeQ 有序等级及 100 张 EyeQ 上的 FunPiQ
+像素标注提供质量监督，蒸馏到已有全图描述和低分统计。在线选择器使用轻量质量预测。Chákṣu
+的 414 / 103 张轮廓支持视盘定位；既有 Real Fundus 与 HRF 的 78
+对实拍继续提供质量和选图背景。
+
+\newpage
+
+\textbf{来源结果显示原生信息的用途随图像供给变化。}
+下表是全部病例追加局部读取的错误，原生与低分共用物理范围、局部编码器及条件更新。
+
+\begin{longtable}[]{@{}lrrr@{}}
+\toprule\noalign{}
+来源 & 图数 & 低分局部错误 & 原生局部错误 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Third-party mirror & 1,004 & 361 & 361 \\
+LAG & 963 & 55 & 54 \\
+AIROGS light-v2 & 768 & 68 & 71 \\
+HYGD & 737 & 159 & 151 \\
+ACRIMA & 705 & 178 & 178 \\
+RIM-ONE DL & 485 & 151 & 154 \\
+PAPILA & 420 & 62 & 61 \\
+ODIR-5K & 330 & 28 & 26 \\
+KEH & 305 & 37 & 35 \\
+FIVES & 145 & 38 & 38 \\
+Kaggle Eye Diseases & 133 & 4 & 5 \\
+GRAPE & 108 & 8 & 7 \\
+BEH & 67 & 15 & 15 \\
+Fundus-AVSeg & 15 & 3 & 3 \\
+CRFO & 13 & 9 & 8 \\
+MSHF & 9 & 1 & 1 \\
+HRF & 6 & 1 & 1 \\
+LES-AV & 4 & 1 & 1 \\
+\end{longtable}
+
+扩展评价包括 RIM-ONE DL
+和已明确标识的第三方镜像。疾病评价还覆盖开发与原始留出图；两个范围共享
+4,728
+张原图，分别汇总其覆盖范围。训练、验证与评价的实际源照片没有交集。既有评价集此前已用于研究，本轮是回顾性多来源计算实验。
+
+实际稀疏运行只在选中病例执行
+R50，仅非等价区域读取原图并形成包。逐图核对确认两种操作点均与各自全量分类零差异；像素验证覆盖
+1,848 张，其中包括全部 1,813
+个可复用全图的源照片。所有选择前输入来自缩略图和已知尺寸。
+
+多尺度眼底方法与任务驱动放大见
+\href{https://doi.org/10.1109/TMI.2018.2837012}{Fu
+等，DE-Net，2018}、\href{https://doi.org/10.1007/978-3-030-01240-3_4}{Recasens
+等，Learning to Zoom，2018} 与
+\href{https://arxiv.org/abs/2010.05300}{Wang 等，Glance and
+Focus，2020}。本轮贡献把已有像素的计算与原生像素的获取分开定价，在共享全图条件更新中训练，并以实际逐图运行展示资源效率。
+
+复现见\href{../../../operations/native-roi-runbook.md}{运行手册}；训练、预算、逐图判断和数值检查见\href{../../../../runs/native_roi_20261202/canonical_conditioned/}{运行目录}。
+
+\end{document}

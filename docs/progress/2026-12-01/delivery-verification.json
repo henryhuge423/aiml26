@@ -1,0 +1,30 @@
+{
+  "status": "passed",
+  "local_links_checked": 50,
+  "geometric_rows": 229,
+  "qualified_crops": 221,
+  "epochs": 30,
+  "selected_epoch": 29,
+  "training_source_snapshots_verified": true,
+  "feature_extraction_unchanged": true,
+  "model_hashes_verified": true,
+  "report_pages": {
+    "zh": 5,
+    "en": 5
+  },
+  "visual_review": {
+    "both_languages": true,
+    "all_pdf_pages": true,
+    "all_figures": true
+  },
+  "app_health": "ok",
+  "protected_disease_test_inference": 0,
+  "report_sha256": {
+    "zh.md": "bc149086ba6ef47f5b3f0735ddc9bdff4d7db7738dba7a80937f5a5d4b3532a3",
+    "zh.tex": "43ce8cd11ae5e604d0b4377c28cb98c25ef2b431120b2b9b00d741e015f47079",
+    "zh.pdf": "be79ee307d048f49d8c1b19e9a23b4fbb690ee0811b7b608ad8267c06165dd95",
+    "en.md": "d1a1efb909703181cd14707163341dd62ac46ae77ebddab9328e5d28743e1199",
+    "en.tex": "5928efce49b9c4cc997e38439b0cfd1f81a9f51b9d34e790dc136014e6fc3c64",
+    "en.pdf": "0bef40c2a4f8abe331b02038571b1f5d4942f726ea2c3c7e3f042a9490ce776f"
+  }
+}

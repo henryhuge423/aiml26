@@ -1,0 +1,15 @@
+{
+  "seed": 20261201,
+  "image_size": 224,
+  "epochs": 30,
+  "batch_size": 8,
+  "learning_rate": 0.0002,
+  "train_manifest": "data/prepared/disc_locator_20261122/train_manifest.csv",
+  "geometry_manifest": "runs/disc_quality_20261122/completion/geometry_manifest.csv",
+  "run_dir": "runs/capture_20261201",
+  "selection": "mean soft Dice on held-out groups within the existing 517 project-training images",
+  "geometry_role": "previously examined 229 Chaksu geometry images; repeated development evaluation",
+  "protected_disease_test_inference": 0,
+  "quality_labels": "injected local defects only; original crops are not clinically certified good",
+  "max_retakes": 1
+}

@@ -51,40 +51,52 @@ def write(name,value):
 
 
 def main():
+    global RUN,MANIFEST,INITIAL
     parser=argparse.ArgumentParser()
     parser.add_argument('--updates',type=int,default=4000)
     parser.add_argument('--wait-for-preparation',action='store_true')
     parser.add_argument('--resume',action='store_true')
+    parser.add_argument('--run',default='runs/native_roi_20261202/reader')
+    parser.add_argument('--manifest',default='data/prepared/native_roi_20261202/manifest.csv')
+    parser.add_argument('--initial',default=INITIAL.relative_to(ROOT).as_posix())
+    parser.add_argument('--learning-rate',type=float,default=8e-5)
+    parser.add_argument('--batch',type=int,default=4)
+    parser.add_argument('--workers',type=int,default=2)
+    parser.add_argument('--preparation-summary',default='runs/native_roi_20261202/preparation-summary.json')
     args=parser.parse_args()
+    RUN,MANIFEST,INITIAL=ROOT/args.run,ROOT/args.manifest,ROOT/args.initial
     RUN.mkdir(parents=True,exist_ok=True)
     if args.wait_for_preparation:
-        while not (ROOT/'runs/native_roi_20261202/preparation-summary.json').exists():time.sleep(5)
+        while not (ROOT/args.preparation_summary).exists():time.sleep(5)
     torch.manual_seed(20261202)
     torch.set_num_threads(4)
     cv2.setNumThreads(1)
-    table=pd.read_csv(MANIFEST,keep_default_na=False)
+    table=pd.read_csv(MANIFEST,keep_default_na=False,low_memory=False)
     train=table[table.role.eq('train')].drop_duplicates('sample_id').reset_index(drop=True)
     val=table[table.role.eq('validation')].drop_duplicates('sample_id').reset_index(drop=True)
     model=resnet50(weights=None)
     model.fc=torch.nn.Linear(2048,1)
-    model.load_state_dict(torch.load(INITIAL,map_location='cpu',weights_only=True)['model'])
+    initialization=torch.load(INITIAL,map_location='cpu',weights_only=False)
+    model.load_state_dict(initialization['model'])
     model.cuda()
-    optimizer=torch.optim.AdamW(model.parameters(),lr=8e-5,weight_decay=1e-4)
+    optimizer=torch.optim.AdamW(model.parameters(),lr=args.learning_rate,weight_decay=1e-4)
     scaler=torch.amp.GradScaler('cuda',init_scale=1024)
     counts=train.groupby(['source','label']).size().to_dict()
     weights=np.array([1/np.sqrt(counts[(r.source,r.label)]) for r in train.itertuples()])
-    sampler=torch.utils.data.WeightedRandomSampler(torch.from_numpy(weights),8*args.updates,replacement=True,
+    sampler=torch.utils.data.WeightedRandomSampler(torch.from_numpy(weights),2*args.batch*args.updates,replacement=True,
         generator=torch.Generator().manual_seed(20261202))
-    loader=torch.utils.data.DataLoader(Crops(train,True),batch_size=4,sampler=sampler,num_workers=2,
-        pin_memory=True,persistent_workers=True)
-    validation=torch.utils.data.DataLoader(Crops(val,False),batch_size=8,num_workers=2,pin_memory=True)
+    loader=torch.utils.data.DataLoader(Crops(train,True),batch_size=args.batch,sampler=sampler,num_workers=args.workers,
+        pin_memory=True,persistent_workers=args.workers>0)
+    validation=torch.utils.data.DataLoader(Crops(val,False),batch_size=8,num_workers=args.workers,pin_memory=True,
+        persistent_workers=args.workers>0)
     mean=torch.tensor([.485,.456,.406],device='cuda')[None,:,None,None]
     std=torch.tensor([.229,.224,.225],device='cuda')[None,:,None,None]
     binding=dict(train_images=len(train),validation_images=len(val),training_sources=train.source.value_counts().to_dict(),
         manifest_sha256=sha256(MANIFEST),initialization_sha256=sha256(INITIAL),seed=20261202,
         objective='BCE; native and matching low-resolution ROI equally likely at training',
         selection='minimum mean source validation Brier, averaged over native and low-resolution conditions',
-        updates=args.updates,batch=4,accumulation=2,learning_rate=8e-5)
+        updates=args.updates,batch=args.batch,accumulation=2,learning_rate=args.learning_rate,
+        initial_checkpoint_update=initialization.get('update',2400),initial_checkpoint=INITIAL.relative_to(ROOT).as_posix())
     write('protocol-binding.json',binding)
     curve=[]
     best=float('inf')
@@ -158,7 +170,8 @@ def main():
             print('validation '+json.dumps({k:v for k,v in entry.items() if k!='records'}),flush=True)
     selected=torch.load(RUN/'best.pt',map_location='cpu',weights_only=False)['update']
     write('training-summary.json',dict(status='complete',selected_update=selected,final_update=args.updates,
-        initial_global_update=2400,train_images=len(train),validation_images=len(val),source_draws=draws,
+        initial_global_update=2400,initial_checkpoint=INITIAL.relative_to(ROOT).as_posix(),
+        initial_checkpoint_update=initialization.get('update',2400),train_images=len(train),validation_images=len(val),source_draws=draws,
         best_macro_brier=best,elapsed_seconds=time.time()-started,best_sha256=sha256(RUN/'best.pt')))
     write('status.json',dict(stage='complete',selected_update=selected,final_update=args.updates))
 

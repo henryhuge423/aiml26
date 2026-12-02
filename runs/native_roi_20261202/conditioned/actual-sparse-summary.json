@@ -1,0 +1,46 @@
+{
+  "status": "complete",
+  "records": [
+    {
+      "scope": "publication_evaluation",
+      "images": 6217,
+      "actual_patient_r50_calls": 1866,
+      "actual_native_packets": 1394,
+      "selected_existing_thumbnail_reads": 472,
+      "full_r50_calls": 6217,
+      "full_native_packets_after_same_equivalence_rule": 5246,
+      "additional_raw_rgb_bytes": 428236800,
+      "elapsed_seconds": 94.59356999397278,
+      "errors": 1174,
+      "fn": 588,
+      "fp": 586,
+      "brier": 0.1481748826665513,
+      "auc": 0.8788373351075897,
+      "initial_probability_max_delta": 2.9802322387695312e-08,
+      "classification_differences_from_all_native": 16,
+      "selected_probability_max_delta": 0.09510862827301025
+    },
+    {
+      "scope": "disease_evaluation",
+      "images": 6965,
+      "actual_patient_r50_calls": 2090,
+      "actual_native_packets": 1706,
+      "selected_existing_thumbnail_reads": 384,
+      "full_r50_calls": 6965,
+      "full_native_packets_after_same_equivalence_rule": 6202,
+      "additional_raw_rgb_bytes": 524083200,
+      "elapsed_seconds": 58.01714038848877,
+      "errors": 809,
+      "fn": 368,
+      "fp": 441,
+      "brier": 0.08918712360208123,
+      "auc": 0.9512697835704168,
+      "initial_probability_max_delta": 2.9802322387695312e-08,
+      "classification_differences_from_all_native": 17,
+      "selected_probability_max_delta": 0.09510865807533264
+    }
+  ],
+  "code_sha256": "d918df0cb1cb60f760109dbc7c2dc6a3e63eea81a6b9480e46d2260beb10b1dc",
+  "execution": "initial cached global descriptors only; actual R50 inference on selected cases; original files read only for non-equivalent native requests",
+  "cost_rule": "same full-field equivalence reuse is applied to sparse and all-native processing"
+}

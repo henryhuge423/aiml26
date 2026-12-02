@@ -1,0 +1,30 @@
+{
+  "train_images": 15480,
+  "validation_images": 2046,
+  "training_sources": {
+    "airogs-light-v2": 7198,
+    "lag_part1": 2887,
+    "DATASET_101/ODIR-5K": 2185,
+    "Kaggle-Eye_diseases_classification": 955,
+    "keh": 918,
+    "chaksu": 517,
+    "grape": 317,
+    "beh": 200,
+    "fives": 176,
+    "crfo": 43,
+    "mshf": 30,
+    "fundus_avseg": 21,
+    "hrf": 16,
+    "les_av": 14,
+    "airogs_original_rg": 3
+  },
+  "manifest_sha256": "5cd7fef3034a87b526108ea39d9b0955fa7c6cd7c4802bd2de53264f4a219349",
+  "initialization_sha256": "6a78042739f4ac924bb5407f01e36f479ec2ee2d19ef9d2ec5dc7d7199b42929",
+  "seed": 20261202,
+  "objective": "BCE; native and matching low-resolution ROI equally likely at training",
+  "selection": "minimum mean source validation Brier, averaged over native and low-resolution conditions",
+  "updates": 4000,
+  "batch": 4,
+  "accumulation": 2,
+  "learning_rate": 8e-05
+}

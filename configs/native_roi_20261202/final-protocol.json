@@ -1,0 +1,20 @@
+{
+  "task": "binary glaucoma screening using each source's published positive and control labels",
+  "manifest": "data/prepared/native_roi_canonical_20261202/manifest.csv",
+  "run": "runs/native_roi_20261202/canonical_conditioned",
+  "training_photos": 15480,
+  "validation_photos": 2046,
+  "evaluation_scopes": {"publication_evaluation": 6217, "disease_evaluation": 6965, "shared_actual_photos": 4728},
+  "crop": "1.25 predicted optic-disc diameters; whole-field fallback; same physical native and low-resolution crop",
+  "preprocessing": {"pillow": "13.0.0", "jpeg": "8.0", "libjpeg_turbo": "3.1.3", "resize": "antialiased bilinear", "image_size": 320},
+  "local_encoder": "runs/native_roi_20261202/refined/reader/best.pt",
+  "conditional_head": "shared global baseline plus availability-masked local diagnostic update; no resolution identity flag",
+  "training_availability": {"global_only": 0.5, "native": 0.25, "low_resolution": 0.25},
+  "head_updates": {"selected": 600, "final": 1600},
+  "selection": "shared initial global score uncertainty, largest first; ceil(0.3 * population) local calls",
+  "equivalent_input_reuse": "full-field native processing equals the received thumbnail; both sparse and full baselines reuse it without a native packet",
+  "raw_rgb_bytes_per_native_packet": 307200,
+  "inference": {"tensor_layout": "contiguous NCHW", "batch": 32, "precision": "CUDA autocast float16"},
+  "classification_threshold": 0.5,
+  "scope": "retrospective computational evaluation on previously explored public-source photographs"
+}

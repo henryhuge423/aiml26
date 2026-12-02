@@ -1,0 +1,227 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\PassOptionsToPackage{space}{xeCJK}
+\documentclass[
+  10pt,
+  letterpaper,
+]{article}
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage[margin=0.72in]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{Cambria}
+  \ifXeTeX
+    \usepackage{xeCJK}
+    \setCJKmainfont[]{Microsoft YaHei}
+  \fi
+  \ifLuaTeX
+    \usepackage[]{luatexja-fontspec}
+    \setmainjfont[]{Microsoft YaHei}
+  \fi
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+\renewcommand{\figurename}{图}
+
+\section{青光眼筛查主动采集在部分重拍改善下的表现}\label{ux9752ux5149ux773cux7b5bux67e5ux4e3bux52a8ux91c7ux96c6ux5728ux90e8ux5206ux91cdux62cdux6539ux5584ux4e0bux7684ux8868ux73b0}
+
+2026 年 12 月 2 日 · \href{partial-acquisition.en.md}{English} ·
+\href{partial-acquisition.zh.pdf}{中文 PDF}
+
+\textbf{在 6,217 张评价图上，等量加拍的收益取决于模拟条件。} 在 CoFe
+条件下，两步任务策略相对局部细节策略少 51 个错误。叠加持续的 ArcNet
+白内障样退化后，两者只差 1
+个错误。同一网络的即时收益策略与两步策略在两个条件下表现接近。
+
+\subsection{试验设计}\label{ux8bd5ux9a8cux8bbeux8ba1}
+
+12 月 1 日的局部退化回放允许一次动作完全修正一种缺陷。在 770 张 AIROGS
+测试图上，同样追加 462 次拍摄，连续任务收益策略和局部细节策略分别出现
+108 和 144
+个错误。本轮让动作可能失败或只恢复部分质量，再检验按任务收益分配拍摄机会的表现。\href{../2026-12-01/task-directed-acquisition/task-acquisition.zh.md}{上一轮报告}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{数据}。从原疾病模型的验证分区取七个来源的 1,882
+  张图拟合采集策略。评价使用 18 个来源的 6,217 张图，其中包括 485 张
+  RIM-ONE DL 和 1,004
+  张第三方青光眼数据镜像。评价与策略拟合之间的已知关联组无交叉。AIROGS
+  的 768 张图来自上一轮已评价的 770 张测试图。
+\item
+  \textbf{重拍模拟}。用 CoFe-Net
+  作者代码模拟眼底视野内失焦、不均匀照明和光斑。对确有对应缺陷的动作，每张图预先抽取一次结果，失败概率设为
+  20\%，成功时保留原退化的 25\% 至 50\% 混合权重。另一种条件先叠加
+  ArcNet
+  作者代码生成的白内障样退化，该成分在三种动作后继续保留。两种条件使用同一组原图。\href{https://arxiv.org/abs/2005.05594}{CoFe-Net}
+  ·
+  \href{https://github.com/liamheng/Annotation-free-Fundus-Image-Enhancement}{ArcNet}
+  · \href{https://github.com/miag-ull/rim-one-dl}{RIM-ONE DL}
+\item
+  \textbf{动作价值}。固定 EfficientNet-B0 的第 2,400 次更新及阈值
+  0.599103。收益网络使用当前图像的亮度与锐度特征、像素质量图汇总、疾病分数、压缩疾病特征和已尝试动作，预测下一次调整带来的
+  Brier 损失下降，以及加入一次后续动作的折扣收益。Brier
+  损失是预测概率与标签的平方差。两步策略按每次拍摄预计收益排序，拿到新图后重新排序。细节对照学习预测视盘周围图像结构相似度的增量。
+\item
+  \textbf{训练}。将 1,882 张策略训练图按已知关联组划为 1,318 张拟合图和
+  564 张内部选择图。三种网络配置都选中第 200
+  次更新，再用全部策略训练图和三个种子拟合并平均预测。两个部分改善条件合计
+  3,764 个训练情景和 30,112 个状态。
+\end{itemize}
+
+\newpage
+
+\subsection{等量加拍下的错误}\label{ux7b49ux91cfux52a0ux62cdux4e0bux7684ux9519ux8bef}
+
+各来源分别分配拍摄预算，主比较约每张图 0.6
+次加拍。每种模拟条件下，各策略使用完全相同的拍摄次数。表中为来源合计的分类错误数，括号内为漏判与误报。各来源使用各自标签定义，AIROGS
+的标签表示是否应转诊，其他来源包括青光眼诊断和视神经病变标签。
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2727}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3636}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3636}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+策略
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+CoFe
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+CoFe + ArcNet
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+退化首拍（0 次加拍） & 1,468（779 / 689） & 1,960（1,542 / 418） \\
+局部细节（3,735 次加拍） & 1,378（647 / 731） & 1,884（1,508 / 376） \\
+即时任务收益树模型 & 1,358（640 / 718） & 1,882（1,501 / 381） \\
+同一网络，仅用即时收益 & 1,324（609 / 715） & 1,884（1,488 / 396） \\
+\textbf{同一网络，使用两步收益} & \textbf{1,327（610 / 717）} &
+\textbf{1,883（1,485 / 398）} \\
+\end{longtable}
+}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.99\linewidth,height=\textheight,keepaspectratio,alt={同等拍摄预算下的错误率。每个点汇总两种模拟条件之一的 6,217 张图。}]{capture-budget.zh.png}
+\caption{同等拍摄预算下的错误率。每个点汇总两种模拟条件之一的 6,217
+张图。}
+\end{figure}
+
+CoFe 条件下，两步策略相对细节策略的错误率差为 \textbf{−0.82
+个百分点}，配对 95\% 区间为 \textbf{{[}−1.23，−0.42{]}}。加入 ArcNet
+后，差异为 \textbf{−0.02 个百分点}，区间为
+\textbf{{[}−0.36，+0.34{]}}，23 个漏判的减少伴随 22
+个误报的增加。两步策略和即时策略只差 3 个及 1
+个错误，两个配对区间均跨零。这轮结果支持在 CoFe
+条件下按任务收益选动作，两步估计的额外收益仍不明确。
+
+\newpage
+
+\subsection{差异来自哪些来源}\label{ux5deeux5f02ux6765ux81eaux54eaux4e9bux6765ux6e90}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth,height=\textheight,keepaspectratio,alt={两步策略与细节策略在相同预算下的配对错误率差。负值表示两步策略错误率更低。横线为按已知关联组重采样 2,000 次所得的 95\% 区间。图示全部来源合计及至少 300 张图的来源。}]{source-comparison.zh.png}
+\caption{两步策略与细节策略在相同预算下的配对错误率差。负值表示两步策略错误率更低。横线为按已知关联组重采样
+2,000 次所得的 95\% 区间。图示全部来源合计及至少 300 张图的来源。}
+\end{figure}
+
+RIM-ONE DL 的 485 张图在 CoFe 条件下，用同样的 291 次加拍，错误从 281
+降至 271。叠加 ArcNet 后，从 246 降至 245。CoFe 条件中的两步策略仍将 313
+张正常图中的 250 张判为阳性，说明同一阈值下的来源差异很大。在 CoFe
+条件下，合计少 51 个错误，其中 18 个来自第三方镜像。AIROGS 复测则分别少
+3 个、多 4 个，两个区间均跨零。分来源区间用于描述这些差异。
+
+这些区间固定了原评价队列的拍摄分配，反映逐图差异的抽样波动。动作改善幅度来自模拟，视盘裁剪位置和眼底视野也由原始参考图确定。跨来源结果衡量这套受控条件下的表现，实际相机能否达到同等收益仍需记录动作的同眼重拍来检验。
+
+下一轮可把即时收益与局部细节作为同眼实拍的主要对照，逐次记录具体调整、设备、失败和残余退化，再看连续规划是否有可复现的增益。
+
+像素质量模型使用 FunPiQ 的 100 张 EyeQ
+标注图做辅助训练与选择。按组分出的 30 张内部验证图上，所选第 9
+轮的三类前景平均交并比为
+0.563。这个数值衡量辅助模型在本地划分上的分割能力。\href{https://papers.miccai.org/miccai-2026/0410-Paper3819.html}{FunPiQ}
+
+\href{../../../runs/publication_acquisition_20261201/README.md}{运行说明与完整数值}
+·
+\href{../../../configs/publication_acquisition_20261201/evaluation-20261202.json}{评价协议}
+·
+\href{../../../runs/publication_acquisition_20261201/verification.json}{复算记录}
+
+\end{document}

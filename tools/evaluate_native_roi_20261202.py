@@ -38,20 +38,23 @@ def weights(rows):
     return w/w.mean()
 
 
-def fit_readers(data,rows):
+def fit_readers(data,rows,raw_fixed=False):
     y=rows.label.to_numpy()
     w=weights(rows)
     g=logits(data['primary'])
     native,low=logits(data['native']),logits(data['low'])
     pca=logits(data['global_secondary'])
     def fit(x,y,w):return LogisticRegression(C=1,max_iter=500).fit(x,y,sample_weight=w)
-    return dict(primary=fit(g[:,None],y,w),roi=fit(np.r_[native,low][:,None],np.tile(y,2),np.tile(w/2,2)),
+    return dict(raw_fixed=raw_fixed,primary=fit(g[:,None],y,w),roi=fit(np.r_[native,low][:,None],np.tile(y,2),np.tile(w/2,2)),
         joint=fit(np.column_stack([np.tile(g,2),np.r_[native,low]]),np.tile(y,2),np.tile(w/2,2)),
         global_pair=fit(np.column_stack([g,pca]),y,w))
 
 
 def predict_readers(models,data):
     g=logits(data['primary'])
+    if models.get('raw_fixed',False):
+        secondary=models['global_pair'].predict_proba(np.column_stack([g,logits(data['global_secondary'])]))[:,1]
+        return np.c_[data['primary'],data['native'],data['low'],secondary]
     p=[models['primary'].predict_proba(g[:,None])[:,1]]
     for key in ['native','low']:
         p.append(models['joint'].predict_proba(np.column_stack([g,logits(data[key])]))[:,1])
@@ -62,10 +65,10 @@ def predict_readers(models,data):
 def subset(data,ids):return {k:v[ids] for k,v in data.items()}
 
 
-def crossfit_readers(data,rows):
+def crossfit_readers(data,rows,raw_fixed=False):
     result=np.empty((len(rows),4))
     for train,hold in GroupKFold(3).split(rows,groups=rows.related_group):
-        models=fit_readers(subset(data,train),rows.iloc[train].reset_index(drop=True))
+        models=fit_readers(subset(data,train),rows.iloc[train].reset_index(drop=True),raw_fixed)
         result[hold]=predict_readers(models,subset(data,hold))
     return result
 
@@ -74,15 +77,18 @@ def loss(probability,y):
     return ((probability>.5)!=y[:,None]).astype(float)+.1*(probability-y[:,None])**2
 
 
-def fit_values(x,probability,rows,leaves,minimum,auxiliary=None):
+def fit_values(x,probability,rows,leaves,minimum,auxiliary=None,mode='absolute_gain'):
     risks=loss(probability,rows.label.to_numpy())
     gain=risks[:,0,None]-risks[:,1:]
+    if mode=='incremental_pixels':gain=np.c_[risks[:,0]-risks[:,2],risks[:,2]-risks[:,1],risks[:,0]-risks[:,3]]
     sample_weight=weights(rows)
     if auxiliary is not None:
         ax,ap,ar,strength=auxiliary
         auxiliary_risk=loss(ap,ar.label.to_numpy())
         x=np.concatenate([x,ax])
-        gain=np.concatenate([gain,auxiliary_risk[:,0,None]-auxiliary_risk[:,1:]])
+        auxiliary_gain=auxiliary_risk[:,0,None]-auxiliary_risk[:,1:]
+        if mode=='incremental_pixels':auxiliary_gain=np.c_[auxiliary_risk[:,0]-auxiliary_risk[:,2],auxiliary_risk[:,2]-auxiliary_risk[:,1],auxiliary_risk[:,0]-auxiliary_risk[:,3]]
+        gain=np.concatenate([gain,auxiliary_gain])
         sample_weight=np.r_[sample_weight,weights(ar)*strength*len(rows)/len(ar)]
     models=[]
     for i in range(3):
@@ -90,10 +96,14 @@ def fit_values(x,probability,rows,leaves,minimum,auxiliary=None):
             l2_regularization=10,early_stopping=False,random_state=20261202)
         model.fit(x,gain[:,i],sample_weight=sample_weight)
         models.append(model)
-    return models
+    return dict(heads=models,mode=mode)
 
 
-def values(models,x):return np.column_stack([m.predict(x) for m in models])
+def values(models,x):
+    if isinstance(models,list):return np.column_stack([m.predict(x) for m in models])
+    p=np.column_stack([m.predict(x) for m in models['heads']])
+    if models['mode']=='incremental_pixels':return np.c_[p[:,0]+p[:,1],p[:,0],p[:,2]]
+    return p
 
 
 def selected(rank,count):
@@ -118,12 +128,17 @@ def feature_inputs(cached,pca,quality_head):
 
 
 def main():
+    global RUN
     parser=argparse.ArgumentParser()
     parser.add_argument('--wait-for-cache',action='store_true')
+    parser.add_argument('--run',default='runs/native_roi_20261202')
+    parser.add_argument('--manifest',default='data/prepared/native_roi_20261202/manifest.csv')
+    parser.add_argument('--raw-fixed-readout',action='store_true')
     args=parser.parse_args()
+    RUN=ROOT/args.run
     if args.wait_for_cache:
         while not (RUN/'cache-summary.json').exists():time.sleep(5)
-    manifest=pd.read_csv(ROOT/'data/prepared/native_roi_20261202/manifest.csv',keep_default_na=False)
+    manifest=pd.read_csv(ROOT/args.manifest,keep_default_na=False,low_memory=False)
     index=pd.read_csv(RUN/'evidence-index.csv',keep_default_na=False)
     with np.load(RUN/'evidence.npz') as f:cached={key:f[key].astype(np.float32) for key in f.files}
     lookup={s:i for i,s in enumerate(index.sha256)}
@@ -152,16 +167,18 @@ def main():
     x=features[val.evidence_index.to_numpy()]
     inner,hold=next(GroupShuffleSplit(n_splits=1,test_size=.3,random_state=20261202).split(val,groups=val.related_group))
     inner_rows=val.iloc[inner].reset_index(drop=True)
-    teacher=crossfit_readers(subset(data,inner),inner_rows)
-    readers=fit_readers(subset(data,inner),inner_rows)
+    teacher=crossfit_readers(subset(data,inner),inner_rows,args.raw_fixed_readout)
+    readers=fit_readers(subset(data,inner),inner_rows,args.raw_fixed_readout)
     validation=predict_readers(readers,subset(data,hold))
     train_probability=predict_readers(readers,subset(cached,train.evidence_index.to_numpy()))
     train_x=features[train.evidence_index.to_numpy()]
     records=[]
     best=None
-    for leaves,minimum,strength in [(3,40,0),(7,40,0),(15,40,0),(31,40,0),(7,80,0),(7,40,.25),(15,40,.25),(15,40,1)]:
+    candidates=[(3,40,0),(7,40,0),(15,40,0),(31,40,0),(7,80,0),(7,40,.25),(15,40,.25),(15,40,1)]
+    candidates=[(*p,'absolute_gain') for p in candidates]+[(7,40,0,'incremental_pixels'),(15,40,0,'incremental_pixels'),(31,40,0,'incremental_pixels'),(15,40,.25,'incremental_pixels')]
+    for leaves,minimum,strength,mode in candidates:
         auxiliary=(train_x,train_probability,train,strength) if strength else None
-        model=fit_values(x[inner],teacher,inner_rows,leaves,minimum,auxiliary)
+        model=fit_values(x[inner],teacher,inner_rows,leaves,minimum,auxiliary,mode)
         forecast=values(model,x[hold])
         errors=[]
         for fraction in [.1,.3,.6]:
@@ -171,18 +188,18 @@ def main():
         allocation=allocate_resolution(forecast[:,[1,0]],int(np.ceil(.6*len(hold))),int(np.ceil(.3*len(hold))))
         planned=validation[:,[0,2,1]][np.arange(len(hold)),allocation]
         joint_errors=int(((planned>.5)!=val.label.to_numpy()[hold]).sum())
-        record=dict(leaves=leaves,minimum=minimum,auxiliary_train_weight=strength,errors=errors,
+        record=dict(leaves=leaves,minimum=minimum,auxiliary_train_weight=strength,mode=mode,errors=errors,
             primary_two_resource_errors=joint_errors)
         records.append(record)
         score=(joint_errors,sum(errors))
         if best is None or score<best:
             best=score
-            chosen=(leaves,minimum,strength)
+            chosen=(leaves,minimum,strength,mode)
         print('risk selection '+json.dumps(record),flush=True)
-    oof=crossfit_readers(data,val)
-    readers=fit_readers(data,val)
+    oof=crossfit_readers(data,val,args.raw_fixed_readout)
+    readers=fit_readers(data,val,args.raw_fixed_readout)
     auxiliary=(train_x,predict_readers(readers,subset(cached,train.evidence_index.to_numpy())),train,chosen[2]) if chosen[2] else None
-    request=fit_values(x,oof,val,*chosen[:2],auxiliary)
+    request=fit_values(x,oof,val,*chosen[:2],auxiliary,chosen[3])
     # This cheap classifier uses exactly the information available before a request.
     # Its inclusion checks whether extra gains can be obtained without new ROI pixels.
     cheap=HistGradientBoostingClassifier(max_iter=150,max_leaf_nodes=7,min_samples_leaf=80,
@@ -190,7 +207,9 @@ def main():
     cheap.fit(x,val.label,sample_weight=weights(val))
     joblib.dump(dict(readers=readers,request=request,pca=pca,cheap=cheap,quality_head=quality_head),RUN/'request-models.joblib')
     training=dict(status='complete',policy_validation_photos=len(val),reader_train_unique_actual_photos=len(train),
-        selected_risk=dict(leaves=chosen[0],minimum=chosen[1],auxiliary_train_weight=chosen[2]),selection=records,
+        raw_fixed_readout=args.raw_fixed_readout,
+        manifest_path=args.manifest,
+        selected_risk=dict(leaves=chosen[0],minimum=chosen[1],auxiliary_train_weight=chosen[2],mode=chosen[3]),selection=records,
         selection_objective='minimum internal-hold classification errors at C=0.6, B=0.3; single-resource curve errors break ties',
         auxiliary_supervision='ordinary reader-training photos optionally supervise request benefit; weight selected using separate validation photos',
         information='thumbnail descriptors, global embedding, original dimensions, distilled quality; no native ROI scores or texture',
@@ -221,6 +240,8 @@ def main():
             learned=selected(gain[:,0],capacity)
             policies={}
             for name,rank in [('task_value',gain[:,0]),('uncertainty',uncertainty),('quality',quality),
+                ('high_quality',-quality),
+                ('quality_resolution',(1-np.clip(quality,0,1))*np.maximum(0,np.log(np.maximum(rows.original_width,rows.original_height)/320))),
                 ('distilled_quality',distilled_quality[ids,5]+.5*distilled_quality[ids,4]),
                 ('fiqs_quality',-cached['global_quality'][ids,0]),('eyeq_quality',-cached['global_quality'][ids,1]),
                 ('uncertainty_resolution',uncertainty*np.maximum(0,np.log(np.maximum(rows.original_width,rows.original_height)/320))),
@@ -252,8 +273,11 @@ def main():
                 delta=((base>.5)!=y).astype(int)-((other>.5)!=y).astype(int)
                 paired.append(dict(scope=scope,fraction=fraction,comparison=comparison,errors_delta=int(delta.sum()),
                     **paired_difference(delta,rows.related_group.to_numpy(),2000,20261202)))
-        for name,p in [('primary',observed[:,0]),('native_roi_alone',readers['roi'].predict_proba(logits(cached['native'][ids])[:,None])[:,1]),
-            ('low_roi_alone',readers['roi'].predict_proba(logits(cached['low'][ids])[:,None])[:,1])]:
+        standalone=[('primary',observed[:,0])]
+        if not args.raw_fixed_readout:
+            standalone.extend([('native_roi_alone',readers['roi'].predict_proba(logits(cached['native'][ids])[:,None])[:,1]),
+                ('low_roi_alone',readers['roi'].predict_proba(logits(cached['low'][ids])[:,None])[:,1])])
+        for name,p in standalone:
             totals.append(dict(scope=scope,policy=name,fraction=None,images=len(rows),reader_calls=0 if name=='primary' else len(rows),**metrics(p,y)))
         print(scope,'complete',len(rows),flush=True)
     pd.DataFrame(decisions).to_csv(RUN/'request-decisions.csv',index=False)
