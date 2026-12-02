@@ -1,0 +1,145 @@
+{
+  "status": "complete",
+  "policy_photos": 1882,
+  "auxiliary_reader_train_photos": 15480,
+  "episodes": 34724,
+  "selected_decoder_updates": 800,
+  "selected_risk": {
+    "leaves": 15,
+    "minimum": 120
+  },
+  "selection": [
+    {
+      "leaves": 7,
+      "minimum": 40,
+      "policies": [
+        {
+          "fraction": 0.3,
+          "errors": 145
+        },
+        {
+          "fraction": 0.6,
+          "errors": 140
+        },
+        {
+          "fraction": 1,
+          "errors": 136
+        }
+      ],
+      "latest": [
+        {
+          "fraction": 0.3,
+          "errors": 135
+        },
+        {
+          "fraction": 0.6,
+          "errors": 135
+        },
+        {
+          "fraction": 1,
+          "errors": 131
+        }
+      ]
+    },
+    {
+      "leaves": 15,
+      "minimum": 40,
+      "policies": [
+        {
+          "fraction": 0.3,
+          "errors": 142
+        },
+        {
+          "fraction": 0.6,
+          "errors": 143
+        },
+        {
+          "fraction": 1,
+          "errors": 138
+        }
+      ],
+      "latest": [
+        {
+          "fraction": 0.3,
+          "errors": 141
+        },
+        {
+          "fraction": 0.6,
+          "errors": 139
+        },
+        {
+          "fraction": 1,
+          "errors": 131
+        }
+      ]
+    },
+    {
+      "leaves": 31,
+      "minimum": 40,
+      "policies": [
+        {
+          "fraction": 0.3,
+          "errors": 142
+        },
+        {
+          "fraction": 0.6,
+          "errors": 142
+        },
+        {
+          "fraction": 1,
+          "errors": 139
+        }
+      ],
+      "latest": [
+        {
+          "fraction": 0.3,
+          "errors": 137
+        },
+        {
+          "fraction": 0.6,
+          "errors": 135
+        },
+        {
+          "fraction": 1,
+          "errors": 131
+        }
+      ]
+    },
+    {
+      "leaves": 15,
+      "minimum": 120,
+      "policies": [
+        {
+          "fraction": 0.3,
+          "errors": 139
+        },
+        {
+          "fraction": 0.6,
+          "errors": 138
+        },
+        {
+          "fraction": 1,
+          "errors": 135
+        }
+      ],
+      "latest": [
+        {
+          "fraction": 0.3,
+          "errors": 134
+        },
+        {
+          "fraction": 0.6,
+          "errors": 134
+        },
+        {
+          "fraction": 1,
+          "errors": 131
+        }
+      ]
+    }
+  ],
+  "auxiliary_pool_weight": 0.25,
+  "policy_pool_weight": 1,
+  "interpretation": "fixed readers already trained on auxiliary photos; ordinary auxiliary policy supervision, internal selection on separate policy-validation photos",
+  "artifact_sha256": "8a874d667302306a03e1ec5e596e287e0e363b1913b3f60a8aa1616158e93e14"
+}

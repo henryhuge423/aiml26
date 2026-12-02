@@ -14,10 +14,14 @@ import pandas as pd
 from sklearn.decomposition import PCA
 from sklearn.ensemble import HistGradientBoostingRegressor,HistGradientBoostingClassifier
 from sklearn.linear_model import LogisticRegression
+from sklearn.linear_model import Ridge
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
 from sklearn.model_selection import GroupKFold,GroupShuffleSplit
 from sklearn.metrics import roc_auc_score
 from tools.evaluate_publication_acquisition_20261202 import paired_difference
 from training.data import sha256
+from training.resolution_allocation import allocate_resolution
 
 RUN=ROOT/'runs/native_roi_20261202'
 FRACTIONS=[0,.1,.2,.3,.5,.6,1]
@@ -104,6 +108,15 @@ def metrics(p,y):
         brier=float(np.mean((p-y)**2)),auc=float(roc_auc_score(y,p)) if len(np.unique(y))==2 else None)
 
 
+def cheap_inputs(cached,pca):
+    return np.c_[cached['features'],pca.transform(cached['embeddings']),logits(cached['primary'])]
+
+
+def feature_inputs(cached,pca,quality_head):
+    cheap=cheap_inputs(cached,pca)
+    return np.c_[cheap,quality_head.predict(cheap)]
+
+
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('--wait-for-cache',action='store_true')
@@ -120,7 +133,22 @@ def main():
     val=manifest[manifest.role.eq('validation')&~manifest.actual_source_sha256.isin(train_hashes)].drop_duplicates('actual_source_sha256').reset_index(drop=True)
     data=subset(cached,val.evidence_index.to_numpy())
     pca=PCA(32,random_state=20261202).fit(cached['embeddings'][train.evidence_index.to_numpy()])
-    features=np.c_[cached['features'],cached['quality'],pca.transform(cached['embeddings']),logits(cached['primary'])]
+    cheap_descriptors=cheap_inputs(cached,pca)
+    quality_targets=np.c_[cached['quality'],cached['global_quality']]
+    quality_curve=[]
+    quality_best=None
+    train_ids=train.evidence_index.to_numpy()
+    val_ids=val.evidence_index.to_numpy()
+    for alpha in [10,100,1000]:
+        quality_head=make_pipeline(StandardScaler(),Ridge(alpha=alpha))
+        quality_head.fit(cheap_descriptors[train_ids],quality_targets[train_ids])
+        mae=float(np.abs(quality_head.predict(cheap_descriptors[val_ids])-quality_targets[val_ids]).mean())
+        quality_curve.append(dict(alpha=alpha,validation_teacher_mae=mae))
+        if quality_best is None or mae<quality_best:
+            quality_best,chosen_quality=mae,quality_head
+    quality_head=chosen_quality
+    features=feature_inputs(cached,pca,quality_head)
+    distilled_quality=quality_head.predict(cheap_descriptors)
     x=features[val.evidence_index.to_numpy()]
     inner,hold=next(GroupShuffleSplit(n_splits=1,test_size=.3,random_state=20261202).split(val,groups=val.related_group))
     inner_rows=val.iloc[inner].reset_index(drop=True)
@@ -140,10 +168,15 @@ def main():
             use=selected(forecast[:,0],int(np.ceil(fraction*len(hold))))
             prediction=np.where(use,validation[:,1],validation[:,0])
             errors.append(int(((prediction>.5)!=val.label.to_numpy()[hold]).sum()))
-        record=dict(leaves=leaves,minimum=minimum,auxiliary_train_weight=strength,errors=errors)
+        allocation=allocate_resolution(forecast[:,[1,0]],int(np.ceil(.6*len(hold))),int(np.ceil(.3*len(hold))))
+        planned=validation[:,[0,2,1]][np.arange(len(hold)),allocation]
+        joint_errors=int(((planned>.5)!=val.label.to_numpy()[hold]).sum())
+        record=dict(leaves=leaves,minimum=minimum,auxiliary_train_weight=strength,errors=errors,
+            primary_two_resource_errors=joint_errors)
         records.append(record)
-        if best is None or sum(errors)<best:
-            best=sum(errors)
+        score=(joint_errors,sum(errors))
+        if best is None or score<best:
+            best=score
             chosen=(leaves,minimum,strength)
         print('risk selection '+json.dumps(record),flush=True)
     oof=crossfit_readers(data,val)
@@ -155,11 +188,13 @@ def main():
     cheap=HistGradientBoostingClassifier(max_iter=150,max_leaf_nodes=7,min_samples_leaf=80,
         l2_regularization=10,early_stopping=False,random_state=20261202)
     cheap.fit(x,val.label,sample_weight=weights(val))
-    joblib.dump(dict(readers=readers,request=request,pca=pca,cheap=cheap),RUN/'request-models.joblib')
+    joblib.dump(dict(readers=readers,request=request,pca=pca,cheap=cheap,quality_head=quality_head),RUN/'request-models.joblib')
     training=dict(status='complete',policy_validation_photos=len(val),reader_train_unique_actual_photos=len(train),
         selected_risk=dict(leaves=chosen[0],minimum=chosen[1],auxiliary_train_weight=chosen[2]),selection=records,
+        selection_objective='minimum internal-hold classification errors at C=0.6, B=0.3; single-resource curve errors break ties',
         auxiliary_supervision='ordinary reader-training photos optionally supervise request benefit; weight selected using separate validation photos',
-        information='thumbnail descriptors, frozen quality, global embedding, original dimensions; no native ROI scores or texture',
+        information='thumbnail descriptors, global embedding, original dimensions, distilled quality; no native ROI scores or texture',
+        quality_distillation=quality_curve,quality_teacher_sources='FIQS, EyeQ ordinal teacher, FunPiQ/EyeQ dense masks; ridge student uses only already-computed descriptors',
         teacher='three-fold photo-association-group out-of-fold shared calibration and diagnostic fusion',
         code_sha256=sha256(Path(__file__)),model_sha256=sha256(RUN/'request-models.joblib'))
     (RUN/'request-training-summary.json').write_text(json.dumps(training,indent=2),encoding='utf-8')
@@ -176,16 +211,20 @@ def main():
         gain=values(request,features[ids])
         cheap_probability=cheap.predict_proba(features[ids])[:,1]
         y=rows.label.to_numpy()
-        quality=-cached['quality'][ids,3:].mean(1)
+        quality=cached['quality'][ids,5]+.5*cached['quality'][ids,4]
         uncertainty=1-np.abs(2*observed[:,0]-1)
         rng=np.random.default_rng(20261202)
         random=rng.random(len(rows))
-        detail=cached['features'][ids,42+3] # log(1 + native disc diameter)
+        detail=cached['features'][ids,-5] # geometry: log(1 + native disc diameter)
         for fraction in FRACTIONS:
             capacity=int(np.ceil(fraction*len(rows)))
             learned=selected(gain[:,0],capacity)
             policies={}
-            for name,rank in [('task_value',gain[:,0]),('uncertainty',uncertainty),('quality',quality),('random',random),('native_diameter',detail)]:
+            for name,rank in [('task_value',gain[:,0]),('uncertainty',uncertainty),('quality',quality),
+                ('distilled_quality',distilled_quality[ids,5]+.5*distilled_quality[ids,4]),
+                ('fiqs_quality',-cached['global_quality'][ids,0]),('eyeq_quality',-cached['global_quality'][ids,1]),
+                ('uncertainty_resolution',uncertainty*np.maximum(0,np.log(np.maximum(rows.original_width,rows.original_height)/320))),
+                ('random',random),('native_diameter',detail)]:
                 use=selected(rank,capacity)
                 policies['native_'+name]=(use,np.where(use,observed[:,1],observed[:,0]))
             policies['low_same_cases']=(learned,np.where(learned,observed[:,2],observed[:,0]))

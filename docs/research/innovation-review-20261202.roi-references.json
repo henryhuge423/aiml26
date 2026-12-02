@@ -1,0 +1,14 @@
+[
+  {
+    "query": "TITLE:\"Disc-aware Ensemble Network\"",
+    "error": "The read operation timed out"
+  },
+  {
+    "query": "TITLE_ABS:(\"glaucoma\" AND (\"global\" OR \"multi-scale\") AND (\"local\" OR \"optic disc\"))",
+    "error": "HTTP Error 503: Service Temporarily Unavailable"
+  },
+  {
+    "query": "TITLE_ABS:(\"fundus\" AND (\"high resolution\" OR \"high-resolution\") AND (\"adaptive\" OR \"selection\" OR \"region\"))",
+    "error": "The read operation timed out"
+  }
+]

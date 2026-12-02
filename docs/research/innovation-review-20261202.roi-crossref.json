@@ -1,0 +1,412 @@
+[
+  {
+    "query": "Disc-aware Ensemble Network for Glaucoma Screening From Fundus Image",
+    "results": [
+      {
+        "title": [
+          "Disc-Aware Ensemble Network for Glaucoma Screening From Fundus Image"
+        ],
+        "DOI": "10.1109/tmi.2018.2837012",
+        "author": [
+          {
+            "ORCID": "https://orcid.org/0000-0002-9702-5524",
+            "authenticated-orcid": false,
+            "given": "Huazhu",
+            "family": "Fu",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0003-1786-6188",
+            "authenticated-orcid": false,
+            "given": "Jun",
+            "family": "Cheng",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Yanwu",
+            "family": "Xu",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0003-1410-6650",
+            "authenticated-orcid": false,
+            "given": "Changqing",
+            "family": "Zhang",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0003-4601-9121",
+            "authenticated-orcid": false,
+            "given": "Damon Wing Kee",
+            "family": "Wong",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Jiang",
+            "family": "Liu",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0001-7141-708X",
+            "authenticated-orcid": false,
+            "given": "Xiaochun",
+            "family": "Cao",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2018,
+              11
+            ]
+          ]
+        },
+        "URL": "https://doi.org/10.1109/tmi.2018.2837012"
+      },
+      {
+        "title": [
+          "Vessel-Net: A Vessel-Aware Ensemble Network For Retinopathy Screening From Fundus Image"
+        ],
+        "DOI": "10.1109/icip40778.2020.9190800",
+        "author": [
+          {
+            "given": "Dihao",
+            "family": "Luo",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "given": "Liping",
+            "family": "Shen",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          }
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2020,
+              10
+            ]
+          ]
+        },
+        "URL": "https://doi.org/10.1109/icip40778.2020.9190800"
+      },
+      {
+        "title": [
+          "Disc-Cup Aware Ensemble Network (DCE-Net) for Glaucoma Detection"
+        ],
+        "DOI": "10.52783/pmj.v35.i2s.2568",
+        "author": [
+          {
+            "family": "Deepti Sahu",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          }
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2024,
+              11,
+              30
+            ]
+          ]
+        },
+        "URL": "https://doi.org/10.52783/pmj.v35.i2s.2568",
+        "abstract": "<jats:p>Glaucoma is that serious eye disease which causes serious impairment of visual acuity and it causes permanent blindness in the advanced stages of this disease by damaging the optic nerve head. Prevention of such permanent blindness depends totally on proper detection and timely treatment of glaucoma at its early stages. To diagnose this retinal diseases, retinal fundus imaging has been used in recent years. As the careful analysis of such images is challenging, identifying the region of interest in fundus images like optic cup (OC) and optic disc (OD) is difficult because of anatomy and vascular patterns. Among all the many structural markers, the most useful in the diagnosis of glaucoma is the ratio of the OC to the OD known as the CDR. Manual testing of the fundus images is time-consuming and relies on the skill and interpretation ability of the clinician. This paper proposed an automated ensemble model DCE-Net for glaucoma detection through deep learning techniques YOLOv10 and modified DeepLabV3. The YOLOv10 object detection model was utilized for the detection of the OD and the OC, whereas the modified DeepLabV3 used for the pixel-level segmentation. The final segmented masks produced by the modified DeepLabV3 were applied to the computation of the CDR as a glaucoma indicator. This model evaluates performance on 3703 images achieved from thirteen publicly available fundus image data and obtains 98.67% accuracy and 98.84% F1 score.</jats:p>"
+      }
+    ]
+  },
+  {
+    "query": "Glance and Focus a Dynamic Approach to Reducing Spatial Redundancy in Image Classification",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "query": "Learning to Zoom a Saliency-Based Sampling Layer for Neural Networks",
+    "results": [
+      {
+        "title": [
+          "Learning to Zoom: A Saliency-Based Sampling Layer for Neural Networks"
+        ],
+        "DOI": "10.1007/978-3-030-01240-3_4",
+        "author": [
+          {
+            "given": "Adrià",
+            "family": "Recasens",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Petr",
+            "family": "Kellnhofer",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Simon",
+            "family": "Stent",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Wojciech",
+            "family": "Matusik",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Antonio",
+            "family": "Torralba",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2018
+            ]
+          ]
+        },
+        "URL": "https://doi.org/10.1007/978-3-030-01240-3_4"
+      },
+      {
+        "title": [
+          "Deep learning-based image deconstruction method with maintained saliency"
+        ],
+        "DOI": "10.1016/j.neunet.2022.08.015",
+        "author": [
+          {
+            "given": "Keisuke",
+            "family": "Fujimoto",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "given": "Kojiro",
+            "family": "Hayashi",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "given": "Risa",
+            "family": "Katayama",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "given": "Sehyung",
+            "family": "Lee",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "given": "Zhen",
+            "family": "Liang",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0001-9273-1617",
+            "authenticated-orcid": false,
+            "given": "Wako",
+            "family": "Yoshida",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0001-9385-8230",
+            "authenticated-orcid": false,
+            "given": "Shin",
+            "family": "Ishii",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          }
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2022,
+              11
+            ]
+          ]
+        },
+        "URL": "https://doi.org/10.1016/j.neunet.2022.08.015"
+      },
+      {
+        "title": [
+          "The emergence of saliency and novelty responses from Reinforcement Learning principles"
+        ],
+        "DOI": "10.1016/j.neunet.2008.09.004",
+        "author": [
+          {
+            "given": "Patryk A.",
+            "family": "Laurent",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2008,
+              12
+            ]
+          ]
+        },
+        "URL": "https://doi.org/10.1016/j.neunet.2008.09.004"
+      }
+    ]
+  },
+  {
+    "query": "adaptive high resolution patch selection whole slide diagnosis",
+    "error": "HTTP Error 429: Too Many Requests"
+  }
+]

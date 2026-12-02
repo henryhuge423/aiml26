@@ -300,6 +300,9 @@ runs/selective_readout_20261202/*
 !runs/selective_readout_20261202/prototype/
 runs/selective_readout_20261202/prototype/*
 !runs/selective_readout_20261202/prototype/*summary.json
+!runs/selective_readout_20261202/expanded/
+runs/selective_readout_20261202/expanded/*
+!runs/selective_readout_20261202/expanded/*summary.json
 !runs/native_roi_20261202/
 runs/native_roi_20261202/*
 !runs/native_roi_20261202/*summary.json

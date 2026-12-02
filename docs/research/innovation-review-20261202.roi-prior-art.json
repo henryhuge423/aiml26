@@ -1,0 +1,55 @@
+[
+  {
+    "key": "glnf",
+    "url": "https://arxiv.org/abs/2010.05300",
+    "title": "[2010.05300] Glance and Focus: a Dynamic Approach to Reducing Spatial Redundancy in Image Classification",
+    "abstract": "Abstract:The accuracy of deep convolutional neural networks (CNNs) generally improves when fueled with high resolution images. However, this often comes at a high computational cost and high memory footprint. Inspired by the fact that not all regions in an image are task-relevant, we propose a novel framework that performs efficient image classification by processing a sequence of relatively small inputs, which are strategically selected from the original image with reinforcement learning. Such a dynamic decision process naturally facilitates adaptive inference at test time, i.e., it can be terminated once the model is sufficiently confident about its prediction and thus avoids further redundant computation. Notably, our framework is general and flexible as it is compatible with most of the state-of-the-art light-weighted CNNs (such as MobileNets, EfficientNets and RegNets), which can be conveniently deployed as the backbone feature extractor. Experiments on ImageNet show that our method consistently improves the computational efficiency of a wide variety of deep models. For example, it further reduces the average latency of the highly efficient MobileNet-V3 on an iPhone XS Max by 20% without sacrificing accuracy. Code and pre-trained models are available at this https URL."
+  },
+  {
+    "key": "zoom",
+    "url": "https://openaccess.thecvf.com/content_ECCV_2018/html/Adria_Recasens_Learning_to_Zoom_ECCV_2018_paper.html",
+    "title": "ECCV 2018 Open Access Repository",
+    "abstract": "We introduce a saliency-based distortion layer for convolutional neural networks that helps to improve the spatial sampling of input data for a given task. Our differentiable layer can be added as a preprocessing block to existing task networks and trained altogether in an end-to-end fashion. The effect of the layer is to efficiently estimate how to sample from the original data in order to boost task performance. For example, for an image classification task in which the original data might range in size up to several megapixels, but where the desired input images to the task network are much smaller, our layer learns how best to sample from the underlying high resolution data in a manner which preserves task-relevant information better than uniform downsampling. This has the effect of creating distorted, caricature-like intermediate images, in which idiosyncratic elements of the image that improve task performance are zoomed and exaggerated. Unlike alternative approaches such as spatial transformer networks, our proposed layer is inspired by image saliency, computed efficiently from uniformly downsampled data, and degrades gracefully to a uniform sampling strategy under uncertainty. We apply our layer to improve existing networks for the tasks of human gaze estimation and fine-grained object classification. Code for our method is available in: http://github.com/recasens/Saliency-Sampler"
+  },
+  {
+    "key": "denet",
+    "pmid": [
+      "29994764"
+    ],
+    "title": "Disc-Aware Ensemble Network for Glaucoma Screening From Fundus Image.",
+    "abstract": "Glaucoma is a chronic eye disease that leads to irreversible vision loss. Most of the existing automatic screening methods first segment the main structure and subsequently calculate the clinical measurement for the detection and screening of glaucoma. However, these measurement-based methods rely heavily on the segmentation accuracy and ignore various visual features. In this paper, we introduce a deep learning technique to gain additional image-relevant information and screen glaucoma from the fundus image directly. Specifically, a novel disc-aware ensemble network for automatic glaucoma screening is proposed, which integrates the deep hierarchical context of the global fundus image and the local optic disc region. Four deep streams on different levels and modules are, respectively, considered as global image stream, segmentation-guided network, local disc region stream, and disc polar transformation stream. Finally, the output probabilities of different streams are fused as the final screening result. The experiments on two glaucoma data sets (SCES and new SINDI data sets) show that our method outperforms other state-of-the-art algorithms.",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=29994764&retmode=xml"
+  },
+  {
+    "key": "gfnet_metadata",
+    "authors": [
+      "Wang, Yulin",
+      "Lv, Kangchen",
+      "Huang, Rui",
+      "Song, Shiji",
+      "Yang, Le",
+      "Huang, Gao"
+    ],
+    "date": [
+      "2020/10/11"
+    ],
+    "crossref": [
+      {
+        "title": [
+          "Review for \"Spatial-Spectral Fusion BiFormer: A Novel Dynamic Routing Approach for Hyperspectral Image Classification\""
+        ],
+        "DOI": "10.1109/tgrs.2025.3534790/v3/review2",
+        "published": {
+          "date-parts": [
+            [
+              2025,
+              1,
+              18
+            ]
+          ]
+        },
+        "URL": "https://doi.org/10.1109/tgrs.2025.3534790/v3/review2"
+      }
+    ]
+  }
+]

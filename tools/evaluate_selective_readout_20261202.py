@@ -1,4 +1,5 @@
 """Separate case allocation and frame choice with a shared symmetric decoder."""
+import argparse
 import json
 from pathlib import Path
 import sys
@@ -17,6 +18,11 @@ RUN=ROOT/'runs/selective_readout_20261202/prototype'
 
 
 def main():
+    global RUN
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--run',default='runs/selective_readout_20261202/prototype')
+    args=parser.parse_args()
+    RUN=ROOT/args.run
     torch.set_num_threads(4)
     model=joblib.load(RUN/'models.joblib')
     table=pd.read_csv(ROOT/'runs/joint_evidence_20261202/scenario-index-evaluation.csv',keep_default_na=False)
@@ -33,7 +39,8 @@ def main():
         n=len(rows)
         rng=np.random.default_rng(20261202)
         random=rng.random(n)
-        quality=-pairs['features'][:,:,-9:].mean(-1)
+        local_quality=pairs['features'][:,:,56:65].reshape(n,2,3,3)
+        quality=-(local_quality[:,:,:,2]+.5*local_quality[:,:,:,1]).mean(-1)
         for fraction in [0,.1,.3,.6,1]:
             capacity=int(np.ceil(n*fraction))
             learned,choice,gain=select_reads(risk,capacity)

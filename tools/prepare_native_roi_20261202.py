@@ -23,6 +23,11 @@ RUN=ROOT/'runs/native_roi_20261202'
 OUT=ROOT/'data/prepared/native_roi_20261202'
 
 
+def read_metadata(path):
+    try:return json.loads(path.read_text())
+    except (ValueError,OSError):return None
+
+
 def read(row):
     path=ROOT/'data'/row.get('original_path',row['path'])
     if not path.is_file():path=ROOT/'data'/row['path']
@@ -35,6 +40,7 @@ def read(row):
         pixels=np.asarray(thumbnail(im)).copy()
     actual_hash=sha256(path)
     expected=row.get('original_sha256','') if str(path.relative_to(ROOT/'data')).replace('\\','/')==row.get('original_path','') else row['sha256']
+    if not isinstance(expected,str) or not expected:expected=row['sha256']
     if expected and actual_hash!=expected:raise ValueError('Actual source hash differs from the manifest: '+row['sample_id'])
     return row,path,size,pixels,actual_hash
 
@@ -78,12 +84,11 @@ def main():
     publication['role']=publication['role'].map({'policy_train':'policy_validation','evaluation':'publication_evaluation'})
     rows=pd.concat([disease,publication],ignore_index=True)
     unique=rows.drop_duplicates('sha256').to_dict('records')
-    pending=[]
-    for row in unique:
-        marker=OUT/'crops'/row['sha256'][:2]/(row['sha256']+'.json')
-        try:valid=marker.exists() and json.loads(marker.read_text()).get('mapping_version')==2
-        except (ValueError,OSError):valid=False
-        if not valid:pending.append(row)
+    print('scanning available crop metadata',flush=True)
+    markers=list((OUT/'crops').glob('*/*.json'))
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        metadata_cache={value['sha256']:value for value in pool.map(read_metadata,markers) if value is not None and value.get('mapping_version')==2}
+    pending=[row for row in unique if row['sha256'] not in metadata_cache]
     print('loaded manifest; pending '+str(len(pending)),flush=True)
     locator=SegmentedDiscLocator(ROOT/'runs/capture_20261201/segmentation/best.pt','cuda')
     print('loaded locator',flush=True)
@@ -106,13 +111,13 @@ def main():
                 location=location_from_mask(mask)
                 if location.status=='ok' and not .001<mask.mean()<.12:location.status='implausible_disc_area'
                 records.append((*item,location))
-            list(pool.map(save,records))
+            for value in pool.map(save,records):metadata_cache[value['sha256']]=value
             done=min(start+16,len(pending))
             if done%256==0 or done==len(pending):
                 state=dict(stage='preparing',completed=len(unique)-len(pending)+done,total=len(unique),elapsed_seconds=time.time()-started)
                 (RUN/'preparation-status.json').write_text(json.dumps(state),encoding='utf-8')
                 print(json.dumps(state),flush=True)
-    metadata=pd.DataFrame([json.loads((OUT/'crops'/r['sha256'][:2]/(r['sha256']+'.json')).read_text()) for r in unique])
+    metadata=pd.DataFrame([metadata_cache[r['sha256']] for r in unique])
     for key in ['box_320','native_box']:metadata[key]=metadata[key].map(json.dumps)
     joined=rows.merge(metadata,on='sha256',validate='many_to_one')
     joined.to_csv(OUT/'manifest.csv',index=False)

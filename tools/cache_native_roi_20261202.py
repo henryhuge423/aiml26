@@ -17,6 +17,7 @@ from torchvision.models import resnet50,efficientnet_b0
 from training.active_capture import detail_features
 from training.native_roi import cheap_geometry
 from training.pixel_quality import PixelQualityPredictor
+from training.eyeq_quality import QualityModel
 from training.data import sha256
 
 RUN=ROOT/'runs/native_roi_20261202'
@@ -60,10 +61,20 @@ def main():
     local.cuda().eval()
     global_secondary.cuda().eval()
     quality=PixelQualityPredictor(ROOT/'runs/pixel_quality_20261201/best.pt','cuda')
+    quality_teachers=[]
+    for path in ['runs/formal_v3/quality_student/best.pt','runs/eyeq_quality_v1/quality_student/best.pt']:
+        student=efficientnet_b0(weights=None)
+        student.classifier[1]=torch.nn.Linear(1280,1)
+        payload=torch.load(ROOT/path,map_location='cpu',weights_only=False)
+        if path.startswith('runs/eyeq'):
+            teacher=QualityModel(student)
+        else:teacher=student
+        teacher.load_state_dict(payload['model'])
+        quality_teachers.append(teacher.cuda().eval())
     mean=torch.tensor([.485,.456,.406],device='cuda')[None,:,None,None]
     std=torch.tensor([.229,.224,.225],device='cuda')[None,:,None,None]
     loader=torch.utils.data.DataLoader(Photos(rows),batch_size=8,num_workers=2,pin_memory=True)
-    data={key:[] for key in ['embeddings','primary','native','low','global_secondary','features','quality']}
+    data={key:[] for key in ['embeddings','primary','native','low','global_secondary','features','quality','global_quality']}
     started=time.time()
     for pixels,features,indices in loader:
         x=pixels.cuda().float()/255
@@ -74,6 +85,12 @@ def main():
             scores=local((x[:,1:].flatten(0,1)-mean)/std).reshape(-1,2).sigmoid()
             global_score=global_secondary(global_x).flatten().sigmoid()
             q=quality.model(global_x).softmax(1).float().cpu().numpy()
+            quality_x=torch.nn.functional.interpolate(x[:,0],(384,384),mode='bilinear',align_corners=False)
+            teacher_values=[]
+            for teacher in quality_teachers:
+                output=teacher((quality_x-mean)/std)
+                if isinstance(output,tuple):output=output[0]
+                teacher_values.append(output.flatten().float().cpu().numpy())
         quality_features=[]
         for i,probs,photo in zip(indices.tolist(),q,pixels[:,0].permute(0,2,3,1).numpy()):
             box=json.loads(rows.iloc[i].box_320)
@@ -89,6 +106,7 @@ def main():
         data['global_secondary'].append(global_score.float().cpu().numpy())
         data['features'].append(features.numpy())
         data['quality'].append(np.stack(quality_features).astype(np.float32))
+        data['global_quality'].append(np.column_stack(teacher_values))
         done=int(indices[-1])+1
         if done%256==0 or done==len(rows):
             state=dict(stage='caching',completed=done,total=len(rows),elapsed_seconds=time.time()-started)
@@ -101,6 +119,7 @@ def main():
         manifest_sha256=sha256(ROOT/'data/prepared/native_roi_20261202/manifest.csv'),
         evidence_sha256=sha256(RUN/'evidence.npz'),code_sha256=sha256(Path(__file__)),elapsed_seconds=time.time()-started,
         views='All three views derived from the chosen same native photo; no simulated quality restoration')
+    summary['global_quality_teachers']={path:sha256(ROOT/path) for path in ['runs/formal_v3/quality_student/best.pt','runs/eyeq_quality_v1/quality_student/best.pt']}
     (RUN/'cache-summary.json').write_text(json.dumps(summary,indent=2),encoding='utf-8')
 
 

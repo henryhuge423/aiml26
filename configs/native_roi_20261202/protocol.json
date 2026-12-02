@@ -11,6 +11,9 @@
   "planned_updates": 4000,
   "reader_selection": "Mean source validation Brier averaged over native and low conditions",
   "policy_information": "Only initial thumbnail descriptors, scores, predicted geometry and original image dimensions",
+  "quality_information": "FIQS, EyeQ and FunPiQ teachers distilled into already available whole-image and thumbnail descriptors",
+  "two_resource_primary": {"local_reader_fraction": 0.6, "native_packet_fraction": 0.3, "raw_rgb_bytes_per_packet": 307200},
+  "policy_selection": "Minimum internal held-out classification errors at the primary two-resource budget; single-resource curves break ties",
   "resource_interpretation": "Compute savings locally; optional device-side ROI upload bytes measured separately",
-  "existing_quality_and_geometry_data": "FIQS, EyeQ and FunPiQ support frozen pixel-quality model; Chaksu supports disc locator; Real Fundus and HRF support existing retake checks"
+  "existing_quality_and_geometry_data": "100 EyeQ photos with FunPiQ masks support frozen pixel-quality model; Chaksu supports disc locator; FIQS supplies prior global quality experiments; Real Fundus and HRF support existing retake checks"
 }
