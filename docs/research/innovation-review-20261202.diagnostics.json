@@ -1,0 +1,6183 @@
+{
+  "scope": "567 internally held-out photographs; 1134 shared-photo episodes; no GPU inference",
+  "internal_artifact": "runs/joint_evidence_20261202/internal-current_only.joblib",
+  "split_seed": 20261202,
+  "episodes": 1134,
+  "unique_photographs": 567,
+  "definition": "true delta matches additive baseline: G_AR(s,a)-G_A(s,a)-G_R(unread current camera state)",
+  "price_definition": "at equal initial remaining budgets compare G_AR/2 against all camera actions, current reader and stop",
+  "mechanism": {
+    "positive_interaction": {
+      "episodes": 566,
+      "unique_photographs": 384,
+      "by_domain": {
+        "arcnet_partial": 302,
+        "cofe_partial": 264
+      }
+    },
+    "strong_positive_interaction": {
+      "episodes": 40,
+      "unique_photographs": 38,
+      "by_domain": {
+        "arcnet_partial": 24,
+        "cofe_partial": 16
+      }
+    },
+    "positive_and_joint_beats_own_camera_reader_or_stop": {
+      "episodes": 180,
+      "unique_photographs": 152,
+      "by_domain": {
+        "arcnet_partial": 99,
+        "cofe_partial": 81
+      }
+    },
+    "strong_positive_and_joint_beats_own_camera_reader_or_stop": {
+      "episodes": 16,
+      "unique_photographs": 15,
+      "by_domain": {
+        "arcnet_partial": 11,
+        "cofe_partial": 5
+      }
+    },
+    "positive_and_price_adjusted_joint_beats_best_single_or_stop": {
+      "episodes": 40,
+      "unique_photographs": 38,
+      "by_domain": {
+        "arcnet_partial": 24,
+        "cofe_partial": 16
+      }
+    },
+    "strong_positive_and_price_adjusted_joint_beats_best_single_or_stop": {
+      "episodes": 14,
+      "unique_photographs": 13,
+      "by_domain": {
+        "arcnet_partial": 9,
+        "cofe_partial": 5
+      }
+    }
+  },
+  "comparisons": [
+    {
+      "policy": "learned_joint",
+      "retake_fraction": 0.1,
+      "read_fraction": 0.1,
+      "label_informed_diagnostic_only": false,
+      "errors": 168,
+      "risk": 0.1583538270122498,
+      "retakes": 120,
+      "reader_calls": 120,
+      "bundles": 1,
+      "sources": [
+        {
+          "domain": "arcnet_partial",
+          "source": "DATASET_101/ODIR-5K",
+          "episodes": 94,
+          "errors": 13,
+          "risk": 13.998815828022872,
+          "retakes": 10,
+          "reader_calls": 10,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "Kaggle-Eye_diseases_classification",
+          "episodes": 37,
+          "errors": 9,
+          "risk": 9.499072964700828,
+          "retakes": 4,
+          "reader_calls": 4,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "airogs-light-v2",
+          "episodes": 242,
+          "errors": 45,
+          "risk": 48.16038840271938,
+          "retakes": 25,
+          "reader_calls": 25,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "beh",
+          "episodes": 12,
+          "errors": 1,
+          "risk": 1.1478104747742188,
+          "retakes": 2,
+          "reader_calls": 2,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "fives",
+          "episodes": 8,
+          "errors": 3,
+          "risk": 3.138329416859749,
+          "retakes": 1,
+          "reader_calls": 1,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "keh",
+          "episodes": 37,
+          "errors": 8,
+          "risk": 8.453474633152242,
+          "retakes": 4,
+          "reader_calls": 4,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "lag_part1",
+          "episodes": 137,
+          "errors": 21,
+          "risk": 22.518903253328794,
+          "retakes": 14,
+          "reader_calls": 14,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "DATASET_101/ODIR-5K",
+          "episodes": 94,
+          "errors": 13,
+          "risk": 13.847696378724823,
+          "retakes": 10,
+          "reader_calls": 10,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "Kaggle-Eye_diseases_classification",
+          "episodes": 37,
+          "errors": 6,
+          "risk": 6.306649585017016,
+          "retakes": 4,
+          "reader_calls": 4,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "airogs-light-v2",
+          "episodes": 242,
+          "errors": 25,
+          "risk": 26.79164783472219,
+          "retakes": 25,
+          "reader_calls": 25,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "beh",
+          "episodes": 12,
+          "errors": 4,
+          "risk": 4.1784124616506375,
+          "retakes": 2,
+          "reader_calls": 2,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "fives",
+          "episodes": 8,
+          "errors": 3,
+          "risk": 3.1435965702783104,
+          "retakes": 1,
+          "reader_calls": 1,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "keh",
+          "episodes": 37,
+          "errors": 5,
+          "risk": 5.3572641734903,
+          "retakes": 4,
+          "reader_calls": 4,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "lag_part1",
+          "episodes": 137,
+          "errors": 12,
+          "risk": 13.031177854449918,
+          "retakes": 14,
+          "reader_calls": 14,
+          "bundles": 1
+        }
+      ]
+    },
+    {
+      "policy": "shared_additive",
+      "retake_fraction": 0.1,
+      "read_fraction": 0.1,
+      "label_informed_diagnostic_only": false,
+      "errors": 168,
+      "risk": 0.1583538270122498,
+      "retakes": 120,
+      "reader_calls": 120,
+      "bundles": 1,
+      "sources": [
+        {
+          "domain": "arcnet_partial",
+          "source": "DATASET_101/ODIR-5K",
+          "episodes": 94,
+          "errors": 13,
+          "risk": 13.998815828022872,
+          "retakes": 10,
+          "reader_calls": 10,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "Kaggle-Eye_diseases_classification",
+          "episodes": 37,
+          "errors": 9,
+          "risk": 9.499072964700828,
+          "retakes": 4,
+          "reader_calls": 4,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "airogs-light-v2",
+          "episodes": 242,
+          "errors": 45,
+          "risk": 48.16038840271938,
+          "retakes": 25,
+          "reader_calls": 25,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "beh",
+          "episodes": 12,
+          "errors": 1,
+          "risk": 1.1478104747742188,
+          "retakes": 2,
+          "reader_calls": 2,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "fives",
+          "episodes": 8,
+          "errors": 3,
+          "risk": 3.138329416859749,
+          "retakes": 1,
+          "reader_calls": 1,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "keh",
+          "episodes": 37,
+          "errors": 8,
+          "risk": 8.453474633152242,
+          "retakes": 4,
+          "reader_calls": 4,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "lag_part1",
+          "episodes": 137,
+          "errors": 21,
+          "risk": 22.518903253328794,
+          "retakes": 14,
+          "reader_calls": 14,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "DATASET_101/ODIR-5K",
+          "episodes": 94,
+          "errors": 13,
+          "risk": 13.847696378724823,
+          "retakes": 10,
+          "reader_calls": 10,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "Kaggle-Eye_diseases_classification",
+          "episodes": 37,
+          "errors": 6,
+          "risk": 6.306649585017016,
+          "retakes": 4,
+          "reader_calls": 4,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "airogs-light-v2",
+          "episodes": 242,
+          "errors": 25,
+          "risk": 26.79164783472219,
+          "retakes": 25,
+          "reader_calls": 25,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "beh",
+          "episodes": 12,
+          "errors": 4,
+          "risk": 4.1784124616506375,
+          "retakes": 2,
+          "reader_calls": 2,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "fives",
+          "episodes": 8,
+          "errors": 3,
+          "risk": 3.1435965702783104,
+          "retakes": 1,
+          "reader_calls": 1,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "keh",
+          "episodes": 37,
+          "errors": 5,
+          "risk": 5.3572641734903,
+          "retakes": 4,
+          "reader_calls": 4,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "lag_part1",
+          "episodes": 137,
+          "errors": 12,
+          "risk": 13.031177854449918,
+          "retakes": 14,
+          "reader_calls": 14,
+          "bundles": 1
+        }
+      ]
+    },
+    {
+      "policy": "shared_immediate",
+      "retake_fraction": 0.1,
+      "read_fraction": 0.1,
+      "label_informed_diagnostic_only": false,
+      "errors": 168,
+      "risk": 0.15834973496953206,
+      "retakes": 120,
+      "reader_calls": 120,
+      "bundles": 0,
+      "sources": [
+        {
+          "domain": "arcnet_partial",
+          "source": "DATASET_101/ODIR-5K",
+          "episodes": 94,
+          "errors": 13,
+          "risk": 13.998815828022872,
+          "retakes": 10,
+          "reader_calls": 10,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "Kaggle-Eye_diseases_classification",
+          "episodes": 37,
+          "errors": 9,
+          "risk": 9.499072964700828,
+          "retakes": 4,
+          "reader_calls": 4,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "airogs-light-v2",
+          "episodes": 242,
+          "errors": 45,
+          "risk": 48.16038840271938,
+          "retakes": 25,
+          "reader_calls": 25,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "beh",
+          "episodes": 12,
+          "errors": 1,
+          "risk": 1.1478104747742188,
+          "retakes": 2,
+          "reader_calls": 2,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "fives",
+          "episodes": 8,
+          "errors": 3,
+          "risk": 3.138329416859749,
+          "retakes": 1,
+          "reader_calls": 1,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "keh",
+          "episodes": 37,
+          "errors": 8,
+          "risk": 8.453474633152242,
+          "retakes": 4,
+          "reader_calls": 4,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "lag_part1",
+          "episodes": 137,
+          "errors": 21,
+          "risk": 22.518903253328794,
+          "retakes": 14,
+          "reader_calls": 14,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "DATASET_101/ODIR-5K",
+          "episodes": 94,
+          "errors": 13,
+          "risk": 13.847696378724823,
+          "retakes": 10,
+          "reader_calls": 10,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "Kaggle-Eye_diseases_classification",
+          "episodes": 37,
+          "errors": 6,
+          "risk": 6.306649585017016,
+          "retakes": 4,
+          "reader_calls": 4,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "airogs-light-v2",
+          "episodes": 242,
+          "errors": 25,
+          "risk": 26.79164783472219,
+          "retakes": 25,
+          "reader_calls": 25,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "beh",
+          "episodes": 12,
+          "errors": 4,
+          "risk": 4.1784124616506375,
+          "retakes": 2,
+          "reader_calls": 2,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "fives",
+          "episodes": 8,
+          "errors": 3,
+          "risk": 3.1435965702783104,
+          "retakes": 1,
+          "reader_calls": 1,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "keh",
+          "episodes": 37,
+          "errors": 5,
+          "risk": 5.3572641734903,
+          "retakes": 4,
+          "reader_calls": 4,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "lag_part1",
+          "episodes": 137,
+          "errors": 12,
+          "risk": 13.026537478008018,
+          "retakes": 14,
+          "reader_calls": 14,
+          "bundles": 0
+        }
+      ]
+    },
+    {
+      "policy": "capture_then_read",
+      "retake_fraction": 0.1,
+      "read_fraction": 0.1,
+      "label_informed_diagnostic_only": false,
+      "errors": 168,
+      "risk": 0.15839168780189397,
+      "retakes": 120,
+      "reader_calls": 120,
+      "bundles": 0,
+      "sources": [
+        {
+          "domain": "arcnet_partial",
+          "source": "DATASET_101/ODIR-5K",
+          "episodes": 94,
+          "errors": 13,
+          "risk": 13.998815828022872,
+          "retakes": 10,
+          "reader_calls": 10,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "Kaggle-Eye_diseases_classification",
+          "episodes": 37,
+          "errors": 9,
+          "risk": 9.499072964700828,
+          "retakes": 4,
+          "reader_calls": 4,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "airogs-light-v2",
+          "episodes": 242,
+          "errors": 45,
+          "risk": 48.16038840271938,
+          "retakes": 25,
+          "reader_calls": 25,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "beh",
+          "episodes": 12,
+          "errors": 1,
+          "risk": 1.1478104747742188,
+          "retakes": 2,
+          "reader_calls": 2,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "fives",
+          "episodes": 8,
+          "errors": 3,
+          "risk": 3.138329416859749,
+          "retakes": 1,
+          "reader_calls": 1,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "keh",
+          "episodes": 37,
+          "errors": 8,
+          "risk": 8.453474633152242,
+          "retakes": 4,
+          "reader_calls": 4,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "lag_part1",
+          "episodes": 137,
+          "errors": 21,
+          "risk": 22.518903253328794,
+          "retakes": 14,
+          "reader_calls": 14,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "DATASET_101/ODIR-5K",
+          "episodes": 94,
+          "errors": 13,
+          "risk": 13.847696378724823,
+          "retakes": 10,
+          "reader_calls": 10,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "Kaggle-Eye_diseases_classification",
+          "episodes": 37,
+          "errors": 6,
+          "risk": 6.306649585017016,
+          "retakes": 4,
+          "reader_calls": 4,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "airogs-light-v2",
+          "episodes": 242,
+          "errors": 26,
+          "risk": 27.80972411581552,
+          "retakes": 25,
+          "reader_calls": 25,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "beh",
+          "episodes": 12,
+          "errors": 3,
+          "risk": 3.209196718483819,
+          "retakes": 2,
+          "reader_calls": 2,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "fives",
+          "episodes": 8,
+          "errors": 3,
+          "risk": 3.1435965702783104,
+          "retakes": 1,
+          "reader_calls": 1,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "keh",
+          "episodes": 37,
+          "errors": 5,
+          "risk": 5.3572641734903,
+          "retakes": 4,
+          "reader_calls": 4,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "lag_part1",
+          "episodes": 137,
+          "errors": 12,
+          "risk": 13.025251451979901,
+          "retakes": 14,
+          "reader_calls": 14,
+          "bundles": 0
+        }
+      ]
+    },
+    {
+      "policy": "true_delta_shared_immediate",
+      "retake_fraction": 0.1,
+      "read_fraction": 0.1,
+      "label_informed_diagnostic_only": true,
+      "errors": 159,
+      "risk": 0.150305735928666,
+      "retakes": 120,
+      "reader_calls": 120,
+      "bundles": 43,
+      "sources": [
+        {
+          "domain": "arcnet_partial",
+          "source": "DATASET_101/ODIR-5K",
+          "episodes": 94,
+          "errors": 14,
+          "risk": 15.035003315392467,
+          "retakes": 10,
+          "reader_calls": 10,
+          "bundles": 7
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "Kaggle-Eye_diseases_classification",
+          "episodes": 37,
+          "errors": 7,
+          "risk": 7.504998053576329,
+          "retakes": 4,
+          "reader_calls": 4,
+          "bundles": 3
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "airogs-light-v2",
+          "episodes": 242,
+          "errors": 43,
+          "risk": 46.11172549723557,
+          "retakes": 25,
+          "reader_calls": 25,
+          "bundles": 10
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "beh",
+          "episodes": 12,
+          "errors": 1,
+          "risk": 1.1480910314944175,
+          "retakes": 2,
+          "reader_calls": 2,
+          "bundles": 1
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "fives",
+          "episodes": 8,
+          "errors": 2,
+          "risk": 2.1291857835414376,
+          "retakes": 1,
+          "reader_calls": 1,
+          "bundles": 1
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "keh",
+          "episodes": 37,
+          "errors": 8,
+          "risk": 8.453474633152242,
+          "retakes": 4,
+          "reader_calls": 4,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "lag_part1",
+          "episodes": 137,
+          "errors": 21,
+          "risk": 22.524111566875074,
+          "retakes": 14,
+          "reader_calls": 14,
+          "bundles": 3
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "DATASET_101/ODIR-5K",
+          "episodes": 94,
+          "errors": 12,
+          "risk": 12.797609090109471,
+          "retakes": 10,
+          "reader_calls": 10,
+          "bundles": 1
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "Kaggle-Eye_diseases_classification",
+          "episodes": 37,
+          "errors": 6,
+          "risk": 6.297302343109231,
+          "retakes": 4,
+          "reader_calls": 4,
+          "bundles": 2
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "airogs-light-v2",
+          "episodes": 242,
+          "errors": 22,
+          "risk": 23.68026685896635,
+          "retakes": 25,
+          "reader_calls": 25,
+          "bundles": 9
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "beh",
+          "episodes": 12,
+          "errors": 3,
+          "risk": 3.1801302342200173,
+          "retakes": 2,
+          "reader_calls": 2,
+          "bundles": 1
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "fives",
+          "episodes": 8,
+          "errors": 3,
+          "risk": 3.1435965702783104,
+          "retakes": 1,
+          "reader_calls": 1,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "keh",
+          "episodes": 37,
+          "errors": 5,
+          "risk": 5.3572641734903,
+          "retakes": 4,
+          "reader_calls": 4,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "lag_part1",
+          "episodes": 137,
+          "errors": 12,
+          "risk": 13.083945391665981,
+          "retakes": 14,
+          "reader_calls": 14,
+          "bundles": 5
+        }
+      ]
+    },
+    {
+      "policy": "true_positive_delta_shared_immediate",
+      "retake_fraction": 0.1,
+      "read_fraction": 0.1,
+      "label_informed_diagnostic_only": true,
+      "errors": 159,
+      "risk": 0.150305735928666,
+      "retakes": 120,
+      "reader_calls": 120,
+      "bundles": 43,
+      "sources": [
+        {
+          "domain": "arcnet_partial",
+          "source": "DATASET_101/ODIR-5K",
+          "episodes": 94,
+          "errors": 14,
+          "risk": 15.035003315392467,
+          "retakes": 10,
+          "reader_calls": 10,
+          "bundles": 7
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "Kaggle-Eye_diseases_classification",
+          "episodes": 37,
+          "errors": 7,
+          "risk": 7.504998053576329,
+          "retakes": 4,
+          "reader_calls": 4,
+          "bundles": 3
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "airogs-light-v2",
+          "episodes": 242,
+          "errors": 43,
+          "risk": 46.11172549723557,
+          "retakes": 25,
+          "reader_calls": 25,
+          "bundles": 10
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "beh",
+          "episodes": 12,
+          "errors": 1,
+          "risk": 1.1480910314944175,
+          "retakes": 2,
+          "reader_calls": 2,
+          "bundles": 1
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "fives",
+          "episodes": 8,
+          "errors": 2,
+          "risk": 2.1291857835414376,
+          "retakes": 1,
+          "reader_calls": 1,
+          "bundles": 1
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "keh",
+          "episodes": 37,
+          "errors": 8,
+          "risk": 8.453474633152242,
+          "retakes": 4,
+          "reader_calls": 4,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "lag_part1",
+          "episodes": 137,
+          "errors": 21,
+          "risk": 22.524111566875074,
+          "retakes": 14,
+          "reader_calls": 14,
+          "bundles": 3
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "DATASET_101/ODIR-5K",
+          "episodes": 94,
+          "errors": 12,
+          "risk": 12.797609090109471,
+          "retakes": 10,
+          "reader_calls": 10,
+          "bundles": 1
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "Kaggle-Eye_diseases_classification",
+          "episodes": 37,
+          "errors": 6,
+          "risk": 6.297302343109231,
+          "retakes": 4,
+          "reader_calls": 4,
+          "bundles": 2
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "airogs-light-v2",
+          "episodes": 242,
+          "errors": 22,
+          "risk": 23.68026685896635,
+          "retakes": 25,
+          "reader_calls": 25,
+          "bundles": 9
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "beh",
+          "episodes": 12,
+          "errors": 3,
+          "risk": 3.1801302342200173,
+          "retakes": 2,
+          "reader_calls": 2,
+          "bundles": 1
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "fives",
+          "episodes": 8,
+          "errors": 3,
+          "risk": 3.1435965702783104,
+          "retakes": 1,
+          "reader_calls": 1,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "keh",
+          "episodes": 37,
+          "errors": 5,
+          "risk": 5.3572641734903,
+          "retakes": 4,
+          "reader_calls": 4,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "lag_part1",
+          "episodes": 137,
+          "errors": 12,
+          "risk": 13.083945391665981,
+          "retakes": 14,
+          "reader_calls": 14,
+          "bundles": 5
+        }
+      ]
+    },
+    {
+      "policy": "true_immediate_greedy",
+      "retake_fraction": 0.1,
+      "read_fraction": 0.1,
+      "label_informed_diagnostic_only": true,
+      "errors": 104,
+      "risk": 0.09941500551370118,
+      "retakes": 120,
+      "reader_calls": 120,
+      "bundles": 0,
+      "sources": [
+        {
+          "domain": "arcnet_partial",
+          "source": "DATASET_101/ODIR-5K",
+          "episodes": 94,
+          "errors": 8,
+          "risk": 8.721111066402461,
+          "retakes": 10,
+          "reader_calls": 10,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "Kaggle-Eye_diseases_classification",
+          "episodes": 37,
+          "errors": 4,
+          "risk": 4.389161868193631,
+          "retakes": 4,
+          "reader_calls": 4,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "airogs-light-v2",
+          "episodes": 242,
+          "errors": 24,
+          "risk": 26.398306117633084,
+          "retakes": 25,
+          "reader_calls": 25,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "beh",
+          "episodes": 12,
+          "errors": 1,
+          "risk": 1.1369889782630525,
+          "retakes": 2,
+          "reader_calls": 2,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "fives",
+          "episodes": 8,
+          "errors": 2,
+          "risk": 2.1155209876080407,
+          "retakes": 1,
+          "reader_calls": 1,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "keh",
+          "episodes": 37,
+          "errors": 5,
+          "risk": 5.381200343826139,
+          "retakes": 4,
+          "reader_calls": 4,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "lag_part1",
+          "episodes": 137,
+          "errors": 16,
+          "risk": 17.232258298565135,
+          "retakes": 14,
+          "reader_calls": 14,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "DATASET_101/ODIR-5K",
+          "episodes": 94,
+          "errors": 10,
+          "risk": 10.6686873300161,
+          "retakes": 10,
+          "reader_calls": 10,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "Kaggle-Eye_diseases_classification",
+          "episodes": 37,
+          "errors": 3,
+          "risk": 3.2420371477971544,
+          "retakes": 4,
+          "reader_calls": 4,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "airogs-light-v2",
+          "episodes": 242,
+          "errors": 13,
+          "risk": 14.169828030828349,
+          "retakes": 25,
+          "reader_calls": 25,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "beh",
+          "episodes": 12,
+          "errors": 3,
+          "risk": 3.1527946028890126,
+          "retakes": 2,
+          "reader_calls": 2,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "fives",
+          "episodes": 8,
+          "errors": 2,
+          "risk": 2.112504161702084,
+          "retakes": 1,
+          "reader_calls": 1,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "keh",
+          "episodes": 37,
+          "errors": 4,
+          "risk": 4.285590455687392,
+          "retakes": 4,
+          "reader_calls": 4,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "lag_part1",
+          "episodes": 137,
+          "errors": 9,
+          "risk": 9.730626863125474,
+          "retakes": 14,
+          "reader_calls": 14,
+          "bundles": 0
+        }
+      ]
+    },
+    {
+      "policy": "true_joint_greedy",
+      "retake_fraction": 0.1,
+      "read_fraction": 0.1,
+      "label_informed_diagnostic_only": true,
+      "errors": 97,
+      "risk": 0.09320599465133207,
+      "retakes": 120,
+      "reader_calls": 120,
+      "bundles": 17,
+      "sources": [
+        {
+          "domain": "arcnet_partial",
+          "source": "DATASET_101/ODIR-5K",
+          "episodes": 94,
+          "errors": 8,
+          "risk": 8.735248850780597,
+          "retakes": 10,
+          "reader_calls": 10,
+          "bundles": 2
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "Kaggle-Eye_diseases_classification",
+          "episodes": 37,
+          "errors": 4,
+          "risk": 4.389161868193631,
+          "retakes": 4,
+          "reader_calls": 4,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "airogs-light-v2",
+          "episodes": 242,
+          "errors": 21,
+          "risk": 23.38882291570134,
+          "retakes": 25,
+          "reader_calls": 25,
+          "bundles": 6
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "beh",
+          "episodes": 12,
+          "errors": 1,
+          "risk": 1.1369889782630525,
+          "retakes": 2,
+          "reader_calls": 2,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "fives",
+          "episodes": 8,
+          "errors": 2,
+          "risk": 2.1155209876080407,
+          "retakes": 1,
+          "reader_calls": 1,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "keh",
+          "episodes": 37,
+          "errors": 5,
+          "risk": 5.381200343826139,
+          "retakes": 4,
+          "reader_calls": 4,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "lag_part1",
+          "episodes": 137,
+          "errors": 15,
+          "risk": 16.231952654820525,
+          "retakes": 14,
+          "reader_calls": 14,
+          "bundles": 1
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "DATASET_101/ODIR-5K",
+          "episodes": 94,
+          "errors": 9,
+          "risk": 9.67014383160559,
+          "retakes": 10,
+          "reader_calls": 10,
+          "bundles": 1
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "Kaggle-Eye_diseases_classification",
+          "episodes": 37,
+          "errors": 3,
+          "risk": 3.2420371477971544,
+          "retakes": 4,
+          "reader_calls": 4,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "airogs-light-v2",
+          "episodes": 242,
+          "errors": 11,
+          "risk": 12.123004272610533,
+          "retakes": 25,
+          "reader_calls": 25,
+          "bundles": 5
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "beh",
+          "episodes": 12,
+          "errors": 3,
+          "risk": 3.1527946028890126,
+          "retakes": 2,
+          "reader_calls": 2,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "fives",
+          "episodes": 8,
+          "errors": 2,
+          "risk": 2.112504161702084,
+          "retakes": 1,
+          "reader_calls": 1,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "keh",
+          "episodes": 37,
+          "errors": 4,
+          "risk": 4.285590455687392,
+          "retakes": 4,
+          "reader_calls": 4,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "lag_part1",
+          "episodes": 137,
+          "errors": 9,
+          "risk": 9.730626863125474,
+          "retakes": 14,
+          "reader_calls": 14,
+          "bundles": 2
+        }
+      ]
+    },
+    {
+      "policy": "learned_joint",
+      "retake_fraction": 0.3,
+      "read_fraction": 0.3,
+      "label_informed_diagnostic_only": false,
+      "errors": 144,
+      "risk": 0.1363058072449437,
+      "retakes": 350,
+      "reader_calls": 350,
+      "bundles": 28,
+      "sources": [
+        {
+          "domain": "arcnet_partial",
+          "source": "DATASET_101/ODIR-5K",
+          "episodes": 94,
+          "errors": 12,
+          "risk": 12.88200438952213,
+          "retakes": 29,
+          "reader_calls": 29,
+          "bundles": 2
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "Kaggle-Eye_diseases_classification",
+          "episodes": 37,
+          "errors": 8,
+          "risk": 8.479550864449992,
+          "retakes": 12,
+          "reader_calls": 12,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "airogs-light-v2",
+          "episodes": 242,
+          "errors": 35,
+          "risk": 37.88967861338839,
+          "retakes": 73,
+          "reader_calls": 73,
+          "bundles": 6
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "beh",
+          "episodes": 12,
+          "errors": 2,
+          "risk": 2.1702354359815392,
+          "retakes": 4,
+          "reader_calls": 4,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "fives",
+          "episodes": 8,
+          "errors": 3,
+          "risk": 3.146221587593545,
+          "retakes": 3,
+          "reader_calls": 3,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "keh",
+          "episodes": 37,
+          "errors": 5,
+          "risk": 5.363757517767831,
+          "retakes": 12,
+          "reader_calls": 12,
+          "bundles": 1
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "lag_part1",
+          "episodes": 137,
+          "errors": 19,
+          "risk": 20.36011283001144,
+          "retakes": 42,
+          "reader_calls": 42,
+          "bundles": 4
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "DATASET_101/ODIR-5K",
+          "episodes": 94,
+          "errors": 11,
+          "risk": 11.765684642435115,
+          "retakes": 29,
+          "reader_calls": 29,
+          "bundles": 1
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "Kaggle-Eye_diseases_classification",
+          "episodes": 37,
+          "errors": 6,
+          "risk": 6.308011352993233,
+          "retakes": 12,
+          "reader_calls": 12,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "airogs-light-v2",
+          "episodes": 242,
+          "errors": 21,
+          "risk": 22.571034108665707,
+          "retakes": 73,
+          "reader_calls": 73,
+          "bundles": 4
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "beh",
+          "episodes": 12,
+          "errors": 3,
+          "risk": 3.2001303100459193,
+          "retakes": 4,
+          "reader_calls": 4,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "fives",
+          "episodes": 8,
+          "errors": 3,
+          "risk": 3.1790272677354316,
+          "retakes": 3,
+          "reader_calls": 3,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "keh",
+          "episodes": 37,
+          "errors": 5,
+          "risk": 5.3288548446673385,
+          "retakes": 12,
+          "reader_calls": 12,
+          "bundles": 3
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "lag_part1",
+          "episodes": 137,
+          "errors": 11,
+          "risk": 11.926481650508528,
+          "retakes": 42,
+          "reader_calls": 42,
+          "bundles": 7
+        }
+      ]
+    },
+    {
+      "policy": "shared_additive",
+      "retake_fraction": 0.3,
+      "read_fraction": 0.3,
+      "label_informed_diagnostic_only": false,
+      "errors": 147,
+      "risk": 0.13899220569715565,
+      "retakes": 350,
+      "reader_calls": 350,
+      "bundles": 61,
+      "sources": [
+        {
+          "domain": "arcnet_partial",
+          "source": "DATASET_101/ODIR-5K",
+          "episodes": 94,
+          "errors": 12,
+          "risk": 12.916486829932925,
+          "retakes": 29,
+          "reader_calls": 29,
+          "bundles": 5
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "Kaggle-Eye_diseases_classification",
+          "episodes": 37,
+          "errors": 9,
+          "risk": 9.475438803895669,
+          "retakes": 12,
+          "reader_calls": 12,
+          "bundles": 2
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "airogs-light-v2",
+          "episodes": 242,
+          "errors": 37,
+          "risk": 39.873996353124184,
+          "retakes": 73,
+          "reader_calls": 73,
+          "bundles": 13
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "beh",
+          "episodes": 12,
+          "errors": 2,
+          "risk": 2.1702354359815392,
+          "retakes": 4,
+          "reader_calls": 4,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "fives",
+          "episodes": 8,
+          "errors": 2,
+          "risk": 2.125101976201109,
+          "retakes": 3,
+          "reader_calls": 3,
+          "bundles": 1
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "keh",
+          "episodes": 37,
+          "errors": 5,
+          "risk": 5.364398516167699,
+          "retakes": 12,
+          "reader_calls": 12,
+          "bundles": 1
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "lag_part1",
+          "episodes": 137,
+          "errors": 19,
+          "risk": 20.356340318002182,
+          "retakes": 42,
+          "reader_calls": 42,
+          "bundles": 7
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "DATASET_101/ODIR-5K",
+          "episodes": 94,
+          "errors": 11,
+          "risk": 11.781934831812428,
+          "retakes": 29,
+          "reader_calls": 29,
+          "bundles": 6
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "Kaggle-Eye_diseases_classification",
+          "episodes": 37,
+          "errors": 6,
+          "risk": 6.316864941409557,
+          "retakes": 12,
+          "reader_calls": 12,
+          "bundles": 2
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "airogs-light-v2",
+          "episodes": 242,
+          "errors": 21,
+          "risk": 22.583228163535267,
+          "retakes": 73,
+          "reader_calls": 73,
+          "bundles": 15
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "beh",
+          "episodes": 12,
+          "errors": 3,
+          "risk": 3.1905149592975044,
+          "retakes": 4,
+          "reader_calls": 4,
+          "bundles": 1
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "fives",
+          "episodes": 8,
+          "errors": 3,
+          "risk": 3.1790272677354316,
+          "retakes": 3,
+          "reader_calls": 3,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "keh",
+          "episodes": 37,
+          "errors": 5,
+          "risk": 5.3380813101721705,
+          "retakes": 12,
+          "reader_calls": 12,
+          "bundles": 2
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "lag_part1",
+          "episodes": 137,
+          "errors": 12,
+          "risk": 12.945511553306872,
+          "retakes": 42,
+          "reader_calls": 42,
+          "bundles": 6
+        }
+      ]
+    },
+    {
+      "policy": "shared_immediate",
+      "retake_fraction": 0.3,
+      "read_fraction": 0.3,
+      "label_informed_diagnostic_only": false,
+      "errors": 146,
+      "risk": 0.1380917711031382,
+      "retakes": 350,
+      "reader_calls": 350,
+      "bundles": 0,
+      "sources": [
+        {
+          "domain": "arcnet_partial",
+          "source": "DATASET_101/ODIR-5K",
+          "episodes": 94,
+          "errors": 12,
+          "risk": 12.881786679686812,
+          "retakes": 29,
+          "reader_calls": 29,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "Kaggle-Eye_diseases_classification",
+          "episodes": 37,
+          "errors": 8,
+          "risk": 8.479550864449992,
+          "retakes": 12,
+          "reader_calls": 12,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "airogs-light-v2",
+          "episodes": 242,
+          "errors": 35,
+          "risk": 37.87732556430126,
+          "retakes": 73,
+          "reader_calls": 73,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "beh",
+          "episodes": 12,
+          "errors": 2,
+          "risk": 2.1702354359815392,
+          "retakes": 4,
+          "reader_calls": 4,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "fives",
+          "episodes": 8,
+          "errors": 3,
+          "risk": 3.146221587593545,
+          "retakes": 3,
+          "reader_calls": 3,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "keh",
+          "episodes": 37,
+          "errors": 5,
+          "risk": 5.374247318999696,
+          "retakes": 12,
+          "reader_calls": 12,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "lag_part1",
+          "episodes": 137,
+          "errors": 19,
+          "risk": 20.325764055974155,
+          "retakes": 42,
+          "reader_calls": 42,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "DATASET_101/ODIR-5K",
+          "episodes": 94,
+          "errors": 11,
+          "risk": 11.758660598713384,
+          "retakes": 29,
+          "reader_calls": 29,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "Kaggle-Eye_diseases_classification",
+          "episodes": 37,
+          "errors": 6,
+          "risk": 6.308011352993233,
+          "retakes": 12,
+          "reader_calls": 12,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "airogs-light-v2",
+          "episodes": 242,
+          "errors": 21,
+          "risk": 22.58268523280455,
+          "retakes": 73,
+          "reader_calls": 73,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "beh",
+          "episodes": 12,
+          "errors": 3,
+          "risk": 3.2001303100459193,
+          "retakes": 4,
+          "reader_calls": 4,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "fives",
+          "episodes": 8,
+          "errors": 3,
+          "risk": 3.1790272677354316,
+          "retakes": 3,
+          "reader_calls": 3,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "keh",
+          "episodes": 37,
+          "errors": 5,
+          "risk": 5.3451818035489085,
+          "retakes": 12,
+          "reader_calls": 12,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "lag_part1",
+          "episodes": 137,
+          "errors": 13,
+          "risk": 13.967240358130308,
+          "retakes": 42,
+          "reader_calls": 42,
+          "bundles": 0
+        }
+      ]
+    },
+    {
+      "policy": "capture_then_read",
+      "retake_fraction": 0.3,
+      "read_fraction": 0.3,
+      "label_informed_diagnostic_only": false,
+      "errors": 145,
+      "risk": 0.13720980379773454,
+      "retakes": 350,
+      "reader_calls": 350,
+      "bundles": 0,
+      "sources": [
+        {
+          "domain": "arcnet_partial",
+          "source": "DATASET_101/ODIR-5K",
+          "episodes": 94,
+          "errors": 12,
+          "risk": 12.877981399519378,
+          "retakes": 29,
+          "reader_calls": 29,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "Kaggle-Eye_diseases_classification",
+          "episodes": 37,
+          "errors": 8,
+          "risk": 8.479550864449992,
+          "retakes": 12,
+          "reader_calls": 12,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "airogs-light-v2",
+          "episodes": 242,
+          "errors": 35,
+          "risk": 37.84976657256531,
+          "retakes": 73,
+          "reader_calls": 73,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "beh",
+          "episodes": 12,
+          "errors": 2,
+          "risk": 2.1702354359815392,
+          "retakes": 4,
+          "reader_calls": 4,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "fives",
+          "episodes": 8,
+          "errors": 2,
+          "risk": 2.139396328279754,
+          "retakes": 3,
+          "reader_calls": 3,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "keh",
+          "episodes": 37,
+          "errors": 5,
+          "risk": 5.367257905380974,
+          "retakes": 12,
+          "reader_calls": 12,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "lag_part1",
+          "episodes": 137,
+          "errors": 19,
+          "risk": 20.331986790835057,
+          "retakes": 42,
+          "reader_calls": 42,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "DATASET_101/ODIR-5K",
+          "episodes": 94,
+          "errors": 11,
+          "risk": 11.773377786945296,
+          "retakes": 29,
+          "reader_calls": 29,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "Kaggle-Eye_diseases_classification",
+          "episodes": 37,
+          "errors": 6,
+          "risk": 6.307360278622658,
+          "retakes": 12,
+          "reader_calls": 12,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "airogs-light-v2",
+          "episodes": 242,
+          "errors": 21,
+          "risk": 22.58787736364527,
+          "retakes": 73,
+          "reader_calls": 73,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "beh",
+          "episodes": 12,
+          "errors": 3,
+          "risk": 3.219842874504759,
+          "retakes": 4,
+          "reader_calls": 4,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "fives",
+          "episodes": 8,
+          "errors": 3,
+          "risk": 3.1790272677354316,
+          "retakes": 3,
+          "reader_calls": 3,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "keh",
+          "episodes": 37,
+          "errors": 5,
+          "risk": 5.345177530010637,
+          "retakes": 12,
+          "reader_calls": 12,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "lag_part1",
+          "episodes": 137,
+          "errors": 13,
+          "risk": 13.967079108154937,
+          "retakes": 42,
+          "reader_calls": 42,
+          "bundles": 0
+        }
+      ]
+    },
+    {
+      "policy": "true_delta_shared_immediate",
+      "retake_fraction": 0.3,
+      "read_fraction": 0.3,
+      "label_informed_diagnostic_only": true,
+      "errors": 133,
+      "risk": 0.12640903638852993,
+      "retakes": 350,
+      "reader_calls": 350,
+      "bundles": 88,
+      "sources": [
+        {
+          "domain": "arcnet_partial",
+          "source": "DATASET_101/ODIR-5K",
+          "episodes": 94,
+          "errors": 11,
+          "risk": 11.904386193001445,
+          "retakes": 29,
+          "reader_calls": 29,
+          "bundles": 11
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "Kaggle-Eye_diseases_classification",
+          "episodes": 37,
+          "errors": 6,
+          "risk": 6.454096170699441,
+          "retakes": 12,
+          "reader_calls": 12,
+          "bundles": 5
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "airogs-light-v2",
+          "episodes": 242,
+          "errors": 36,
+          "risk": 38.84853682732927,
+          "retakes": 73,
+          "reader_calls": 73,
+          "bundles": 21
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "beh",
+          "episodes": 12,
+          "errors": 1,
+          "risk": 1.1458882637298984,
+          "retakes": 4,
+          "reader_calls": 4,
+          "bundles": 1
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "fives",
+          "episodes": 8,
+          "errors": 2,
+          "risk": 2.139396328279754,
+          "retakes": 3,
+          "reader_calls": 3,
+          "bundles": 1
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "keh",
+          "episodes": 37,
+          "errors": 5,
+          "risk": 5.364398516167699,
+          "retakes": 12,
+          "reader_calls": 12,
+          "bundles": 1
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "lag_part1",
+          "episodes": 137,
+          "errors": 17,
+          "risk": 18.335763331579415,
+          "retakes": 42,
+          "reader_calls": 42,
+          "bundles": 9
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "DATASET_101/ODIR-5K",
+          "episodes": 94,
+          "errors": 10,
+          "risk": 10.727206723103103,
+          "retakes": 29,
+          "reader_calls": 29,
+          "bundles": 4
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "Kaggle-Eye_diseases_classification",
+          "episodes": 37,
+          "errors": 5,
+          "risk": 5.277905365129751,
+          "retakes": 12,
+          "reader_calls": 12,
+          "bundles": 3
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "airogs-light-v2",
+          "episodes": 242,
+          "errors": 18,
+          "risk": 19.50868271749333,
+          "retakes": 73,
+          "reader_calls": 73,
+          "bundles": 21
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "beh",
+          "episodes": 12,
+          "errors": 3,
+          "risk": 3.2001303100459193,
+          "retakes": 4,
+          "reader_calls": 4,
+          "bundles": 1
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "fives",
+          "episodes": 8,
+          "errors": 3,
+          "risk": 3.1790272677354316,
+          "retakes": 3,
+          "reader_calls": 3,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "keh",
+          "episodes": 37,
+          "errors": 5,
+          "risk": 5.3380813101721705,
+          "retakes": 12,
+          "reader_calls": 12,
+          "bundles": 2
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "lag_part1",
+          "episodes": 137,
+          "errors": 11,
+          "risk": 11.924347940126305,
+          "retakes": 42,
+          "reader_calls": 42,
+          "bundles": 8
+        }
+      ]
+    },
+    {
+      "policy": "true_positive_delta_shared_immediate",
+      "retake_fraction": 0.3,
+      "read_fraction": 0.3,
+      "label_informed_diagnostic_only": true,
+      "errors": 133,
+      "risk": 0.12644083949761567,
+      "retakes": 350,
+      "reader_calls": 350,
+      "bundles": 92,
+      "sources": [
+        {
+          "domain": "arcnet_partial",
+          "source": "DATASET_101/ODIR-5K",
+          "episodes": 94,
+          "errors": 11,
+          "risk": 11.919040794308668,
+          "retakes": 29,
+          "reader_calls": 29,
+          "bundles": 11
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "Kaggle-Eye_diseases_classification",
+          "episodes": 37,
+          "errors": 6,
+          "risk": 6.454096170699441,
+          "retakes": 12,
+          "reader_calls": 12,
+          "bundles": 5
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "airogs-light-v2",
+          "episodes": 242,
+          "errors": 36,
+          "risk": 38.84354757215375,
+          "retakes": 73,
+          "reader_calls": 73,
+          "bundles": 22
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "beh",
+          "episodes": 12,
+          "errors": 1,
+          "risk": 1.1458882637298984,
+          "retakes": 4,
+          "reader_calls": 4,
+          "bundles": 1
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "fives",
+          "episodes": 8,
+          "errors": 2,
+          "risk": 2.139396328279754,
+          "retakes": 3,
+          "reader_calls": 3,
+          "bundles": 1
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "keh",
+          "episodes": 37,
+          "errors": 5,
+          "risk": 5.364398516167699,
+          "retakes": 12,
+          "reader_calls": 12,
+          "bundles": 1
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "lag_part1",
+          "episodes": 137,
+          "errors": 17,
+          "risk": 18.33118377967952,
+          "retakes": 42,
+          "reader_calls": 42,
+          "bundles": 9
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "DATASET_101/ODIR-5K",
+          "episodes": 94,
+          "errors": 10,
+          "risk": 10.756327694117816,
+          "retakes": 29,
+          "reader_calls": 29,
+          "bundles": 7
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "Kaggle-Eye_diseases_classification",
+          "episodes": 37,
+          "errors": 5,
+          "risk": 5.277905365129751,
+          "retakes": 12,
+          "reader_calls": 12,
+          "bundles": 3
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "airogs-light-v2",
+          "episodes": 242,
+          "errors": 18,
+          "risk": 19.50868271749333,
+          "retakes": 73,
+          "reader_calls": 73,
+          "bundles": 21
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "beh",
+          "episodes": 12,
+          "errors": 3,
+          "risk": 3.2001303100459193,
+          "retakes": 4,
+          "reader_calls": 4,
+          "bundles": 1
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "fives",
+          "episodes": 8,
+          "errors": 3,
+          "risk": 3.1790272677354316,
+          "retakes": 3,
+          "reader_calls": 3,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "keh",
+          "episodes": 37,
+          "errors": 5,
+          "risk": 5.3380813101721705,
+          "retakes": 12,
+          "reader_calls": 12,
+          "bundles": 2
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "lag_part1",
+          "episodes": 137,
+          "errors": 11,
+          "risk": 11.92620590058301,
+          "retakes": 42,
+          "reader_calls": 42,
+          "bundles": 8
+        }
+      ]
+    },
+    {
+      "policy": "true_immediate_greedy",
+      "retake_fraction": 0.3,
+      "read_fraction": 0.3,
+      "label_informed_diagnostic_only": true,
+      "errors": 102,
+      "risk": 0.0965214404380385,
+      "retakes": 350,
+      "reader_calls": 350,
+      "bundles": 0,
+      "sources": [
+        {
+          "domain": "arcnet_partial",
+          "source": "DATASET_101/ODIR-5K",
+          "episodes": 94,
+          "errors": 10,
+          "risk": 10.642303321555135,
+          "retakes": 29,
+          "reader_calls": 29,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "Kaggle-Eye_diseases_classification",
+          "episodes": 37,
+          "errors": 4,
+          "risk": 4.317589325812566,
+          "retakes": 12,
+          "reader_calls": 12,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "airogs-light-v2",
+          "episodes": 242,
+          "errors": 21,
+          "risk": 22.861263611246795,
+          "retakes": 73,
+          "reader_calls": 73,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "beh",
+          "episodes": 12,
+          "errors": 1,
+          "risk": 1.1325080349098176,
+          "retakes": 4,
+          "reader_calls": 4,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "fives",
+          "episodes": 8,
+          "errors": 1,
+          "risk": 1.107340428085185,
+          "retakes": 3,
+          "reader_calls": 3,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "keh",
+          "episodes": 37,
+          "errors": 5,
+          "risk": 5.3285826714158855,
+          "retakes": 12,
+          "reader_calls": 12,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "lag_part1",
+          "episodes": 137,
+          "errors": 16,
+          "risk": 17.0631713615862,
+          "retakes": 42,
+          "reader_calls": 42,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "DATASET_101/ODIR-5K",
+          "episodes": 94,
+          "errors": 10,
+          "risk": 10.630818420705085,
+          "retakes": 29,
+          "reader_calls": 29,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "Kaggle-Eye_diseases_classification",
+          "episodes": 37,
+          "errors": 3,
+          "risk": 3.2053772841017034,
+          "retakes": 12,
+          "reader_calls": 12,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "airogs-light-v2",
+          "episodes": 242,
+          "errors": 13,
+          "risk": 13.997221275849213,
+          "retakes": 73,
+          "reader_calls": 73,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "beh",
+          "episodes": 12,
+          "errors": 3,
+          "risk": 3.146558359056202,
+          "retakes": 4,
+          "reader_calls": 4,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "fives",
+          "episodes": 8,
+          "errors": 2,
+          "risk": 2.112415178770659,
+          "retakes": 3,
+          "reader_calls": 3,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "keh",
+          "episodes": 37,
+          "errors": 4,
+          "risk": 4.247822010947569,
+          "retakes": 12,
+          "reader_calls": 12,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "lag_part1",
+          "episodes": 137,
+          "errors": 9,
+          "risk": 9.66234217269363,
+          "retakes": 42,
+          "reader_calls": 42,
+          "bundles": 0
+        }
+      ]
+    },
+    {
+      "policy": "true_joint_greedy",
+      "retake_fraction": 0.3,
+      "read_fraction": 0.3,
+      "label_informed_diagnostic_only": true,
+      "errors": 93,
+      "risk": 0.08831164654105643,
+      "retakes": 350,
+      "reader_calls": 350,
+      "bundles": 71,
+      "sources": [
+        {
+          "domain": "arcnet_partial",
+          "source": "DATASET_101/ODIR-5K",
+          "episodes": 94,
+          "errors": 8,
+          "risk": 8.595685030336426,
+          "retakes": 29,
+          "reader_calls": 29,
+          "bundles": 7
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "Kaggle-Eye_diseases_classification",
+          "episodes": 37,
+          "errors": 4,
+          "risk": 4.317589325812566,
+          "retakes": 12,
+          "reader_calls": 12,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "airogs-light-v2",
+          "episodes": 242,
+          "errors": 18,
+          "risk": 19.78665387533627,
+          "retakes": 73,
+          "reader_calls": 73,
+          "bundles": 16
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "beh",
+          "episodes": 12,
+          "errors": 1,
+          "risk": 1.1325080349098176,
+          "retakes": 4,
+          "reader_calls": 4,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "fives",
+          "episodes": 8,
+          "errors": 1,
+          "risk": 1.107340428085185,
+          "retakes": 3,
+          "reader_calls": 3,
+          "bundles": 1
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "keh",
+          "episodes": 37,
+          "errors": 5,
+          "risk": 5.3285826714158855,
+          "retakes": 12,
+          "reader_calls": 12,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "lag_part1",
+          "episodes": 137,
+          "errors": 15,
+          "risk": 16.034941512425494,
+          "retakes": 42,
+          "reader_calls": 42,
+          "bundles": 9
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "DATASET_101/ODIR-5K",
+          "episodes": 94,
+          "errors": 9,
+          "risk": 9.618873720202256,
+          "retakes": 29,
+          "reader_calls": 29,
+          "bundles": 5
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "Kaggle-Eye_diseases_classification",
+          "episodes": 37,
+          "errors": 3,
+          "risk": 3.201917152648671,
+          "retakes": 12,
+          "reader_calls": 12,
+          "bundles": 1
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "airogs-light-v2",
+          "episodes": 242,
+          "errors": 11,
+          "risk": 11.888098386110094,
+          "retakes": 73,
+          "reader_calls": 73,
+          "bundles": 19
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "beh",
+          "episodes": 12,
+          "errors": 3,
+          "risk": 3.146558359056202,
+          "retakes": 4,
+          "reader_calls": 4,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "fives",
+          "episodes": 8,
+          "errors": 2,
+          "risk": 2.112415178770659,
+          "retakes": 3,
+          "reader_calls": 3,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "keh",
+          "episodes": 37,
+          "errors": 4,
+          "risk": 4.238053387677536,
+          "retakes": 12,
+          "reader_calls": 12,
+          "bundles": 3
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "lag_part1",
+          "episodes": 137,
+          "errors": 9,
+          "risk": 9.636190114770898,
+          "retakes": 42,
+          "reader_calls": 42,
+          "bundles": 10
+        }
+      ]
+    },
+    {
+      "policy": "learned_joint",
+      "retake_fraction": 0.6,
+      "read_fraction": 0.6,
+      "label_informed_diagnostic_only": false,
+      "errors": 143,
+      "risk": 0.1349558864591214,
+      "retakes": 690,
+      "reader_calls": 690,
+      "bundles": 150,
+      "sources": [
+        {
+          "domain": "arcnet_partial",
+          "source": "DATASET_101/ODIR-5K",
+          "episodes": 94,
+          "errors": 11,
+          "risk": 11.804036138821187,
+          "retakes": 57,
+          "reader_calls": 57,
+          "bundles": 9
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "Kaggle-Eye_diseases_classification",
+          "episodes": 37,
+          "errors": 8,
+          "risk": 8.451216371106241,
+          "retakes": 23,
+          "reader_calls": 23,
+          "bundles": 4
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "airogs-light-v2",
+          "episodes": 242,
+          "errors": 36,
+          "risk": 38.64964449833841,
+          "retakes": 146,
+          "reader_calls": 146,
+          "bundles": 35
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "beh",
+          "episodes": 12,
+          "errors": 3,
+          "risk": 3.186476003719889,
+          "retakes": 8,
+          "reader_calls": 8,
+          "bundles": 1
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "fives",
+          "episodes": 8,
+          "errors": 2,
+          "risk": 2.15741115628723,
+          "retakes": 5,
+          "reader_calls": 5,
+          "bundles": 2
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "keh",
+          "episodes": 37,
+          "errors": 5,
+          "risk": 5.41149638948581,
+          "retakes": 23,
+          "reader_calls": 23,
+          "bundles": 5
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "lag_part1",
+          "episodes": 137,
+          "errors": 20,
+          "risk": 21.348859029340417,
+          "retakes": 83,
+          "reader_calls": 83,
+          "bundles": 25
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "DATASET_101/ODIR-5K",
+          "episodes": 94,
+          "errors": 13,
+          "risk": 13.803282121174377,
+          "retakes": 57,
+          "reader_calls": 57,
+          "bundles": 9
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "Kaggle-Eye_diseases_classification",
+          "episodes": 37,
+          "errors": 5,
+          "risk": 5.264811387638356,
+          "retakes": 23,
+          "reader_calls": 23,
+          "bundles": 6
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "airogs-light-v2",
+          "episodes": 242,
+          "errors": 17,
+          "risk": 18.38816783163611,
+          "retakes": 146,
+          "reader_calls": 146,
+          "bundles": 25
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "beh",
+          "episodes": 12,
+          "errors": 3,
+          "risk": 3.195367007178244,
+          "retakes": 8,
+          "reader_calls": 8,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "fives",
+          "episodes": 8,
+          "errors": 3,
+          "risk": 3.1789624195419597,
+          "retakes": 5,
+          "reader_calls": 5,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "keh",
+          "episodes": 37,
+          "errors": 5,
+          "risk": 5.330626988447872,
+          "retakes": 23,
+          "reader_calls": 23,
+          "bundles": 6
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "lag_part1",
+          "episodes": 137,
+          "errors": 12,
+          "risk": 12.869617901927537,
+          "retakes": 83,
+          "reader_calls": 83,
+          "bundles": 23
+        }
+      ]
+    },
+    {
+      "policy": "shared_additive",
+      "retake_fraction": 0.6,
+      "read_fraction": 0.6,
+      "label_informed_diagnostic_only": false,
+      "errors": 140,
+      "risk": 0.13247127554766958,
+      "retakes": 690,
+      "reader_calls": 690,
+      "bundles": 218,
+      "sources": [
+        {
+          "domain": "arcnet_partial",
+          "source": "DATASET_101/ODIR-5K",
+          "episodes": 94,
+          "errors": 11,
+          "risk": 11.822700135287032,
+          "retakes": 57,
+          "reader_calls": 57,
+          "bundles": 20
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "Kaggle-Eye_diseases_classification",
+          "episodes": 37,
+          "errors": 7,
+          "risk": 7.463834350630386,
+          "retakes": 23,
+          "reader_calls": 23,
+          "bundles": 6
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "airogs-light-v2",
+          "episodes": 242,
+          "errors": 34,
+          "risk": 36.669837550653355,
+          "retakes": 146,
+          "reader_calls": 146,
+          "bundles": 55
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "beh",
+          "episodes": 12,
+          "errors": 3,
+          "risk": 3.1861281844266,
+          "retakes": 8,
+          "reader_calls": 8,
+          "bundles": 1
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "fives",
+          "episodes": 8,
+          "errors": 2,
+          "risk": 2.15741115628723,
+          "retakes": 5,
+          "reader_calls": 5,
+          "bundles": 2
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "keh",
+          "episodes": 37,
+          "errors": 5,
+          "risk": 5.405526050589716,
+          "retakes": 23,
+          "reader_calls": 23,
+          "bundles": 5
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "lag_part1",
+          "episodes": 137,
+          "errors": 19,
+          "risk": 20.34084338701655,
+          "retakes": 83,
+          "reader_calls": 83,
+          "bundles": 29
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "DATASET_101/ODIR-5K",
+          "episodes": 94,
+          "errors": 13,
+          "risk": 13.82005408675506,
+          "retakes": 57,
+          "reader_calls": 57,
+          "bundles": 16
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "Kaggle-Eye_diseases_classification",
+          "episodes": 37,
+          "errors": 5,
+          "risk": 5.2587418398355945,
+          "retakes": 23,
+          "reader_calls": 23,
+          "bundles": 7
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "airogs-light-v2",
+          "episodes": 242,
+          "errors": 18,
+          "risk": 19.441641807288672,
+          "retakes": 146,
+          "reader_calls": 146,
+          "bundles": 44
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "beh",
+          "episodes": 12,
+          "errors": 3,
+          "risk": 3.197587408744149,
+          "retakes": 8,
+          "reader_calls": 8,
+          "bundles": 2
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "fives",
+          "episodes": 8,
+          "errors": 3,
+          "risk": 3.178990049610431,
+          "retakes": 5,
+          "reader_calls": 5,
+          "bundles": 1
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "keh",
+          "episodes": 37,
+          "errors": 5,
+          "risk": 5.350257893238727,
+          "retakes": 23,
+          "reader_calls": 23,
+          "bundles": 3
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "lag_part1",
+          "episodes": 137,
+          "errors": 12,
+          "risk": 12.92887257069379,
+          "retakes": 83,
+          "reader_calls": 83,
+          "bundles": 27
+        }
+      ]
+    },
+    {
+      "policy": "shared_immediate",
+      "retake_fraction": 0.6,
+      "read_fraction": 0.6,
+      "label_informed_diagnostic_only": false,
+      "errors": 140,
+      "risk": 0.13229003897111655,
+      "retakes": 690,
+      "reader_calls": 690,
+      "bundles": 0,
+      "sources": [
+        {
+          "domain": "arcnet_partial",
+          "source": "DATASET_101/ODIR-5K",
+          "episodes": 94,
+          "errors": 11,
+          "risk": 11.817184192738935,
+          "retakes": 57,
+          "reader_calls": 57,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "Kaggle-Eye_diseases_classification",
+          "episodes": 37,
+          "errors": 7,
+          "risk": 7.443725687278557,
+          "retakes": 23,
+          "reader_calls": 23,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "airogs-light-v2",
+          "episodes": 242,
+          "errors": 34,
+          "risk": 36.51855981668112,
+          "retakes": 146,
+          "reader_calls": 146,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "beh",
+          "episodes": 12,
+          "errors": 3,
+          "risk": 3.186477059015605,
+          "retakes": 8,
+          "reader_calls": 8,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "fives",
+          "episodes": 8,
+          "errors": 2,
+          "risk": 2.159312020064225,
+          "retakes": 5,
+          "reader_calls": 5,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "keh",
+          "episodes": 37,
+          "errors": 5,
+          "risk": 5.405820631344879,
+          "retakes": 23,
+          "reader_calls": 23,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "lag_part1",
+          "episodes": 137,
+          "errors": 19,
+          "risk": 20.317220826925876,
+          "retakes": 83,
+          "reader_calls": 83,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "DATASET_101/ODIR-5K",
+          "episodes": 94,
+          "errors": 12,
+          "risk": 12.797414226047366,
+          "retakes": 57,
+          "reader_calls": 57,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "Kaggle-Eye_diseases_classification",
+          "episodes": 37,
+          "errors": 5,
+          "risk": 5.267898582989013,
+          "retakes": 23,
+          "reader_calls": 23,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "airogs-light-v2",
+          "episodes": 242,
+          "errors": 19,
+          "risk": 20.476592713100846,
+          "retakes": 146,
+          "reader_calls": 146,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "beh",
+          "episodes": 12,
+          "errors": 3,
+          "risk": 3.195367007178244,
+          "retakes": 8,
+          "reader_calls": 8,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "fives",
+          "episodes": 8,
+          "errors": 3,
+          "risk": 3.1789624195419597,
+          "retakes": 5,
+          "reader_calls": 5,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "keh",
+          "episodes": 37,
+          "errors": 5,
+          "risk": 5.364005675415589,
+          "retakes": 23,
+          "reader_calls": 23,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "lag_part1",
+          "episodes": 137,
+          "errors": 12,
+          "risk": 12.888363334923952,
+          "retakes": 83,
+          "reader_calls": 83,
+          "bundles": 0
+        }
+      ]
+    },
+    {
+      "policy": "capture_then_read",
+      "retake_fraction": 0.6,
+      "read_fraction": 0.6,
+      "label_informed_diagnostic_only": false,
+      "errors": 135,
+      "risk": 0.12773945252312777,
+      "retakes": 690,
+      "reader_calls": 690,
+      "bundles": 0,
+      "sources": [
+        {
+          "domain": "arcnet_partial",
+          "source": "DATASET_101/ODIR-5K",
+          "episodes": 94,
+          "errors": 12,
+          "risk": 12.873625349554947,
+          "retakes": 57,
+          "reader_calls": 57,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "Kaggle-Eye_diseases_classification",
+          "episodes": 37,
+          "errors": 7,
+          "risk": 7.430149156491733,
+          "retakes": 23,
+          "reader_calls": 23,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "airogs-light-v2",
+          "episodes": 242,
+          "errors": 33,
+          "risk": 35.48891658050793,
+          "retakes": 146,
+          "reader_calls": 146,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "beh",
+          "episodes": 12,
+          "errors": 3,
+          "risk": 3.186477059015605,
+          "retakes": 8,
+          "reader_calls": 8,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "fives",
+          "episodes": 8,
+          "errors": 2,
+          "risk": 2.1557632509981497,
+          "retakes": 5,
+          "reader_calls": 5,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "keh",
+          "episodes": 37,
+          "errors": 5,
+          "risk": 5.39401670389327,
+          "retakes": 23,
+          "reader_calls": 23,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "lag_part1",
+          "episodes": 137,
+          "errors": 20,
+          "risk": 21.342245325225917,
+          "retakes": 83,
+          "reader_calls": 83,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "DATASET_101/ODIR-5K",
+          "episodes": 94,
+          "errors": 11,
+          "risk": 11.7651320687869,
+          "retakes": 57,
+          "reader_calls": 57,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "Kaggle-Eye_diseases_classification",
+          "episodes": 37,
+          "errors": 5,
+          "risk": 5.280110631192638,
+          "retakes": 23,
+          "reader_calls": 23,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "airogs-light-v2",
+          "episodes": 242,
+          "errors": 15,
+          "risk": 16.33353237082409,
+          "retakes": 146,
+          "reader_calls": 146,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "beh",
+          "episodes": 12,
+          "errors": 3,
+          "risk": 3.206411953705723,
+          "retakes": 8,
+          "reader_calls": 8,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "fives",
+          "episodes": 8,
+          "errors": 3,
+          "risk": 3.1789624195419597,
+          "retakes": 5,
+          "reader_calls": 5,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "keh",
+          "episodes": 37,
+          "errors": 5,
+          "risk": 5.341086998501305,
+          "retakes": 23,
+          "reader_calls": 23,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "lag_part1",
+          "episodes": 137,
+          "errors": 11,
+          "risk": 11.88010929298673,
+          "retakes": 83,
+          "reader_calls": 83,
+          "bundles": 0
+        }
+      ]
+    },
+    {
+      "policy": "true_delta_shared_immediate",
+      "retake_fraction": 0.6,
+      "read_fraction": 0.6,
+      "label_informed_diagnostic_only": true,
+      "errors": 128,
+      "risk": 0.1217572099785281,
+      "retakes": 690,
+      "reader_calls": 690,
+      "bundles": 243,
+      "sources": [
+        {
+          "domain": "arcnet_partial",
+          "source": "DATASET_101/ODIR-5K",
+          "episodes": 94,
+          "errors": 10,
+          "risk": 10.848505833792304,
+          "retakes": 57,
+          "reader_calls": 57,
+          "bundles": 25
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "Kaggle-Eye_diseases_classification",
+          "episodes": 37,
+          "errors": 6,
+          "risk": 6.441865616318985,
+          "retakes": 23,
+          "reader_calls": 23,
+          "bundles": 8
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "airogs-light-v2",
+          "episodes": 242,
+          "errors": 32,
+          "risk": 34.66530293785304,
+          "retakes": 146,
+          "reader_calls": 146,
+          "bundles": 60
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "beh",
+          "episodes": 12,
+          "errors": 2,
+          "risk": 2.1656804250203723,
+          "retakes": 8,
+          "reader_calls": 8,
+          "bundles": 1
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "fives",
+          "episodes": 8,
+          "errors": 2,
+          "risk": 2.1567336889672966,
+          "retakes": 5,
+          "reader_calls": 5,
+          "bundles": 2
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "keh",
+          "episodes": 37,
+          "errors": 5,
+          "risk": 5.405526050589716,
+          "retakes": 23,
+          "reader_calls": 23,
+          "bundles": 5
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "lag_part1",
+          "episodes": 137,
+          "errors": 18,
+          "risk": 19.340502471213178,
+          "retakes": 83,
+          "reader_calls": 83,
+          "bundles": 31
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "DATASET_101/ODIR-5K",
+          "episodes": 94,
+          "errors": 12,
+          "risk": 12.80552192813359,
+          "retakes": 57,
+          "reader_calls": 57,
+          "bundles": 14
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "Kaggle-Eye_diseases_classification",
+          "episodes": 37,
+          "errors": 5,
+          "risk": 5.2608668870915585,
+          "retakes": 23,
+          "reader_calls": 23,
+          "bundles": 8
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "airogs-light-v2",
+          "episodes": 242,
+          "errors": 16,
+          "risk": 17.410669703236586,
+          "retakes": 146,
+          "reader_calls": 146,
+          "bundles": 51
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "beh",
+          "episodes": 12,
+          "errors": 3,
+          "risk": 3.197587408744149,
+          "retakes": 8,
+          "reader_calls": 8,
+          "bundles": 3
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "fives",
+          "episodes": 8,
+          "errors": 3,
+          "risk": 3.178990049610431,
+          "retakes": 5,
+          "reader_calls": 5,
+          "bundles": 1
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "keh",
+          "episodes": 37,
+          "errors": 5,
+          "risk": 5.350257893238727,
+          "retakes": 23,
+          "reader_calls": 23,
+          "bundles": 3
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "lag_part1",
+          "episodes": 137,
+          "errors": 9,
+          "risk": 9.84466522184095,
+          "retakes": 83,
+          "reader_calls": 83,
+          "bundles": 31
+        }
+      ]
+    },
+    {
+      "policy": "true_positive_delta_shared_immediate",
+      "retake_fraction": 0.6,
+      "read_fraction": 0.6,
+      "label_informed_diagnostic_only": true,
+      "errors": 127,
+      "risk": 0.12080006989529299,
+      "retakes": 690,
+      "reader_calls": 690,
+      "bundles": 253,
+      "sources": [
+        {
+          "domain": "arcnet_partial",
+          "source": "DATASET_101/ODIR-5K",
+          "episodes": 94,
+          "errors": 10,
+          "risk": 10.811944383393188,
+          "retakes": 57,
+          "reader_calls": 57,
+          "bundles": 25
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "Kaggle-Eye_diseases_classification",
+          "episodes": 37,
+          "errors": 6,
+          "risk": 6.45323472203499,
+          "retakes": 23,
+          "reader_calls": 23,
+          "bundles": 9
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "airogs-light-v2",
+          "episodes": 242,
+          "errors": 32,
+          "risk": 34.643319591645884,
+          "retakes": 146,
+          "reader_calls": 146,
+          "bundles": 62
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "beh",
+          "episodes": 12,
+          "errors": 2,
+          "risk": 2.1656804250203723,
+          "retakes": 8,
+          "reader_calls": 8,
+          "bundles": 1
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "fives",
+          "episodes": 8,
+          "errors": 2,
+          "risk": 2.1567336889672966,
+          "retakes": 5,
+          "reader_calls": 5,
+          "bundles": 2
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "keh",
+          "episodes": 37,
+          "errors": 5,
+          "risk": 5.405526050589716,
+          "retakes": 23,
+          "reader_calls": 23,
+          "bundles": 5
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "lag_part1",
+          "episodes": 137,
+          "errors": 17,
+          "risk": 18.31670221239435,
+          "retakes": 83,
+          "reader_calls": 83,
+          "bundles": 31
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "DATASET_101/ODIR-5K",
+          "episodes": 94,
+          "errors": 12,
+          "risk": 12.810884729781273,
+          "retakes": 57,
+          "reader_calls": 57,
+          "bundles": 18
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "Kaggle-Eye_diseases_classification",
+          "episodes": 37,
+          "errors": 5,
+          "risk": 5.2608668870915585,
+          "retakes": 23,
+          "reader_calls": 23,
+          "bundles": 8
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "airogs-light-v2",
+          "episodes": 242,
+          "errors": 16,
+          "risk": 17.389500161197816,
+          "retakes": 146,
+          "reader_calls": 146,
+          "bundles": 52
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "beh",
+          "episodes": 12,
+          "errors": 3,
+          "risk": 3.197587408744149,
+          "retakes": 8,
+          "reader_calls": 8,
+          "bundles": 3
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "fives",
+          "episodes": 8,
+          "errors": 3,
+          "risk": 3.178990049610431,
+          "retakes": 5,
+          "reader_calls": 5,
+          "bundles": 1
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "keh",
+          "episodes": 37,
+          "errors": 5,
+          "risk": 5.350257893238727,
+          "retakes": 23,
+          "reader_calls": 23,
+          "bundles": 3
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "lag_part1",
+          "episodes": 137,
+          "errors": 9,
+          "risk": 9.846051057552499,
+          "retakes": 83,
+          "reader_calls": 83,
+          "bundles": 33
+        }
+      ]
+    },
+    {
+      "policy": "true_immediate_greedy",
+      "retake_fraction": 0.6,
+      "read_fraction": 0.6,
+      "label_informed_diagnostic_only": true,
+      "errors": 102,
+      "risk": 0.09644433490847394,
+      "retakes": 690,
+      "reader_calls": 690,
+      "bundles": 0,
+      "sources": [
+        {
+          "domain": "arcnet_partial",
+          "source": "DATASET_101/ODIR-5K",
+          "episodes": 94,
+          "errors": 10,
+          "risk": 10.63704272672668,
+          "retakes": 57,
+          "reader_calls": 57,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "Kaggle-Eye_diseases_classification",
+          "episodes": 37,
+          "errors": 4,
+          "risk": 4.312978915272161,
+          "retakes": 23,
+          "reader_calls": 23,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "airogs-light-v2",
+          "episodes": 242,
+          "errors": 21,
+          "risk": 22.817069179773867,
+          "retakes": 146,
+          "reader_calls": 146,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "beh",
+          "episodes": 12,
+          "errors": 1,
+          "risk": 1.1336116055890966,
+          "retakes": 8,
+          "reader_calls": 8,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "fives",
+          "episodes": 8,
+          "errors": 1,
+          "risk": 1.1073284395940102,
+          "retakes": 5,
+          "reader_calls": 5,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "keh",
+          "episodes": 37,
+          "errors": 5,
+          "risk": 5.323848478992529,
+          "retakes": 23,
+          "reader_calls": 23,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "lag_part1",
+          "episodes": 137,
+          "errors": 16,
+          "risk": 17.04886475530884,
+          "retakes": 83,
+          "reader_calls": 83,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "DATASET_101/ODIR-5K",
+          "episodes": 94,
+          "errors": 10,
+          "risk": 10.630436429195479,
+          "retakes": 57,
+          "reader_calls": 57,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "Kaggle-Eye_diseases_classification",
+          "episodes": 37,
+          "errors": 3,
+          "risk": 3.2042140942682855,
+          "retakes": 23,
+          "reader_calls": 23,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "airogs-light-v2",
+          "episodes": 242,
+          "errors": 13,
+          "risk": 13.982717948838058,
+          "retakes": 146,
+          "reader_calls": 146,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "beh",
+          "episodes": 12,
+          "errors": 3,
+          "risk": 3.146224139970515,
+          "retakes": 8,
+          "reader_calls": 8,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "fives",
+          "episodes": 8,
+          "errors": 2,
+          "risk": 2.115925544171098,
+          "retakes": 5,
+          "reader_calls": 5,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "keh",
+          "episodes": 37,
+          "errors": 4,
+          "risk": 4.2476941142103986,
+          "retakes": 23,
+          "reader_calls": 23,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "lag_part1",
+          "episodes": 137,
+          "errors": 9,
+          "risk": 9.659919414298436,
+          "retakes": 83,
+          "reader_calls": 83,
+          "bundles": 0
+        }
+      ]
+    },
+    {
+      "policy": "true_joint_greedy",
+      "retake_fraction": 0.6,
+      "read_fraction": 0.6,
+      "label_informed_diagnostic_only": true,
+      "errors": 93,
+      "risk": 0.0880762860698681,
+      "retakes": 690,
+      "reader_calls": 690,
+      "bundles": 203,
+      "sources": [
+        {
+          "domain": "arcnet_partial",
+          "source": "DATASET_101/ODIR-5K",
+          "episodes": 94,
+          "errors": 8,
+          "risk": 8.574868375103668,
+          "retakes": 57,
+          "reader_calls": 57,
+          "bundles": 17
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "Kaggle-Eye_diseases_classification",
+          "episodes": 37,
+          "errors": 4,
+          "risk": 4.3070546003266745,
+          "retakes": 23,
+          "reader_calls": 23,
+          "bundles": 5
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "airogs-light-v2",
+          "episodes": 242,
+          "errors": 18,
+          "risk": 19.660627253924936,
+          "retakes": 146,
+          "reader_calls": 146,
+          "bundles": 51
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "beh",
+          "episodes": 12,
+          "errors": 1,
+          "risk": 1.1336116055890966,
+          "retakes": 8,
+          "reader_calls": 8,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "fives",
+          "episodes": 8,
+          "errors": 1,
+          "risk": 1.107230384834718,
+          "retakes": 5,
+          "reader_calls": 5,
+          "bundles": 2
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "keh",
+          "episodes": 37,
+          "errors": 5,
+          "risk": 5.313675288488122,
+          "retakes": 23,
+          "reader_calls": 23,
+          "bundles": 6
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "lag_part1",
+          "episodes": 137,
+          "errors": 15,
+          "risk": 15.99257370760935,
+          "retakes": 83,
+          "reader_calls": 83,
+          "bundles": 25
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "DATASET_101/ODIR-5K",
+          "episodes": 94,
+          "errors": 9,
+          "risk": 9.616051467301649,
+          "retakes": 57,
+          "reader_calls": 57,
+          "bundles": 18
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "Kaggle-Eye_diseases_classification",
+          "episodes": 37,
+          "errors": 3,
+          "risk": 3.199197706179502,
+          "retakes": 23,
+          "reader_calls": 23,
+          "bundles": 6
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "airogs-light-v2",
+          "episodes": 242,
+          "errors": 11,
+          "risk": 11.85210545168569,
+          "retakes": 146,
+          "reader_calls": 146,
+          "bundles": 36
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "beh",
+          "episodes": 12,
+          "errors": 3,
+          "risk": 3.1451888218353448,
+          "retakes": 8,
+          "reader_calls": 8,
+          "bundles": 1
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "fives",
+          "episodes": 8,
+          "errors": 2,
+          "risk": 2.112415034520947,
+          "retakes": 5,
+          "reader_calls": 5,
+          "bundles": 2
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "keh",
+          "episodes": 37,
+          "errors": 4,
+          "risk": 4.234864280023857,
+          "retakes": 23,
+          "reader_calls": 23,
+          "bundles": 8
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "lag_part1",
+          "episodes": 137,
+          "errors": 9,
+          "risk": 9.629044425806873,
+          "retakes": 83,
+          "reader_calls": 83,
+          "bundles": 26
+        }
+      ]
+    },
+    {
+      "policy": "learned_joint",
+      "retake_fraction": 0.6,
+      "read_fraction": 0.1,
+      "label_informed_diagnostic_only": false,
+      "errors": 147,
+      "risk": 0.13910616546282287,
+      "retakes": 690,
+      "reader_calls": 120,
+      "bundles": 7,
+      "sources": [
+        {
+          "domain": "arcnet_partial",
+          "source": "DATASET_101/ODIR-5K",
+          "episodes": 94,
+          "errors": 14,
+          "risk": 14.9839006474353,
+          "retakes": 57,
+          "reader_calls": 10,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "Kaggle-Eye_diseases_classification",
+          "episodes": 37,
+          "errors": 8,
+          "risk": 8.47143649349842,
+          "retakes": 23,
+          "reader_calls": 4,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "airogs-light-v2",
+          "episodes": 242,
+          "errors": 36,
+          "risk": 38.89270056659445,
+          "retakes": 146,
+          "reader_calls": 25,
+          "bundles": 1
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "beh",
+          "episodes": 12,
+          "errors": 1,
+          "risk": 1.1410013167452973,
+          "retakes": 8,
+          "reader_calls": 2,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "fives",
+          "episodes": 8,
+          "errors": 2,
+          "risk": 2.144413269197936,
+          "retakes": 5,
+          "reader_calls": 1,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "keh",
+          "episodes": 37,
+          "errors": 6,
+          "risk": 6.394139229232543,
+          "retakes": 23,
+          "reader_calls": 4,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "lag_part1",
+          "episodes": 137,
+          "errors": 18,
+          "risk": 19.398974501851697,
+          "retakes": 83,
+          "reader_calls": 14,
+          "bundles": 1
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "DATASET_101/ODIR-5K",
+          "episodes": 94,
+          "errors": 12,
+          "risk": 12.806752612749499,
+          "retakes": 57,
+          "reader_calls": 10,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "Kaggle-Eye_diseases_classification",
+          "episodes": 37,
+          "errors": 7,
+          "risk": 7.293887120697803,
+          "retakes": 23,
+          "reader_calls": 4,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "airogs-light-v2",
+          "episodes": 242,
+          "errors": 21,
+          "risk": 22.606201643856114,
+          "retakes": 146,
+          "reader_calls": 25,
+          "bundles": 1
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "beh",
+          "episodes": 12,
+          "errors": 3,
+          "risk": 3.2229074282555197,
+          "retakes": 8,
+          "reader_calls": 2,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "fives",
+          "episodes": 8,
+          "errors": 3,
+          "risk": 3.1587454482685167,
+          "retakes": 5,
+          "reader_calls": 1,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "keh",
+          "episodes": 37,
+          "errors": 5,
+          "risk": 5.337384383321645,
+          "retakes": 23,
+          "reader_calls": 4,
+          "bundles": 2
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "lag_part1",
+          "episodes": 137,
+          "errors": 11,
+          "risk": 11.893946973136387,
+          "retakes": 83,
+          "reader_calls": 14,
+          "bundles": 2
+        }
+      ]
+    },
+    {
+      "policy": "shared_additive",
+      "retake_fraction": 0.6,
+      "read_fraction": 0.1,
+      "label_informed_diagnostic_only": false,
+      "errors": 146,
+      "risk": 0.13826364966436097,
+      "retakes": 690,
+      "reader_calls": 120,
+      "bundles": 15,
+      "sources": [
+        {
+          "domain": "arcnet_partial",
+          "source": "DATASET_101/ODIR-5K",
+          "episodes": 94,
+          "errors": 14,
+          "risk": 14.9839006474353,
+          "retakes": 57,
+          "reader_calls": 10,
+          "bundles": 1
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "Kaggle-Eye_diseases_classification",
+          "episodes": 37,
+          "errors": 7,
+          "risk": 7.434993666526567,
+          "retakes": 23,
+          "reader_calls": 4,
+          "bundles": 1
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "airogs-light-v2",
+          "episodes": 242,
+          "errors": 36,
+          "risk": 38.90161637411734,
+          "retakes": 146,
+          "reader_calls": 25,
+          "bundles": 3
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "beh",
+          "episodes": 12,
+          "errors": 1,
+          "risk": 1.1410013167452973,
+          "retakes": 8,
+          "reader_calls": 2,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "fives",
+          "episodes": 8,
+          "errors": 2,
+          "risk": 2.144413269197936,
+          "retakes": 5,
+          "reader_calls": 1,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "keh",
+          "episodes": 37,
+          "errors": 6,
+          "risk": 6.394139229232543,
+          "retakes": 23,
+          "reader_calls": 4,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "lag_part1",
+          "episodes": 137,
+          "errors": 18,
+          "risk": 19.42649729006169,
+          "retakes": 83,
+          "reader_calls": 14,
+          "bundles": 3
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "DATASET_101/ODIR-5K",
+          "episodes": 94,
+          "errors": 12,
+          "risk": 12.818575767248998,
+          "retakes": 57,
+          "reader_calls": 10,
+          "bundles": 1
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "Kaggle-Eye_diseases_classification",
+          "episodes": 37,
+          "errors": 7,
+          "risk": 7.305739700459397,
+          "retakes": 23,
+          "reader_calls": 4,
+          "bundles": 1
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "airogs-light-v2",
+          "episodes": 242,
+          "errors": 21,
+          "risk": 22.613817530642848,
+          "retakes": 146,
+          "reader_calls": 25,
+          "bundles": 4
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "beh",
+          "episodes": 12,
+          "errors": 3,
+          "risk": 3.2229074282555197,
+          "retakes": 8,
+          "reader_calls": 2,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "fives",
+          "episodes": 8,
+          "errors": 3,
+          "risk": 3.1587454482685167,
+          "retakes": 5,
+          "reader_calls": 1,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "keh",
+          "episodes": 37,
+          "errors": 5,
+          "risk": 5.337384383321645,
+          "retakes": 23,
+          "reader_calls": 4,
+          "bundles": 1
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "lag_part1",
+          "episodes": 137,
+          "errors": 11,
+          "risk": 11.90724666787175,
+          "retakes": 83,
+          "reader_calls": 14,
+          "bundles": 0
+        }
+      ]
+    },
+    {
+      "policy": "shared_immediate",
+      "retake_fraction": 0.6,
+      "read_fraction": 0.1,
+      "label_informed_diagnostic_only": false,
+      "errors": 147,
+      "risk": 0.139160520985292,
+      "retakes": 690,
+      "reader_calls": 120,
+      "bundles": 0,
+      "sources": [
+        {
+          "domain": "arcnet_partial",
+          "source": "DATASET_101/ODIR-5K",
+          "episodes": 94,
+          "errors": 14,
+          "risk": 14.9839006474353,
+          "retakes": 57,
+          "reader_calls": 10,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "Kaggle-Eye_diseases_classification",
+          "episodes": 37,
+          "errors": 8,
+          "risk": 8.47143649349842,
+          "retakes": 23,
+          "reader_calls": 4,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "airogs-light-v2",
+          "episodes": 242,
+          "errors": 36,
+          "risk": 38.89736089453808,
+          "retakes": 146,
+          "reader_calls": 25,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "beh",
+          "episodes": 12,
+          "errors": 1,
+          "risk": 1.1410013167452973,
+          "retakes": 8,
+          "reader_calls": 2,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "fives",
+          "episodes": 8,
+          "errors": 2,
+          "risk": 2.144413269197936,
+          "retakes": 5,
+          "reader_calls": 1,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "keh",
+          "episodes": 37,
+          "errors": 6,
+          "risk": 6.394139229232543,
+          "retakes": 23,
+          "reader_calls": 4,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "lag_part1",
+          "episodes": 137,
+          "errors": 18,
+          "risk": 19.42062632897172,
+          "retakes": 83,
+          "reader_calls": 14,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "DATASET_101/ODIR-5K",
+          "episodes": 94,
+          "errors": 12,
+          "risk": 12.806752612749499,
+          "retakes": 57,
+          "reader_calls": 10,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "Kaggle-Eye_diseases_classification",
+          "episodes": 37,
+          "errors": 7,
+          "risk": 7.293887120697803,
+          "retakes": 23,
+          "reader_calls": 4,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "airogs-light-v2",
+          "episodes": 242,
+          "errors": 21,
+          "risk": 22.622300731256765,
+          "retakes": 146,
+          "reader_calls": 25,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "beh",
+          "episodes": 12,
+          "errors": 3,
+          "risk": 3.2229074282555197,
+          "retakes": 8,
+          "reader_calls": 2,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "fives",
+          "episodes": 8,
+          "errors": 3,
+          "risk": 3.1587454482685167,
+          "retakes": 5,
+          "reader_calls": 1,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "keh",
+          "episodes": 37,
+          "errors": 5,
+          "risk": 5.343312608601953,
+          "retakes": 23,
+          "reader_calls": 4,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "lag_part1",
+          "episodes": 137,
+          "errors": 11,
+          "risk": 11.90724666787175,
+          "retakes": 83,
+          "reader_calls": 14,
+          "bundles": 0
+        }
+      ]
+    },
+    {
+      "policy": "capture_then_read",
+      "retake_fraction": 0.6,
+      "read_fraction": 0.1,
+      "label_informed_diagnostic_only": false,
+      "errors": 147,
+      "risk": 0.13915438969595106,
+      "retakes": 690,
+      "reader_calls": 120,
+      "bundles": 0,
+      "sources": [
+        {
+          "domain": "arcnet_partial",
+          "source": "DATASET_101/ODIR-5K",
+          "episodes": 94,
+          "errors": 14,
+          "risk": 14.98036747863551,
+          "retakes": 57,
+          "reader_calls": 10,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "Kaggle-Eye_diseases_classification",
+          "episodes": 37,
+          "errors": 8,
+          "risk": 8.47143649349842,
+          "retakes": 23,
+          "reader_calls": 4,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "airogs-light-v2",
+          "episodes": 242,
+          "errors": 37,
+          "risk": 39.927900410486615,
+          "retakes": 146,
+          "reader_calls": 25,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "beh",
+          "episodes": 12,
+          "errors": 1,
+          "risk": 1.1410013167452973,
+          "retakes": 8,
+          "reader_calls": 2,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "fives",
+          "episodes": 8,
+          "errors": 2,
+          "risk": 2.145864135337918,
+          "retakes": 5,
+          "reader_calls": 1,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "keh",
+          "episodes": 37,
+          "errors": 6,
+          "risk": 6.394139229232543,
+          "retakes": 23,
+          "reader_calls": 4,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "lag_part1",
+          "episodes": 137,
+          "errors": 18,
+          "risk": 19.42062632897172,
+          "retakes": 83,
+          "reader_calls": 14,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "DATASET_101/ODIR-5K",
+          "episodes": 94,
+          "errors": 12,
+          "risk": 12.806752612749499,
+          "retakes": 57,
+          "reader_calls": 10,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "Kaggle-Eye_diseases_classification",
+          "episodes": 37,
+          "errors": 7,
+          "risk": 7.303551115171172,
+          "retakes": 23,
+          "reader_calls": 4,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "airogs-light-v2",
+          "episodes": 242,
+          "errors": 20,
+          "risk": 21.581044128421315,
+          "retakes": 146,
+          "reader_calls": 25,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "beh",
+          "episodes": 12,
+          "errors": 3,
+          "risk": 3.2229074282555197,
+          "retakes": 8,
+          "reader_calls": 2,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "fives",
+          "episodes": 8,
+          "errors": 3,
+          "risk": 3.1587454482685167,
+          "retakes": 5,
+          "reader_calls": 1,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "keh",
+          "episodes": 37,
+          "errors": 5,
+          "risk": 5.343312608601953,
+          "retakes": 23,
+          "reader_calls": 4,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "lag_part1",
+          "episodes": 137,
+          "errors": 11,
+          "risk": 11.903429180832482,
+          "retakes": 83,
+          "reader_calls": 14,
+          "bundles": 0
+        }
+      ]
+    },
+    {
+      "policy": "true_delta_shared_immediate",
+      "retake_fraction": 0.6,
+      "read_fraction": 0.1,
+      "label_informed_diagnostic_only": true,
+      "errors": 137,
+      "risk": 0.1302265673717655,
+      "retakes": 690,
+      "reader_calls": 120,
+      "bundles": 53,
+      "sources": [
+        {
+          "domain": "arcnet_partial",
+          "source": "DATASET_101/ODIR-5K",
+          "episodes": 94,
+          "errors": 12,
+          "risk": 12.935764231257224,
+          "retakes": 57,
+          "reader_calls": 10,
+          "bundles": 7
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "Kaggle-Eye_diseases_classification",
+          "episodes": 37,
+          "errors": 7,
+          "risk": 7.466017439427421,
+          "retakes": 23,
+          "reader_calls": 4,
+          "bundles": 3
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "airogs-light-v2",
+          "episodes": 242,
+          "errors": 35,
+          "risk": 37.94754139855648,
+          "retakes": 146,
+          "reader_calls": 25,
+          "bundles": 12
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "beh",
+          "episodes": 12,
+          "errors": 1,
+          "risk": 1.1401515463384249,
+          "retakes": 8,
+          "reader_calls": 2,
+          "bundles": 1
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "fives",
+          "episodes": 8,
+          "errors": 2,
+          "risk": 2.144413269197936,
+          "retakes": 5,
+          "reader_calls": 1,
+          "bundles": 1
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "keh",
+          "episodes": 37,
+          "errors": 6,
+          "risk": 6.394139229232543,
+          "retakes": 23,
+          "reader_calls": 4,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "lag_part1",
+          "episodes": 137,
+          "errors": 18,
+          "risk": 19.442286475485677,
+          "retakes": 83,
+          "reader_calls": 14,
+          "bundles": 6
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "DATASET_101/ODIR-5K",
+          "episodes": 94,
+          "errors": 11,
+          "risk": 11.792598501973057,
+          "retakes": 57,
+          "reader_calls": 10,
+          "bundles": 1
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "Kaggle-Eye_diseases_classification",
+          "episodes": 37,
+          "errors": 6,
+          "risk": 6.289837356039836,
+          "retakes": 23,
+          "reader_calls": 4,
+          "bundles": 2
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "airogs-light-v2",
+          "episodes": 242,
+          "errors": 17,
+          "risk": 18.454920007195852,
+          "retakes": 146,
+          "reader_calls": 25,
+          "bundles": 13
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "beh",
+          "episodes": 12,
+          "errors": 3,
+          "risk": 3.1935795130482645,
+          "retakes": 8,
+          "reader_calls": 2,
+          "bundles": 1
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "fives",
+          "episodes": 8,
+          "errors": 3,
+          "risk": 3.1587454482685167,
+          "retakes": 5,
+          "reader_calls": 1,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "keh",
+          "episodes": 37,
+          "errors": 5,
+          "risk": 5.337384383321645,
+          "retakes": 23,
+          "reader_calls": 4,
+          "bundles": 1
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "lag_part1",
+          "episodes": 137,
+          "errors": 11,
+          "risk": 11.979548600239179,
+          "retakes": 83,
+          "reader_calls": 14,
+          "bundles": 5
+        }
+      ]
+    },
+    {
+      "policy": "true_positive_delta_shared_immediate",
+      "retake_fraction": 0.6,
+      "read_fraction": 0.1,
+      "label_informed_diagnostic_only": true,
+      "errors": 137,
+      "risk": 0.1302265673717655,
+      "retakes": 690,
+      "reader_calls": 120,
+      "bundles": 53,
+      "sources": [
+        {
+          "domain": "arcnet_partial",
+          "source": "DATASET_101/ODIR-5K",
+          "episodes": 94,
+          "errors": 12,
+          "risk": 12.935764231257224,
+          "retakes": 57,
+          "reader_calls": 10,
+          "bundles": 7
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "Kaggle-Eye_diseases_classification",
+          "episodes": 37,
+          "errors": 7,
+          "risk": 7.466017439427421,
+          "retakes": 23,
+          "reader_calls": 4,
+          "bundles": 3
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "airogs-light-v2",
+          "episodes": 242,
+          "errors": 35,
+          "risk": 37.94754139855648,
+          "retakes": 146,
+          "reader_calls": 25,
+          "bundles": 12
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "beh",
+          "episodes": 12,
+          "errors": 1,
+          "risk": 1.1401515463384249,
+          "retakes": 8,
+          "reader_calls": 2,
+          "bundles": 1
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "fives",
+          "episodes": 8,
+          "errors": 2,
+          "risk": 2.144413269197936,
+          "retakes": 5,
+          "reader_calls": 1,
+          "bundles": 1
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "keh",
+          "episodes": 37,
+          "errors": 6,
+          "risk": 6.394139229232543,
+          "retakes": 23,
+          "reader_calls": 4,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "lag_part1",
+          "episodes": 137,
+          "errors": 18,
+          "risk": 19.442286475485677,
+          "retakes": 83,
+          "reader_calls": 14,
+          "bundles": 6
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "DATASET_101/ODIR-5K",
+          "episodes": 94,
+          "errors": 11,
+          "risk": 11.792598501973057,
+          "retakes": 57,
+          "reader_calls": 10,
+          "bundles": 1
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "Kaggle-Eye_diseases_classification",
+          "episodes": 37,
+          "errors": 6,
+          "risk": 6.289837356039836,
+          "retakes": 23,
+          "reader_calls": 4,
+          "bundles": 2
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "airogs-light-v2",
+          "episodes": 242,
+          "errors": 17,
+          "risk": 18.454920007195852,
+          "retakes": 146,
+          "reader_calls": 25,
+          "bundles": 13
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "beh",
+          "episodes": 12,
+          "errors": 3,
+          "risk": 3.1935795130482645,
+          "retakes": 8,
+          "reader_calls": 2,
+          "bundles": 1
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "fives",
+          "episodes": 8,
+          "errors": 3,
+          "risk": 3.1587454482685167,
+          "retakes": 5,
+          "reader_calls": 1,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "keh",
+          "episodes": 37,
+          "errors": 5,
+          "risk": 5.337384383321645,
+          "retakes": 23,
+          "reader_calls": 4,
+          "bundles": 1
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "lag_part1",
+          "episodes": 137,
+          "errors": 11,
+          "risk": 11.979548600239179,
+          "retakes": 83,
+          "reader_calls": 14,
+          "bundles": 5
+        }
+      ]
+    },
+    {
+      "policy": "true_immediate_greedy",
+      "retake_fraction": 0.6,
+      "read_fraction": 0.1,
+      "label_informed_diagnostic_only": true,
+      "errors": 97,
+      "risk": 0.09217627145719863,
+      "retakes": 690,
+      "reader_calls": 120,
+      "bundles": 0,
+      "sources": [
+        {
+          "domain": "arcnet_partial",
+          "source": "DATASET_101/ODIR-5K",
+          "episodes": 94,
+          "errors": 8,
+          "risk": 8.624029228377498,
+          "retakes": 57,
+          "reader_calls": 10,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "Kaggle-Eye_diseases_classification",
+          "episodes": 37,
+          "errors": 4,
+          "risk": 4.333632934905794,
+          "retakes": 23,
+          "reader_calls": 4,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "airogs-light-v2",
+          "episodes": 242,
+          "errors": 19,
+          "risk": 20.934414856777316,
+          "retakes": 146,
+          "reader_calls": 25,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "beh",
+          "episodes": 12,
+          "errors": 1,
+          "risk": 1.130391794867879,
+          "retakes": 8,
+          "reader_calls": 2,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "fives",
+          "episodes": 8,
+          "errors": 2,
+          "risk": 2.1143363970222304,
+          "retakes": 5,
+          "reader_calls": 1,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "keh",
+          "episodes": 37,
+          "errors": 5,
+          "risk": 5.317447081600886,
+          "retakes": 23,
+          "reader_calls": 4,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "lag_part1",
+          "episodes": 137,
+          "errors": 15,
+          "risk": 16.076970233705346,
+          "retakes": 83,
+          "reader_calls": 14,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "DATASET_101/ODIR-5K",
+          "episodes": 94,
+          "errors": 10,
+          "risk": 10.637418086808562,
+          "retakes": 57,
+          "reader_calls": 10,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "Kaggle-Eye_diseases_classification",
+          "episodes": 37,
+          "errors": 3,
+          "risk": 3.2062342485899604,
+          "retakes": 23,
+          "reader_calls": 4,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "airogs-light-v2",
+          "episodes": 242,
+          "errors": 12,
+          "risk": 12.990252728452338,
+          "retakes": 146,
+          "reader_calls": 25,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "beh",
+          "episodes": 12,
+          "errors": 3,
+          "risk": 3.1466587222959648,
+          "retakes": 8,
+          "reader_calls": 2,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "fives",
+          "episodes": 8,
+          "errors": 2,
+          "risk": 2.1124324048963374,
+          "retakes": 5,
+          "reader_calls": 1,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "keh",
+          "episodes": 37,
+          "errors": 4,
+          "risk": 4.25231709174063,
+          "retakes": 23,
+          "reader_calls": 4,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "lag_part1",
+          "episodes": 137,
+          "errors": 9,
+          "risk": 9.651356022422501,
+          "retakes": 83,
+          "reader_calls": 14,
+          "bundles": 0
+        }
+      ]
+    },
+    {
+      "policy": "true_joint_greedy",
+      "retake_fraction": 0.6,
+      "read_fraction": 0.1,
+      "label_informed_diagnostic_only": true,
+      "errors": 93,
+      "risk": 0.08861289830999607,
+      "retakes": 690,
+      "reader_calls": 120,
+      "bundles": 25,
+      "sources": [
+        {
+          "domain": "arcnet_partial",
+          "source": "DATASET_101/ODIR-5K",
+          "episodes": 94,
+          "errors": 8,
+          "risk": 8.63212670534627,
+          "retakes": 57,
+          "reader_calls": 10,
+          "bundles": 2
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "Kaggle-Eye_diseases_classification",
+          "episodes": 37,
+          "errors": 4,
+          "risk": 4.333632934905794,
+          "retakes": 23,
+          "reader_calls": 4,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "airogs-light-v2",
+          "episodes": 242,
+          "errors": 18,
+          "risk": 19.930871722280138,
+          "retakes": 146,
+          "reader_calls": 25,
+          "bundles": 8
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "beh",
+          "episodes": 12,
+          "errors": 1,
+          "risk": 1.130391794867879,
+          "retakes": 8,
+          "reader_calls": 2,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "fives",
+          "episodes": 8,
+          "errors": 1,
+          "risk": 1.1123057967418877,
+          "retakes": 5,
+          "reader_calls": 1,
+          "bundles": 1
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "keh",
+          "episodes": 37,
+          "errors": 5,
+          "risk": 5.316072174804777,
+          "retakes": 23,
+          "reader_calls": 4,
+          "bundles": 1
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "lag_part1",
+          "episodes": 137,
+          "errors": 15,
+          "risk": 16.076695901256002,
+          "retakes": 83,
+          "reader_calls": 14,
+          "bundles": 2
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "DATASET_101/ODIR-5K",
+          "episodes": 94,
+          "errors": 9,
+          "risk": 9.634508527012365,
+          "retakes": 57,
+          "reader_calls": 10,
+          "bundles": 1
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "Kaggle-Eye_diseases_classification",
+          "episodes": 37,
+          "errors": 3,
+          "risk": 3.2062342485899604,
+          "retakes": 23,
+          "reader_calls": 4,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "airogs-light-v2",
+          "episodes": 242,
+          "errors": 11,
+          "risk": 11.961727758202773,
+          "retakes": 146,
+          "reader_calls": 25,
+          "bundles": 7
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "beh",
+          "episodes": 12,
+          "errors": 3,
+          "risk": 3.1466587222959648,
+          "retakes": 8,
+          "reader_calls": 2,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "fives",
+          "episodes": 8,
+          "errors": 2,
+          "risk": 2.1124324048963374,
+          "retakes": 5,
+          "reader_calls": 1,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "keh",
+          "episodes": 37,
+          "errors": 4,
+          "risk": 4.245153850610891,
+          "retakes": 23,
+          "reader_calls": 4,
+          "bundles": 1
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "lag_part1",
+          "episodes": 137,
+          "errors": 9,
+          "risk": 9.648214141724498,
+          "retakes": 83,
+          "reader_calls": 14,
+          "bundles": 2
+        }
+      ]
+    },
+    {
+      "policy": "learned_joint",
+      "retake_fraction": 0.1,
+      "read_fraction": 0.6,
+      "label_informed_diagnostic_only": false,
+      "errors": 153,
+      "risk": 0.1443315637618234,
+      "retakes": 120,
+      "reader_calls": 690,
+      "bundles": 45,
+      "sources": [
+        {
+          "domain": "arcnet_partial",
+          "source": "DATASET_101/ODIR-5K",
+          "episodes": 94,
+          "errors": 13,
+          "risk": 13.862256461539172,
+          "retakes": 10,
+          "reader_calls": 57,
+          "bundles": 3
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "Kaggle-Eye_diseases_classification",
+          "episodes": 37,
+          "errors": 7,
+          "risk": 7.444400765418119,
+          "retakes": 4,
+          "reader_calls": 23,
+          "bundles": 1
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "airogs-light-v2",
+          "episodes": 242,
+          "errors": 35,
+          "risk": 37.733482193206385,
+          "retakes": 25,
+          "reader_calls": 146,
+          "bundles": 9
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "beh",
+          "episodes": 12,
+          "errors": 3,
+          "risk": 3.194875250198544,
+          "retakes": 2,
+          "reader_calls": 8,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "fives",
+          "episodes": 8,
+          "errors": 3,
+          "risk": 3.146012204583461,
+          "retakes": 1,
+          "reader_calls": 5,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "keh",
+          "episodes": 37,
+          "errors": 7,
+          "risk": 7.455095559779078,
+          "retakes": 4,
+          "reader_calls": 23,
+          "bundles": 3
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "lag_part1",
+          "episodes": 137,
+          "errors": 22,
+          "risk": 23.455832018775972,
+          "retakes": 14,
+          "reader_calls": 83,
+          "bundles": 9
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "DATASET_101/ODIR-5K",
+          "episodes": 94,
+          "errors": 12,
+          "risk": 12.790059940909009,
+          "retakes": 10,
+          "reader_calls": 57,
+          "bundles": 1
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "Kaggle-Eye_diseases_classification",
+          "episodes": 37,
+          "errors": 6,
+          "risk": 6.302690810314536,
+          "retakes": 4,
+          "reader_calls": 23,
+          "bundles": 1
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "airogs-light-v2",
+          "episodes": 242,
+          "errors": 21,
+          "risk": 22.620980635475835,
+          "retakes": 25,
+          "reader_calls": 146,
+          "bundles": 9
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "beh",
+          "episodes": 12,
+          "errors": 3,
+          "risk": 3.2024982563459035,
+          "retakes": 2,
+          "reader_calls": 8,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "fives",
+          "episodes": 8,
+          "errors": 2,
+          "risk": 2.1517504708922113,
+          "retakes": 1,
+          "reader_calls": 5,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "keh",
+          "episodes": 37,
+          "errors": 6,
+          "risk": 6.354836715154428,
+          "retakes": 4,
+          "reader_calls": 23,
+          "bundles": 1
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "lag_part1",
+          "episodes": 137,
+          "errors": 13,
+          "risk": 13.957222023315106,
+          "retakes": 14,
+          "reader_calls": 83,
+          "bundles": 8
+        }
+      ]
+    },
+    {
+      "policy": "shared_additive",
+      "retake_fraction": 0.1,
+      "read_fraction": 0.6,
+      "label_informed_diagnostic_only": false,
+      "errors": 152,
+      "risk": 0.14345951711340824,
+      "retakes": 120,
+      "reader_calls": 690,
+      "bundles": 65,
+      "sources": [
+        {
+          "domain": "arcnet_partial",
+          "source": "DATASET_101/ODIR-5K",
+          "episodes": 94,
+          "errors": 14,
+          "risk": 14.895630695203112,
+          "retakes": 10,
+          "reader_calls": 57,
+          "bundles": 7
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "Kaggle-Eye_diseases_classification",
+          "episodes": 37,
+          "errors": 8,
+          "risk": 8.427624219941073,
+          "retakes": 4,
+          "reader_calls": 23,
+          "bundles": 2
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "airogs-light-v2",
+          "episodes": 242,
+          "errors": 36,
+          "risk": 38.709589938556455,
+          "retakes": 25,
+          "reader_calls": 146,
+          "bundles": 14
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "beh",
+          "episodes": 12,
+          "errors": 3,
+          "risk": 3.194875250198544,
+          "retakes": 2,
+          "reader_calls": 8,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "fives",
+          "episodes": 8,
+          "errors": 2,
+          "risk": 2.1380080092667,
+          "retakes": 1,
+          "reader_calls": 5,
+          "bundles": 1
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "keh",
+          "episodes": 37,
+          "errors": 7,
+          "risk": 7.455095559779078,
+          "retakes": 4,
+          "reader_calls": 23,
+          "bundles": 3
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "lag_part1",
+          "episodes": 137,
+          "errors": 22,
+          "risk": 23.46590221733166,
+          "retakes": 14,
+          "reader_calls": 83,
+          "bundles": 7
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "DATASET_101/ODIR-5K",
+          "episodes": 94,
+          "errors": 11,
+          "risk": 11.795774714425784,
+          "retakes": 10,
+          "reader_calls": 57,
+          "bundles": 6
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "Kaggle-Eye_diseases_classification",
+          "episodes": 37,
+          "errors": 6,
+          "risk": 6.297599256376113,
+          "retakes": 4,
+          "reader_calls": 23,
+          "bundles": 3
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "airogs-light-v2",
+          "episodes": 242,
+          "errors": 20,
+          "risk": 21.60641839461904,
+          "retakes": 25,
+          "reader_calls": 146,
+          "bundles": 15
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "beh",
+          "episodes": 12,
+          "errors": 3,
+          "risk": 3.224050581474954,
+          "retakes": 2,
+          "reader_calls": 8,
+          "bundles": 1
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "fives",
+          "episodes": 8,
+          "errors": 2,
+          "risk": 2.1517504708922113,
+          "retakes": 1,
+          "reader_calls": 5,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "keh",
+          "episodes": 37,
+          "errors": 5,
+          "risk": 5.342233874199215,
+          "retakes": 4,
+          "reader_calls": 23,
+          "bundles": 1
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "lag_part1",
+          "episodes": 137,
+          "errors": 13,
+          "risk": 13.978539224340986,
+          "retakes": 14,
+          "reader_calls": 83,
+          "bundles": 5
+        }
+      ]
+    },
+    {
+      "policy": "shared_immediate",
+      "retake_fraction": 0.1,
+      "read_fraction": 0.6,
+      "label_informed_diagnostic_only": false,
+      "errors": 150,
+      "risk": 0.14172326238233504,
+      "retakes": 120,
+      "reader_calls": 690,
+      "bundles": 0,
+      "sources": [
+        {
+          "domain": "arcnet_partial",
+          "source": "DATASET_101/ODIR-5K",
+          "episodes": 94,
+          "errors": 12,
+          "risk": 12.844006592924455,
+          "retakes": 10,
+          "reader_calls": 57,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "Kaggle-Eye_diseases_classification",
+          "episodes": 37,
+          "errors": 6,
+          "risk": 6.434639014591268,
+          "retakes": 4,
+          "reader_calls": 23,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "airogs-light-v2",
+          "episodes": 242,
+          "errors": 36,
+          "risk": 38.723335352401456,
+          "retakes": 25,
+          "reader_calls": 146,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "beh",
+          "episodes": 12,
+          "errors": 3,
+          "risk": 3.194875250198544,
+          "retakes": 2,
+          "reader_calls": 8,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "fives",
+          "episodes": 8,
+          "errors": 3,
+          "risk": 3.146012204583461,
+          "retakes": 1,
+          "reader_calls": 5,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "keh",
+          "episodes": 37,
+          "errors": 7,
+          "risk": 7.47841300010779,
+          "retakes": 4,
+          "reader_calls": 23,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "lag_part1",
+          "episodes": 137,
+          "errors": 20,
+          "risk": 21.427840762410888,
+          "retakes": 14,
+          "reader_calls": 83,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "DATASET_101/ODIR-5K",
+          "episodes": 94,
+          "errors": 12,
+          "risk": 12.790059940909009,
+          "retakes": 10,
+          "reader_calls": 57,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "Kaggle-Eye_diseases_classification",
+          "episodes": 37,
+          "errors": 6,
+          "risk": 6.302822046702566,
+          "retakes": 4,
+          "reader_calls": 23,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "airogs-light-v2",
+          "episodes": 242,
+          "errors": 21,
+          "risk": 22.6381776250459,
+          "retakes": 25,
+          "reader_calls": 146,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "beh",
+          "episodes": 12,
+          "errors": 3,
+          "risk": 3.2024982563459035,
+          "retakes": 2,
+          "reader_calls": 8,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "fives",
+          "episodes": 8,
+          "errors": 2,
+          "risk": 2.1517504708922113,
+          "retakes": 1,
+          "reader_calls": 5,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "keh",
+          "episodes": 37,
+          "errors": 6,
+          "risk": 6.392872045055811,
+          "retakes": 4,
+          "reader_calls": 23,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "lag_part1",
+          "episodes": 137,
+          "errors": 13,
+          "risk": 13.986876979398687,
+          "retakes": 14,
+          "reader_calls": 83,
+          "bundles": 0
+        }
+      ]
+    },
+    {
+      "policy": "capture_then_read",
+      "retake_fraction": 0.1,
+      "read_fraction": 0.6,
+      "label_informed_diagnostic_only": false,
+      "errors": 151,
+      "risk": 0.14259751327332162,
+      "retakes": 120,
+      "reader_calls": 690,
+      "bundles": 0,
+      "sources": [
+        {
+          "domain": "arcnet_partial",
+          "source": "DATASET_101/ODIR-5K",
+          "episodes": 94,
+          "errors": 12,
+          "risk": 12.843469952681803,
+          "retakes": 10,
+          "reader_calls": 57,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "Kaggle-Eye_diseases_classification",
+          "episodes": 37,
+          "errors": 6,
+          "risk": 6.438084855199011,
+          "retakes": 4,
+          "reader_calls": 23,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "airogs-light-v2",
+          "episodes": 242,
+          "errors": 37,
+          "risk": 39.77272636730332,
+          "retakes": 25,
+          "reader_calls": 146,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "beh",
+          "episodes": 12,
+          "errors": 3,
+          "risk": 3.194875250198544,
+          "retakes": 2,
+          "reader_calls": 8,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "fives",
+          "episodes": 8,
+          "errors": 3,
+          "risk": 3.146012204583461,
+          "retakes": 1,
+          "reader_calls": 5,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "keh",
+          "episodes": 37,
+          "errors": 7,
+          "risk": 7.459486056888637,
+          "retakes": 4,
+          "reader_calls": 23,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "lag_part1",
+          "episodes": 137,
+          "errors": 22,
+          "risk": 23.456673875045144,
+          "retakes": 14,
+          "reader_calls": 83,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "DATASET_101/ODIR-5K",
+          "episodes": 94,
+          "errors": 12,
+          "risk": 12.812967974424863,
+          "retakes": 10,
+          "reader_calls": 57,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "Kaggle-Eye_diseases_classification",
+          "episodes": 37,
+          "errors": 6,
+          "risk": 6.302596398489342,
+          "retakes": 4,
+          "reader_calls": 23,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "airogs-light-v2",
+          "episodes": 242,
+          "errors": 20,
+          "risk": 21.594523448402505,
+          "retakes": 25,
+          "reader_calls": 146,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "beh",
+          "episodes": 12,
+          "errors": 3,
+          "risk": 3.220519500409985,
+          "retakes": 2,
+          "reader_calls": 8,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "fives",
+          "episodes": 8,
+          "errors": 2,
+          "risk": 2.1517504708922113,
+          "retakes": 1,
+          "reader_calls": 5,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "keh",
+          "episodes": 37,
+          "errors": 5,
+          "risk": 5.346594327339975,
+          "retakes": 4,
+          "reader_calls": 23,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "lag_part1",
+          "episodes": 137,
+          "errors": 13,
+          "risk": 13.96529937008793,
+          "retakes": 14,
+          "reader_calls": 83,
+          "bundles": 0
+        }
+      ]
+    },
+    {
+      "policy": "true_delta_shared_immediate",
+      "retake_fraction": 0.1,
+      "read_fraction": 0.6,
+      "label_informed_diagnostic_only": true,
+      "errors": 135,
+      "risk": 0.1283348054860216,
+      "retakes": 120,
+      "reader_calls": 690,
+      "bundles": 86,
+      "sources": [
+        {
+          "domain": "arcnet_partial",
+          "source": "DATASET_101/ODIR-5K",
+          "episodes": 94,
+          "errors": 12,
+          "risk": 12.944041411009952,
+          "retakes": 10,
+          "reader_calls": 57,
+          "bundles": 9
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "Kaggle-Eye_diseases_classification",
+          "episodes": 37,
+          "errors": 5,
+          "risk": 5.449363577984932,
+          "retakes": 4,
+          "reader_calls": 23,
+          "bundles": 3
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "airogs-light-v2",
+          "episodes": 242,
+          "errors": 32,
+          "risk": 34.64690206011355,
+          "retakes": 25,
+          "reader_calls": 146,
+          "bundles": 20
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "beh",
+          "episodes": 12,
+          "errors": 2,
+          "risk": 2.1752089433303823,
+          "retakes": 2,
+          "reader_calls": 8,
+          "bundles": 1
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "fives",
+          "episodes": 8,
+          "errors": 2,
+          "risk": 2.1376777505562705,
+          "retakes": 1,
+          "reader_calls": 5,
+          "bundles": 1
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "keh",
+          "episodes": 37,
+          "errors": 7,
+          "risk": 7.455095559779078,
+          "retakes": 4,
+          "reader_calls": 23,
+          "bundles": 3
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "lag_part1",
+          "episodes": 137,
+          "errors": 20,
+          "risk": 21.449742288686178,
+          "retakes": 14,
+          "reader_calls": 83,
+          "bundles": 8
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "DATASET_101/ODIR-5K",
+          "episodes": 94,
+          "errors": 11,
+          "risk": 11.817294508894863,
+          "retakes": 10,
+          "reader_calls": 57,
+          "bundles": 6
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "Kaggle-Eye_diseases_classification",
+          "episodes": 37,
+          "errors": 5,
+          "risk": 5.286297773253091,
+          "retakes": 4,
+          "reader_calls": 23,
+          "bundles": 3
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "airogs-light-v2",
+          "episodes": 242,
+          "errors": 17,
+          "risk": 18.498940728757045,
+          "retakes": 25,
+          "reader_calls": 146,
+          "bundles": 19
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "beh",
+          "episodes": 12,
+          "errors": 3,
+          "risk": 3.224050581474954,
+          "retakes": 2,
+          "reader_calls": 8,
+          "bundles": 2
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "fives",
+          "episodes": 8,
+          "errors": 2,
+          "risk": 2.1517504708922113,
+          "retakes": 1,
+          "reader_calls": 5,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "keh",
+          "episodes": 37,
+          "errors": 6,
+          "risk": 6.354836715154428,
+          "retakes": 4,
+          "reader_calls": 23,
+          "bundles": 1
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "lag_part1",
+          "episodes": 137,
+          "errors": 11,
+          "risk": 11.940467051261539,
+          "retakes": 14,
+          "reader_calls": 83,
+          "bundles": 10
+        }
+      ]
+    },
+    {
+      "policy": "true_positive_delta_shared_immediate",
+      "retake_fraction": 0.1,
+      "read_fraction": 0.6,
+      "label_informed_diagnostic_only": true,
+      "errors": 133,
+      "risk": 0.12653161957807701,
+      "retakes": 120,
+      "reader_calls": 690,
+      "bundles": 88,
+      "sources": [
+        {
+          "domain": "arcnet_partial",
+          "source": "DATASET_101/ODIR-5K",
+          "episodes": 94,
+          "errors": 12,
+          "risk": 12.944041411009952,
+          "retakes": 10,
+          "reader_calls": 57,
+          "bundles": 9
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "Kaggle-Eye_diseases_classification",
+          "episodes": 37,
+          "errors": 5,
+          "risk": 5.449363577984932,
+          "retakes": 4,
+          "reader_calls": 23,
+          "bundles": 3
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "airogs-light-v2",
+          "episodes": 242,
+          "errors": 32,
+          "risk": 34.64690206011355,
+          "retakes": 25,
+          "reader_calls": 146,
+          "bundles": 20
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "beh",
+          "episodes": 12,
+          "errors": 2,
+          "risk": 2.1752089433303823,
+          "retakes": 2,
+          "reader_calls": 8,
+          "bundles": 1
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "fives",
+          "episodes": 8,
+          "errors": 2,
+          "risk": 2.1376777505562705,
+          "retakes": 1,
+          "reader_calls": 5,
+          "bundles": 1
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "keh",
+          "episodes": 37,
+          "errors": 7,
+          "risk": 7.455095559779078,
+          "retakes": 4,
+          "reader_calls": 23,
+          "bundles": 3
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "lag_part1",
+          "episodes": 137,
+          "errors": 20,
+          "risk": 21.442272970607643,
+          "retakes": 14,
+          "reader_calls": 83,
+          "bundles": 10
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "DATASET_101/ODIR-5K",
+          "episodes": 94,
+          "errors": 10,
+          "risk": 10.793193803281275,
+          "retakes": 10,
+          "reader_calls": 57,
+          "bundles": 6
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "Kaggle-Eye_diseases_classification",
+          "episodes": 37,
+          "errors": 5,
+          "risk": 5.286297773253091,
+          "retakes": 4,
+          "reader_calls": 23,
+          "bundles": 3
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "airogs-light-v2",
+          "episodes": 242,
+          "errors": 17,
+          "risk": 18.498300773795215,
+          "retakes": 25,
+          "reader_calls": 146,
+          "bundles": 19
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "beh",
+          "episodes": 12,
+          "errors": 3,
+          "risk": 3.224050581474954,
+          "retakes": 2,
+          "reader_calls": 8,
+          "bundles": 2
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "fives",
+          "episodes": 8,
+          "errors": 2,
+          "risk": 2.1517504708922113,
+          "retakes": 1,
+          "reader_calls": 5,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "keh",
+          "episodes": 37,
+          "errors": 5,
+          "risk": 5.342233874199215,
+          "retakes": 4,
+          "reader_calls": 23,
+          "bundles": 1
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "lag_part1",
+          "episodes": 137,
+          "errors": 11,
+          "risk": 11.940467051261539,
+          "retakes": 14,
+          "reader_calls": 83,
+          "bundles": 10
+        }
+      ]
+    },
+    {
+      "policy": "true_immediate_greedy",
+      "retake_fraction": 0.1,
+      "read_fraction": 0.6,
+      "label_informed_diagnostic_only": true,
+      "errors": 104,
+      "risk": 0.09875349872942271,
+      "retakes": 120,
+      "reader_calls": 690,
+      "bundles": 0,
+      "sources": [
+        {
+          "domain": "arcnet_partial",
+          "source": "DATASET_101/ODIR-5K",
+          "episodes": 94,
+          "errors": 10,
+          "risk": 10.661470993006233,
+          "retakes": 10,
+          "reader_calls": 57,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "Kaggle-Eye_diseases_classification",
+          "episodes": 37,
+          "errors": 4,
+          "risk": 4.343020113216851,
+          "retakes": 4,
+          "reader_calls": 23,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "airogs-light-v2",
+          "episodes": 242,
+          "errors": 22,
+          "risk": 24.036204445636102,
+          "retakes": 25,
+          "reader_calls": 146,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "beh",
+          "episodes": 12,
+          "errors": 1,
+          "risk": 1.1424591648778297,
+          "retakes": 2,
+          "reader_calls": 8,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "fives",
+          "episodes": 8,
+          "errors": 2,
+          "risk": 2.1145147019253847,
+          "retakes": 1,
+          "reader_calls": 5,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "keh",
+          "episodes": 37,
+          "errors": 5,
+          "risk": 5.382634768039455,
+          "retakes": 4,
+          "reader_calls": 23,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "lag_part1",
+          "episodes": 137,
+          "errors": 16,
+          "risk": 17.132973982234088,
+          "retakes": 14,
+          "reader_calls": 83,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "DATASET_101/ODIR-5K",
+          "episodes": 94,
+          "errors": 10,
+          "risk": 10.639250074676065,
+          "retakes": 10,
+          "reader_calls": 57,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "Kaggle-Eye_diseases_classification",
+          "episodes": 37,
+          "errors": 3,
+          "risk": 3.2332431971606908,
+          "retakes": 4,
+          "reader_calls": 23,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "airogs-light-v2",
+          "episodes": 242,
+          "errors": 13,
+          "risk": 14.055101368700928,
+          "retakes": 25,
+          "reader_calls": 146,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "beh",
+          "episodes": 12,
+          "errors": 3,
+          "risk": 3.152190834031483,
+          "retakes": 2,
+          "reader_calls": 8,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "fives",
+          "episodes": 8,
+          "errors": 2,
+          "risk": 2.115925544171098,
+          "retakes": 1,
+          "reader_calls": 5,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "keh",
+          "episodes": 37,
+          "errors": 4,
+          "risk": 4.275971851459129,
+          "retakes": 4,
+          "reader_calls": 23,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "lag_part1",
+          "episodes": 137,
+          "errors": 9,
+          "risk": 9.70150652003003,
+          "retakes": 14,
+          "reader_calls": 83,
+          "bundles": 0
+        }
+      ]
+    },
+    {
+      "policy": "true_joint_greedy",
+      "retake_fraction": 0.1,
+      "read_fraction": 0.6,
+      "label_informed_diagnostic_only": true,
+      "errors": 95,
+      "risk": 0.09059028577811325,
+      "retakes": 120,
+      "reader_calls": 690,
+      "bundles": 54,
+      "sources": [
+        {
+          "domain": "arcnet_partial",
+          "source": "DATASET_101/ODIR-5K",
+          "episodes": 94,
+          "errors": 8,
+          "risk": 8.633094697907026,
+          "retakes": 10,
+          "reader_calls": 57,
+          "bundles": 6
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "Kaggle-Eye_diseases_classification",
+          "episodes": 37,
+          "errors": 4,
+          "risk": 4.343020113216851,
+          "retakes": 4,
+          "reader_calls": 23,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "airogs-light-v2",
+          "episodes": 242,
+          "errors": 19,
+          "risk": 20.94256507981411,
+          "retakes": 25,
+          "reader_calls": 146,
+          "bundles": 12
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "beh",
+          "episodes": 12,
+          "errors": 1,
+          "risk": 1.1424591648778297,
+          "retakes": 2,
+          "reader_calls": 8,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "fives",
+          "episodes": 8,
+          "errors": 2,
+          "risk": 2.1145147019253847,
+          "retakes": 1,
+          "reader_calls": 5,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "keh",
+          "episodes": 37,
+          "errors": 5,
+          "risk": 5.382634768039455,
+          "retakes": 4,
+          "reader_calls": 23,
+          "bundles": 0
+        },
+        {
+          "domain": "arcnet_partial",
+          "source": "lag_part1",
+          "episodes": 137,
+          "errors": 15,
+          "risk": 16.11906834973745,
+          "retakes": 14,
+          "reader_calls": 83,
+          "bundles": 9
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "DATASET_101/ODIR-5K",
+          "episodes": 94,
+          "errors": 9,
+          "risk": 9.629775793464251,
+          "retakes": 10,
+          "reader_calls": 57,
+          "bundles": 5
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "Kaggle-Eye_diseases_classification",
+          "episodes": 37,
+          "errors": 3,
+          "risk": 3.2317176885264476,
+          "retakes": 4,
+          "reader_calls": 23,
+          "bundles": 1
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "airogs-light-v2",
+          "episodes": 242,
+          "errors": 11,
+          "risk": 11.959057763162372,
+          "retakes": 25,
+          "reader_calls": 146,
+          "bundles": 12
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "beh",
+          "episodes": 12,
+          "errors": 3,
+          "risk": 3.1508899374832637,
+          "retakes": 2,
+          "reader_calls": 8,
+          "bundles": 1
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "fives",
+          "episodes": 8,
+          "errors": 2,
+          "risk": 2.115925544171098,
+          "retakes": 1,
+          "reader_calls": 5,
+          "bundles": 0
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "keh",
+          "episodes": 37,
+          "errors": 4,
+          "risk": 4.271172698541275,
+          "retakes": 4,
+          "reader_calls": 23,
+          "bundles": 1
+        },
+        {
+          "domain": "cofe_partial",
+          "source": "lag_part1",
+          "episodes": 137,
+          "errors": 9,
+          "risk": 9.69348777151363,
+          "retakes": 14,
+          "reader_calls": 83,
+          "bundles": 7
+        }
+      ]
+    }
+  ],
+  "diagnostic_limit": "true-delta and true-immediate/joint policies use held-out labels and are not deployable; true-greedy is not an exact global optimizer",
+  "elapsed_seconds": 16.623677968978882
+}

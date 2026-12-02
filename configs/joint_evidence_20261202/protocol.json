@@ -1,0 +1,18 @@
+{
+  "research_question": "Which camera adjustment makes an additional reader more useful under matched capture and reader-call budgets?",
+  "primary_model": "robust EfficientNet-B0, selected additional update 600",
+  "secondary_model": "ResNet-50 seed20261115, update 2400",
+  "policy_training_images": 1882,
+  "domains": ["cofe_partial", "arcnet_partial"],
+  "reader_function": "fixed training-source weighted logistic calibration; same primary and pair functions for every policy",
+  "value_target": "classification error reduction plus 0.1 Brier reduction",
+  "actions": ["refocus", "illumination", "reflection", "additional_reader"],
+  "camera_action_cost": [1, 0],
+  "reader_action_cost": [0, 1],
+  "camera_reader_bundle_cost": [1, 1],
+  "reader_reset": "a new photograph clears its extra-reader bit; another call consumes another reader token",
+  "primary_capacity": {"retakes_per_image": 0.6, "reader_calls_per_image": 0.6},
+  "selection": "30% known-association-group internal holdout; pooled errors then smoothed risk at primary dual budgets",
+  "controls": ["same weights immediate greedy", "same candidates additive bundle", "capture then reader", "reader then capture", "no response features", "quality then uncertainty", "random", "all patients get a second reader at capacity 1.0"],
+  "evaluation_status": "exploratory followup on previously evaluated simulator photographs; no evaluation fitting"
+}

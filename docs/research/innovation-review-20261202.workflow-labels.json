@@ -1,0 +1,26 @@
+[
+  {
+    "domain": "arcnet_partial",
+    "episodes": 6217,
+    "classification_disagreements": 222,
+    "reader_better": 98,
+    "camera_better": 124,
+    "same_individual_resource_counts": 4548,
+    "different_individual_resource_counts": 1669,
+    "disagreements_with_same_individual_counts": 86,
+    "disagreements_with_different_individual_counts": 136,
+    "disagreements_same_camera_different_paid_photo": 122
+  },
+  {
+    "domain": "cofe_partial",
+    "episodes": 6217,
+    "classification_disagreements": 181,
+    "reader_better": 116,
+    "camera_better": 65,
+    "same_individual_resource_counts": 4584,
+    "different_individual_resource_counts": 1633,
+    "disagreements_with_same_individual_counts": 79,
+    "disagreements_with_different_individual_counts": 102,
+    "disagreements_same_camera_different_paid_photo": 111
+  }
+]

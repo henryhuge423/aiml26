@@ -1,0 +1,36 @@
+{
+  "scope": "internal holdout, fixed initial detail_gain action, existing asymmetric35 diagnosis functions",
+  "records": [
+    {
+      "scope": "all",
+      "episodes": 1134,
+      "unique_photos": 567,
+      "r50_scores_identical": 342,
+      "diagnosis_probabilities_different": 1122,
+      "diagnosis_calls_different": 40,
+      "old_read_errors": 151,
+      "new_read_errors": 131
+    },
+    {
+      "scope": "unchanged",
+      "episodes": 327,
+      "unique_photos": 187,
+      "r50_scores_identical": 327,
+      "diagnosis_probabilities_different": 315,
+      "diagnosis_calls_different": 3,
+      "old_read_errors": 40,
+      "new_read_errors": 43
+    },
+    {
+      "scope": "changed",
+      "episodes": 807,
+      "unique_photos": 427,
+      "r50_scores_identical": 15,
+      "diagnosis_probabilities_different": 807,
+      "diagnosis_calls_different": 37,
+      "old_read_errors": 111,
+      "new_read_errors": 88
+    }
+  ],
+  "reader_view_choice_uses_no_new_r50": true
+}
