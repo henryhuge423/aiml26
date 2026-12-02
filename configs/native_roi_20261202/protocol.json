@@ -1,0 +1,16 @@
+{
+  "objective": "Request additional anatomical detail under limited local-reader computation",
+  "disease_manifest": "data/prepared/expanded_20261113/manifest.csv",
+  "roi_manifest": "data/prepared/native_roi_20261202/manifest.csv",
+  "train_images": 15480,
+  "validation_images": 2046,
+  "localization": "Frozen disc segmenter uses only 320 thumbnail from the same chosen original photo",
+  "crop": "Square with side twice predicted optic-disc diameter; fallback central square; all sources retained",
+  "resolution_control": "Same physical crop from original pixels or the 320 thumbnail, same local reader and decoder",
+  "reader_training": "ResNet50, native and low crops equally likely, source/class inverse square-root sampling",
+  "planned_updates": 4000,
+  "reader_selection": "Mean source validation Brier averaged over native and low conditions",
+  "policy_information": "Only initial thumbnail descriptors, scores, predicted geometry and original image dimensions",
+  "resource_interpretation": "Compute savings locally; optional device-side ROI upload bytes measured separately",
+  "existing_quality_and_geometry_data": "FIQS, EyeQ and FunPiQ support frozen pixel-quality model; Chaksu supports disc locator; Real Fundus and HRF support existing retake checks"
+}

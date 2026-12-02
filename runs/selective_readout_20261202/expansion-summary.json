@@ -1,0 +1,26 @@
+{
+  "status": "complete",
+  "images": 15480,
+  "episodes": 30960,
+  "sources": {
+    "airogs-light-v2": 7198,
+    "lag_part1": 2887,
+    "DATASET_101/ODIR-5K": 2185,
+    "Kaggle-Eye_diseases_classification": 955,
+    "keh": 918,
+    "chaksu": 517,
+    "grape": 317,
+    "beh": 200,
+    "fives": 176,
+    "crfo": 43,
+    "mshf": 30,
+    "fundus_avseg": 21,
+    "hrf": 16,
+    "les_av": 14,
+    "airogs_original_rg": 3
+  },
+  "manifest_sha256": "6761e6d8076999de2e0bee2e5fb7832d490d16afac9341228e21499926fcad66",
+  "action_assignment": "one independent randomized prescribed adjustment per photo, before two-domain replay",
+  "interpretation": "readers frozen; training-source images now supervise computational readout value",
+  "code_sha256": "71ea7e503476014f16f1606627c4482a3095ab7e563c0f5e257ce7f82bf3a025"
+}

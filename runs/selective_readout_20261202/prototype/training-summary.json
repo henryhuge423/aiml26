@@ -1,0 +1,145 @@
+{
+  "status": "complete",
+  "images": 1882,
+  "episodes": 3764,
+  "selected_decoder_updates": 1200,
+  "selected_risk": {
+    "leaves": 31,
+    "minimum": 40
+  },
+  "decoder_curve": [
+    {
+      "update": 200,
+      "loss": 0.09685520827770233,
+      "validation_brier": 0.09126891993294849
+    },
+    {
+      "update": 400,
+      "loss": 0.08085920661687851,
+      "validation_brier": 0.09102563798208498
+    },
+    {
+      "update": 600,
+      "loss": 0.08378943055868149,
+      "validation_brier": 0.09077357241865959
+    },
+    {
+      "update": 800,
+      "loss": 0.07823967188596725,
+      "validation_brier": 0.09085541093427348
+    },
+    {
+      "update": 1000,
+      "loss": 0.08346065133810043,
+      "validation_brier": 0.09061140038862997
+    },
+    {
+      "update": 1200,
+      "loss": 0.07482904940843582,
+      "validation_brier": 0.09057132676955093
+    }
+  ],
+  "risk_selection": [
+    {
+      "leaves": 15,
+      "minimum": 40,
+      "policies": [
+        {
+          "fraction": 0.3,
+          "errors": 144
+        },
+        {
+          "fraction": 0.6,
+          "errors": 142
+        },
+        {
+          "fraction": 1,
+          "errors": 139
+        }
+      ],
+      "latest": [
+        {
+          "fraction": 0.3,
+          "errors": 143
+        },
+        {
+          "fraction": 0.6,
+          "errors": 139
+        },
+        {
+          "fraction": 1,
+          "errors": 133
+        }
+      ]
+    },
+    {
+      "leaves": 31,
+      "minimum": 40,
+      "policies": [
+        {
+          "fraction": 0.3,
+          "errors": 140
+        },
+        {
+          "fraction": 0.6,
+          "errors": 140
+        },
+        {
+          "fraction": 1,
+          "errors": 136
+        }
+      ],
+      "latest": [
+        {
+          "fraction": 0.3,
+          "errors": 140
+        },
+        {
+          "fraction": 0.6,
+          "errors": 138
+        },
+        {
+          "fraction": 1,
+          "errors": 133
+        }
+      ]
+    },
+    {
+      "leaves": 15,
+      "minimum": 80,
+      "policies": [
+        {
+          "fraction": 0.3,
+          "errors": 141
+        },
+        {
+          "fraction": 0.6,
+          "errors": 138
+        },
+        {
+          "fraction": 1,
+          "errors": 137
+        }
+      ],
+      "latest": [
+        {
+          "fraction": 0.3,
+          "errors": 138
+        },
+        {
+          "fraction": 0.6,
+          "errors": 139
+        },
+        {
+          "fraction": 1,
+          "errors": 133
+        }
+      ]
+    }
+  ],
+  "decoder_teacher": "three-fold photo-association-group out-of-fold probabilities",
+  "shared_decoder": "permutation-invariant convex posterior bank; same cheap B0 observations for old/new R50 choice",
+  "risk_features": "only both observed B0 descriptors and selected frame, no uncomputed R50 scores",
+  "evaluation_used_for_fitting": false,
+  "artifact_sha256": "596e4f4ba5884b443242be78020bcc085f1c42b9b80a847e12b2cbedac523f13"
+}
