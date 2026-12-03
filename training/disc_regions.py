@@ -3,7 +3,6 @@ import math
 import cv2
 import numpy as np
 from PIL import Image, ImageOps
-from scipy.ndimage import binary_fill_holes
 
 
 def foreground(image):
@@ -11,7 +10,9 @@ def foreground(image):
     count,labels,stats,_=cv2.connectedComponentsWithStats(active,8)
     if count<=1:return active.astype(bool)
     biggest=1+np.argmax(stats[1:,cv2.CC_STAT_AREA])
-    return binary_fill_holes(labels==biggest)
+    padded = np.pad((labels == biggest).astype(np.uint8), 1)
+    cv2.floodFill(padded, None, (0, 0), 2, flags=4)
+    return padded[1:-1, 1:-1] != 2
 
 
 def square(center,side):

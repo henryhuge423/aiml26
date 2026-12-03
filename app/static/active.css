@@ -1,1 +1,8 @@
 .detail-part{display:grid;grid-template-columns:1fr auto;gap:3px;font-size:11px;margin:11px 0;color:#49675c}.detail-part strong{color:#196c60;font-weight:500}.detail-track{grid-column:1/-1;height:5px;background:#edf2ed;border-radius:4px;overflow:hidden}.detail-track span{display:block;height:100%;background:#61a391}.photo-caption a{color:#196c60;font-size:10px}#comparison-details p{font-size:13px}#readability-panel details{margin:0}#readability-panel summary{font-size:12px}
+
+:root{--muted:#536962}
+.retake-controls{margin:0 0 18px}
+.photo-caption{gap:5px;flex-wrap:wrap}
+.research-note{color:var(--muted)}
+@media(max-width:700px){header{height:auto;min-height:70px;flex-wrap:wrap;padding-block:8px}.connection{order:1;flex-basis:100%;margin:0}.language-switch{margin-left:auto}}
+@media(max-width:360px){.form-grid,.retake-controls{grid-template-columns:1fr}}

@@ -1,5 +1,4 @@
 """Optic-disc segmentation; geometry is recovered from the largest component."""
-import cv2
 import numpy as np
 import torch
 from torch import nn
@@ -7,7 +6,7 @@ from torch.nn import functional as F
 from torchvision.models import efficientnet_b0
 from PIL import Image, ImageOps
 
-from .disc_quality import location_from_mask
+from .disc_location import location_from_segmentation
 
 
 class DiscSegmenter(nn.Module):
@@ -51,14 +50,4 @@ class SegmentedDiscLocator:
         tensor = torch.from_numpy(np.asarray(image).copy()).permute(2, 0, 1)[None].to(self.device).float()/255
         with torch.inference_mode():
             probability = self.model((tensor-self.mean)/self.std).sigmoid()[0, 0].cpu().numpy()
-        mask = (probability >= .5).astype(np.uint8)
-        count, labels, stats, _ = cv2.connectedComponentsWithStats(mask, 8)
-        if count > 1:
-            mask = (labels == 1+np.argmax(stats[1:, cv2.CC_STAT_AREA])).astype(np.uint8)
-        square = np.asarray(Image.fromarray(mask*255).resize((side, side), Image.Resampling.NEAREST)) > 0
-        left, top = (side-width)//2, (side-height)//2
-        location = location_from_mask(square[top:top+height, left:left+width])
-        area = mask.mean()
-        if location.status == 'ok' and not .001 < area < .12:
-            location.status = 'implausible_disc_area'
-        return location
+        return location_from_segmentation((probability >= .5).astype(np.uint8), width, height)

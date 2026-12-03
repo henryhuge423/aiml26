@@ -1,0 +1,162 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\PassOptionsToPackage{space}{xeCJK}
+\documentclass[
+  11pt,
+]{article}
+\usepackage{xcolor}
+\usepackage[margin=0.72in]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{Cambria}
+  \ifXeTeX
+    \usepackage{xeCJK}
+    \setCJKmainfont[]{Microsoft YaHei}
+  \fi
+  \ifLuaTeX
+    \usepackage[]{luatexja-fontspec}
+    \setmainjfont[]{Microsoft YaHei}
+  \fi
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Eye Sentinel 研究进度与应用审查},
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Eye Sentinel 研究进度与应用审查}
+\author{}
+\date{2026 年 12 月 3 日}
+
+\begin{document}
+\maketitle
+
+\subsection{目前做到了什么}\label{ux76eeux524dux505aux5230ux4e86ux4ec0ux4e48}
+
+Eye Sentinel
+已有可运行的同眼采集原型和多项回顾性实验。最有辨识度的问题发生在基层筛查现场：受检者还在面前，操作者只来得及再拍一张，应调整什么？拟议流程包含三项决策：现场选择重拍动作，在本机分析照片，把有限的专科复核名额留给更有可能受益的病例。现有工作台用较早的冻结模型演示拍摄和选图。按筛查收益选择动作、较新的稳健分类器和专科复核排序均有独立的实验结果。
+
+{\def\LTcaptype{none} % do not increment counter
+\renewcommand{\arraystretch}{1.22}
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.25}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.75}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+证据
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+结果及其含义
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+AIROGS 留出集回放 & 770 张照片、每种策略均使用 462
+次模拟加拍。连续任务收益策略的总错误从细节优先策略的 144 个降到 108
+个，单动作对照为 152 降到 136。 \\
+跨来源回放 & 6,217 张图、每种条件均使用 3,735 次模拟加拍。CoFe
+光学退化下，两步策略比细节优先少 51 个错误。加入持续的 ArcNet
+混浊后，只少 1 个错误。两步策略和即时收益策略的表现接近。 \\
+稳健本地判读 & 用 15,480 张照片训练，在 17 来源的 6,965
+张清晰评价图上，达到 AUROC 0.9614、95\% 特异度下灵敏度 81.0\%、Brier
+分数 0.0786。真实同眼照片结果有分化。在选定阈值下，18 对 HRF
+照片在稳健训练前后均有 6 对判定翻转。120 对 Real Fundus 上，稳健模型有 6
+对翻转，B0 有 2 对。 \\
+专科复核模拟 & 清晰评价集 6,965 张图中复核 697 张，假设阅片灵敏度
+85\%、特异度 95\%。优先复核边界判阴图像，灵敏度／特异度从 84.8\%／93.3\%
+变为 92.5\%／92.8\%。双侧不确定性排序获得
+88.0\%／95.8\%。名额按图像计。 \\
+\end{longtable}
+}
+
+0.735 是冻结的研究阈值，在清晰评价集上的实际灵敏度和特异度为 84.8\% 和
+93.3\%。81.0\% 来自评价集上扫阈值所得的 95\%
+特异度指标。汇报与图注应同时注明这一差别。跨来源结果应同时列出剔除 G1020
+镜像后的敏感性分析。引用 ArcNet
+时请说明用的是全量还是剔除镜像的队列。每眼约 0.10 秒来自一台普通 CPU
+的实测，上传节省取决于当地既有复核流程。
+
+项目证据见
+\href{../2026-12-01/task-directed-acquisition/task-acquisition.zh.md}{AIROGS
+留出集}、\href{../2026-12-02/partial-acquisition.zh.md}{跨来源回放}和\href{../2026-12-02/robust-stage2-audit/robust-audit.zh.md}{稳健判读与人工复核分析}。
+
+\newpage
+\subsection{公共卫生价值与创新性}\label{ux516cux5171ux536bux751fux4ef7ux503cux4e0eux521bux65b0ux6027}
+
+WHO 估计全球约 770
+万人的远距离视力受损或失明与青光眼有关。这个数字衡量视力损失，青光眼总患病人数采用另一口径。2026
+年发表的眼科人力研究估算，2023 年全球平均每百万人约有 34
+名眼科医生。全球平均值无法回答某个基层点由谁阅片，以及转诊后多久能完成确诊。项目适合定位为有确诊转诊渠道的基层诊所或外展点，对高风险人群开展病例发现。\href{https://www.who.int/news-room/fact-sheets/detail/blindness-and-visual-impairment}{WHO
+事实清单} · \href{https://doi.org/10.1016/j.ajoint.2026.100260}{2026
+年眼科人力研究}
+
+便携设备离线筛查、拍摄提示和低质量图像重拍已有前瞻性先例。AIROGS 和
+JustRAIGS
+也已研究稳健识别、不可判读图像及转诊解释。本项目最值得验证的差异，是在固定拍摄预算下预测\emph{每个动作对筛查判断的价值}，并判断何时停止重拍。本地稳健推理支撑这个流程。有限名额的专科复核是有潜力的第二项贡献，应同时呈现漏判和额外转诊的变化。\href{https://doi.org/10.1038/s41433-023-02826-z}{便携离线筛查研究}
+·
+\href{https://pmc.ncbi.nlm.nih.gov/articles/PMC12216711/}{基层前瞻研究}
+· \href{https://doi.org/10.1109/TMI.2023.3313786}{AIROGS} ·
+\href{https://pmc.ncbi.nlm.nih.gov/articles/PMC12882781/}{JustRAIGS}
+
+2026 年鹿特丹研究还对 AIROGS
+获胜模型进行了外部验证，进一步提高了单纯用分类器作为创新点的门槛。\href{https://doi.org/10.1016/j.ophtha.2026.10.030}{鹿特丹研究}
+
+\textbf{建议开场。}
+首张眼底照片有些模糊，受检者还在现场，但操作者只来得及再拍一张。该重新对焦、调整曝光，还是改善取景？Eye
+Sentinel 研究这个选择能否在同样工作量下减少筛查漏判。
+
+\textbf{下一项关键验证。}
+冻结模型、阈值和复核策略，在新站点或新设备上连续纳入合格受检者，比较任务收益提示、常规重拍和简单质量提示。记录操作者用时、可判读率、拍摄次数、每千人的漏判和额外转诊，以及实际完成的转诊，并用盲法临床参考作核对。按站点、设备、白内障状态和病情严重程度报告结果与区间。持续不可判读的照片单独记为结局。用真实阅片者和实际耗时评估复核策略。
+
+\end{document}

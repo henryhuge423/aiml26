@@ -4,6 +4,15 @@
 
 Eye Sentinel 研究如何结合视盘局部质量、拍摄动作的预计收益和青光眼分类模型，完成主动采集与筛查。系统从当前图像预测下一次拍摄应调整什么，比较重拍前后的信息变化，并在相同采集或复核资源下评价质量改善、分类错误与漏判。
 
+## 体验与复现
+
+- [下载精简演示包](https://github.com/henryhuge423/aiml26/releases/tag/demo-2026-12-03)，提供 Windows、Apple Silicon macOS 和 Linux 的免安装包，以及更小的 Python 版 ZIP。
+- [同眼照片交互回放](site/index.html)，默认英文，可切换中文。
+- [独立演示包](tools/demo_bundle/README.md)，在装有 ONNX 的训练环境中运行 `python tools/package_demo.py`，把网页、CPU 推理后端、导出的模型和四组合成案例打成一个 ZIP。
+- [免安装演示包](tools/demo_bundle/PORTABLE.md)包含 Python 和 CPU 依赖，按 Windows x64、macOS Apple Silicon 或 Linux x64 选择对应版本。
+- [独立研究权重与复现说明](models/README.md)。
+- [12 月 3 日研究进度与应用审查](docs/progress/2026-12-03/project-review.zh.md)，包含公共卫生背景、已有证据及下一步验证。
+
 ## 当前进度 · 2026 年 12 月 2 日
 
 **最新进展（阶段二成对退化稳健训练、六项对抗审计与 10% 人工眼科复核分流）**：在 15,480 张训练图上完成 `Robust-ResGlobal-320` 与 `Robust-ResDisc-2.0×`（各 1,000 步成对解析光学退化＋实时冻结 $z_0$＋残差校准正则，仅需 320px 标准输入、无需高分视盘精裁剪）。干净 17 来源疾病评价（6,965 张）刷新全库新高——AUROC **0.9614**、95% 特异度灵敏度 **81.0%**、Brier **0.0786**、0.5 错误 **716**（−178 错）；6,217 张 CoFe 光学退化与未见 ArcNet 混浊首拍在临床 $\tau_{95}$ 分别少 **152 / 214 错**、少 **161 / 276 漏判**。同时明确去掉站不住脚的“台式机省 ResNet-50 算力”与“云端传缩略图跑 AI”申明：实测无 GPU 普通 CPU 全量推理仅 **0.10 秒/眼**，诊所应 100% 本地离线运行 AI，再把稀缺的 **10% 人工眼科医生复核名额** 集中到边界病例（现实 85%/95% 医生下，判阴边界优先将干净集漏诊砍半、最终检出率推至 **92.5%**，CoFe/ArcNet 分别升至 **83.0% / 68.7%**，远程仅需同步这 10% 复核病例的高清原图、省 90% 同步量）。见[六项对抗审计与人工复核双语报告](docs/progress/2026-12-02/robust-stage2-audit/robust-audit.zh.md)（[中文 PDF](docs/progress/2026-12-02/robust-stage2-audit/robust-audit.zh.pdf) · [English PDF](docs/progress/2026-12-02/robust-stage2-audit/robust-audit.en.pdf)）、[320px 等价性与有界证书专题](docs/progress/2026-12-02/certifiable-zero-upload/certifiable-zero-upload.zh.md)与[综合进展总览](docs/progress/2026-12-02/progress-overview/progress-overview.zh.md)。

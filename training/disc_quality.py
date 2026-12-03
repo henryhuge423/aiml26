@@ -1,9 +1,8 @@
 """Optic-disc geometry and conservative JustRAIGS feature interpretation."""
-from dataclasses import dataclass
 from pathlib import PurePosixPath
-import math
 import numpy as np
 import pandas as pd
+from .disc_location import DiscLocation, location_from_mask
 
 FEATURES = ('ANRS', 'ANRI', 'RNFLDS', 'RNFLDI', 'BCLVS', 'BCLVI', 'NVT', 'DH', 'LD', 'LC')
 
@@ -87,14 +86,6 @@ def join_features(project_rows, label_rows, schema):
     return joined, audit
 
 
-@dataclass
-class DiscLocation:
-    center_xy: tuple[float, float]
-    diameter_px: float
-    mask: np.ndarray
-    status: str
-
-
 def pad_geometry(width, height, size=320):
     side = max(width, height)
     return (side-width)//2, (side-height)//2, size/side
@@ -108,15 +99,3 @@ def to_model(center, diameter, width, height, size=320):
 def to_file(center, diameter, width, height, size=320):
     left, top, scale = pad_geometry(width, height, size)
     return (center[0]/scale-left, center[1]/scale-top), diameter/scale
-
-
-def location_from_mask(mask):
-    if mask.ndim != 2:
-        raise ValueError('mask must be two dimensional')
-    ys, xs = np.where(mask)
-    if not len(xs):
-        return DiscLocation((math.nan, math.nan), math.nan, mask.astype(bool), 'empty_mask')
-    center = float(xs.mean()), float(ys.mean())
-    diameter = 2*math.sqrt(len(xs)/math.pi)
-    status = 'mask_touches_border' if xs.min() == 0 or ys.min() == 0 or xs.max() == mask.shape[1]-1 or ys.max() == mask.shape[0]-1 else 'ok'
-    return DiscLocation(center, diameter, mask.astype(bool), status)

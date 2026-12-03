@@ -64,6 +64,7 @@ def create_app(storage=None, engine=None):
     @app.get('/api/health')
     def health():
         return {'status':'ok','model_config_available':engine.config_path.exists() if isinstance(engine,Inference) else True,
+                'model_artifacts_available':engine.artifacts_available() if isinstance(engine,Inference) else True,
                 'mode':'active capture','max_retakes':3,'expert_confirmation_required':False}
 
     @app.post('/api/sessions')

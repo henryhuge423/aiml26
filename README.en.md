@@ -4,6 +4,15 @@ English | [中文](README.md)
 
 Eye Sentinel combines local optic-disc quality, predicted capture-action value and glaucoma classification in an active acquisition and screening workflow. The system recommends adjustments for the next photograph, compares information before and after another capture, and evaluates quality, classification errors and misses at equal acquisition or review capacity.
 
+## Try the prototype
+
+- [Download the lightweight demo](https://github.com/henryhuge423/aiml26/releases/tag/demo-2026-12-03) · Portable Windows, Apple Silicon macOS, and Linux packages, plus a smaller Python setup ZIP.
+- [Interactive replay](site/index.html) · English by default, with a Chinese language switch.
+- [Standalone demo](tools/demo_bundle/README.md) · In the training environment with ONNX installed, run `python tools/package_demo.py` to export and package the web UI, CPU backend, frozen models and four synthetic cases.
+- [Portable demo](tools/demo_bundle/PORTABLE.md) · Run the matching Windows x64, macOS Apple Silicon, or Linux x64 archive with its bundled Python and CPU dependencies.
+- [Research checkpoint archives](models/README.en.md) · Reproduce the model experiments.
+- [December 3 research and readiness review](docs/progress/2026-12-03/project-review.en.md) · Public-health rationale, evidence, and the next validation study.
+
 ## Current progress · December 2, 2026
 
 **Latest milestone (paired-degradation Stage-2 training, six-benchmark audit & 10% human-review triage):** Fine-tuning `Robust-ResGlobal-320` and `Robust-ResDisc-2.0x` for 1,000 updates with paired analytic optical degradations, live frozen Robust-B0 $z_0$, and residual calibration regularization (standard 320px input, no high-res disc cropping needed) sets a new clean 17-source Disease record (6,965 images: AUROC **0.9614**, Sens@95%Spec **81.0%**, Brier **0.0786**, 0.5 errors **716**, −178 vs. B0) and cuts **152 / 214 errors** (**161 / 276 misses**) on 6,217 CoFe optical degradations and unseen ArcNet cataract haze at $\tau_{95}$. Untenable desktop-ResNet-50 compute and cloud-thumbnail-AI claims have been removed: plain-CPU full inference takes **0.10 s/eye**, so clinics run AI 100% locally offline and allocate scarce **10% human ophthalmologist review** to borderline cases (under a realistic 85%/95% grader, borderline negative priority halves clean misses to **92.5%** combined sensitivity and lifts CoFe/ArcNet to **83.0% / 68.7%**, syncing full-res originals only for the 10% reviewed queue, −90%). See the [six-benchmark & human-review audit](docs/progress/2026-12-02/robust-stage2-audit/robust-audit.en.md) ([English PDF](docs/progress/2026-12-02/robust-stage2-audit/robust-audit.en.pdf) · [中文 PDF](docs/progress/2026-12-02/robust-stage2-audit/robust-audit.zh.pdf)), [320px equivalence report](docs/progress/2026-12-02/certifiable-zero-upload/certifiable-zero-upload.en.md), and [comprehensive progress overview](docs/progress/2026-12-02/progress-overview/progress-overview.en.md).

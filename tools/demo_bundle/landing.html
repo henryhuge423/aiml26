@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en" data-zh-title="Eye Sentinel · 本地演示">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Eye Sentinel | Local demo</title>
+  <link rel="stylesheet" href="/website.css">
+  <link rel="stylesheet" href="/locale.css">
+  <link rel="stylesheet" href="/cases.css">
+</head>
+<body>
+<nav class="nav">
+  <a class="logo" href="/" data-language-link><span aria-hidden="true">◎</span> Eye Sentinel</a>
+  <span class="language-switch" role="group" aria-label="Language" data-zh-aria-label="语言">
+    <button type="button" data-language="en" lang="en">EN</button>
+    <button type="button" data-language="zh" lang="zh-CN">中文</button>
+  </span>
+</nav>
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <h1 data-zh="试一次眼底照片分析">Try a retinal photo analysis</h1>
+      <p data-zh="在本机上传照片，查看视盘细节和重拍建议，然后比较两次拍摄并导出记录。">Upload a photo locally to inspect optic disc detail and get retake guidance. Take a second look, compare results, and export the session.</p>
+      <div class="hero-buttons"><a class="primary" href="/capture" data-language-link data-zh="打开工作台">Open workbench</a><a class="quiet" href="#cases" data-zh="浏览样例">Browse sample cases</a></div>
+    </div>
+    <div class="hero-visual">
+      <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+      <div class="hero-eye"><img src="/samples/focus-retake.jpg" alt="Synthetic illustration of a retinal photograph" data-zh-alt="合成眼底图像示意"></div>
+      <div class="floating-chip chip-top" data-zh="合成样例">Synthetic sample</div>
+    </div>
+  </section>
+  <section id="cases" class="how-section sample-cases">
+    <div class="section-heading"><h2 data-zh="四组演示样例">Four sample cases</h2></div>
+    <p class="cases-intro" data-zh="每组都是合成的同眼照片。下载首拍和重拍，打开工作台，用同一个采集记录比较两张图。">Each case shows a synthetic same-eye pair. Download both photos, open the workbench, and compare them in the same capture session.</p>
+    <div class="case-grid">
+    <details class="sample-case" open>
+      <summary><span data-zh="首拍失焦后重新对焦">Refocus after a blurry first photo</span></summary>
+      <p data-zh="重拍后边缘和血管细节更清楚。重拍动作选「重新对焦」。">The retake has sharper edges and vessel detail. Record the action as Refocus.</p>
+      <div class="sample-pair">
+        <figure><img src="/samples/focus-first.jpg" alt="" loading="lazy"><figcaption><a href="/samples/focus-first.jpg" download data-zh="下载首拍">Download first photo</a></figcaption></figure>
+        <figure><img src="/samples/focus-retake.jpg" alt="" loading="lazy"><figcaption><a href="/samples/focus-retake.jpg" download data-zh="下载重拍">Download retake</a></figcaption></figure>
+      </div>
+    </details>
+    <details class="sample-case">
+      <summary><span data-zh="曝光不足，在重拍时提高曝光">Raise exposure in a dark image</span></summary>
+      <p data-zh="首拍整张偏暗。重拍动作选「调整曝光」。">The first image is dim overall. Record the action as Adjust exposure.</p>
+      <div class="sample-pair">
+        <figure><img src="/samples/exposure-first.jpg" alt="" loading="lazy"><figcaption><a href="/samples/exposure-first.jpg" download data-zh="下载首拍">Download first photo</a></figcaption></figure>
+        <figure><img src="/samples/exposure-retake.jpg" alt="" loading="lazy"><figcaption><a href="/samples/exposure-retake.jpg" download data-zh="下载重拍">Download retake</a></figcaption></figure>
+      </div>
+    </details>
+    <details class="sample-case">
+      <summary><span data-zh="画面局部被挡，重拍恢复取景">Recover a partially blocked view</span></summary>
+      <p data-zh="首拍遮住部分视盘区域。重拍动作选「检查遮挡」。">The first photo hides part of the disc area. Record the action as Check for obstruction.</p>
+      <div class="sample-pair">
+        <figure><img src="/samples/framing-first.jpg" alt="" loading="lazy"><figcaption><a href="/samples/framing-first.jpg" download data-zh="下载首拍">Download first photo</a></figcaption></figure>
+        <figure><img src="/samples/framing-retake.jpg" alt="" loading="lazy"><figcaption><a href="/samples/framing-retake.jpg" download data-zh="下载重拍">Download retake</a></figcaption></figure>
+      </div>
+    </details>
+    <details class="sample-case">
+      <summary><span data-zh="重拍后仍然模糊">Blur persists after a retake</span></summary>
+      <p data-zh="第二张仍然模糊。比较两次结果，看看模型保留哪张。">The second photo remains blurred. Compare both results and see which image the model keeps.</p>
+      <div class="sample-pair">
+        <figure><img src="/samples/persistent-first.jpg" alt="" loading="lazy"><figcaption><a href="/samples/persistent-first.jpg" download data-zh="下载首拍">Download first photo</a></figcaption></figure>
+        <figure><img src="/samples/persistent-retake.jpg" alt="" loading="lazy"><figcaption><a href="/samples/persistent-retake.jpg" download data-zh="下载重拍">Download retake</a></figcaption></figure>
+      </div>
+    </details>
+    </div>
+  </section>
+</main>
+<footer><span>Eye Sentinel · AI/ML for Global Health</span><span data-zh="研究原型 · 图像与记录保存在运行工作台的电脑上">Research prototype. Photos and sessions stay on the computer running the workbench.</span></footer>
+<script src="/locale.js"></script>
+</body>
+</html>

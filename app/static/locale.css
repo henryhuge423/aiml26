@@ -1,0 +1,34 @@
+.language-switch {
+  display: inline-flex;
+  flex: 0 0 auto;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid #b6c6bb;
+  border-radius: 8px;
+}
+.language-switch button {
+  min-height: 32px;
+  padding: 2px 8px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: #244541;
+  cursor: pointer;
+  font-size: 12px;
+}
+.language-switch button[aria-pressed="true"] {
+  background: #176c5b;
+  color: white;
+}
+:where(a, button, input, select, summary, [tabindex]):focus-visible {
+  outline: 2px solid #176c5b;
+  outline-offset: 3px;
+}
+.file-button:focus-within {
+  outline: 2px solid #176c5b;
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

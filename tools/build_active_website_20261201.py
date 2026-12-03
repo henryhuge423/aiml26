@@ -50,7 +50,7 @@ def main():
     site=ROOT/'site';site.mkdir(exist_ok=True)
     landing=(static/'landing.html').read_text(encoding='utf-8').replace('href="/capture"','href="http://127.0.0.1:8000/capture"')
     (site/'index.html').write_text(landing,encoding='utf-8')
-    for name in ('website.css','website.js','demo-data.js'):shutil.copyfile(static/name,site/name)
+    for name in ('website.css','website.js','locale.js','locale.css','demo-data.js'):shutil.copyfile(static/name,site/name)
     shutil.copytree(assets,site/'demo-assets',dirs_exist_ok=True)
     (ROOT/'runs/active_capture_20261201/website-data.json').write_text(json.dumps(payload,ensure_ascii=False,indent=2),encoding='utf-8')
     print('Portable website: '+str(site/'index.html'))

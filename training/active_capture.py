@@ -1,8 +1,8 @@
 """Learn how acquisition actions change local detail, using paired interventions."""
 from pathlib import Path
+import json
 import math
 import cv2
-import joblib
 import numpy as np
 from PIL import Image
 from .disc_regions import square
@@ -80,13 +80,17 @@ def simulate_capture(reference,parameters,action=None):
 
 class ActionGainPredictor:
     def __init__(self,checkpoint):
+        import joblib
+
         payload=joblib.load(Path(checkpoint))
         self.models=payload['models']
         self.metadata=payload['metadata']
 
+    def predict_values(self, features):
+        return [model.predict(features)[0] for model in self.models]
+
     def predict_crop(self,crop):
-        x=detail_features(crop)[None]
-        values=np.asarray([model.predict(x)[0] for model in self.models])
+        values=np.asarray(self.predict_values(detail_features(crop)[None]))
         parts=np.clip(values[:3],0,1)
         gains=np.clip(values[3:],-1,1)
         current=float(parts@np.asarray([.4,.4,.2]))
@@ -112,7 +116,13 @@ class ActionGainPredictor:
 class PairedCaptureRanker:
     """Positive-weight paired calibration for image preference and local sharpness."""
     def __init__(self,checkpoint):
-        self.payload=joblib.load(checkpoint)
+        path = Path(checkpoint)
+        if path.suffix == ".json":
+            self.payload = json.loads(path.read_text(encoding="utf-8"))
+        else:
+            import joblib
+
+            self.payload = joblib.load(path)
 
     def analyze(self,rgb,location,whole_q,whole_sharpness):
         local=[]
