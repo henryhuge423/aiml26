@@ -113,14 +113,18 @@ December 2, 2026 · Resource-aware active acquisition and on-demand local readin
 \needspace{12\baselineskip}
 \subsection{1. Executive Summary and Unified Architecture}\label{executive-summary-and-unified-architecture}
 
-\textbf{Eye Sentinel has moved from passive image-quality scoring to a two-stage, resource-aware information acquisition
-workflow built for low-resource screening.} Community glaucoma programs in low- and middle-income countries (LMICs)
-operate under three coupled constraints: limited time and patient cooperation at portable cameras, slow or metered
-mobile uplinks that stall full-image uploads, and scarce compute and ophthalmologist referral capacity. Earlier
-controlled experiments established that adding a whole-image quality score (\(q\)) or local optic-disc sharpness gave
-essentially zero diagnostic gain at matched review workload, and that fixed quality cutoffs failed across cameras
-(rejecting 18/18 reference-good HRF photographs). As of December 2, 2026, the project has consolidated around two
-complementary stages (Figure 1):
+\textbf{Eye Sentinel has moved from passive image-quality scoring to a field-grounded glaucoma screening and
+specialist-triage workflow.} Community glaucoma programs in low- and middle-income countries (LMICs) face three genuine
+clinical bottlenecks: capture errors (blur, glare, uneven lighting) under tight operator time, cross-camera and
+cataract-haze generalization failures, and severely scarce ophthalmologist review capacity. Earlier controlled
+experiments established that adding a whole-image quality score (\(q\)) or local optic-disc sharpness gave essentially
+zero diagnostic gain at matched review workload, and that fixed quality cutoffs failed across cameras (rejecting 18/18
+reference-good HRF photographs). Through December 2, 2026, two lines of work were developed (Figure 1; \emph{subsequent
+engineering audit:} our \href{../robust-stage2-audit/robust-audit.en.md}{six-benchmark audit} later measured plain-CPU
+inference at only 0.10 s/eye for 100\% \texttt{B0\ +\ ResNet-50} and showed 320px full-field input matches native
+optic-disc crops, so local clinics should run AI 100\% offline locally and focus remote high-resolution uploads strictly
+on the \textasciitilde10\% human-reviewed specialist queue rather than claiming ResNet-50 compute or cloud-AI bandwidth
+bottlenecks):
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
@@ -134,15 +138,13 @@ complementary stages (Figure 1):
   baseline) to \textbf{108} (misses reduced from 127 to 83), and enables tunable miss-vs-false-referral control (miss
   weights 1×--4×) under partial improvement across 18 sources.
 \item
-  \textbf{Stage 2 --- Over Bandwidth \& Compute (Thumbnail-First \& On-Demand Local Reading):} The clinic uploads a
-  320-pixel thumbnail first, and a shared conditional model produces a global score \(z_0\). Only the \textbf{30\% most
-  uncertain cases} (closest to 0.5) trigger a local ResNet-50 reader. Verified by actual per-photo execution under a
-  unified Pillow 13.0 / JPEG 8.0 pipeline across \textbf{6,217 expansion-evaluation} and \textbf{6,965
-  disease-evaluation} photographs, reading just 30\% reproduces \textbf{every single binary classification} of 100\%
-  all-case reading (0 differences): errors drop from \textbf{1,234 / 854} (global) to \textbf{1,170 / 802} (native crop,
-  −64 / −52 errors) or \textbf{1,179 / 819} (zero-upload thumbnail crop, −55 / −35 errors), while saving \textbf{70.0\%}
-  of additional local calls and \textbf{73.4\% / 72.5\%} of native packets. On high-resolution clinical images
-  (\(\ge 1{,}500\) px), average JPEG-85 transfer drops from \textbf{807.7 KiB to 12.6 KiB/eye (−98.4\%)}.
+  \textbf{Stage 2 Baseline Ablation (Conditional Local Update vs.~Native Disc Pixels):} Building a shared conditional
+  update on top of the 320-pixel global score \(z_0\) showed that reading only the 30\% most uncertain cases reproduces
+  every binary classification of 100\% reading (0 differences) across \textbf{6,217 expansion-evaluation} and
+  \textbf{6,965 disease-evaluation} photographs---reducing errors from \textbf{1,234 / 854} to \textbf{1,170 / 802}
+  (native) and \textbf{1,179 / 819} (thumbnail crop). Native vs.~thumbnail crops differed by only 9 / 17 errors, and
+  Section 5 plus our follow-up \href{../certifiable-zero-upload/certifiable-zero-upload.en.md}{end-to-end controlled
+  study} establish that AI screening does not require native-resolution optic-disc crops.
 \end{enumerate}
 
 \begin{figure}[H]
@@ -607,25 +609,24 @@ Task-capture value heads (Stage 1) & 767 AIROGS val (24,544 states) & 150 trees 
 }
 
 \needspace{11\baselineskip}
-\subsubsection{Verified Compute and Bandwidth Savings (Figure
-6B)}\label{verified-compute-and-bandwidth-savings-figure-6b}
+\subsubsection{Resource Accounting and Practical Deployment Scope (Figure
+6B)}\label{resource-accounting-and-practical-deployment-scope-figure-6b}
 
 \begin{itemize}
 \tightlist
 \item
-  \textbf{Compute savings:} Actual local ResNet-50 inference dropped from 6,217 / 6,965 calls to \textbf{1,866 / 2,090}
-  (\textbf{−70.0\%}), running in 94.3 / 61.8 s (native) and 32.0 / 24.2 s (zero-upload thumbnail mode).
+  \textbf{Compute calls:} Selective execution reduced ResNet-50 calls from 6,217 / 6,965 to \textbf{1,866 / 2,090}
+  (−70.0\%). \emph{Practicality boundary:} Later plain-CPU benchmarking
+  (\href{../robust-stage2-audit/robust-audit.en.md}{six-benchmark audit}) confirmed 100\% \texttt{B0\ +\ ResNet-50}
+  takes only \textbf{0.10 s/eye} locally without a GPU, so ResNet-50 compute is not a clinic desktop bottleneck;
+  selective-call savings matter operationally only if Stage 2 is later replaced by a heavy foundation model or metered
+  API.
 \item
-  \textbf{Deterministic raw-packet savings:} Counting each native crop as a fixed 320×320×3 raw RGB payload (307,200
-  bytes) and applying identical full-field reuse to sparse and all-native runs, additional native packets fell from
-  5,246 / 6,202 to \textbf{1,396 / 1,707} (\textbf{−73.39\% / −72.48\%}; 409.0 / 500.1 MiB raw RGB).
-\item
-  \textbf{Practical mobile-network bandwidth savings:} On a deterministic 200-image sample of high-resolution
-  non-fallback clinical photos (\(\ge 1{,}500\) px, Pillow 13.0), original files average \textbf{807.7 KiB} (median
-  1,012.9 KiB; e.g., PAPILA 1.07 MB, FIVES 2.05 MB). Sending a 320px JPEG-85 thumbnail averages \textbf{9.8 KiB}, and
-  requesting a 320px native optic-disc JPEG-85 on 30\% of eyes adds \(0.3 \times 9.1 = 2.7\) KiB---yielding \textbf{12.6
-  KiB/eye on average}, a \textbf{98.4\% reduction} versus uploading original clinical files while matching all-native
-  binary classifications identically.
+  \textbf{Native-packet accounting:} Under fixed 320×320×3 raw RGB accounting with shared full-field reuse, native
+  packets fell from 5,246 / 6,202 to \textbf{1,396 / 1,707} (−73.39\% / −72.48\%), while high-res clinical originals
+  (\(\ge 1{,}500\) px, \(n=200\)) average 807.7 KiB vs.~9.8 KiB for 320px JPEG-85 thumbnails. Because clinics with local
+  PCs/phones can run AI completely offline, network upload matters genuinely only for transmitting full-resolution
+  images of the \textasciitilde10\% human-reviewed specialist queue (−90\% remote sync).
 \end{itemize}
 
 \needspace{12\baselineskip}
@@ -687,9 +688,10 @@ Pitch?}\label{can-we-deliver-a-compelling-global-health-story-pitch}
   \begin{itemize}
   \tightlist
   \item
-    \textbf{One-sentence pitch:} \emph{``In clinics where cameras are handheld, cellular links are slow, and
-    ophthalmologists are scarce, glaucoma AI should not just score whatever photo arrives---it should guide which retake
-    saves sight and fetch high-resolution pixels only for the 30\% of cases that truly need a closer look.''}
+    \textbf{One-sentence pitch (tightened after our six-benchmark audit):} \emph{``In low-resource clinics where capture
+    quality varies and ophthalmologists are scarce, glaucoma AI should run offline locally to guide useful retakes,
+    screen accurately across cameras and blur/haze, and direct limited (\textasciitilde10\%) human ophthalmologist
+    review toward the highest-risk borderline cases.''}
   \item
     \textbf{Three-act narrative arc:}
 
@@ -700,14 +702,15 @@ Pitch?}\label{can-we-deliver-a-compelling-global-health-story-pitch}
       \emph{Act 1 --- Challenging naive assumptions:} Show why static quality thresholds break across cameras (HRF 18/18
       rejected) and why passive quality scores fail to save missed cases.
     \item
-      \emph{Act 2 --- Acting at the camera:} Show the robust first-read backbone (−122 / −150 errors before any retake),
-      task-directed retakes (−36 errors, misses down 35\% on reserved test), tunable miss weights, and a live demo of
-      \texttt{site/index.html}.
+      \emph{Act 2 --- Acting at the camera \& robust offline local screening:} Show paired-degradation robust +
+      field-adaptive screening (later pushed in our \href{../robust-stage2-audit/robust-audit.en.md}{six-benchmark
+      audit} to \textbf{81.0\% Sens@95\%Spec} clean and −152 / −214 degraded errors at 0.10 s/eye on plain CPU without
+      native disc cropping) plus a live demo of \texttt{site/index.html}.
     \item
-      \emph{Act 3 --- Saving bandwidth and compute without sacrificing decisions:} Show thumbnail-first screening + 30\%
-      selective local reading cutting local compute by 70\% and high-res uploads by up to 98.4\% with zero binary
-      classification differences---while candidly showing the sensitivity-at-95\%-specificity gain and fallback
-      decomposition.
+      \emph{Act 3 --- Targeted 10\% human ophthalmologist triage:} Under a realistic 85\% sensitivity / 95\% specificity
+      grader, show how 10\% targeted review cuts clean missed glaucoma in half (\textbf{92.5\% combined sensitivity})
+      and lifts degraded sensitivity by \textbf{+9.1 to +11.2 pp}, syncing full-resolution originals only for the 10\%
+      reviewed queue (−90\% remote upload).
     \end{enumerate}
   \end{itemize}
 \item

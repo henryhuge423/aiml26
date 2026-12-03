@@ -348,16 +348,16 @@ def make_fig3(d, lang):
     r_rg = next(r for r in uni if r['thr_rule'] == 'thr_95' and r['retake_policy'] == 'sharpness_refocus' and abs(r['retake_budget'] - 0.6) < 1e-6 and r['stage2_mode'] == 'stage2_cert_resglobal')
     r_rn = next(r for r in uni if r['thr_rule'] == 'thr_95' and r['retake_policy'] == 'sharpness_refocus' and abs(r['retake_budget'] - 0.6) < 1e-6 and r['stage2_mode'] == 'stage2_cert_resdisc_native')
     ax.text(0.03, 0.05,
-            f'60% 重拍下的通信与认证算力（$\\tau_{{95}}$）：\n• 零补传 ResGlobal: 9.8 KiB/眼 (省98.8%)\n  认证调用 {r_rg["local_call_pct"]:.1f}% · 漏判少 47 例 · 0 差异\n• 按需原生 ResDisc: {r_rn["mean_upload_kib"]:.1f} KiB/眼 (省98.3%)'
+            f'60% 重拍下的 320px 对比（$\\tau_{{95}}$）：\n• 320px ResGlobal: 334 错 · 漏判少 47 例\n  认证调用 {r_rg["local_call_pct"]:.1f}% · 0 翻转差异\n• 原生视盘 ResDisc: 332 错 · 漏判 219 例'
             if zh else
-            f'At 60% retakes (clinical $\\tau_{{95}}$):\n• Zero-upload ResGlobal: 9.8 KiB/eye (−98.8%)\n  Cert. calls: {r_rg["local_call_pct"]:.1f}% · −47 misses · 0 diffs\n• On-demand native ResDisc: {r_rn["mean_upload_kib"]:.1f} KiB/eye',
+            f'At 60% retakes (clinical $\\tau_{{95}}$):\n• 320px ResGlobal: 334 err · −47 misses\n  Cert. calls: {r_rg["local_call_pct"]:.1f}% · 0 diffs\n• Native-crop ResDisc: 332 err · 219 FN',
             transform=ax.transAxes, fontsize=7.0, color=INK, va='bottom', ha='left',
             bbox=dict(boxstyle='round,pad=0.3', facecolor='#ebf8f4', edgecolor=AQUA, lw=0.9))
     ax.set_xticks(x)
     ax.set_xticklabels([lbl for _, _, lbl in s1_order], fontsize=7.4, color=INK)
     ax.set_ylim(170, 282)
     ax.set_ylabel('青光眼漏判数 FN（临床 $\\tau_{95}$，越低越好）' if zh else 'Missed glaucoma FN (clinical $\\tau_{95}$, lower better)')
-    ax.set_title('B. 光学退化下的漏诊减少与移动流量' if zh else 'B. Degraded High-Res Misses & Mobile Upload', pad=8)
+    ax.set_title('B. 光学退化下的漏诊减少（320px 已追平原生）' if zh else 'B. Degraded High-Res Misses (320px Matches Native)', pad=8)
     style_ax(ax, 'y')
 
     fig.tight_layout(w_pad=1.6)
@@ -471,7 +471,7 @@ def render_pdfs():
         ], cwd=OUT, check=True, capture_output=True)
         content = tex.read_text(encoding='utf-8')
         content = content.replace('\\begin{figure}', '\\begin{figure}[H]')
-        content = content.replace('width=0.99\\linewidth', 'width=0.90\\linewidth' if lang == 'en' else 'width=0.94\\linewidth')
+        content = content.replace('width=0.99\\linewidth', 'width=0.87\\linewidth' if lang == 'en' else 'width=0.94\\linewidth')
         extra_preamble = (
             '\\usepackage{float}\n'
             '\\usepackage{needspace}\n'

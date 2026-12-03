@@ -1,10 +1,10 @@
-# December 2, 2026: Certifiable Bounded-Residual Screening and Zero-Upload Equivalence
+# December 2, 2026: Certifiable Bounded-Residual Screening and 320px Resolution Equivalence
 
 [中文](README.md)
 
 - [English Markdown](certifiable-zero-upload.en.md) · [English PDF (6 pages)](certifiable-zero-upload.en.pdf) · [English LaTeX](certifiable-zero-upload.en.tex)
 - [中文 Markdown](certifiable-zero-upload.zh.md) · [中文 PDF (5 pages)](certifiable-zero-upload.zh.pdf) · [中文 LaTeX](certifiable-zero-upload.zh.tex)
 
-This report documents the follow-up experimental round resolving the three computational gaps from the mechanistic audit: end-to-end training of `ResDisc-2.0x` and its matched zero-upload full-field control `ResGlobal-320` ($\alpha_{\max}=2.5$), verification of the mathematical zero-flip certificate across all 8,454 unique evaluation images and five clinical thresholds (64.9%–72.4% compute saved, 0 binary diffs everywhere), proof of zero-upload equivalence on high-resolution full-field clinical cameras (9.8 KiB thumbnail, −98.8% upload), field-adaptive zero-upload routing (Disease AUROC **0.9585**, Sensitivity@95%Spec **80.2%**, simultaneously −108 misses and −26 FP at clinical $\tau_{95}$), and unified Stage 1 + Stage 2 degraded high-resolution evaluation (1,794 photos).
+This report documents the controlled end-to-end bounded-residual study (`ResDisc-2.0x` vs. `ResGlobal-320`, $\alpha_{\max}=2.5$) across 8,454 unique evaluation images, establishing **320px input-resolution equivalence** against native optic-disc crops (removing brittle high-res cropping for AI inference), Field-Adaptive routing reaching Disease AUROC **0.9585** and Sens@95% **80.2%**, and the cross-threshold zero-flip safety certificate. For subsequent paired-degradation fine-tuning, plain-CPU latency (0.10 s/eye), and 10% human ophthalmologist triage, see the [six-benchmark audit](../robust-stage2-audit/robust-audit.en.md).
 
-Runbook: [certifiable-resdisc-runbook.en.md](../../../operations/certifiable-resdisc-runbook.en.md) · Report script: [build_certifiable_report_20261202.py](../../../../tools/build_certifiable_report_20261202.py) · Artifacts: [runs/certifiable_resdisc_20261202/](../../../../runs/certifiable_resdisc_20261202/).
+Runbook: [certifiable-resdisc-runbook.en.md](../../../operations/certifiable-resdisc-runbook.en.md) · Data: [runs/certifiable_resdisc_20261202/](../../../../runs/certifiable_resdisc_20261202/).

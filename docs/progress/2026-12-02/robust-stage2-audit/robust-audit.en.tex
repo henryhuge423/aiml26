@@ -103,82 +103,86 @@
 \setlength{\parskip}{3.8pt plus 1.2pt minus 0.8pt}
 \begin{document}
 
-\section{Paired-Degradation Stage-2 Training and Five-Benchmark Adversarial Audit: Validity, Novelty, and Clinic
-Deployment
-Reality}\label{paired-degradation-stage-2-training-and-five-benchmark-adversarial-audit-validity-novelty-and-clinic-deployment-reality}
+\section{Paired-Degradation Stage-2 Training, Six-Benchmark Adversarial Audit, and Human-Review
+Triage}\label{paired-degradation-stage-2-training-six-benchmark-adversarial-audit-and-human-review-triage}
 
-December 2, 2026 · Clean/degraded bounded-residual learning, 138 real same-eye pairs, and plain-CPU / mobile-network
-deployment audit · \href{robust-audit.zh.md}{中文} · \href{robust-audit.en.pdf}{English PDF} ·
+December 2, 2026 · Clean/degraded bounded-residual learning, 138 real pairs, local-CPU reality check, and 10\%
+ophthalmologist review triage · \href{robust-audit.zh.md}{中文} · \href{robust-audit.en.pdf}{English PDF} ·
 \href{robust-audit.zh.pdf}{中文 PDF}
 
 \needspace{12\baselineskip}
-\subsection{1. Objective and Candid Audit Verdict (No
-Over-Optimism)}\label{objective-and-candid-audit-verdict-no-over-optimism}
+\subsection{1. Objective and Candid Verdict (Untenable Claims
+Removed)}\label{objective-and-candid-verdict-untenable-claims-removed}
 
-Our unified Stage 1 + Stage 2 stress test revealed a serious calibration failure when clean-trained Stage-2 models
-encountered optical degradation: on CoFe optical blur/glare, Brier degraded from \texttt{0.1623} (Robust B0) to
-\texttt{0.1771}, and on persistent ArcNet cataract haze it deteriorated to \texttt{0.2244}. To fix this without touching
-any test-simulator code, we fine-tuned both \texttt{ResGlobal-320} and \texttt{ResDisc-2.0x} (\(\alpha_{\max}=2.5\)) for
-\textbf{1,000 updates} over all 15,480 training and 2,046 validation photos using analytic paired optical degradations
-(blur, non-uniform illumination, glare spots, colored haze), \textbf{live frozen Robust-B0 \(z_0\) on both clean and
-degraded views}, \texttt{0.25} clean--degraded probability consistency, and \texttt{0.015} residual \(\Delta^2\)
-calibration regularization. Both models selected \textbf{update 1,000} by combined clean+degraded validation Brier.
+To cure the degraded-capture overconfidence observed in clean-trained Stage-2 models (CoFe Brier \texttt{0.1771}; ArcNet
+Brier \texttt{0.2244}), we fine-tuned \texttt{ResGlobal-320} and \texttt{ResDisc-2.0x} (\(\alpha_{\max}=2.5\)) for
+\textbf{1,000 updates} on 15,480 training and 2,046 validation photos using analytic paired optical degradations (blur,
+uneven illumination, glare spots, colored haze), \textbf{live frozen Robust-B0 \(z_0\) on both views}, \texttt{0.25}
+clean--degraded consistency, and \texttt{0.015} residual \(\Delta^2\) calibration regularization (zero CoFe/ArcNet
+test-code exposure; both selected \textbf{update 1,000} by combined clean+degraded validation Brier).
 
-We subjected both checkpoints to \textbf{five strict adversarial benchmarks} separating solid empirical wins from sober
-real-world limits:
+We audited both models across \textbf{six strict benchmarks} and \textbf{explicitly retired two untenable claims}: we no
+longer claim that skipping ResNet-50 solves a rural desktop compute bottleneck, nor that clinics need to upload 9.8 KiB
+thumbnails for cloud AI screening. Three clear conclusions survive strict scrutiny:
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
 \tightlist
 \item
-  \textbf{Three large-scale clean and degraded benchmarks passed decisively (beating both Robust B0 and Clean-trained
-  Stage 2):}
+  \textbf{Three large-scale screening benchmarks passed decisively (beating both Robust B0 and Clean Stage 2):}
 
   \begin{itemize}
   \tightlist
   \item
-    \textbf{Clean 17-source Disease Evaluation (6,965 images, zero regression---new repository record):}
-    \texttt{Robust\ Field-Adaptive\ Zero-Upload} (\textbf{0 extra bytes}) cuts threshold-0.5 errors from 894 (B0) and
-    751 (Clean Stage 2) to \textbf{716} (−178 / −35 errors), improves Brier from \texttt{0.0940} / \texttt{0.0890} to
-    \textbf{0.0786}, pushes AUROC above 0.96 for the first time (\textbf{0.9614}), and lifts Sensitivity@95\%Spec to
-    \textbf{81.0\% (+8.4 pp over B0)}. On clean high-resolution clinical cameras (\texttt{N=2,453}), it fixes the prior
-    Brier regression (\texttt{0.1126\ →\ 0.0975}, errors \texttt{346\ →\ 302}).
+    \textbf{Clean 17-source Disease Evaluation (6,965 images):} \texttt{Robust\ Field-Adaptive} (standard 320px input,
+    no brittle high-res disc cropping needed) cuts 0.5 errors from 894 (B0) and 751 (Clean Stage 2) to \textbf{716}
+    (−178 / −35), improves Brier to \textbf{0.0786}, breaks 0.96 AUROC (\textbf{0.9614}), and lifts Sensitivity@95\%Spec
+    to \textbf{81.0\% (+8.4 pp)}. On clean high-resolution clinical cameras (\texttt{N=2,453}), it fixes the prior Brier
+    regression (\texttt{0.1126\ →\ 0.0975}, errors \texttt{346\ →\ 302}).
   \item
-    \textbf{CoFe optical degradation (6,217 degraded first shots, 0 retakes):} At clinical \(\tau_{95}=0.735\), errors
-    drop from 1,412 (B0) and 1,306 (Clean Stage 2) to \textbf{1,260} (−152 vs.~B0, 95\% CI \texttt{{[}−3.22,\ −1.67{]}}
-    pp; \textbf{−161 misses}), Brier recovers from \texttt{0.1771} to \textbf{0.1576}, AUROC rises to \textbf{0.8675},
-    and Sens@95\%Spec climbs from 48.5\% to \textbf{55.0\%} (excluding the G1020 mirror, \(N=5{,}213\): \textbf{AUROC
-    0.9098 / Sens@95\% 59.4\%}).
+    \textbf{CoFe optical degradation (6,217 first shots, 0 retakes):} At clinical \(\tau_{95}=0.735\), errors fall from
+    1,412 (B0) and 1,306 (Clean) to \textbf{1,260} (−152 vs.~B0, 95\% CI \texttt{{[}−3.22,\ −1.67{]}} pp; \textbf{−161
+    misses}), Brier recovers to \textbf{0.1576}, AUROC rises to \textbf{0.8675}, and Sens@95\%Spec reaches
+    \textbf{55.0\%} (excluding G1020 mirror, \(N=5{,}213\): \textbf{AUROC 0.9098 / Sens@95\% 59.4\%}).
   \item
-    \textbf{ArcNet persistent cataract haze (6,217 hazy shots---unseen scattering physics):} At \(\tau_{95}\), errors
-    drop from 1,848 (B0) and 1,701 (Clean) to \textbf{1,634} (−214 / −67 errors; \textbf{−276 misses}); at 0.5, errors
-    fall to \textbf{1,556} (−178 / −105); Brier drops \textbf{−0.0418} from \texttt{0.2244} to \textbf{0.1826}; AUROC
-    rises from \texttt{0.7932} to \textbf{0.8208} (\textbf{0.8572} excluding mirror); and Sens@95\%Spec jumps from
-    34.7\% to \textbf{40.9\%} (sparse 40.6\%). Every single clean and degraded setting confirmed \textbf{0 binary
-    differences} from 100\% reading.
+    \textbf{ArcNet unseen cataract haze (6,217 shots):} At \(\tau_{95}\), errors drop from 1,848 (B0) and 1,701 (Clean)
+    to \textbf{1,634} (−214 / −67; \textbf{−276 misses}); at 0.5, errors fall to \textbf{1,556} (−178 / −105), Brier
+    improves \textbf{−0.0418} to \textbf{0.1826}, AUROC reaches \textbf{0.8208} (\textbf{0.8572} excluding mirror), and
+    Sens@95\%Spec climbs from 34.7\% to \textbf{40.9\%}.
   \end{itemize}
 \item
-  \textbf{Two sober reality checks that prevent overclaiming:}
+  \textbf{Two sober real-world boundaries:}
 
   \begin{itemize}
   \tightlist
   \item
-    \textbf{138 real clinical same-eye low/high-quality pairs show mixed generalization:} On \textbf{HRF (18 real
-    clinical defocus pairs)}, \texttt{Robust-ResGlobal} cuts 0.5 referral flips from 38.9\% (Clean) and 22.2\% (B0) down
-    to \textbf{11.1\%} and reduces probability MAE (\texttt{0.295\ →\ 0.214}). Yet on \textbf{Real Fundus (120 real
-    low/high pairs)}, it ties B0 in logit stability (\texttt{logit\_MAE\ 3.97\ vs.\ 3.95}, Spearman \(\rho\)
-    \texttt{0.667\ vs.\ 0.665}) with slightly more 0.5 flips (\texttt{12.5\%\ vs.\ 8.3\%}). Analytic degradation bridges
-    defocus and haze, \textbf{not} every real-camera artifact.
+    \textbf{138 real clinical same-eye pairs are mixed:} On \textbf{HRF (18 real defocus pairs)},
+    \texttt{Robust-ResGlobal} cuts 0.5 flips from 38.9\% (Clean) and 22.2\% (B0) to \textbf{11.1\%}
+    (\texttt{prob\ MAE\ 0.295\ →\ 0.214}). On \textbf{Real Fundus (120 complex low/high pairs)}, it ties B0
+    (\texttt{logit\ MAE\ 3.97\ vs.\ 3.95}, 0.5 flips \texttt{12.5\%\ vs.\ 8.3\%}). Analytic simulation cannot replace
+    real clinical low-quality training pairs.
   \item
-    \textbf{Compute \& bandwidth deployment reality check:} On a plain CPU with NO GPU, running \textbf{100\%
-    \texttt{B0\ +\ ResNet-50}} takes only \textbf{102.6 ms/eye} (\textbf{103 seconds for 1,000 eyes}; certified 31\%
-    sparse saves only 50 seconds = \textbf{0.05 s/eye}). For a rural clinic with a desktop PC running locally, saving
-    0.05 s/eye on ResNet-50 is \textbf{not} a meaningful bottleneck---the real local value is \textbf{diagnostic
-    accuracy and blur/haze resilience} (\texttt{+8.4\ pp} clean sensitivity, \texttt{−152\ to\ −214} degraded errors).
-    Conversely, the \textbf{98.8\% bandwidth savings (9.8 KiB vs.~808 KiB)} genuinely matter in
-    \textbf{mobile/thin-client tele-ophthalmology camps} syncing over 2G/3G cellular links---and in hybrid doctor review
-    where full-resolution files upload only for \textasciitilde10\% AI-referred positives (\texttt{808\ MB\ →\ 90.6\ MB}
-    per 500-patient camp, \textbf{−88.8\%}).
+    \textbf{Compute \& upload reality:} Plain CPU (no GPU) runs \textbf{100\% \texttt{B0\ +\ ResNet-50}} in
+    \textbf{102.6 ms/eye} (\textbf{103 s per 1,000 eyes}). Any clinic with a desktop PC (paired with a fundus camera) or
+    modern smartphone runs AI \textbf{100\% locally offline}---no cloud upload is needed for AI inference, and saving
+    0.05 s/eye on ResNet-50 is operationally trivial.
+  \end{itemize}
+\item
+  \textbf{Targeted 10\% human ophthalmologist review remains essential in real clinics (Benchmark 6):}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Autonomous AI alone still misses 15.2\% of clean glaucoma at \(\tau_{95}\) (463 cases) and 26.1\%--42.5\% under
+    severe blur/haze.
+  \item
+    Allocating \textbf{10\% human specialist capacity} under a \textbf{realistic fallible ophthalmologist (85\%
+    sensitivity / 95\% specificity)} via \textbf{borderline negative-call priority} cuts clean missed glaucoma
+    \textbf{in half} (\texttt{463\ →\ 227.6}, combined sensitivity \textbf{\texttt{84.8\%\ →\ 92.5\%}}) and rescues
+    \textbf{216.8 / 268.6 misses} on CoFe and ArcNet (\texttt{73.9\%\ →\ 83.0\%} and \texttt{57.5\%\ →\ 68.7\%});
+    bidirectional \textbf{gray-zone uncertainty} lifts clean performance to \textbf{88.0\% sensitivity / 95.8\%
+    specificity}. \textbf{The genuine role of network transfer} is uploading full-resolution photos \emph{only} for this
+    \textasciitilde10\% human-reviewed queue (−90\% remote sync vs.~uploading all eyes).
   \end{itemize}
 \end{enumerate}
 
@@ -188,22 +192,21 @@ Haze}\label{benchmarks-13-clean-cofe-optical-degradation-and-arcnet-cataract-haz
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.88\linewidth,height=\textheight,keepaspectratio,alt={Three-benchmark comparison at 0 extra bytes. A: Brier calibration recovery eliminating degraded overconfidence. B: AUROC progression across clean, CoFe, and unseen ArcNet haze. C: Clinical sensitivity at 95\% specificity.}]{fig1-clean-cofe-arcnet-gains.en.png}
-\caption{Three-benchmark comparison at 0 extra bytes. A: Brier calibration recovery eliminating degraded overconfidence.
-B: AUROC progression across clean, CoFe, and unseen ArcNet haze. C: Clinical sensitivity at 95\% specificity.}
+\includegraphics[width=0.88\linewidth,height=\textheight,keepaspectratio,alt={Three-benchmark comparison at standard 320px input (no native disc cropping required). A: Brier calibration recovery. B: AUROC progression. C: Clinical sensitivity at 95\% specificity.}]{fig1-clean-cofe-arcnet-gains.en.png}
+\caption{Three-benchmark comparison at standard 320px input (no native disc cropping required). A: Brier calibration
+recovery. B: AUROC progression. C: Clinical sensitivity at 95\% specificity.}
 \end{figure}
 
 {\footnotesize
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1364}}
-  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1818}}
-  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1818}}
-  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1818}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1364}}
-  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1818}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1667}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2222}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2222}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2222}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1667}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
-Benchmark \& clinical threshold (0 extra bytes)
+Benchmark \& clinical threshold (320px input)
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
 Global Robust B0
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
@@ -212,8 +215,6 @@ Clean-trained Stage 2
 \textbf{Robust Stage 2 (New)}
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 Delta vs.~B0 / Clean (95\% CI)
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
-Cert. calls (diffs)
 \end{minipage} \\
 \midrule\noalign{}
 \endhead
@@ -221,41 +222,36 @@ Cert. calls (diffs)
 \endlastfoot
 \textbf{Clean Disease 6,965 @ 0.5} Err / Brier / AUC / S95 & 894 / .094 / .949 / 72.6\% & 751 / .089 / .959 / 80.1\% &
 \textbf{716 / .079 / .961 / 81.0\%} & \textbf{−178} \texttt{{[}-3.18,-1.95{]}} / \textbf{−35} \texttt{{[}-0.91,-0.09{]}}
-pp & 31.2\% (\textbf{0}) \\
+pp \\
 \textbf{Clean Disease 6,965 @ \(\tau_{95}\)} Err (FN / FP) & 874 (522 / 352) & 738 (414 / 324) & \textbf{725 (463 /
-262)} & \textbf{−149} (−59 FN, −90 FP) \texttt{{[}-2.75,-1.56{]}} pp & 35.1\% (\textbf{0}) \\
+262)} & \textbf{−149} (−59 FN, −90 FP) \texttt{{[}-2.75,-1.56{]}} pp \\
 Clean High-Res 2,453 @ 0.5 Err / Brier / AUC & 346 / .103 / .939 & 321 / .113 / .944 & \textbf{302 / .098 / .946} &
-\textbf{−44} \texttt{{[}-2.87,-0.62{]}} / Brier \textbf{−0.0151} vs Clean & 30.3\% (\textbf{0}) \\
+\textbf{−44} \texttt{{[}-2.87,-0.62{]}} / Brier \textbf{−0.0151} vs Clean \\
 Clean Expansion 6,217 @ 0.5 Err / Brier / AUC / S95 & 1,306 / .156 / .877 / 57.2\% & 1,211 / .165 / .885 / 60.4\% &
 \textbf{1,170 / .146 / .889 / 62.3\%} & \textbf{−136} \texttt{{[}-2.91,-1.45{]}} / \textbf{−41}
-\texttt{{[}-1.17,-0.14{]}} pp & 40.4\% (\textbf{0}) \\
+\texttt{{[}-1.17,-0.14{]}} pp \\
 \textbf{CoFe 6,217 @ \(\tau_{95}\)} Err (FN/FP) / Brier / S95 & 1,412 (1053/359) / .162 / 48.5\% & 1,306 (907/399) /
 .177 / 52.8\% & \textbf{1,260 (892/368) / .158 / 55.0\%} & \textbf{−152} (\textbf{−161 FN}) \texttt{{[}-3.22,-1.67{]}} /
-\textbf{−46} vs Clean & 46.9\% (\textbf{0}) \\
+\textbf{−46} vs Clean \\
 CoFe No-Mirror 5,213 @ \(\tau_{95}\) Err (FN/FP) / AUC / S95 & 1,077 (776/301) / .895 / 53.7\% & 974 (635/339) / .903 /
 57.6\% & \textbf{928 (624/304) / .910 / 59.4\%} & \textbf{−149} (\textbf{−152 FN}) \texttt{{[}-3.77,-1.97{]}} /
-\textbf{−46} vs Clean & 49.7\% (\textbf{0}) \\
+\textbf{−46} vs Clean \\
 \textbf{ArcNet 6,217 @ 0.5} Err (FN/FP) / Brier / AUC & 1,734 (1010/724) / .192 / .793 & 1,661 (1183/478) / .224 / .803
 & \textbf{1,556 (964/592) / .183 / .821} & \textbf{−178} \texttt{{[}-3.83,-1.94{]}} / \textbf{−105}
-\texttt{{[}-2.45,-0.93{]}} pp & 62.8\% (\textbf{0}) \\
+\texttt{{[}-2.45,-0.93{]}} pp \\
 \textbf{ArcNet 6,217 @ \(\tau_{95}\)} Err (FN/FP) / S95 & 1,848 (1559/289) / 34.7\% & 1,701 (1321/380) / 37.9\% &
-\textbf{1,634 (1283/351) / 40.6\%} & \textbf{−214} (\textbf{−276 FN}) \texttt{{[}-4.34,-2.50{]}} / \textbf{−67} vs Clean
-& 57.1\% (\textbf{0}) \\
+\textbf{1,634 (1283/351) / 40.6\%} & \textbf{−214} (\textbf{−276 FN}) \texttt{{[}-4.34,-2.50{]}} / \textbf{−67} vs
+Clean \\
 \end{longtable}
 }
 
-Adding \texttt{0.015\ *\ Δ²} calibration regularization with live degraded \(z_0\) completely cured overconfidence:
-\texttt{Robust\ Stage\ 2} achieves lower Brier than \textbf{both} \texttt{Global\ B0} and \texttt{Clean\ Stage\ 2}
-across all three regimes, and sparse \(\tau_{95}\) escalation preserves full sensitivity (CoFe 54.9\% full vs.~55.0\%
-sparse; ArcNet 40.9\% full vs.~40.6\% sparse).
+Residual calibration regularization (\texttt{0.015\ *\ Δ²}) with live degraded \(z_0\) beats both \texttt{B0} and
+\texttt{Clean\ Stage\ 2} in Brier across all three regimes, while strictly preserving \texttt{0} binary differences
+inside the certified bounded-residual band \(|z_0 - \operatorname{logit}(\tau)| < 2.5\).
 
 \needspace{12\baselineskip}
 \subsection{3. Benchmark 4: Sober Check on 138 Real Clinical Same-Eye
 Pairs}\label{benchmark-4-sober-check-on-138-real-clinical-same-eye-pairs}
-
-To test transfer beyond synthetic degradations, we evaluated same-eye prediction stability between real clinical
-low-quality and high-quality photographs across \textbf{18 HRF defocus pairs} and \textbf{120 Real Fundus pairs} (same
-eye should receive consistent glaucoma risk rather than flipping referral status due to photo quality).
 
 \begin{figure}[H]
 \centering
@@ -306,90 +302,136 @@ Real Fundus (120 pairs) & Clean \texttt{ResGlobal} & 0.0757* & 4.301 & 7 (5.8\%)
 \end{longtable}
 }
 
-\emph{*Candid interpretation:} Clean \texttt{ResGlobal}'s lower raw probability MAE on Real Fundus (\texttt{0.0757}) is
-an artifact of extreme logit saturation (\texttt{logit\_MAE\ =\ 4.301}, worst of all three). Comparing well-calibrated
-models, \texttt{Robust\ ResGlobal} clearly excels on real defocus (HRF flips halved from 22.2\%/38.9\% to 11.1\%) and
-achieves the highest rank correlation overall (\texttt{rho\ =\ 0.7215}), yet remains roughly tied with \texttt{B0} on
-Real Fundus (\texttt{12.5\%\ vs.\ 8.3\%} flips). Synthetic analytic blur/haze cannot substitute for real multi-camera
-clinical low-quality pairs.
+\emph{*Candid note:} Clean \texttt{ResGlobal}'s lower raw probability MAE on Real Fundus reflects severe logit
+saturation (\texttt{logit\ MAE\ =\ 4.301}, worst). Between well-calibrated models, \texttt{Robust\ ResGlobal} strongly
+improves real defocus (HRF flips cut 38.9\%/22.2\% → 11.1\%) but ties B0 on Real Fundus (15 vs.~10 flips), confirming
+synthetic augmentation cannot substitute for real multi-camera clinical pairs.
 
 \needspace{12\baselineskip}
-\subsection{4. Benchmark 5: Practical Clinic Compute \& Network Transmission Reality
-Check}\label{benchmark-5-practical-clinic-compute-network-transmission-reality-check}
-
-Addressing the critical systems question---\emph{``If a rural clinic has a fundus camera plus a desktop PC, isn't
-ResNet-50 already fast enough locally, and why does network upload matter?''}---we benchmarked single-eye plain-CPU
-latency (no GPU, 4 threads) and scaled upload payloads to a 500-patient mobile screening camp (1,000 eyes; Figure 3):
+\subsection{4. Benchmark 5: Local Compute and Remote Upload Reality
+Check}\label{benchmark-5-local-compute-and-remote-upload-reality-check}
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.88\linewidth,height=\textheight,keepaspectratio,alt={Practical clinic deployment audit. A: Plain-CPU latency for 1,000 eyes (100\% B0 + ResNet-50 takes only 102.6 s, or 0.10 s/eye). B: Cellular upload volume for a 500-patient (1,000-eye) rural screening camp.}]{fig3-practical-systems-audit.en.png}
+\includegraphics[width=0.88\linewidth,height=\textheight,keepaspectratio,alt={Practical clinic deployment audit. A: Plain-CPU latency for 1,000 eyes (100\% B0 + ResNet-50 takes only 102.6 s, or 0.10 s/eye). B: Honest role of network uploads---AI screens offline locally and only the human-reviewed queue uploads full-resolution images to remote ophthalmologists.}]{fig3-practical-systems-audit.en.png}
 \caption{Practical clinic deployment audit. A: Plain-CPU latency for 1,000 eyes (100\% B0 + ResNet-50 takes only 102.6
-s, or 0.10 s/eye). B: Cellular upload volume for a 500-patient (1,000-eye) rural screening camp.}
+s, or 0.10 s/eye). B: Honest role of network uploads---AI screens offline locally and only the human-reviewed queue
+uploads full-resolution images to remote ophthalmologists.}
 \end{figure}
 
-\needspace{11\baselineskip}
-\subsubsection{Honest Boundary Between Genuine Utility and Overstated
-Claims}\label{honest-boundary-between-genuine-utility-and-overstated-claims}
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Compute reality:} Plain CPU (4 threads, no GPU) executes 100\% \texttt{B0\ +\ ResNet-50} in \textbf{102.6
+  ms/eye} (GPU: 2.7 ms/eye)---103 s per 1,000 eyes vs.~52.5 s sparse (saving 0.05 s/eye, trivial during a 60 s visit).
+  Clinics with a local PC should run the full robust model offline; the \textbf{bounded-residual zero-flip certificate}
+  is a general safety mechanism relevant if Stage 2 is later replaced by a \textbf{heavy foundation model (e.g.,
+  307M-param RETFound ViT-L) or metered cloud API}, not for local ResNet-50 speed.
+\item
+  \textbf{Upload reality:} Offline local AI needs \textbf{zero bytes uploaded for inference}. Network transfer matters
+  solely for sending \textbf{high-resolution photographs of the \textasciitilde10\% AI-triaged cases to remote
+  ophthalmologists} (who require full detail, not 320px thumbnails), cutting remote upload volume per 500-patient
+  screening camp from \textbf{807.7 MB to 80.8 MB (−90\%)}.
+\end{itemize}
+
+\newpage
+
+\needspace{12\baselineskip}
+\subsection{5. Benchmark 6: Targeted 10\% Human Ophthalmologist Review
+Triage}\label{benchmark-6-targeted-10-human-ophthalmologist-review-triage}
+
+Because autonomous AI still misses 15.2\%--42.5\% of glaucoma across clean and optically degraded conditions at
+\(\tau_{95}\), targeted human specialist review remains clinically indispensable. We compared four 10\% review-selection
+rules on \texttt{Robust\ Field-Adaptive} under both ideal reference reading and a \textbf{realistic fallible
+ophthalmologist (85\% sensitivity / 95\% specificity)} (Figure 4):
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\linewidth,height=\textheight,keepaspectratio,alt={Targeted 10\% human specialist review at clinical \textbackslash tau\_\{95\}=0.735 under a realistic 85\% sensitivity / 95\% specificity grader. A: Remaining missed glaucoma cases (FN). B: Combined AI + human sensitivity (\%).}]{fig4-human-review-triage.en.png}
+\caption{Targeted 10\% human specialist review at clinical \(\tau_{95}=0.735\) under a realistic 85\% sensitivity / 95\%
+specificity grader. A: Remaining missed glaucoma cases (FN). B: Combined AI + human sensitivity (\%).}
+\end{figure}
 
 {\footnotesize
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1200}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1200}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1600}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1600}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1600}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1600}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1200}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
-Claim
+Cohort (\(\tau_{95}=0.735\), 10\% review)
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Honest engineering verdict
+Triage selection rule
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Captured AI err (FN/FP)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Realistic rem. FN
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Realistic rem. FP
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Combined Sens / Spec
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Where the contribution genuinely holds
+Paired 95\% CI (realistic errors)
 \end{minipage} \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-\textbf{``Skipping 65\% of ResNet-50 solves a rural desktop compute bottleneck''} & \textbf{False for a clinic desktop
-PC.} Plain CPU runs 100\% \texttt{B0\ +\ R50} in \textbf{102.6 ms/eye} (GPU: 2.7 ms/eye)---103 s per 1,000 eyes vs.~52.5
-s sparse (saving 0.05 s/eye, trivial next to a 60 s photo visit). Escalation also rises to 47\%--63\% on degraded
-images. & \textbf{(1) On a local desktop PC}, simply run \texttt{Robust\ Field-Adaptive} on 100\% of eyes; the true gain
-is \textbf{accuracy \& blur/haze resilience} (\texttt{+8.4\ pp} clean sensitivity; \texttt{−152\ to\ −214} degraded
-errors). \textbf{(2) The mathematical zero-flip certificate} is a general architectural mechanism whose compute value
-shines when Stage 2 is a \textbf{heavy foundation model} (e.g., 307M-param RETFound ViT-L, cloud VLM APIs, or
-battery-limited handhelds) and for safety auditing across hospital-specific thresholds \(\tau\). \\
-\textbf{``98.8\% bandwidth reduction (9.8 KiB vs.~808 KiB)''} & \textbf{Irrelevant if a clinic runs 100\% offline with
-no cloud sync.} & \textbf{Highly practical in two real LMIC workflows:} \textbf{(1) Thin-client mobile screening camps}
-(handheld camera + low-cost phone syncing over prepaid 2G/3G to central/regulated cloud AI: \textbf{808 MB → 9.8 MB} per
-1,000 eyes); \textbf{(2) Hybrid tele-ophthalmology}, where AI screens from 9.8 KiB thumbnails and uploads original
-full-res files \textbf{only for the \textasciitilde10\% AI-referred positives} reviewed by remote ophthalmologists
-(\textbf{808 MB → 90.6 MB}, \textbf{−88.8\%}). \\
+\textbf{Clean 17-src (6,965; rev 697)} & 0\% No review (AI only) & 0 (0 / 0) & 463.0 & 262.0 & 84.8\% / 93.3\% &
+Baseline (725.0 err) \\
+Clean 17-src (6,965) & 10\% Random review & 77 (49 / 28) & 460.4 & 253.4 & 84.9\% / 93.5\% & Only −11.2 err vs.~0\% \\
+Clean 17-src (6,965) & \textbf{10\% Gray-zone uncertainty} & 273 (162 / 111) & \textbf{366.4 (−96.6)} & \textbf{164.1
+(−97.9)} & \textbf{88.0\% / 95.8\%} & vs.~random \textbf{−183.3} \texttt{{[}-3.07,-2.21{]}} pp \\
+Clean 17-src (6,965) & 10\% Uncertainty + disagreement & 279 (165 / 114) & 362.1 & 161.5 & 88.1\% / 95.9\% &
+vs.~gray-zone only −6.9 \texttt{{[}-0.19,-0.01{]}} pp \\
+Clean 17-src (6,965) & \textbf{10\% Borderline negative priority} & \textbf{277 (277 / 0)} & \textbf{227.6 (−235.4)} &
+283.0 & \textbf{92.5\% / 92.8\%} & FN vs.~gray-zone \textbf{−138.8} \texttt{{[}-2.29,-1.74{]}} pp \\
+\textbf{CoFe optical (5,213; rev 522)} & 0\% No review (AI only) & 0 (0 / 0) & 624.0 & 304.0 & 73.9\% / 89.2\% &
+Baseline (928.0 err) \\
+CoFe optical (5,213) & 10\% Gray-zone uncertainty & 225 (129 / 96) & 539.9 (−84.1) & \textbf{219.2 (−84.8)} & 77.4\% /
+\textbf{92.2\%} & vs.~random \textbf{−121.9} \texttt{{[}-2.91,-1.76{]}} pp \\
+CoFe optical (5,213) & \textbf{10\% Borderline negative priority} & \textbf{255 (255 / 0)} & \textbf{407.2 (−216.8)} &
+317.4 & \textbf{83.0\% / 88.7\%} & vs.~gray-zone \textbf{−34.4} \texttt{{[}-1.19,-0.15{]}} pp \\
+\textbf{ArcNet haze (5,213; rev 522)} & 0\% No review (AI only) & 0 (0 / 0) & 1,017.0 & 291.0 & 57.5\% / 89.7\% &
+Baseline (1,308.0 err) \\
+ArcNet haze (5,213) & 10\% Gray-zone uncertainty & 247 (157 / 90) & 909.8 (−107.2) & \textbf{210.5 (−80.5)} & 62.0\% /
+\textbf{92.5\%} & vs.~random \textbf{−105.6} \texttt{{[}-2.66,-1.42{]}} pp \\
+ArcNet haze (5,213) & \textbf{10\% Borderline negative priority} & \textbf{316 (316 / 0)} & \textbf{748.4 (−268.6)} &
+301.3 & \textbf{68.7\% / 89.3\%} & vs.~gray-zone \textbf{−70.6} \texttt{{[}-1.88,-0.84{]}} pp \\
 \end{longtable}
 }
 
-\needspace{11\baselineskip}
-\subsubsection{Final Assessment of Validity and Novelty}\label{final-assessment-of-validity-and-novelty}
-
-\begin{itemize}
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
 \tightlist
 \item
-  \textbf{Validity:} Paired analytic degradation + live frozen \(z_0\) + residual calibration regularization delivers
-  statistically significant, consistent improvements across Clean 17-source (AUROC \textbf{0.9614}, Sens@95\%
-  \textbf{81.0\%}, Brier \textbf{0.0786}), CoFe optical blur/glare (−152 errors, −161 misses at \(\tau_{95}\)), unseen
-  ArcNet cataract haze (−214 errors, −276 misses, Brier −0.0418), and HRF real defocus pairs (flips 38.9\% → 11.1\%),
-  while candidly documenting the Real Fundus boundary and plain-CPU latency reality.
+  \textbf{Targeted 10\% human review transforms real-world screening safety:} Random 10\% review barely moves realistic
+  error rates, whereas \textbf{gray-zone uncertainty} lifts clean screening to \textbf{88.0\% sensitivity / 95.8\%
+  specificity}, and \textbf{borderline negative-call priority} cuts missed glaucoma \textbf{in half} on clean data
+  (\texttt{463\ →\ 227.6}, \textbf{92.5\% combined sensitivity}) while rescuing \textbf{217 / 269 misses} on CoFe and
+  ArcNet.
 \item
-  \textbf{Defensible novelty:} (1) A \textbf{provable zero-flip bounded-residual architecture} valid at any hospital
-  threshold \(\tau\) (generalizing directly to costly foundation models/APIs); (2) controlled evidence of
-  \textbf{zero-upload equivalence} showing that AI tele-screening needs only 9.8 KiB thumbnails while reserving raw
-  uploads for human-reviewed referrals; and (3) \textbf{paired-degradation field-adaptive residual fusion} achieving
-  robust calibration across clean and optically degraded captures without test-simulator leakage.
-\end{itemize}
+  \textbf{Honest negative finding on model disagreement:} Adding B0-vs-Stage-2 disagreement \(|\Delta|\)
+  (\(\lambda=0.1\) on val) yields a negligible −6.9 errors on clean data and zero gain on CoFe (+4.2) and ArcNet (−0.1).
+  Well-calibrated final score ranking alone suffices.
+\item
+  \textbf{Defensible, realistic three-step clinic workflow:} \textbf{(1) Offline active capture guidance at the camera}
+  (fixing recoverable blur/exposure within tight operator time) → \textbf{(2) 100\% local offline robust \&
+  field-adaptive screening at 320px} (0.10 s/eye on plain CPU, no brittle native disc cropping) → \textbf{(3) Targeted
+  \textasciitilde10\% high-resolution sync to scarce remote ophthalmologists} (slashing missed blindness while cutting
+  specialist workload and remote uploads by 90\%).
+\end{enumerate}
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
 Code: \href{../../../../tools/train_robust_certifiable_20261202.py}{train\_robust\_certifiable} ·
 \href{../../../../tools/evaluate_robust_certifiable_20261202.py}{evaluate\_robust\_certifiable} ·
-\href{../../../../tools/build_robust_audit_report_20261202.py}{build\_robust\_audit\_report}; audit JSON:
-\href{../../../../runs/robust_certifiable_20261202/five-benchmark-audit.json}{five-benchmark-audit.json}.
+\href{../../../../tools/evaluate_human_review_triage_20261202.py}{evaluate\_human\_review\_triage}; JSON:
+\href{../../../../runs/robust_certifiable_20261202/five-benchmark-audit.json}{five-benchmark-audit.json} ·
+\href{../../../../runs/robust_certifiable_20261202/human-review-triage-summary.json}{human-review-triage-summary.json}.
 
 \end{document}

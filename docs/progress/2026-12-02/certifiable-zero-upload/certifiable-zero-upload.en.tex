@@ -144,32 +144,34 @@ degraded Stage 1 + Stage 2 replay, this study establishes three breakthrough res
     \texttt{2.0×} optic-disc crop preserving peripapillary atrophy and RNFL arcades) with strictly bounded output
     \(z_v = z_0 + a_v\,\alpha_{\max}\tanh(\Delta_\theta/\alpha_{\max})\) proves:
   \item
-    \textbf{Zero-Flip Certificate Theorem:} For \textbf{any} clinical threshold \(\tau\), every patient whose thumbnail
-    margin satisfies \(|z_0 - \operatorname{logit}(\tau)| \ge 2.5\) is \textbf{100\% mathematically guaranteed} never to
-    change binary referral status after local inference. Across all 8,454 unique evaluation images and all 5 clinical
-    thresholds (\(\tau_{0.5}, \tau_{95}, \tau_{90}, \tau_{w2}, \tau_{w4}\)), we verify \textbf{exact 0 binary
-    differences} while skipping \textbf{64.9\%--72.4\%} (Disease) and \textbf{57.2\%--63.4\%} (Expansion) of
-    second-stage compute.
+    \textbf{Zero-Flip Certificate Theorem (methodological safety mechanism):} For \textbf{any} clinical threshold
+    \(\tau\), every patient whose margin satisfies \(|z_0 - \operatorname{logit}(\tau)| \ge 2.5\) is \textbf{100\%
+    mathematically guaranteed} never to change binary referral status after Stage-2 inference. Across all 8,454 unique
+    evaluation images and 5 clinical thresholds, we verify \textbf{exact 0 binary differences} while skipping
+    64.9\%--72.4\% (Disease) and 57.2\%--63.4\% (Expansion) of Stage-2 calls. \emph{Deployment boundary:} Plain-CPU
+    benchmarking (see the \href{../robust-stage2-audit/robust-audit.en.md}{six-benchmark audit}) shows 100\%
+    \texttt{B0\ +\ ResNet-50} takes only 0.10 s/eye locally, so compute savings from this certificate matter only if
+    Stage 2 is replaced by a heavy foundation model or metered cloud API, not for desktop ResNet-50.
   \end{itemize}
 \item
-  \textbf{Matched controls uncover a stronger Global Health discovery --- Zero-Upload Equivalence on high-resolution
-  clinical cameras:}
+  \textbf{Matched controls establish 320px input-resolution equivalence on high-resolution clinical cameras:}
 
   \begin{itemize}
   \tightlist
   \item
     On unconfounded \textbf{high-resolution full-field clinical cameras} (\(\ge 1{,}000\) px, non-fallback, excluding
-    G1020 mirror; Disease \(N=2{,}453\), Expansion \(N=1{,}794\)), \texttt{ResGlobal-320} (\textbf{0 extra bytes}) and
+    G1020 mirror; Disease \(N=2{,}453\), Expansion \(N=1{,}794\)), \texttt{ResGlobal-320} (standard 320px input) and
     \texttt{ResDisc-2.0x} (thumbnail \& native) both significantly outperform frozen \texttt{Global\ B0} (Disease errors
     \texttt{345→321}, −24, 95\% CI \texttt{{[}−1.81,\ −0.08{]}} pp; AUROC \texttt{0.9390→0.9438}; Sens@95\%Spec
     \texttt{68.4\%→71.4\%/71.6\%}) and \texttt{legacy\_global\_pair} (338 errors), completely reversing the prior
     \texttt{1.25×} regression.
   \item
-    Crucially, under matched end-to-end residual training, \textbf{native optic-disc pixels provide virtually zero
-    additional gain over zero-upload 320px reading} (\texttt{321\ vs.\ 321} errors on Disease HIRES:
+    Crucially, under matched end-to-end residual training, \textbf{native optic-disc crops provide virtually zero
+    additional gain over standard 320px full-field input} (\texttt{321\ vs.\ 321} errors on Disease HIRES:
     \texttt{+0.00\ pp\ {[}−0.37,\ +0.38{]}} vs.~low-res crop; \texttt{+0.00\ pp\ {[}−0.69,\ +0.66{]}}
-    vs.~\texttt{ResGlobal-320}). A rural clinic need only upload \textbf{one \textasciitilde9.8 KiB 320×320 JPEG-85
-    thumbnail (−98.8\% vs.~808 KiB original files)}---zero native packets required!
+    vs.~\texttt{ResGlobal-320}). Local offline AI screening therefore does not require brittle high-resolution
+    optic-disc cropping; full-resolution originals are needed only for human ophthalmologists reviewing the
+    \textasciitilde10\% triaged cases.
   \end{itemize}
 \item
   \textbf{Field-adaptive zero-upload routing sets a new repository record (crossing 80\% sensitivity at 95\% specificity
@@ -219,7 +221,7 @@ embedding intact, then trains a ResNet-50 encoder and an 800-dim gated interacti
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.90\linewidth,height=\textheight,keepaspectratio,alt={Unconfounded stratum comparison and training validation curves. A: Disease Evaluation AUROC stratified across high-res full-field, low-res full-field, and pre-cropped cameras. B: Sensitivity at 95\% specificity progression to 80.2\% with Field-Adaptive Zero-Upload routing. C: Validation Brier curves on 2,046 validation images distinguishing selected vs.~final updates.}]{fig1-unconfounded-stratum-comparison.en.png}
+\includegraphics[width=0.87\linewidth,height=\textheight,keepaspectratio,alt={Unconfounded stratum comparison and training validation curves. A: Disease Evaluation AUROC stratified across high-res full-field, low-res full-field, and pre-cropped cameras. B: Sensitivity at 95\% specificity progression to 80.2\% with Field-Adaptive Zero-Upload routing. C: Validation Brier curves on 2,046 validation images distinguishing selected vs.~final updates.}]{fig1-unconfounded-stratum-comparison.en.png}
 \caption{Unconfounded stratum comparison and training validation curves. A: Disease Evaluation AUROC stratified across
 high-res full-field, low-res full-field, and pre-cropped cameras. B: Sensitivity at 95\% specificity progression to
 80.2\% with Field-Adaptive Zero-Upload routing. C: Validation Brier curves on 2,046 validation images distinguishing
@@ -289,7 +291,7 @@ inside the \textbf{certified band} \(|z_0 - \operatorname{logit}(\tau)| < 2.5\).
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.90\linewidth,height=\textheight,keepaspectratio,alt={Clinical blindness-prevention frontier and zero-flip certificate audit. A: Misses (FN) vs.~false positives (FP) across five validation-calibrated thresholds on Disease Evaluation (6,965). B: Mathematically certified compute skipped across all five thresholds with 0 binary differences verified on both scopes.}]{fig2-certifiable-clinical-thresholds.en.png}
+\includegraphics[width=0.87\linewidth,height=\textheight,keepaspectratio,alt={Clinical blindness-prevention frontier and zero-flip certificate audit. A: Misses (FN) vs.~false positives (FP) across five validation-calibrated thresholds on Disease Evaluation (6,965). B: Mathematically certified compute skipped across all five thresholds with 0 binary differences verified on both scopes.}]{fig2-certifiable-clinical-thresholds.en.png}
 \caption{Clinical blindness-prevention frontier and zero-flip certificate audit. A: Misses (FN) vs.~false positives (FP)
 across five validation-calibrated thresholds on Disease Evaluation (6,965). B: Mathematically certified compute skipped
 across all five thresholds with 0 binary differences verified on both scopes.}
@@ -355,7 +357,7 @@ consistent.
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.90\linewidth,height=\textheight,keepaspectratio,alt={Unified Stage 1 camera retake × Stage 2 certifiable sparse reading frontier on 1,794 degraded high-resolution clinical photos at clinical \textbackslash tau\_\{95\}=0.735. A: Total classification errors. B: Missed glaucoma (FN) and mobile upload payload.}]{fig3-unified-stage12-frontier.en.png}
+\includegraphics[width=0.87\linewidth,height=\textheight,keepaspectratio,alt={Unified Stage 1 camera retake × Stage 2 certifiable sparse reading frontier on 1,794 degraded high-resolution clinical photos at clinical \textbackslash tau\_\{95\}=0.735. A: Total classification errors. B: Missed glaucoma (FN) and mobile upload payload.}]{fig3-unified-stage12-frontier.en.png}
 \caption{Unified Stage 1 camera retake × Stage 2 certifiable sparse reading frontier on 1,794 degraded high-resolution
 clinical photos at clinical \(\tau_{95}=0.735\). A: Total classification errors. B: Missed glaucoma (FN) and mobile
 upload payload.}
@@ -421,11 +423,11 @@ Three practical findings emerge from the unified end-to-end replay:
   configurations verified \textbf{0 binary classification differences}, and improving image quality in Stage 1
   automatically lowers Stage 2 certified compute demand (\texttt{46.3\%\ →\ 44.9\%\ →\ 43.0\%}).
 \item
-  \textbf{Stage 1 and Stage 2 gains compound at clinical \(\tau_{95}\) at 9.8 KiB/eye:} Relative to 0-retake global B0
-  (374 errors, 257 misses, 55.3\% Sens@95\%), adding 60\% retakes plus zero-upload \texttt{ResGlobal-320} reduces errors
-  to \textbf{334 (−40)} and misses to \textbf{213 (−44)} at \textbf{9.8 KiB/eye (−98.8\% vs.~808 KiB originals)}, while
-  task-directed retakes push Sens@95\% to \textbf{58.5\%} (all-3 ceiling \textbf{59.4\%}). Again, zero-upload
-  \texttt{ResGlobal-320} matches or beats native-packet \texttt{ResDisc-2.0x} across every retake level.
+  \textbf{Stage 1 and Stage 2 gains compound at clinical \(\tau_{95}\):} Relative to 0-retake global B0 (374 errors, 257
+  misses, 55.3\% Sens@95\%), adding 60\% retakes plus standard 320px \texttt{ResGlobal-320} reduces errors to
+  \textbf{334 (−40)} and misses to \textbf{213 (−44)}, while task-directed retakes push Sens@95\% to \textbf{58.5\%}
+  (all-3 ceiling \textbf{59.4\%}). Standard 320px \texttt{ResGlobal-320} matches or beats native-crop
+  \texttt{ResDisc-2.0x} across every retake level.
 \item
   \textbf{Important boundary condition (clear next upgrade):} Because \texttt{ResGlobal-320} and \texttt{ResDisc-2.0x}
   were trained only on clean photos, centering the certified band on the target clinical threshold (\(\tau_{95}\))
@@ -441,7 +443,7 @@ Thesis}\label{per-source-evidence-statistical-proof-and-upgraded-global-health-t
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.90\linewidth,height=\textheight,keepaspectratio,alt={Per-source zero-upload gains and statistical proof. A: Clean AUROC lift from Global B0 to Field-Adaptive Zero-Upload (0 extra bytes) across 10 major two-class Disease sources. B: Paired 2,000-group bootstrap 95\% CIs establishing all three scientific conclusions simultaneously.}]{fig4-per-source-zero-upload-proof.en.png}
+\includegraphics[width=0.87\linewidth,height=\textheight,keepaspectratio,alt={Per-source zero-upload gains and statistical proof. A: Clean AUROC lift from Global B0 to Field-Adaptive Zero-Upload (0 extra bytes) across 10 major two-class Disease sources. B: Paired 2,000-group bootstrap 95\% CIs establishing all three scientific conclusions simultaneously.}]{fig4-per-source-zero-upload-proof.en.png}
 \caption{Per-source zero-upload gains and statistical proof. A: Clean AUROC lift from Global B0 to Field-Adaptive
 Zero-Upload (0 extra bytes) across 10 major two-class Disease sources. B: Paired 2,000-group bootstrap 95\% CIs
 establishing all three scientific conclusions simultaneously.}
@@ -470,26 +472,24 @@ core statistical conclusions via 2,000-group paired bootstrap 95\% CIs:
 \end{enumerate}
 
 \needspace{11\baselineskip}
-\subsubsection{Upgraded Research Thesis and Global Health Pitch}\label{upgraded-research-thesis-and-global-health-pitch}
-
-With all three computational gaps resolved, Eye Sentinel now supports a \textbf{counter-intuitive, rigorously
-controlled, publication-grade Global Health thesis} suitable for both clinical/stakeholder pitches and ML4H / CHIL /
-MICCAI / \emph{npj Digital Medicine} submissions:
+\subsubsection{\texorpdfstring{Tightened Research Claim (See Follow-Up
+\href{../robust-stage2-audit/robust-audit.en.md}{Six-Benchmark
+Audit})}{Tightened Research Claim (See Follow-Up Six-Benchmark Audit)}}\label{tightened-research-claim-see-follow-up-six-benchmark-audit}
 
 \begin{itemize}
 \tightlist
 \item
-  \textbf{Core thesis:} \emph{``Low-resource tele-ophthalmology does not need megabyte raw uploads---or even on-demand
-  high-resolution disc packets---to deliver top multi-camera glaucoma screening accuracy. With an end-to-end
-  bounded-residual network (\(\alpha_{\max}=2.5\)) and thumbnail-driven field-adaptive routing, rural clinics upload
-  only a single \textbf{9.8 KiB JPEG thumbnail (−98.8\% bandwidth)}, skip \textbf{65\%--72\% of second-stage compute
-  with a 100\% mathematical zero-flip guarantee at any clinical threshold}, and lift 17-source sensitivity at 95\%
-  specificity from 72.6\% to \textbf{80.2\%} (cutting 108 misses and 26 false referrals simultaneously at
-  \(\tau_{95}\)).''}
+  \textbf{Defensible core thesis:} \emph{``AI glaucoma screening does not require brittle high-resolution native
+  optic-disc cropping pipelines. With an end-to-end bounded-residual network (\(\alpha_{\max}=2.5\)) and field-adaptive
+  routing at standard 320px input, local offline screening lifts 17-source sensitivity at 95\% specificity from 72.6\%
+  to \textbf{80.2\%} (and \textbf{81.0\%} after paired-degradation fine-tuning), cutting 108 misses and 26 false
+  referrals simultaneously at \(\tau_{95}\), while carrying a provable zero-flip safety certificate valid at any
+  clinical threshold.''}
 \item
-  \textbf{Remaining real-world boundary:} Camera retake transitions remain simulated; prospective validation with
-  100--200 clinically labeled real same-eye retake logs plus paired-degradation fine-tuning of Stage 2 remain the sole
-  remaining steps before field piloting.
+  \textbf{Retired claims and real-world boundaries:} Plain-CPU local ResNet-50 takes only 0.10 s/eye, so local clinic
+  desktops have neither a ResNet-50 compute bottleneck nor a need to upload 320px thumbnails for cloud AI;
+  full-resolution uploads remain dedicated to the \textasciitilde10\% human-reviewed ophthalmologist queue. Camera
+  retakes remain simulated and await prospective clinical validation.
 \end{itemize}
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}

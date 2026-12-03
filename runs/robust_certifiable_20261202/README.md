@@ -7,5 +7,6 @@
 - [resglobal/training-summary.json](resglobal/training-summary.json) · [resglobal/validation-curve.json](resglobal/validation-curve.json)
 - [resdisc/training-summary.json](resdisc/training-summary.json) · [resdisc/validation-curve.json](resdisc/validation-curve.json)
 - [five-benchmark-audit.json](five-benchmark-audit.json)：干净 8,454 图、CoFe 6,217 图、ArcNet 6,217 图、138 对真实同眼照及 CPU/GPU 延迟的完整审计记录。
+- [human-review-triage-summary.json](human-review-triage-summary.json)：5% / 10% / 15% 人工眼科医生复核分流评估（含理想与现实 85%/95% 阅片者及配对 95% 区间）。
 
 完整双语报告见 [docs/progress/2026-12-02/robust-stage2-audit/](../../docs/progress/2026-12-02/robust-stage2-audit/README.md)。

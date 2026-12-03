@@ -66,7 +66,9 @@ def style_ax(ax, grid_axis='y'):
 
 
 def load_audit():
-    return json.loads((RUN / 'five-benchmark-audit.json').read_text(encoding='utf-8'))
+    d = json.loads((RUN / 'five-benchmark-audit.json').read_text(encoding='utf-8'))
+    d['human_review'] = json.loads((RUN / 'human-review-triage-summary.json').read_text(encoding='utf-8'))
+    return d
 
 
 def get_rec(d, bench, model, thr='thr_95'):
@@ -265,13 +267,13 @@ def make_fig3(d, lang):
     ax.set_title('A. 算力真相：台式机全量仅需 103 秒（0.1 秒/眼）' if zh else 'A. Compute Reality: 100% R50 Takes Only 0.1s/Eye on CPU', pad=8)
     style_ax(ax, 'x')
 
-    # Panel B: Where Network Bandwidth Actually Matters (1,000 eyes = 500-patient mobile camp, MB on 2G/3G!)
+    # Panel B: Honest Remote Human-Review Bandwidth (AI runs 100% locally offline; only human-reviewed eyes need raw upload!)
     ax = axes[1]
     bw_items = [
-        ('全量传原图\n(传统远程眼科)' if zh else 'Upload all raw\n(traditional)', 807.7, GRAY),
-        ('缩略图 + 10% 阳性\n原图供医生复核' if zh else 'Thumbs + 10% raw\n(doctor review)', 9.82 + 0.10 * 807.7, YELLOW),
-        ('缩略图 + 31% 原生\n视盘包 (旧方案)' if zh else 'Thumbs + 31% disc\n(prior native)', 9.82 + 0.312 * 9.12, ORANGE),
-        ('零补传缩略图 AI\n(本方案 AI 筛查)' if zh else 'Zero-upload AI\n(this study)', 9.82, BLUE),
+        ('传统远程眼科\n(100% 传高清原图)' if zh else 'All-eye tele-review\n(100% raw upload)', 807.7, GRAY),
+        ('本地离线 AI + 15%\n人工复核传原图' if zh else 'Local AI + 15%\nhuman-review raw', 0.15 * 807.7, ORANGE),
+        ('本地离线 AI + 10%\n人工复核传原图' if zh else 'Local AI + 10%\nhuman-review raw', 0.10 * 807.7, BLUE),
+        ('本地离线 AI + 5%\n人工复核传原图' if zh else 'Local AI + 5%\nhuman-review raw', 0.05 * 807.7, AQUA),
     ]
     y2 = np.arange(len(bw_items))[::-1]
     bvals = [b[1] for b in bw_items]
@@ -279,17 +281,79 @@ def make_fig3(d, lang):
     ax.barh(y2, bvals, height=0.52, color=bcols, edgecolor='#ffffff', lw=1.0)
     for yi, v in zip(y2, bvals):
         pct = 100.0 * (1.0 - v / 807.7)
-        txt = f'{v:.1f} MB' if v > 800 else (f'{v:.1f} MB  (省 {pct:.1f}%)' if zh else f'{v:.1f} MB  (−{pct:.1f}%)')
+        txt = f'{v:.1f} MB' if v > 800 else (f'{v:.1f} MB  (省 {pct:.0f}% 远程同步)' if zh else f'{v:.1f} MB  (−{pct:.0f}% remote sync)')
         ax.text(v + 16, yi, txt, va='center', ha='left', fontsize=7.5,
-                fontweight='bold' if yi in (0, 2) else 'normal', color=INK)
+                fontweight='bold' if yi == 1 else 'normal', color=INK)
     ax.set_yticks(y2); ax.set_yticklabels([b[0] for b in bw_items], fontsize=7.6, color=INK)
-    ax.set_xlim(0, 1080)
-    ax.set_xlabel('500 人乡村义诊（1,000 只眼）移动网络总上传量（MB）' if zh else 'Mobile uplink for 500-patient camp (1,000 eyes, MB)')
-    ax.set_title('B. 传输真正有价值的场景：远程阅片与移动义诊同步' if zh else 'B. Where Bandwidth Truly Matters: Mobile Camp Sync', pad=8)
+    ax.set_xlim(0, 1110)
+    ax.set_xlabel('500 人筛查（1,000 只眼）传给远端眼科医生复核的原图总量（MB）' if zh else 'Raw uploads to remote ophthalmologist per 1,000 eyes (MB)')
+    ax.set_title('B. 传输的真实角色：本地 AI 离线筛查，仅上传人工复核原图' if zh else 'B. Honest Role of Uploads: Local AI, Sync Only Reviewed Eyes', pad=8)
     style_ax(ax, 'x')
 
     fig.tight_layout(w_pad=1.8)
     fig.savefig(OUT / f'fig3-practical-systems-audit.{lang}.png', dpi=220, bbox_inches='tight')
+    plt.close(fig)
+
+
+def make_fig4(d, lang):
+    setup_rc(lang)
+    zh = lang == 'zh'
+    hr = d['human_review']['records']
+    fig, axes = plt.subplots(1, 2, figsize=(11.4, 3.85), dpi=220)
+
+    cohorts = [
+        ('clean_disease_6965', '干净 17 来源\n(6,965 眼)' if zh else 'Clean 17-src\n(6,965 eyes)'),
+        ('cofe_no_mirror_5213', 'CoFe 光学退化\n(5,213 眼)' if zh else 'CoFe optical\n(5,213 eyes)'),
+        ('arcnet_no_mirror_5213', 'ArcNet 混浊\n(5,213 眼)' if zh else 'ArcNet haze\n(5,213 eyes)'),
+    ]
+    rules = [
+        ('no_review', 0.0, '0% 无人工复核（纯 AI）' if zh else '0% No review (AI only)', GRAY),
+        ('random', 0.10, '10% 随机抽查' if zh else '10% Random review', YELLOW),
+        ('uncertainty', 0.10, '10% 灰区不确定度复核' if zh else '10% Gray-zone uncertainty', AQUA),
+        ('negative_priority', 0.10, '10% 判阴边界优先复核' if zh else '10% Borderline negative priority', BLUE),
+    ]
+    x = np.arange(len(cohorts))
+    w = 0.19
+    offs = [-1.5 * w - 0.02, -0.5 * w - 0.005, 0.5 * w + 0.005, 1.5 * w + 0.02]
+
+    def get_hr(ck, rk, bud):
+        return next(r for r in hr if r['cohort'] == ck and r['thr_rule'] == 'thr_95' and r['rule'] == rk and abs(r['review_budget'] - bud) < 1e-6)
+
+    # Panel A: Realistic Remaining Missed Glaucoma Cases (FN, 85% sens / 95% spec human grader)
+    ax = axes[0]
+    for (rk, bud, lbl, col), off in zip(rules, offs):
+        vals = [get_hr(ck, rk, bud)['realistic_remaining_fn'] for ck, _ in cohorts]
+        ax.bar(x + off, vals, width=w, color=col, edgecolor='#ffffff', lw=0.8, label=lbl)
+        for xi, v in zip(x, vals):
+            if rk in ('no_review', 'uncertainty', 'negative_priority'):
+                ax.text(xi + off, v + 18, f'{v:.0f}', ha='center', va='bottom', fontsize=6.7,
+                        fontweight='bold' if rk == 'negative_priority' else 'normal',
+                        color=INK if rk != 'no_review' else MUTED)
+    ax.set_xticks(x); ax.set_xticklabels([lbl for _, lbl in cohorts], fontsize=7.8, color=INK)
+    ax.set_ylim(0, 1180)
+    ax.set_ylabel('剩余青光眼漏判数 FN（现实 85%/95% 医生）' if zh else 'Remaining misses FN (realistic 85/95 grader)')
+    ax.set_title('A. 10% 人工复核大幅削减剩余青光眼漏诊（$\\tau_{95}$）' if zh else 'A. 10% Human Review Slashes Missed Glaucoma ($\\tau_{95}$)', pad=30)
+    style_ax(ax, 'y')
+    ax.legend(frameon=False, fontsize=6.8, bbox_to_anchor=(0.5, 1.01), loc='lower center', ncol=2)
+
+    # Panel B: Combined AI + Realistic Human Sensitivity (%) at tau_95
+    ax = axes[1]
+    for (rk, bud, lbl, col), off in zip(rules, offs):
+        vals = [get_hr(ck, rk, bud)['realistic_sensitivity'] * 100.0 for ck, _ in cohorts]
+        ax.bar(x + off, vals, width=w, color=col, edgecolor='#ffffff', lw=0.8, label=lbl)
+        for xi, v in zip(x, vals):
+            if rk in ('no_review', 'uncertainty', 'negative_priority'):
+                ax.text(xi + off, v + 1.1, f'{v:.1f}%', ha='center', va='bottom', fontsize=6.7,
+                        fontweight='bold' if rk == 'negative_priority' else 'normal',
+                        color=INK if rk != 'no_review' else MUTED)
+    ax.set_xticks(x); ax.set_xticklabels([lbl for _, lbl in cohorts], fontsize=7.8, color=INK)
+    ax.set_ylim(45, 102)
+    ax.set_ylabel('AI＋人工协同最终检出率（灵敏度 %）' if zh else 'Combined AI + Human Sensitivity (%)')
+    ax.set_title('B. 现实阅片者（85% 灵敏/95% 特异）协同检出率' if zh else 'B. Combined Sensitivity (Realistic 85%/95% Grader)', pad=30)
+    style_ax(ax, 'y')
+
+    fig.tight_layout(w_pad=1.6)
+    fig.savefig(OUT / f'fig4-human-review-triage.{lang}.png', dpi=220, bbox_inches='tight')
     plt.close(fig)
 
 
@@ -373,7 +437,8 @@ def main():
             make_fig1(d, lang)
             make_fig2(d, lang)
             make_fig3(d, lang)
-        print('Generated 6 bilingual figures in', OUT)
+            make_fig4(d, lang)
+        print('Generated 8 bilingual figures in', OUT)
     if not args.skip_render:
         render_pdfs()
 
