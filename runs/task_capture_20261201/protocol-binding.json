@@ -1,0 +1,15 @@
+{
+  "protocol_sha256": "42affb10f7c1fec74d8863837620203c3e970b2e4ec14e48d5d11ee56e927994",
+  "inputs": {
+    "runs/disc_quality_20261122/baseline_20261115_val.csv": "aeb47e633fce12269ae6df7f3293be81ac8018e3446be0f926a01deda63e69e2",
+    "runs/disc_quality_20261122/baseline_20261115_boundary.csv": "126b9468dd11a6e3047e6c6e130588ef83d4607fdf9ea2ee3d6de9f21d6e43fb",
+    "configs/capture_20261201/app-models.json": "494a6c7a978950fdc8daf648f8fa6d67b32fc1964ee4442e556ae9deb80de062"
+  },
+  "sources": {
+    "tools/run_task_capture_20261201.py": "cb3e1b731ba7c7ad6c034e7cef2f051e28cc9cffe0d702fb256a5550102ef100",
+    "training/task_capture.py": "07b8b53c546a8972ba7cb746dc13bc72050f983a0d1025fc31b1a475394a30bd",
+    "training/active_capture.py": "f1250e27fe5a666760b636a8954a0b603dfbfe2d246b3b606ccccbee156e3cd0"
+  },
+  "disease_checkpoint_sha256": "d8e30086e2435d2849e057e9d31e7b7a0ec4e4933c02276f6b36541a8505426a",
+  "prepare_seconds": 391.4487340450287
+}

@@ -22,6 +22,8 @@ Complete numerical verification is read-only by default. Training checks require
 
 ## Other experiments
 
+Task-value and sequential acquisition: `run_task_capture_20261201.py` prepares states, trains candidates and three-seed policies, and evaluates matched and sequential budgets. `verify_task_capture_20261201.py` recomputes primary outcomes; `report_task_capture_20261201.py` builds bilingual reports and page previews. See the [runbook](../docs/operations/task-capture-runbook.en.md).
+
 | Experiment | Main entry points and reports |
 |---|---|
 | November 21 matched architectures and review | `run_research_followup_20261121.py`, `analyze_research_followup_20261121.py`, `prepare_disc_review_20261121.py` · [Reports](../docs/progress/2026-11-21/README.en.md) |

@@ -1,0 +1,2754 @@
+{
+  "status": "complete",
+  "images": 6217,
+  "sources": 18,
+  "scope": "zero-retake first-observation inference on the existing held-out simulator cohort; exploratory followup",
+  "selected_additional_update": 600,
+  "model_sha256": "843b9a6225682a444a806d37a8589930ef3f04047fe2c908171f912ef482b4d8",
+  "threshold": 0.7143554687499993,
+  "calibration": "95th percentile of negative scores on original AIROGS validation, no evaluation threshold fitting",
+  "records": [
+    {
+      "domain": "arcnet_partial",
+      "source": "ALL",
+      "policy": "old_05",
+      "images": 6217,
+      "threshold": 0.5,
+      "errors": 1885,
+      "fn": 1309,
+      "fp": 576,
+      "brier": 0.22026123312477097,
+      "auc": 0.765385390551411
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "ALL",
+      "policy": "robust_05",
+      "images": 6217,
+      "threshold": 0.5,
+      "errors": 1735,
+      "fn": 1012,
+      "fp": 723,
+      "brier": 0.1919592238780892,
+      "auc": 0.7931605857912769
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "ALL",
+      "policy": "old_calibrated",
+      "images": 6217,
+      "threshold": 0.5991034507751465,
+      "errors": 1960,
+      "fn": 1542,
+      "fp": 418,
+      "brier": 0.22026123312477097,
+      "auc": 0.765385390551411
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "ALL",
+      "policy": "robust_calibrated",
+      "images": 6217,
+      "threshold": 0.7143554687499993,
+      "errors": 1825,
+      "fn": 1511,
+      "fp": 314,
+      "brier": 0.1919592238780892,
+      "auc": 0.7931605857912769
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "ALL",
+      "policy": "old_05",
+      "images": 6217,
+      "threshold": 0.5,
+      "errors": 1505,
+      "fn": 666,
+      "fp": 839,
+      "brier": 0.18209767396587143,
+      "auc": 0.8341911575588459
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "ALL",
+      "policy": "robust_05",
+      "images": 6217,
+      "threshold": 0.5,
+      "errors": 1383,
+      "fn": 685,
+      "fp": 698,
+      "brier": 0.16229761742940224,
+      "auc": 0.8534732288849591
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "ALL",
+      "policy": "old_calibrated",
+      "images": 6217,
+      "threshold": 0.5991034507751465,
+      "errors": 1468,
+      "fn": 779,
+      "fp": 689,
+      "brier": 0.18209767396587143,
+      "auc": 0.8341911575588459
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "ALL",
+      "policy": "robust_calibrated",
+      "images": 6217,
+      "threshold": 0.7143554687499993,
+      "errors": 1394,
+      "fn": 1006,
+      "fp": 388,
+      "brier": 0.16229761742940224,
+      "auc": 0.8534732288849591
+    }
+  ],
+  "source_records": [
+    {
+      "domain": "arcnet_partial",
+      "source": "DATASET_101/ACRIMA",
+      "policy": "old_05",
+      "images": 705,
+      "threshold": 0.5,
+      "errors": 301,
+      "fn": 260,
+      "fp": 41,
+      "brier": 0.3114087555986683,
+      "auc": 0.6352521983589945
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "DATASET_101/ACRIMA",
+      "policy": "robust_05",
+      "images": 705,
+      "threshold": 0.5,
+      "errors": 277,
+      "fn": 157,
+      "fp": 120,
+      "brier": 0.23998156829145967,
+      "auc": 0.6603780523683438
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "DATASET_101/ACRIMA",
+      "policy": "old_calibrated",
+      "images": 705,
+      "threshold": 0.5991034507751465,
+      "errors": 327,
+      "fn": 301,
+      "fp": 26,
+      "brier": 0.3114087555986683,
+      "auc": 0.6352521983589945
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "DATASET_101/ACRIMA",
+      "policy": "robust_calibrated",
+      "images": 705,
+      "threshold": 0.7143554687499993,
+      "errors": 309,
+      "fn": 271,
+      "fp": 38,
+      "brier": 0.23998156829145967,
+      "auc": 0.6603780523683438
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "DATASET_101/ODIR-5K",
+      "policy": "old_05",
+      "images": 330,
+      "threshold": 0.5,
+      "errors": 33,
+      "fn": 13,
+      "fp": 20,
+      "brier": 0.07730805879160069,
+      "auc": 0.7353190049077678
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "DATASET_101/ODIR-5K",
+      "policy": "robust_05",
+      "images": 330,
+      "threshold": 0.5,
+      "errors": 34,
+      "fn": 10,
+      "fp": 24,
+      "brier": 0.08770463525961714,
+      "auc": 0.7800812320189542
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "DATASET_101/ODIR-5K",
+      "policy": "old_calibrated",
+      "images": 330,
+      "threshold": 0.5991034507751465,
+      "errors": 24,
+      "fn": 13,
+      "fp": 11,
+      "brier": 0.07730805879160069,
+      "auc": 0.7353190049077678
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "DATASET_101/ODIR-5K",
+      "policy": "robust_calibrated",
+      "images": 330,
+      "threshold": 0.7143554687499993,
+      "errors": 27,
+      "fn": 13,
+      "fp": 14,
+      "brier": 0.08770463525961714,
+      "auc": 0.7800812320189542
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "Kaggle-Eye_diseases_classification",
+      "policy": "old_05",
+      "images": 133,
+      "threshold": 0.5,
+      "errors": 35,
+      "fn": 27,
+      "fp": 8,
+      "brier": 0.18397644697491836,
+      "auc": 0.8727941176470588
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "Kaggle-Eye_diseases_classification",
+      "policy": "robust_05",
+      "images": 133,
+      "threshold": 0.5,
+      "errors": 26,
+      "fn": 22,
+      "fp": 4,
+      "brier": 0.11356650835325569,
+      "auc": 0.942156862745098
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "Kaggle-Eye_diseases_classification",
+      "policy": "old_calibrated",
+      "images": 133,
+      "threshold": 0.5991034507751465,
+      "errors": 41,
+      "fn": 33,
+      "fp": 8,
+      "brier": 0.18397644697491836,
+      "auc": 0.8727941176470588
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "Kaggle-Eye_diseases_classification",
+      "policy": "robust_calibrated",
+      "images": 133,
+      "threshold": 0.7143554687499993,
+      "errors": 32,
+      "fn": 31,
+      "fp": 1,
+      "brier": 0.11356650835325569,
+      "auc": 0.942156862745098
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "airogs-light-v2",
+      "policy": "old_05",
+      "images": 768,
+      "threshold": 0.5,
+      "errors": 195,
+      "fn": 159,
+      "fp": 36,
+      "brier": 0.18526608099758057,
+      "auc": 0.8626708984375
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "airogs-light-v2",
+      "policy": "robust_05",
+      "images": 768,
+      "threshold": 0.5,
+      "errors": 144,
+      "fn": 65,
+      "fp": 79,
+      "brier": 0.1312996628144241,
+      "auc": 0.8997701009114583
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "airogs-light-v2",
+      "policy": "old_calibrated",
+      "images": 768,
+      "threshold": 0.5991034507751465,
+      "errors": 223,
+      "fn": 193,
+      "fp": 30,
+      "brier": 0.18526608099758057,
+      "auc": 0.8626708984375
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "airogs-light-v2",
+      "policy": "robust_calibrated",
+      "images": 768,
+      "threshold": 0.7143554687499993,
+      "errors": 155,
+      "fn": 115,
+      "fp": 40,
+      "brier": 0.1312996628144241,
+      "auc": 0.8997701009114583
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "beh",
+      "policy": "old_05",
+      "images": 67,
+      "threshold": 0.5,
+      "errors": 21,
+      "fn": 12,
+      "fp": 9,
+      "brier": 0.23495871398234316,
+      "auc": 0.636470588235294
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "beh",
+      "policy": "robust_05",
+      "images": 67,
+      "threshold": 0.5,
+      "errors": 18,
+      "fn": 7,
+      "fp": 11,
+      "brier": 0.16160789237435044,
+      "auc": 0.8164705882352941
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "beh",
+      "policy": "old_calibrated",
+      "images": 67,
+      "threshold": 0.5991034507751465,
+      "errors": 21,
+      "fn": 14,
+      "fp": 7,
+      "brier": 0.23495871398234316,
+      "auc": 0.636470588235294
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "beh",
+      "policy": "robust_calibrated",
+      "images": 67,
+      "threshold": 0.7143554687499993,
+      "errors": 12,
+      "fn": 7,
+      "fp": 5,
+      "brier": 0.16160789237435044,
+      "auc": 0.8164705882352941
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "crfo",
+      "policy": "old_05",
+      "images": 13,
+      "threshold": 0.5,
+      "errors": 3,
+      "fn": 0,
+      "fp": 3,
+      "brier": 0.21500872642093996,
+      "auc": 0.6749999999999999
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "crfo",
+      "policy": "robust_05",
+      "images": 13,
+      "threshold": 0.5,
+      "errors": 7,
+      "fn": 2,
+      "fp": 5,
+      "brier": 0.2858148996646588,
+      "auc": 0.55
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "crfo",
+      "policy": "old_calibrated",
+      "images": 13,
+      "threshold": 0.5991034507751465,
+      "errors": 4,
+      "fn": 1,
+      "fp": 3,
+      "brier": 0.21500872642093996,
+      "auc": 0.6749999999999999
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "crfo",
+      "policy": "robust_calibrated",
+      "images": 13,
+      "threshold": 0.7143554687499993,
+      "errors": 7,
+      "fn": 4,
+      "fp": 3,
+      "brier": 0.2858148996646588,
+      "auc": 0.55
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "fives",
+      "policy": "old_05",
+      "images": 145,
+      "threshold": 0.5,
+      "errors": 29,
+      "fn": 3,
+      "fp": 26,
+      "brier": 0.15998651748730147,
+      "auc": 0.9031214312904454
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "fives",
+      "policy": "robust_05",
+      "images": 145,
+      "threshold": 0.5,
+      "errors": 26,
+      "fn": 6,
+      "fp": 20,
+      "brier": 0.14215235564793657,
+      "auc": 0.9045489151122954
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "fives",
+      "policy": "old_calibrated",
+      "images": 145,
+      "threshold": 0.5991034507751465,
+      "errors": 25,
+      "fn": 5,
+      "fp": 20,
+      "brier": 0.15998651748730147,
+      "auc": 0.9031214312904454
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "fives",
+      "policy": "robust_calibrated",
+      "images": 145,
+      "threshold": 0.7143554687499993,
+      "errors": 26,
+      "fn": 12,
+      "fp": 14,
+      "brier": 0.14215235564793657,
+      "auc": 0.9045489151122954
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "fundus_avseg",
+      "policy": "old_05",
+      "images": 15,
+      "threshold": 0.5,
+      "errors": 5,
+      "fn": 3,
+      "fp": 2,
+      "brier": 0.3151315286793261,
+      "auc": 0.5555555555555556
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "fundus_avseg",
+      "policy": "robust_05",
+      "images": 15,
+      "threshold": 0.5,
+      "errors": 6,
+      "fn": 3,
+      "fp": 3,
+      "brier": 0.3404130129127931,
+      "auc": 0.6296296296296297
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "fundus_avseg",
+      "policy": "old_calibrated",
+      "images": 15,
+      "threshold": 0.5991034507751465,
+      "errors": 6,
+      "fn": 4,
+      "fp": 2,
+      "brier": 0.3151315286793261,
+      "auc": 0.5555555555555556
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "fundus_avseg",
+      "policy": "robust_calibrated",
+      "images": 15,
+      "threshold": 0.7143554687499993,
+      "errors": 6,
+      "fn": 4,
+      "fp": 2,
+      "brier": 0.3404130129127931,
+      "auc": 0.6296296296296297
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "glaucoma_third_party_mirror",
+      "policy": "old_05",
+      "images": 1004,
+      "threshold": 0.5,
+      "errors": 328,
+      "fn": 254,
+      "fp": 74,
+      "brier": 0.27233221499006005,
+      "auc": 0.5107599627070832
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "glaucoma_third_party_mirror",
+      "policy": "robust_05",
+      "images": 1004,
+      "threshold": 0.5,
+      "errors": 348,
+      "fn": 246,
+      "fp": 102,
+      "brier": 0.2766840319106323,
+      "auc": 0.5105734981234014
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "glaucoma_third_party_mirror",
+      "policy": "old_calibrated",
+      "images": 1004,
+      "threshold": 0.5991034507751465,
+      "errors": 312,
+      "fn": 262,
+      "fp": 50,
+      "brier": 0.27233221499006005,
+      "auc": 0.5107599627070832
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "glaucoma_third_party_mirror",
+      "policy": "robust_calibrated",
+      "images": 1004,
+      "threshold": 0.7143554687499993,
+      "errors": 322,
+      "fn": 269,
+      "fp": 53,
+      "brier": 0.2766840319106323,
+      "auc": 0.5105734981234014
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "grape",
+      "policy": "old_05",
+      "images": 108,
+      "threshold": 0.5,
+      "errors": 20,
+      "fn": 20,
+      "fp": 0,
+      "brier": 0.12336835249534134,
+      "auc": null
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "grape",
+      "policy": "robust_05",
+      "images": 108,
+      "threshold": 0.5,
+      "errors": 14,
+      "fn": 14,
+      "fp": 0,
+      "brier": 0.1200711631210517,
+      "auc": null
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "grape",
+      "policy": "old_calibrated",
+      "images": 108,
+      "threshold": 0.5991034507751465,
+      "errors": 23,
+      "fn": 23,
+      "fp": 0,
+      "brier": 0.12336835249534134,
+      "auc": null
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "grape",
+      "policy": "robust_calibrated",
+      "images": 108,
+      "threshold": 0.7143554687499993,
+      "errors": 25,
+      "fn": 25,
+      "fp": 0,
+      "brier": 0.1200711631210517,
+      "auc": null
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "hrf",
+      "policy": "old_05",
+      "images": 6,
+      "threshold": 0.5,
+      "errors": 4,
+      "fn": 2,
+      "fp": 2,
+      "brier": 0.4465386483213906,
+      "auc": 0.4444444444444444
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "hrf",
+      "policy": "robust_05",
+      "images": 6,
+      "threshold": 0.5,
+      "errors": 4,
+      "fn": 3,
+      "fp": 1,
+      "brier": 0.28037759801372886,
+      "auc": 0.5555555555555556
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "hrf",
+      "policy": "old_calibrated",
+      "images": 6,
+      "threshold": 0.5991034507751465,
+      "errors": 4,
+      "fn": 2,
+      "fp": 2,
+      "brier": 0.4465386483213906,
+      "auc": 0.4444444444444444
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "hrf",
+      "policy": "robust_calibrated",
+      "images": 6,
+      "threshold": 0.7143554687499993,
+      "errors": 3,
+      "fn": 3,
+      "fp": 0,
+      "brier": 0.28037759801372886,
+      "auc": 0.5555555555555556
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "hygd-1.1.0",
+      "policy": "old_05",
+      "images": 737,
+      "threshold": 0.5,
+      "errors": 268,
+      "fn": 166,
+      "fp": 102,
+      "brier": 0.2518168541319418,
+      "auc": 0.6095036661026508
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "hygd-1.1.0",
+      "policy": "robust_05",
+      "images": 737,
+      "threshold": 0.5,
+      "errors": 281,
+      "fn": 213,
+      "fp": 68,
+      "brier": 0.2574447673961988,
+      "auc": 0.6915444632449709
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "hygd-1.1.0",
+      "policy": "old_calibrated",
+      "images": 737,
+      "threshold": 0.5991034507751465,
+      "errors": 303,
+      "fn": 218,
+      "fp": 85,
+      "brier": 0.2518168541319418,
+      "auc": 0.6095036661026508
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "hygd-1.1.0",
+      "policy": "robust_calibrated",
+      "images": 737,
+      "threshold": 0.7143554687499993,
+      "errors": 353,
+      "fn": 316,
+      "fp": 37,
+      "brier": 0.2574447673961988,
+      "auc": 0.6915444632449709
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "keh",
+      "policy": "old_05",
+      "images": 305,
+      "threshold": 0.5,
+      "errors": 116,
+      "fn": 109,
+      "fp": 7,
+      "brier": 0.26330120033980114,
+      "auc": 0.8031319910514542
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "keh",
+      "policy": "robust_05",
+      "images": 305,
+      "threshold": 0.5,
+      "errors": 82,
+      "fn": 62,
+      "fp": 20,
+      "brier": 0.17205123832139646,
+      "auc": 0.8552959903631044
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "keh",
+      "policy": "old_calibrated",
+      "images": 305,
+      "threshold": 0.5991034507751465,
+      "errors": 129,
+      "fn": 123,
+      "fp": 6,
+      "brier": 0.26330120033980114,
+      "auc": 0.8031319910514542
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "keh",
+      "policy": "robust_calibrated",
+      "images": 305,
+      "threshold": 0.7143554687499993,
+      "errors": 113,
+      "fn": 104,
+      "fp": 9,
+      "brier": 0.17205123832139646,
+      "auc": 0.8552959903631044
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "lag_part1",
+      "policy": "old_05",
+      "images": 963,
+      "threshold": 0.5,
+      "errors": 175,
+      "fn": 132,
+      "fp": 43,
+      "brier": 0.13448138887601535,
+      "auc": 0.8915597633136094
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "lag_part1",
+      "policy": "robust_05",
+      "images": 963,
+      "threshold": 0.5,
+      "errors": 159,
+      "fn": 93,
+      "fp": 66,
+      "brier": 0.11552028767772533,
+      "auc": 0.9095952662721893
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "lag_part1",
+      "policy": "old_calibrated",
+      "images": 963,
+      "threshold": 0.5991034507751465,
+      "errors": 187,
+      "fn": 157,
+      "fp": 30,
+      "brier": 0.13448138887601535,
+      "auc": 0.8915597633136094
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "lag_part1",
+      "policy": "robust_calibrated",
+      "images": 963,
+      "threshold": 0.7143554687499993,
+      "errors": 167,
+      "fn": 141,
+      "fp": 26,
+      "brier": 0.11552028767772533,
+      "auc": 0.9095952662721893
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "les_av",
+      "policy": "old_05",
+      "images": 4,
+      "threshold": 0.5,
+      "errors": 1,
+      "fn": 0,
+      "fp": 1,
+      "brier": 0.2037545638628827,
+      "auc": 0.75
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "les_av",
+      "policy": "robust_05",
+      "images": 4,
+      "threshold": 0.5,
+      "errors": 2,
+      "fn": 0,
+      "fp": 2,
+      "brier": 0.32076889276504517,
+      "auc": 0.75
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "les_av",
+      "policy": "old_calibrated",
+      "images": 4,
+      "threshold": 0.5991034507751465,
+      "errors": 1,
+      "fn": 0,
+      "fp": 1,
+      "brier": 0.2037545638628827,
+      "auc": 0.75
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "les_av",
+      "policy": "robust_calibrated",
+      "images": 4,
+      "threshold": 0.7143554687499993,
+      "errors": 1,
+      "fn": 0,
+      "fp": 1,
+      "brier": 0.32076889276504517,
+      "auc": 0.75
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "mshf",
+      "policy": "old_05",
+      "images": 9,
+      "threshold": 0.5,
+      "errors": 1,
+      "fn": 1,
+      "fp": 0,
+      "brier": 0.08914444293137563,
+      "auc": null
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "mshf",
+      "policy": "robust_05",
+      "images": 9,
+      "threshold": 0.5,
+      "errors": 2,
+      "fn": 2,
+      "fp": 0,
+      "brier": 0.11996044715245564,
+      "auc": null
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "mshf",
+      "policy": "old_calibrated",
+      "images": 9,
+      "threshold": 0.5991034507751465,
+      "errors": 2,
+      "fn": 2,
+      "fp": 0,
+      "brier": 0.08914444293137563,
+      "auc": null
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "mshf",
+      "policy": "robust_calibrated",
+      "images": 9,
+      "threshold": 0.7143554687499993,
+      "errors": 2,
+      "fn": 2,
+      "fp": 0,
+      "brier": 0.11996044715245564,
+      "auc": null
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "papila",
+      "policy": "old_05",
+      "images": 420,
+      "threshold": 0.5,
+      "errors": 101,
+      "fn": 56,
+      "fp": 45,
+      "brier": 0.1619690073119814,
+      "auc": 0.7322840081460772
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "papila",
+      "policy": "robust_05",
+      "images": 420,
+      "threshold": 0.5,
+      "errors": 86,
+      "fn": 37,
+      "fp": 49,
+      "brier": 0.15358671504359878,
+      "auc": 0.7759483621552588
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "papila",
+      "policy": "old_calibrated",
+      "images": 420,
+      "threshold": 0.5991034507751465,
+      "errors": 89,
+      "fn": 63,
+      "fp": 26,
+      "brier": 0.1619690073119814,
+      "auc": 0.7322840081460772
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "papila",
+      "policy": "robust_calibrated",
+      "images": 420,
+      "threshold": 0.7143554687499993,
+      "errors": 83,
+      "fn": 58,
+      "fp": 25,
+      "brier": 0.15358671504359878,
+      "auc": 0.7759483621552588
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "rim_one_dl",
+      "policy": "old_05",
+      "images": 485,
+      "threshold": 0.5,
+      "errors": 249,
+      "fn": 92,
+      "fp": 157,
+      "brier": 0.3229347363498416,
+      "auc": 0.458429303811576
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "rim_one_dl",
+      "policy": "robust_05",
+      "images": 485,
+      "threshold": 0.5,
+      "errors": 219,
+      "fn": 70,
+      "fp": 149,
+      "brier": 0.26042999220464724,
+      "auc": 0.6022642841221487
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "rim_one_dl",
+      "policy": "old_calibrated",
+      "images": 485,
+      "threshold": 0.5991034507751465,
+      "errors": 239,
+      "fn": 128,
+      "fp": 111,
+      "brier": 0.3229347363498416,
+      "auc": 0.458429303811576
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "rim_one_dl",
+      "policy": "robust_calibrated",
+      "images": 485,
+      "threshold": 0.7143554687499993,
+      "errors": 182,
+      "fn": 136,
+      "fp": 46,
+      "brier": 0.26042999220464724,
+      "auc": 0.6022642841221487
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "DATASET_101/ACRIMA",
+      "policy": "old_05",
+      "images": 705,
+      "threshold": 0.5,
+      "errors": 196,
+      "fn": 105,
+      "fp": 91,
+      "brier": 0.19658829275471182,
+      "auc": 0.7810875747768953
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "DATASET_101/ACRIMA",
+      "policy": "robust_05",
+      "images": 705,
+      "threshold": 0.5,
+      "errors": 216,
+      "fn": 90,
+      "fp": 126,
+      "brier": 0.21029347800232753,
+      "auc": 0.742926841227812
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "DATASET_101/ACRIMA",
+      "policy": "old_calibrated",
+      "images": 705,
+      "threshold": 0.5991034507751465,
+      "errors": 196,
+      "fn": 130,
+      "fp": 66,
+      "brier": 0.19658829275471182,
+      "auc": 0.7810875747768953
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "DATASET_101/ACRIMA",
+      "policy": "robust_calibrated",
+      "images": 705,
+      "threshold": 0.7143554687499993,
+      "errors": 244,
+      "fn": 176,
+      "fp": 68,
+      "brier": 0.21029347800232753,
+      "auc": 0.742926841227812
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "DATASET_101/ODIR-5K",
+      "policy": "old_05",
+      "images": 330,
+      "threshold": 0.5,
+      "errors": 24,
+      "fn": 7,
+      "fp": 17,
+      "brier": 0.055364107860358606,
+      "auc": 0.8576747334574377
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "DATASET_101/ODIR-5K",
+      "policy": "robust_05",
+      "images": 330,
+      "threshold": 0.5,
+      "errors": 31,
+      "fn": 5,
+      "fp": 26,
+      "brier": 0.06833288529844588,
+      "auc": 0.8700287696733796
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "DATASET_101/ODIR-5K",
+      "policy": "old_calibrated",
+      "images": 330,
+      "threshold": 0.5991034507751465,
+      "errors": 21,
+      "fn": 9,
+      "fp": 12,
+      "brier": 0.055364107860358606,
+      "auc": 0.8576747334574377
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "DATASET_101/ODIR-5K",
+      "policy": "robust_calibrated",
+      "images": 330,
+      "threshold": 0.7143554687499993,
+      "errors": 20,
+      "fn": 9,
+      "fp": 11,
+      "brier": 0.06833288529844588,
+      "auc": 0.8700287696733796
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "Kaggle-Eye_diseases_classification",
+      "policy": "old_05",
+      "images": 133,
+      "threshold": 0.5,
+      "errors": 11,
+      "fn": 7,
+      "fp": 4,
+      "brier": 0.05234100760850924,
+      "auc": 0.9848039215686275
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "Kaggle-Eye_diseases_classification",
+      "policy": "robust_05",
+      "images": 133,
+      "threshold": 0.5,
+      "errors": 6,
+      "fn": 1,
+      "fp": 5,
+      "brier": 0.03228694522099437,
+      "auc": 0.9963235294117646
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "Kaggle-Eye_diseases_classification",
+      "policy": "old_calibrated",
+      "images": 133,
+      "threshold": 0.5991034507751465,
+      "errors": 11,
+      "fn": 9,
+      "fp": 2,
+      "brier": 0.05234100760850924,
+      "auc": 0.9848039215686275
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "Kaggle-Eye_diseases_classification",
+      "policy": "robust_calibrated",
+      "images": 133,
+      "threshold": 0.7143554687499993,
+      "errors": 6,
+      "fn": 6,
+      "fp": 0,
+      "brier": 0.03228694522099437,
+      "auc": 0.9963235294117646
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "airogs-light-v2",
+      "policy": "old_05",
+      "images": 768,
+      "threshold": 0.5,
+      "errors": 113,
+      "fn": 61,
+      "fp": 52,
+      "brier": 0.1049860108024287,
+      "auc": 0.9308268229166666
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "airogs-light-v2",
+      "policy": "robust_05",
+      "images": 768,
+      "threshold": 0.5,
+      "errors": 102,
+      "fn": 31,
+      "fp": 71,
+      "brier": 0.09497526008094782,
+      "auc": 0.9465433756510416
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "airogs-light-v2",
+      "policy": "old_calibrated",
+      "images": 768,
+      "threshold": 0.5991034507751465,
+      "errors": 115,
+      "fn": 78,
+      "fp": 37,
+      "brier": 0.1049860108024287,
+      "auc": 0.9308268229166666
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "airogs-light-v2",
+      "policy": "robust_calibrated",
+      "images": 768,
+      "threshold": 0.7143554687499993,
+      "errors": 101,
+      "fn": 63,
+      "fp": 38,
+      "brier": 0.09497526008094782,
+      "auc": 0.9465433756510416
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "beh",
+      "policy": "old_05",
+      "images": 67,
+      "threshold": 0.5,
+      "errors": 17,
+      "fn": 9,
+      "fp": 8,
+      "brier": 0.1787084645961678,
+      "auc": 0.7564705882352941
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "beh",
+      "policy": "robust_05",
+      "images": 67,
+      "threshold": 0.5,
+      "errors": 16,
+      "fn": 8,
+      "fp": 8,
+      "brier": 0.1581691101798072,
+      "auc": 0.8258823529411764
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "beh",
+      "policy": "old_calibrated",
+      "images": 67,
+      "threshold": 0.5991034507751465,
+      "errors": 15,
+      "fn": 11,
+      "fp": 4,
+      "brier": 0.1787084645961678,
+      "auc": 0.7564705882352941
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "beh",
+      "policy": "robust_calibrated",
+      "images": 67,
+      "threshold": 0.7143554687499993,
+      "errors": 12,
+      "fn": 9,
+      "fp": 3,
+      "brier": 0.1581691101798072,
+      "auc": 0.8258823529411764
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "crfo",
+      "policy": "old_05",
+      "images": 13,
+      "threshold": 0.5,
+      "errors": 6,
+      "fn": 1,
+      "fp": 5,
+      "brier": 0.3906247931477446,
+      "auc": 0.35
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "crfo",
+      "policy": "robust_05",
+      "images": 13,
+      "threshold": 0.5,
+      "errors": 6,
+      "fn": 1,
+      "fp": 5,
+      "brier": 0.3566886278299185,
+      "auc": 0.35000000000000003
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "crfo",
+      "policy": "old_calibrated",
+      "images": 13,
+      "threshold": 0.5991034507751465,
+      "errors": 6,
+      "fn": 1,
+      "fp": 5,
+      "brier": 0.3906247931477446,
+      "auc": 0.35
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "crfo",
+      "policy": "robust_calibrated",
+      "images": 13,
+      "threshold": 0.7143554687499993,
+      "errors": 10,
+      "fn": 5,
+      "fp": 5,
+      "brier": 0.3566886278299185,
+      "auc": 0.35000000000000003
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "fives",
+      "policy": "old_05",
+      "images": 145,
+      "threshold": 0.5,
+      "errors": 42,
+      "fn": 0,
+      "fp": 42,
+      "brier": 0.2464834593706915,
+      "auc": 0.9170156071564523
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "fives",
+      "policy": "robust_05",
+      "images": 145,
+      "threshold": 0.5,
+      "errors": 33,
+      "fn": 2,
+      "fp": 31,
+      "brier": 0.18569168035678238,
+      "auc": 0.9362390559573658
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "fives",
+      "policy": "old_calibrated",
+      "images": 145,
+      "threshold": 0.5991034507751465,
+      "errors": 37,
+      "fn": 0,
+      "fp": 37,
+      "brier": 0.2464834593706915,
+      "auc": 0.9170156071564523
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "fives",
+      "policy": "robust_calibrated",
+      "images": 145,
+      "threshold": 0.7143554687499993,
+      "errors": 31,
+      "fn": 4,
+      "fp": 27,
+      "brier": 0.18569168035678238,
+      "auc": 0.9362390559573658
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "fundus_avseg",
+      "policy": "old_05",
+      "images": 15,
+      "threshold": 0.5,
+      "errors": 6,
+      "fn": 4,
+      "fp": 2,
+      "brier": 0.29720545645690205,
+      "auc": 0.611111111111111
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "fundus_avseg",
+      "policy": "robust_05",
+      "images": 15,
+      "threshold": 0.5,
+      "errors": 5,
+      "fn": 3,
+      "fp": 2,
+      "brier": 0.24882238773452722,
+      "auc": 0.7037037037037037
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "fundus_avseg",
+      "policy": "old_calibrated",
+      "images": 15,
+      "threshold": 0.5991034507751465,
+      "errors": 6,
+      "fn": 4,
+      "fp": 2,
+      "brier": 0.29720545645690205,
+      "auc": 0.611111111111111
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "fundus_avseg",
+      "policy": "robust_calibrated",
+      "images": 15,
+      "threshold": 0.7143554687499993,
+      "errors": 4,
+      "fn": 3,
+      "fp": 1,
+      "brier": 0.24882238773452722,
+      "auc": 0.7037037037037037
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "glaucoma_third_party_mirror",
+      "policy": "old_05",
+      "images": 1004,
+      "threshold": 0.5,
+      "errors": 373,
+      "fn": 236,
+      "fp": 137,
+      "brier": 0.2970606059890071,
+      "auc": 0.5101766632401807
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "glaucoma_third_party_mirror",
+      "policy": "robust_05",
+      "images": 1004,
+      "threshold": 0.5,
+      "errors": 363,
+      "fn": 249,
+      "fp": 114,
+      "brier": 0.2929242466214497,
+      "auc": 0.5074777079199636
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "glaucoma_third_party_mirror",
+      "policy": "old_calibrated",
+      "images": 1004,
+      "threshold": 0.5991034507751465,
+      "errors": 355,
+      "fn": 246,
+      "fp": 109,
+      "brier": 0.2970606059890071,
+      "auc": 0.5101766632401807
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "glaucoma_third_party_mirror",
+      "policy": "robust_calibrated",
+      "images": 1004,
+      "threshold": 0.7143554687499993,
+      "errors": 337,
+      "fn": 275,
+      "fp": 62,
+      "brier": 0.2929242466214497,
+      "auc": 0.5074777079199636
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "grape",
+      "policy": "old_05",
+      "images": 108,
+      "threshold": 0.5,
+      "errors": 1,
+      "fn": 1,
+      "fp": 0,
+      "brier": 0.0115242046163795,
+      "auc": null
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "grape",
+      "policy": "robust_05",
+      "images": 108,
+      "threshold": 0.5,
+      "errors": 7,
+      "fn": 7,
+      "fp": 0,
+      "brier": 0.05056295936962366,
+      "auc": null
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "grape",
+      "policy": "old_calibrated",
+      "images": 108,
+      "threshold": 0.5991034507751465,
+      "errors": 1,
+      "fn": 1,
+      "fp": 0,
+      "brier": 0.0115242046163795,
+      "auc": null
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "grape",
+      "policy": "robust_calibrated",
+      "images": 108,
+      "threshold": 0.7143554687499993,
+      "errors": 11,
+      "fn": 11,
+      "fp": 0,
+      "brier": 0.05056295936962366,
+      "auc": null
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "hrf",
+      "policy": "old_05",
+      "images": 6,
+      "threshold": 0.5,
+      "errors": 2,
+      "fn": 1,
+      "fp": 1,
+      "brier": 0.2267081081791915,
+      "auc": 0.7777777777777778
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "hrf",
+      "policy": "robust_05",
+      "images": 6,
+      "threshold": 0.5,
+      "errors": 0,
+      "fn": 0,
+      "fp": 0,
+      "brier": 0.09006413584575057,
+      "auc": 1.0
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "hrf",
+      "policy": "old_calibrated",
+      "images": 6,
+      "threshold": 0.5991034507751465,
+      "errors": 1,
+      "fn": 1,
+      "fp": 0,
+      "brier": 0.2267081081791915,
+      "auc": 0.7777777777777778
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "hrf",
+      "policy": "robust_calibrated",
+      "images": 6,
+      "threshold": 0.7143554687499993,
+      "errors": 3,
+      "fn": 3,
+      "fp": 0,
+      "brier": 0.09006413584575057,
+      "auc": 1.0
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "hygd-1.1.0",
+      "policy": "old_05",
+      "images": 737,
+      "threshold": 0.5,
+      "errors": 168,
+      "fn": 31,
+      "fp": 137,
+      "brier": 0.1814532809211661,
+      "auc": 0.729789434104155
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "hygd-1.1.0",
+      "policy": "robust_05",
+      "images": 737,
+      "threshold": 0.5,
+      "errors": 153,
+      "fn": 76,
+      "fp": 77,
+      "brier": 0.1584800532793249,
+      "auc": 0.8223961270915585
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "hygd-1.1.0",
+      "policy": "old_calibrated",
+      "images": 737,
+      "threshold": 0.5991034507751465,
+      "errors": 166,
+      "fn": 39,
+      "fp": 127,
+      "brier": 0.1814532809211661,
+      "auc": 0.729789434104155
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "hygd-1.1.0",
+      "policy": "robust_calibrated",
+      "images": 737,
+      "threshold": 0.7143554687499993,
+      "errors": 195,
+      "fn": 141,
+      "fp": 54,
+      "brier": 0.1584800532793249,
+      "auc": 0.8223961270915585
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "keh",
+      "policy": "old_05",
+      "images": 305,
+      "threshold": 0.5,
+      "errors": 66,
+      "fn": 51,
+      "fp": 15,
+      "brier": 0.14323706577126621,
+      "auc": 0.9125795904319395
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "keh",
+      "policy": "robust_05",
+      "images": 305,
+      "threshold": 0.5,
+      "errors": 59,
+      "fn": 44,
+      "fp": 15,
+      "brier": 0.12660925215548985,
+      "auc": 0.927895370848391
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "keh",
+      "policy": "old_calibrated",
+      "images": 305,
+      "threshold": 0.5991034507751465,
+      "errors": 72,
+      "fn": 60,
+      "fp": 12,
+      "brier": 0.14323706577126621,
+      "auc": 0.9125795904319395
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "keh",
+      "policy": "robust_calibrated",
+      "images": 305,
+      "threshold": 0.7143554687499993,
+      "errors": 76,
+      "fn": 69,
+      "fp": 7,
+      "brier": 0.12660925215548985,
+      "auc": 0.927895370848391
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "lag_part1",
+      "policy": "old_05",
+      "images": 963,
+      "threshold": 0.5,
+      "errors": 120,
+      "fn": 83,
+      "fp": 37,
+      "brier": 0.09436984654646124,
+      "auc": 0.9425751479289941
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "lag_part1",
+      "policy": "robust_05",
+      "images": 963,
+      "threshold": 0.5,
+      "errors": 108,
+      "fn": 78,
+      "fp": 30,
+      "brier": 0.08450846300060763,
+      "auc": 0.9562011834319527
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "lag_part1",
+      "policy": "old_calibrated",
+      "images": 963,
+      "threshold": 0.5991034507751465,
+      "errors": 127,
+      "fn": 99,
+      "fp": 28,
+      "brier": 0.09436984654646124,
+      "auc": 0.9425751479289941
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "lag_part1",
+      "policy": "robust_calibrated",
+      "images": 963,
+      "threshold": 0.7143554687499993,
+      "errors": 125,
+      "fn": 105,
+      "fp": 20,
+      "brier": 0.08450846300060763,
+      "auc": 0.9562011834319527
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "les_av",
+      "policy": "old_05",
+      "images": 4,
+      "threshold": 0.5,
+      "errors": 1,
+      "fn": 0,
+      "fp": 1,
+      "brier": 0.24940711952268307,
+      "auc": 0.75
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "les_av",
+      "policy": "robust_05",
+      "images": 4,
+      "threshold": 0.5,
+      "errors": 2,
+      "fn": 0,
+      "fp": 2,
+      "brier": 0.3045903444290161,
+      "auc": 0.75
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "les_av",
+      "policy": "old_calibrated",
+      "images": 4,
+      "threshold": 0.5991034507751465,
+      "errors": 1,
+      "fn": 0,
+      "fp": 1,
+      "brier": 0.24940711952268307,
+      "auc": 0.75
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "les_av",
+      "policy": "robust_calibrated",
+      "images": 4,
+      "threshold": 0.7143554687499993,
+      "errors": 1,
+      "fn": 0,
+      "fp": 1,
+      "brier": 0.3045903444290161,
+      "auc": 0.75
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "mshf",
+      "policy": "old_05",
+      "images": 9,
+      "threshold": 0.5,
+      "errors": 0,
+      "fn": 0,
+      "fp": 0,
+      "brier": 0.0009976436649938118,
+      "auc": null
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "mshf",
+      "policy": "robust_05",
+      "images": 9,
+      "threshold": 0.5,
+      "errors": 1,
+      "fn": 1,
+      "fp": 0,
+      "brier": 0.0771321521864997,
+      "auc": null
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "mshf",
+      "policy": "old_calibrated",
+      "images": 9,
+      "threshold": 0.5991034507751465,
+      "errors": 0,
+      "fn": 0,
+      "fp": 0,
+      "brier": 0.0009976436649938118,
+      "auc": null
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "mshf",
+      "policy": "robust_calibrated",
+      "images": 9,
+      "threshold": 0.7143554687499993,
+      "errors": 1,
+      "fn": 1,
+      "fp": 0,
+      "brier": 0.0771321521864997,
+      "auc": null
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "papila",
+      "policy": "old_05",
+      "images": 420,
+      "threshold": 0.5,
+      "errors": 87,
+      "fn": 42,
+      "fp": 45,
+      "brier": 0.15393007230224087,
+      "auc": 0.7555486521003763
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "papila",
+      "policy": "robust_05",
+      "images": 420,
+      "threshold": 0.5,
+      "errors": 76,
+      "fn": 39,
+      "fp": 37,
+      "brier": 0.1250945393777826,
+      "auc": 0.8315729522626073
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "papila",
+      "policy": "old_calibrated",
+      "images": 420,
+      "threshold": 0.5991034507751465,
+      "errors": 78,
+      "fn": 48,
+      "fp": 30,
+      "brier": 0.15393007230224087,
+      "auc": 0.7555486521003763
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "papila",
+      "policy": "robust_calibrated",
+      "images": 420,
+      "threshold": 0.7143554687499993,
+      "errors": 58,
+      "fn": 44,
+      "fp": 14,
+      "brier": 0.1250945393777826,
+      "auc": 0.8315729522626073
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "rim_one_dl",
+      "policy": "old_05",
+      "images": 485,
+      "threshold": 0.5,
+      "errors": 272,
+      "fn": 27,
+      "fp": 245,
+      "brier": 0.4032751953302387,
+      "auc": 0.5425365926146073
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "rim_one_dl",
+      "policy": "robust_05",
+      "images": 485,
+      "threshold": 0.5,
+      "errors": 199,
+      "fn": 50,
+      "fp": 149,
+      "brier": 0.25510062182567766,
+      "auc": 0.6888048889219109
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "rim_one_dl",
+      "policy": "old_calibrated",
+      "images": 485,
+      "threshold": 0.5991034507751465,
+      "errors": 260,
+      "fn": 43,
+      "fp": 217,
+      "brier": 0.4032751953302387,
+      "auc": 0.5425365926146073
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "rim_one_dl",
+      "policy": "robust_calibrated",
+      "images": 485,
+      "threshold": 0.7143554687499993,
+      "errors": 159,
+      "fn": 82,
+      "fp": 77,
+      "brier": 0.25510062182567766,
+      "auc": 0.6888048889219109
+    }
+  ],
+  "paired": [
+    {
+      "domain": "arcnet_partial",
+      "source": "ALL",
+      "calibrated": false,
+      "errors_delta": -150,
+      "groups": 5339,
+      "error_rate_delta": -0.024127392633102783,
+      "interval_95": [
+        -0.03466209054368423,
+        -0.012666196234198413
+      ]
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "ALL",
+      "calibrated": true,
+      "errors_delta": -135,
+      "groups": 5339,
+      "error_rate_delta": -0.021714653369792506,
+      "interval_95": [
+        -0.031192320225426933,
+        -0.011609928501296399
+      ]
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "DATASET_101/ACRIMA",
+      "calibrated": false,
+      "errors_delta": -24,
+      "groups": 705,
+      "error_rate_delta": -0.03404255319148936,
+      "interval_95": [
+        -0.07375886524822695,
+        0.007127659574467891
+      ]
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "DATASET_101/ACRIMA",
+      "calibrated": true,
+      "errors_delta": -18,
+      "groups": 705,
+      "error_rate_delta": -0.02553191489361702,
+      "interval_95": [
+        -0.0524822695035461,
+        3.546099290760791e-05
+      ]
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "DATASET_101/ODIR-5K",
+      "calibrated": false,
+      "errors_delta": 1,
+      "groups": 206,
+      "error_rate_delta": 0.0030303030303030303,
+      "interval_95": [
+        -0.024317962784491068,
+        0.03058338492711205
+      ]
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "DATASET_101/ODIR-5K",
+      "calibrated": true,
+      "errors_delta": 3,
+      "groups": 206,
+      "error_rate_delta": 0.00909090909090909,
+      "interval_95": [
+        -0.009174311926605505,
+        0.03003003003003003
+      ]
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "Kaggle-Eye_diseases_classification",
+      "calibrated": false,
+      "errors_delta": -9,
+      "groups": 132,
+      "error_rate_delta": -0.06766917293233082,
+      "interval_95": [
+        -0.15037593984962405,
+        0.014925373134328358
+      ]
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "Kaggle-Eye_diseases_classification",
+      "calibrated": true,
+      "errors_delta": -9,
+      "groups": 132,
+      "error_rate_delta": -0.06766917293233082,
+      "interval_95": [
+        -0.1428841991341991,
+        0.007518796992481203
+      ]
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "airogs-light-v2",
+      "calibrated": false,
+      "errors_delta": -51,
+      "groups": 768,
+      "error_rate_delta": -0.06640625,
+      "interval_95": [
+        -0.09765625,
+        -0.03515625
+      ]
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "airogs-light-v2",
+      "calibrated": true,
+      "errors_delta": -68,
+      "groups": 768,
+      "error_rate_delta": -0.08854166666666667,
+      "interval_95": [
+        -0.11458333333333333,
+        -0.0625
+      ]
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "beh",
+      "calibrated": false,
+      "errors_delta": -3,
+      "groups": 67,
+      "error_rate_delta": -0.04477611940298507,
+      "interval_95": [
+        -0.13432835820895522,
+        0.04477611940298507
+      ]
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "beh",
+      "calibrated": true,
+      "errors_delta": -9,
+      "groups": 67,
+      "error_rate_delta": -0.13432835820895522,
+      "interval_95": [
+        -0.23880597014925373,
+        -0.04477611940298507
+      ]
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "crfo",
+      "calibrated": false,
+      "errors_delta": 4,
+      "groups": 7,
+      "error_rate_delta": 0.3076923076923077,
+      "interval_95": [
+        0.09090909090909091,
+        0.46153846153846156
+      ]
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "crfo",
+      "calibrated": true,
+      "errors_delta": 3,
+      "groups": 7,
+      "error_rate_delta": 0.23076923076923078,
+      "interval_95": [
+        -0.09090909090909091,
+        0.42857142857142855
+      ]
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "fives",
+      "calibrated": false,
+      "errors_delta": -3,
+      "groups": 144,
+      "error_rate_delta": -0.020689655172413793,
+      "interval_95": [
+        -0.0896551724137931,
+        0.041379310344827586
+      ]
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "fives",
+      "calibrated": true,
+      "errors_delta": 1,
+      "groups": 144,
+      "error_rate_delta": 0.006896551724137931,
+      "interval_95": [
+        -0.06896551724137931,
+        0.0763888888888889
+      ]
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "fundus_avseg",
+      "calibrated": false,
+      "errors_delta": 1,
+      "groups": 15,
+      "error_rate_delta": 0.06666666666666667,
+      "interval_95": [
+        0.0,
+        0.2
+      ]
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "fundus_avseg",
+      "calibrated": true,
+      "errors_delta": 0,
+      "groups": 15,
+      "error_rate_delta": 0.0,
+      "interval_95": [
+        -0.2,
+        0.2
+      ]
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "glaucoma_third_party_mirror",
+      "calibrated": false,
+      "errors_delta": 20,
+      "groups": 1004,
+      "error_rate_delta": 0.0199203187250996,
+      "interval_95": [
+        -0.00199203187250996,
+        0.043824701195219126
+      ]
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "glaucoma_third_party_mirror",
+      "calibrated": true,
+      "errors_delta": 10,
+      "groups": 1004,
+      "error_rate_delta": 0.0099601593625498,
+      "interval_95": [
+        -0.00796812749003984,
+        0.02888446215139442
+      ]
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "grape",
+      "calibrated": false,
+      "errors_delta": -6,
+      "groups": 28,
+      "error_rate_delta": -0.05555555555555555,
+      "interval_95": [
+        -0.13542930825242716,
+        0.027285353535353465
+      ]
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "grape",
+      "calibrated": true,
+      "errors_delta": 2,
+      "groups": 28,
+      "error_rate_delta": 0.018518518518518517,
+      "interval_95": [
+        -0.0782608695652174,
+        0.11292617361657474
+      ]
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "hrf",
+      "calibrated": false,
+      "errors_delta": 0,
+      "groups": 6,
+      "error_rate_delta": 0.0,
+      "interval_95": [
+        -0.6666666666666666,
+        0.6666666666666666
+      ]
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "hrf",
+      "calibrated": true,
+      "errors_delta": -1,
+      "groups": 6,
+      "error_rate_delta": -0.16666666666666666,
+      "interval_95": [
+        -0.6666666666666666,
+        0.3333333333333333
+      ]
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "hygd-1.1.0",
+      "calibrated": false,
+      "errors_delta": 13,
+      "groups": 283,
+      "error_rate_delta": 0.017639077340569877,
+      "interval_95": [
+        -0.019211292822403934,
+        0.05555555555555555
+      ]
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "hygd-1.1.0",
+      "calibrated": true,
+      "errors_delta": 50,
+      "groups": 283,
+      "error_rate_delta": 0.06784260515603799,
+      "interval_95": [
+        0.026197104572713646,
+        0.10951891205717106
+      ]
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "keh",
+      "calibrated": false,
+      "errors_delta": -34,
+      "groups": 305,
+      "error_rate_delta": -0.11147540983606558,
+      "interval_95": [
+        -0.15737704918032788,
+        -0.06557377049180328
+      ]
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "keh",
+      "calibrated": true,
+      "errors_delta": -16,
+      "groups": 305,
+      "error_rate_delta": -0.05245901639344262,
+      "interval_95": [
+        -0.08852459016393442,
+        -0.01639344262295082
+      ]
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "lag_part1",
+      "calibrated": false,
+      "errors_delta": -16,
+      "groups": 963,
+      "error_rate_delta": -0.016614745586708203,
+      "interval_95": [
+        -0.03842159916926272,
+        0.004153686396677051
+      ]
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "lag_part1",
+      "calibrated": true,
+      "errors_delta": -20,
+      "groups": 963,
+      "error_rate_delta": -0.020768431983385256,
+      "interval_95": [
+        -0.03946002076843198,
+        -0.0020768431983385254
+      ]
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "les_av",
+      "calibrated": false,
+      "errors_delta": 1,
+      "groups": 4,
+      "error_rate_delta": 0.25,
+      "interval_95": [
+        0.0,
+        0.75
+      ]
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "les_av",
+      "calibrated": true,
+      "errors_delta": 0,
+      "groups": 4,
+      "error_rate_delta": 0.0,
+      "interval_95": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "mshf",
+      "calibrated": false,
+      "errors_delta": 1,
+      "groups": 9,
+      "error_rate_delta": 0.1111111111111111,
+      "interval_95": [
+        0.0,
+        0.3333333333333333
+      ]
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "mshf",
+      "calibrated": true,
+      "errors_delta": 0,
+      "groups": 9,
+      "error_rate_delta": 0.0,
+      "interval_95": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "papila",
+      "calibrated": false,
+      "errors_delta": -15,
+      "groups": 210,
+      "error_rate_delta": -0.03571428571428571,
+      "interval_95": [
+        -0.07142857142857142,
+        -0.002380952380952381
+      ]
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "papila",
+      "calibrated": true,
+      "errors_delta": -6,
+      "groups": 210,
+      "error_rate_delta": -0.014285714285714285,
+      "interval_95": [
+        -0.040535714285714286,
+        0.011904761904761904
+      ]
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "rim_one_dl",
+      "calibrated": false,
+      "errors_delta": -30,
+      "groups": 485,
+      "error_rate_delta": -0.061855670103092786,
+      "interval_95": [
+        -0.10515463917525773,
+        -0.016443298969072446
+      ]
+    },
+    {
+      "domain": "arcnet_partial",
+      "source": "rim_one_dl",
+      "calibrated": true,
+      "errors_delta": -57,
+      "groups": 485,
+      "error_rate_delta": -0.11752577319587629,
+      "interval_95": [
+        -0.16082474226804125,
+        -0.07628865979381444
+      ]
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "ALL",
+      "calibrated": false,
+      "errors_delta": -122,
+      "groups": 5339,
+      "error_rate_delta": -0.019623612674923598,
+      "interval_95": [
+        -0.028827747199669962,
+        -0.01065312783645835
+      ]
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "ALL",
+      "calibrated": true,
+      "errors_delta": -74,
+      "groups": 5339,
+      "error_rate_delta": -0.011902847032330707,
+      "interval_95": [
+        -0.02165201742898409,
+        -0.0016155750554743785
+      ]
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "DATASET_101/ACRIMA",
+      "calibrated": false,
+      "errors_delta": 20,
+      "groups": 705,
+      "error_rate_delta": 0.028368794326241134,
+      "interval_95": [
+        0.0,
+        0.05815602836879433
+      ]
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "DATASET_101/ACRIMA",
+      "calibrated": true,
+      "errors_delta": 48,
+      "groups": 705,
+      "error_rate_delta": 0.06808510638297872,
+      "interval_95": [
+        0.03971631205673759,
+        0.09787234042553192
+      ]
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "DATASET_101/ODIR-5K",
+      "calibrated": false,
+      "errors_delta": 7,
+      "groups": 206,
+      "error_rate_delta": 0.021212121212121213,
+      "interval_95": [
+        -0.0030773993808049537,
+        0.04703310384508545
+      ]
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "DATASET_101/ODIR-5K",
+      "calibrated": true,
+      "errors_delta": -1,
+      "groups": 206,
+      "error_rate_delta": -0.0030303030303030303,
+      "interval_95": [
+        -0.023325320102978536,
+        0.017965420510330683
+      ]
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "Kaggle-Eye_diseases_classification",
+      "calibrated": false,
+      "errors_delta": -5,
+      "groups": 132,
+      "error_rate_delta": -0.03759398496240601,
+      "interval_95": [
+        -0.08270676691729323,
+        0.007464089327797097
+      ]
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "Kaggle-Eye_diseases_classification",
+      "calibrated": true,
+      "errors_delta": -5,
+      "groups": 132,
+      "error_rate_delta": -0.03759398496240601,
+      "interval_95": [
+        -0.07575757575757576,
+        0.0
+      ]
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "airogs-light-v2",
+      "calibrated": false,
+      "errors_delta": -11,
+      "groups": 768,
+      "error_rate_delta": -0.014322916666666666,
+      "interval_95": [
+        -0.037760416666666664,
+        0.0078125
+      ]
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "airogs-light-v2",
+      "calibrated": true,
+      "errors_delta": -14,
+      "groups": 768,
+      "error_rate_delta": -0.018229166666666668,
+      "interval_95": [
+        -0.037760416666666664,
+        0.0026041666666666665
+      ]
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "beh",
+      "calibrated": false,
+      "errors_delta": -1,
+      "groups": 67,
+      "error_rate_delta": -0.014925373134328358,
+      "interval_95": [
+        -0.07462686567164178,
+        0.05970149253731343
+      ]
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "beh",
+      "calibrated": true,
+      "errors_delta": -3,
+      "groups": 67,
+      "error_rate_delta": -0.04477611940298507,
+      "interval_95": [
+        -0.13432835820895522,
+        0.04477611940298507
+      ]
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "crfo",
+      "calibrated": false,
+      "errors_delta": 0,
+      "groups": 7,
+      "error_rate_delta": 0.0,
+      "interval_95": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "crfo",
+      "calibrated": true,
+      "errors_delta": 4,
+      "groups": 7,
+      "error_rate_delta": 0.3076923076923077,
+      "interval_95": [
+        0.07142857142857142,
+        0.6153846153846154
+      ]
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "fives",
+      "calibrated": false,
+      "errors_delta": -9,
+      "groups": 144,
+      "error_rate_delta": -0.06206896551724138,
+      "interval_95": [
+        -0.1111111111111111,
+        -0.013888888888888888
+      ]
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "fives",
+      "calibrated": true,
+      "errors_delta": -6,
+      "groups": 144,
+      "error_rate_delta": -0.041379310344827586,
+      "interval_95": [
+        -0.0958904109589041,
+        0.00684931506849315
+      ]
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "fundus_avseg",
+      "calibrated": false,
+      "errors_delta": -1,
+      "groups": 15,
+      "error_rate_delta": -0.06666666666666667,
+      "interval_95": [
+        -0.26666666666666666,
+        0.13333333333333333
+      ]
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "fundus_avseg",
+      "calibrated": true,
+      "errors_delta": -2,
+      "groups": 15,
+      "error_rate_delta": -0.13333333333333333,
+      "interval_95": [
+        -0.3333333333333333,
+        0.0
+      ]
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "glaucoma_third_party_mirror",
+      "calibrated": false,
+      "errors_delta": -10,
+      "groups": 1004,
+      "error_rate_delta": -0.0099601593625498,
+      "interval_95": [
+        -0.03187250996015936,
+        0.012948207171314742
+      ]
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "glaucoma_third_party_mirror",
+      "calibrated": true,
+      "errors_delta": -18,
+      "groups": 1004,
+      "error_rate_delta": -0.017928286852589643,
+      "interval_95": [
+        -0.037848605577689244,
+        0.00099601593625498
+      ]
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "grape",
+      "calibrated": false,
+      "errors_delta": 6,
+      "groups": 28,
+      "error_rate_delta": 0.05555555555555555,
+      "interval_95": [
+        0.009259259259259259,
+        0.11237664875427446
+      ]
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "grape",
+      "calibrated": true,
+      "errors_delta": 10,
+      "groups": 28,
+      "error_rate_delta": 0.09259259259259259,
+      "interval_95": [
+        0.022986312187417743,
+        0.1770018555523836
+      ]
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "hrf",
+      "calibrated": false,
+      "errors_delta": -2,
+      "groups": 6,
+      "error_rate_delta": -0.3333333333333333,
+      "interval_95": [
+        -0.6666666666666666,
+        0.0
+      ]
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "hrf",
+      "calibrated": true,
+      "errors_delta": 2,
+      "groups": 6,
+      "error_rate_delta": 0.3333333333333333,
+      "interval_95": [
+        0.0,
+        0.6666666666666666
+      ]
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "hygd-1.1.0",
+      "calibrated": false,
+      "errors_delta": -15,
+      "groups": 283,
+      "error_rate_delta": -0.0203527815468114,
+      "interval_95": [
+        -0.055332637190514136,
+        0.012692698719427768
+      ]
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "hygd-1.1.0",
+      "calibrated": true,
+      "errors_delta": 29,
+      "groups": 283,
+      "error_rate_delta": 0.03934871099050204,
+      "interval_95": [
+        -0.006725549548744526,
+        0.08403462154348777
+      ]
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "keh",
+      "calibrated": false,
+      "errors_delta": -7,
+      "groups": 305,
+      "error_rate_delta": -0.022950819672131147,
+      "interval_95": [
+        -0.05245901639344262,
+        0.006557377049180328
+      ]
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "keh",
+      "calibrated": true,
+      "errors_delta": 4,
+      "groups": 305,
+      "error_rate_delta": 0.013114754098360656,
+      "interval_95": [
+        -0.019672131147540985,
+        0.04262295081967213
+      ]
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "lag_part1",
+      "calibrated": false,
+      "errors_delta": -12,
+      "groups": 963,
+      "error_rate_delta": -0.012461059190031152,
+      "interval_95": [
+        -0.02596053997923157,
+        0.0020768431983385254
+      ]
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "lag_part1",
+      "calibrated": true,
+      "errors_delta": -2,
+      "groups": 963,
+      "error_rate_delta": -0.0020768431983385254,
+      "interval_95": [
+        -0.01557632398753894,
+        0.012461059190031152
+      ]
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "les_av",
+      "calibrated": false,
+      "errors_delta": 1,
+      "groups": 4,
+      "error_rate_delta": 0.25,
+      "interval_95": [
+        0.0,
+        0.75
+      ]
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "les_av",
+      "calibrated": true,
+      "errors_delta": 0,
+      "groups": 4,
+      "error_rate_delta": 0.0,
+      "interval_95": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "mshf",
+      "calibrated": false,
+      "errors_delta": 1,
+      "groups": 9,
+      "error_rate_delta": 0.1111111111111111,
+      "interval_95": [
+        0.0,
+        0.3333333333333333
+      ]
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "mshf",
+      "calibrated": true,
+      "errors_delta": 1,
+      "groups": 9,
+      "error_rate_delta": 0.1111111111111111,
+      "interval_95": [
+        0.0,
+        0.3333333333333333
+      ]
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "papila",
+      "calibrated": false,
+      "errors_delta": -11,
+      "groups": 210,
+      "error_rate_delta": -0.02619047619047619,
+      "interval_95": [
+        -0.05952380952380952,
+        0.007142857142857143
+      ]
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "papila",
+      "calibrated": true,
+      "errors_delta": -20,
+      "groups": 210,
+      "error_rate_delta": -0.047619047619047616,
+      "interval_95": [
+        -0.07857142857142857,
+        -0.016666666666666666
+      ]
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "rim_one_dl",
+      "calibrated": false,
+      "errors_delta": -73,
+      "groups": 485,
+      "error_rate_delta": -0.15051546391752577,
+      "interval_95": [
+        -0.19381443298969073,
+        -0.10721649484536082
+      ]
+    },
+    {
+      "domain": "cofe_partial",
+      "source": "rim_one_dl",
+      "calibrated": true,
+      "errors_delta": -101,
+      "groups": 485,
+      "error_rate_delta": -0.20824742268041238,
+      "interval_95": [
+        -0.25773195876288657,
+        -0.15670103092783505
+      ]
+    }
+  ],
+  "elapsed_seconds": 375.0518491268158,
+  "code_sha256": "f6603306c0582c3cd227b5cf04a56fa59416319e7dffc64d1ee924470c52a7bc"
+}

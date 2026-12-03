@@ -2,7 +2,9 @@
 
 English | [中文](README.md)
 
-The [November 29 feasibility review](progress/2026-11-29/capture-feasibility.en.md) completes light selection, retake, registration, and cost tasks. Prioritize retake value and acquisition stopping; fixed q cutoffs failed across sources.
+The latest [screening-value acquisition report](progress/2026-12-01/task-directed-acquisition/task-acquisition.en.md) completes 54 action regression heads. At 462 matched captures on 770 reserved test images, sequential task value reduces detail-value errors from 144 to 108. See the [task-value runbook](operations/task-capture-runbook.en.md). The [initial action-value and website report](progress/2026-12-01/active-capture.en.md) and [workflow/localization report](progress/2026-12-01/capture-workflow.en.md) are retained.
+
+The preceding [November 30 disc-action analysis](progress/2026-11-30/disc-actions.en.md) compares local transmission, computation allocation and real pairs. The [November 29 feasibility review](progress/2026-11-29/capture-feasibility.en.md) discusses selection, retakes and stopping; fixed q cutoffs failed across sources.
 
 The [November 22 completed disc-quality and JustRAIGS results](progress/2026-11-22/disc-experiment-results.en.md) close all five stages. Geometry and capture-benefit criteria failed; this approach does not advance to disease retraining. The initial training snapshot is preserved.
 

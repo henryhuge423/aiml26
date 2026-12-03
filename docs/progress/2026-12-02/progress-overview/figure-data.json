@@ -1,0 +1,28 @@
+{
+  "bandwidth_highres_sample": {
+    "sample_n": 200,
+    "orig_mean_kb": 807.700859375,
+    "orig_median_kb": 1012.87890625,
+    "thumb_mean_kb": 9.820244140625,
+    "crop_mean_kb": 9.1173828125,
+    "sparse30_mean_kb": 12.555458984375,
+    "pillow_version": "13.0.0",
+    "jpeg_reduction_pct": 98.44553106033706
+  },
+  "selected_head_update": 600,
+  "final_head_update": 1600,
+  "figures": [
+    "fig1-system-overview.zh.png",
+    "fig1-system-overview.en.png",
+    "fig2-camera-stage.zh.png",
+    "fig2-camera-stage.en.png",
+    "fig3-sparse-and-mechanism.zh.png",
+    "fig3-sparse-and-mechanism.en.png",
+    "fig4-example-and-clinical.zh.png",
+    "fig4-example-and-clinical.en.png",
+    "fig5-mechanistic-audit.zh.png",
+    "fig5-mechanistic-audit.en.png",
+    "fig6-training-and-resources.zh.png",
+    "fig6-training-and-resources.en.png"
+  ]
+}

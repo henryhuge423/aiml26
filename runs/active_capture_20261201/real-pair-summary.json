@@ -1,0 +1,28 @@
+{
+  "sources": {
+    "HRF same-eye": {
+      "pairs": 18,
+      "scored_pairs": 18,
+      "higher_reference_selected": 12,
+      "mean_low_score": 0.7460005243012457,
+      "mean_high_score": 0.8345545658769473,
+      "low_actions": {
+        "exposure": 15,
+        "refocus": 3
+      }
+    },
+    "Real Fundus": {
+      "pairs": 60,
+      "scored_pairs": 60,
+      "higher_reference_selected": 8,
+      "mean_low_score": 0.7672336887991454,
+      "mean_high_score": 0.7097811430514522,
+      "low_actions": {
+        "exposure": 57,
+        "refocus": 3
+      }
+    }
+  },
+  "evaluation": "78 real same-eye reference quality pairs",
+  "use": "automatic ranking and action-score demonstration; paired grades are supplied by the existing datasets"
+}

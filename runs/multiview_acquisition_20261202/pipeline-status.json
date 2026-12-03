@@ -1,0 +1,10 @@
+{
+  "stage": "complete",
+  "evidence_training": "complete",
+  "acquisition_evaluation": "complete",
+  "cost_objective_experiments": "complete",
+  "robust_backbone_training": "complete",
+  "robust_backbone_evaluation": "complete",
+  "numerical_verification": "passed",
+  "bilingual_report_review": "passed"
+}

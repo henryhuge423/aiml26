@@ -1,0 +1,8 @@
+{
+  "protocol_sha256": "e74aa2fd1d90187ab5ee26ba768965f190c2c532baff8be5c6addb60b58c015e",
+  "source_split_sha256": "a7796ddaef0c4cdbee18f4e8709087c863fb2e86afdf2e64967e48bcfbc837e6",
+  "implementation_sha256": {
+    "training/active_capture.py": "e1208b667e667152260c2cea47fbf0c1d772a0955783e4daaf1a2903b51741a9",
+    "tools/train_active_capture_20261201.py": "92767421fbe3e7f9f5bfeb9ba787e4dcd29b6909bd12e0d0ad6ae1c5acf9731a"
+  }
+}

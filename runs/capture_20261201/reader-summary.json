@@ -1,0 +1,79 @@
+{
+  "status": "pending",
+  "primary_endpoint": "superior and inferior rim both Y; N/U failure; blank excluded and counted",
+  "reader_a": {
+    "images": 156,
+    "fully_rated": 0,
+    "sources": {
+      "HRF same-eye": {
+        "planned_pairs": 18,
+        "complete_pairs": 0,
+        "missing_pairs": 18,
+        "recovered": 0,
+        "lost": 0,
+        "net_recovery_rate": null,
+        "paired_95pct": null,
+        "mcnemar_exact_p": null
+      },
+      "Real Fundus": {
+        "planned_pairs": 60,
+        "complete_pairs": 0,
+        "missing_pairs": 60,
+        "recovered": 0,
+        "lost": 0,
+        "net_recovery_rate": null,
+        "paired_95pct": null,
+        "mcnemar_exact_p": null
+      }
+    }
+  },
+  "reader_b": {
+    "images": 156,
+    "fully_rated": 0,
+    "sources": {
+      "HRF same-eye": {
+        "planned_pairs": 18,
+        "complete_pairs": 0,
+        "missing_pairs": 18,
+        "recovered": 0,
+        "lost": 0,
+        "net_recovery_rate": null,
+        "paired_95pct": null,
+        "mcnemar_exact_p": null
+      },
+      "Real Fundus": {
+        "planned_pairs": 60,
+        "complete_pairs": 0,
+        "missing_pairs": 60,
+        "recovered": 0,
+        "lost": 0,
+        "net_recovery_rate": null,
+        "paired_95pct": null,
+        "mcnemar_exact_p": null
+      }
+    }
+  },
+  "agreement": {
+    "disc_complete": {
+      "jointly_rated": 0,
+      "agreement": null,
+      "kappa": null
+    },
+    "superior_rim_gradable": {
+      "jointly_rated": 0,
+      "agreement": null,
+      "kappa": null
+    },
+    "inferior_rim_gradable": {
+      "jointly_rated": 0,
+      "agreement": null,
+      "kappa": null
+    },
+    "cup_boundary_gradable": {
+      "jointly_rated": 0,
+      "agreement": null,
+      "kappa": null
+    }
+  },
+  "interpretation": "reference quality pair direction; not a measured guided-retake effect or onsite success probability"
+}

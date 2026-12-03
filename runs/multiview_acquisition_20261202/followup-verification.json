@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "cost_decisions": 74604,
+  "robustness_observations": 12434,
+  "cost_objectives_recomputed": true,
+  "equal_capture_counts": true,
+  "robustness_counts_recomputed": true,
+  "best_checkpoint_binding": true,
+  "selected_vs_final_updates_preserved": true,
+  "code_sha256": "7653638cdc5499bad287ddc1e40abafa27eddc969b2738208841d30da308c013"
+}

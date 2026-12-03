@@ -1,0 +1,10 @@
+{
+  "sample_n": 200,
+  "orig_mean_kb": 807.700859375,
+  "orig_median_kb": 1012.87890625,
+  "thumb_mean_kb": 9.820244140625,
+  "crop_mean_kb": 9.1173828125,
+  "sparse30_mean_kb": 12.555458984375,
+  "pillow_version": "13.0.0",
+  "jpeg_reduction_pct": 98.44553106033706
+}

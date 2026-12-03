@@ -1,8 +1,10 @@
 # 训练运行手册
 
-2026 年 11 月 22 日更新 · [English](training-runbook.en.md)
+2026 年 12 月 1 日更新 · [English](training-runbook.en.md)
 
 ## 最新实验与复核入口
+
+任务收益采集训练、773 张开发评价和 770 张留出测试已完成，见[专用运行说明](task-capture-runbook.md)与[双语报告](../progress/2026-12-01/task-directed-acquisition/task-acquisition.zh.md)。本轮训练 54 个动作回归头，疾病模型沿用第 2,400 次更新。
 
 视盘局部质量与 JustRAIGS 的五阶段实验已完成；[专用运行手册](disc-experiment-runbook.md)给出 Git 中派生记录的只读复算，以及需要本地原图和权重的执行步骤。结果见[11 月 22 日目录](../progress/2026-11-22/README.md)，三种子架构与复核研究见[11 月 21 日目录](../progress/2026-11-21/README.md)。
 

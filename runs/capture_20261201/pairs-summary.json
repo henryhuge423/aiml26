@@ -1,0 +1,34 @@
+{
+  "pair_images": 156,
+  "pairs": 78,
+  "by_source": {
+    "HRF same-eye": {
+      "pairs": 18,
+      "new_local_selected_high": 17,
+      "selected_high_with_fallback": 17,
+      "global_fallback_pairs": 0,
+      "both_local_measured": 18,
+      "global_selected_high": 17,
+      "previous_local_selected_high": 17,
+      "q_selected_high": 16,
+      "low_with_hints": 13,
+      "high_with_hints": 1
+    },
+    "Real Fundus": {
+      "pairs": 60,
+      "new_local_selected_high": 57,
+      "selected_high_with_fallback": 60,
+      "global_fallback_pairs": 3,
+      "both_local_measured": 57,
+      "global_selected_high": 60,
+      "previous_local_selected_high": 60,
+      "q_selected_high": 60,
+      "low_with_hints": 43,
+      "high_with_hints": 19
+    }
+  },
+  "label": "reference lower/higher quality; not actual first/retake order",
+  "clinical_diagnoses_available": false,
+  "reader_ratings_available": false,
+  "retake_success_probability_estimable": false
+}

@@ -59,30 +59,30 @@
       "policy": "latest_quality_allocation",
       "read_fraction": 0.1,
       "images": 6217,
-      "errors": 1633,
+      "errors": 1642,
       "reader_calls": 629,
       "retakes": 6217,
-      "brier": 0.17797977469844978
+      "brier": 0.1783621544335367
     },
     {
       "domain": "arcnet_partial",
       "policy": "latest_quality_allocation",
       "read_fraction": 0.3,
       "images": 6217,
-      "errors": 1639,
+      "errors": 1648,
       "reader_calls": 1873,
       "retakes": 6217,
-      "brier": 0.17800451194565123
+      "brier": 0.17803000763265409
     },
     {
       "domain": "arcnet_partial",
       "policy": "latest_quality_allocation",
       "read_fraction": 0.6,
       "images": 6217,
-      "errors": 1631,
+      "errors": 1639,
       "reader_calls": 3735,
       "retakes": 6217,
-      "brier": 0.17615575823029364
+      "brier": 0.17692027751521303
     },
     {
       "domain": "arcnet_partial",
@@ -409,40 +409,40 @@
       "policy": "same_cases_quality",
       "read_fraction": 0.1,
       "images": 6217,
-      "errors": 1634,
+      "errors": 1628,
       "reader_calls": 629,
       "retakes": 6217,
-      "brier": 0.1771442620839579
+      "brier": 0.17708647798567628
     },
     {
       "domain": "arcnet_partial",
       "policy": "same_cases_quality",
       "read_fraction": 0.3,
       "images": 6217,
-      "errors": 1636,
+      "errors": 1624,
       "reader_calls": 1873,
       "retakes": 6217,
-      "brier": 0.17679359787196036
+      "brier": 0.17636966250778968
     },
     {
       "domain": "arcnet_partial",
       "policy": "same_cases_quality",
       "read_fraction": 0.6,
       "images": 6217,
-      "errors": 1634,
+      "errors": 1619,
       "reader_calls": 3735,
       "retakes": 6217,
-      "brier": 0.17597836994277694
+      "brier": 0.17565654241926124
     },
     {
       "domain": "arcnet_partial",
       "policy": "same_cases_quality",
       "read_fraction": 1.0,
       "images": 6217,
-      "errors": 1632,
+      "errors": 1618,
       "reader_calls": 6217,
       "retakes": 6217,
-      "brier": 0.17520424018687192
+      "brier": 0.17488147426270614
     },
     {
       "domain": "arcnet_partial",
@@ -549,30 +549,30 @@
       "policy": "latest_quality_allocation",
       "read_fraction": 0.1,
       "images": 6217,
-      "errors": 1348,
+      "errors": 1357,
       "reader_calls": 629,
       "retakes": 6217,
-      "brier": 0.15278244298534271
+      "brier": 0.15269012748587069
     },
     {
       "domain": "cofe_partial",
       "policy": "latest_quality_allocation",
       "read_fraction": 0.3,
       "images": 6217,
-      "errors": 1357,
+      "errors": 1372,
       "reader_calls": 1873,
       "retakes": 6217,
-      "brier": 0.15357843185854964
+      "brier": 0.1523722603673081
     },
     {
       "domain": "cofe_partial",
       "policy": "latest_quality_allocation",
       "read_fraction": 0.6,
       "images": 6217,
-      "errors": 1377,
+      "errors": 1382,
       "reader_calls": 3735,
       "retakes": 6217,
-      "brier": 0.1529712499143342
+      "brier": 0.15193238193163328
     },
     {
       "domain": "cofe_partial",
@@ -899,40 +899,40 @@
       "policy": "same_cases_quality",
       "read_fraction": 0.1,
       "images": 6217,
-      "errors": 1341,
+      "errors": 1339,
       "reader_calls": 629,
       "retakes": 6217,
-      "brier": 0.1524769123580914
+      "brier": 0.15269849604478136
     },
     {
       "domain": "cofe_partial",
       "policy": "same_cases_quality",
       "read_fraction": 0.3,
       "images": 6217,
-      "errors": 1346,
+      "errors": 1351,
       "reader_calls": 1873,
       "retakes": 6217,
-      "brier": 0.15212990124137232
+      "brier": 0.15282417012903038
     },
     {
       "domain": "cofe_partial",
       "policy": "same_cases_quality",
       "read_fraction": 0.6,
       "images": 6217,
-      "errors": 1348,
+      "errors": 1370,
       "reader_calls": 3735,
       "retakes": 6217,
-      "brier": 0.15135499050950524
+      "brier": 0.15292672116076111
     },
     {
       "domain": "cofe_partial",
       "policy": "same_cases_quality",
       "read_fraction": 1.0,
       "images": 6217,
-      "errors": 1358,
+      "errors": 1387,
       "reader_calls": 6217,
       "retakes": 6217,
-      "brier": 0.15034627511631263
+      "brier": 0.15143480172652055
     },
     {
       "domain": "cofe_partial",
@@ -989,12 +989,12 @@
     {
       "domain": "arcnet_partial",
       "comparison": "latest_quality_allocation",
-      "errors_delta": -3,
+      "errors_delta": -11,
       "groups": 5339,
-      "error_rate_delta": -0.00048254785266205565,
+      "error_rate_delta": -0.0017693421264275374,
       "interval_95": [
-        -0.005786457609814505,
-        0.004548924430540325
+        -0.0066452184325360725,
+        0.003379345421033074
       ]
     },
     {
@@ -1066,12 +1066,12 @@
     {
       "domain": "arcnet_partial",
       "comparison": "same_cases_quality",
-      "errors_delta": -6,
+      "errors_delta": 9,
       "groups": 5339,
-      "error_rate_delta": -0.0009650957053241113,
+      "error_rate_delta": 0.001447643557986167,
       "interval_95": [
-        -0.0036544837433258935,
-        0.001753100077720751
+        -0.0011351707394010222,
+        0.00392193818781235
       ]
     },
     {
@@ -1088,12 +1088,12 @@
     {
       "domain": "cofe_partial",
       "comparison": "latest_quality_allocation",
-      "errors_delta": -11,
+      "errors_delta": -16,
       "groups": 5339,
-      "error_rate_delta": -0.0017693421264275374,
+      "error_rate_delta": -0.0025735885475309636,
       "interval_95": [
-        -0.005833196011651898,
-        0.0025744581830202114
+        -0.006960435144949572,
+        0.001928043809652107
       ]
     },
     {
@@ -1165,12 +1165,12 @@
     {
       "domain": "cofe_partial",
       "comparison": "same_cases_quality",
-      "errors_delta": 18,
+      "errors_delta": -4,
       "groups": 5339,
-      "error_rate_delta": 0.002895287115972334,
+      "error_rate_delta": -0.0006433971368827409,
       "interval_95": [
-        -0.00016160375577417002,
-        0.0057968949546138735
+        -0.0030751558118994973,
+        0.0017788920869841838
       ]
     },
     {

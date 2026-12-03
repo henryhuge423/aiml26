@@ -1,0 +1,15 @@
+{
+  "protocol_sha256": "63ffcd909b37c5a22063c6315d9591199d759962a77965e9a7c0ef692d254dd6",
+  "manifest_sha256": "82edf12a31a6c7b6388f145becd722bd8a83be69001ad7610e30a1ff272b2397",
+  "disease_sha256": "d8e30086e2435d2849e057e9d31e7b7a0ec4e4933c02276f6b36541a8505426a",
+  "quality_sha256": "686b208ef3ff8eb53956a8cd0755f49008837504c920872160591ec2954c77ce",
+  "author_cofe_sha256": "bbc40e8507dcad5ab692fa4562c864c5a93e0bb099a536af2cea19c75141f1f4",
+  "author_arcnet_sha256": "b220ca46dbb52b8158756bddd0224c6c36a28c8a377dc495aa82281721360dd9",
+  "implementation_sha256": {
+    "tools/cache_publication_acquisition_20261201.py": "6bdf6be0646b9f064d7a5218b7384ad0030b2d479dc07cbcb3b1b61bae673433",
+    "training/fundus_acquisition.py": "bc3227afb960e3a32310ab43582b5980d795c89ec1f738fe606d8a37fa5ab7dd",
+    "training/pixel_quality.py": "9fddbe26cb4f75b4c5b0f66602cf49958ea1bd35cfc4771675039a6200bfbb3b"
+  },
+  "limited_smoke": null,
+  "elapsed_seconds": 4759.356808185577
+}

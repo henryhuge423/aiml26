@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "portable_file_demo": true,
+  "served_demo": true,
+  "demo_cases": 3,
+  "action_cards": 3,
+  "automatic_screening_without_ratings": true,
+  "three_captures": true,
+  "better_second_capture_retained": true,
+  "persistent_reload": true,
+  "json_export": true,
+  "mobile_horizontal_overflow": false,
+  "browser_errors": []
+}

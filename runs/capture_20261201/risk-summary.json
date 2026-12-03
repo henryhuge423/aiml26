@@ -1,0 +1,61 @@
+{
+  "images": 773,
+  "validation_images": 767,
+  "source": "AIROGS-light-v2",
+  "positives": 380,
+  "negatives": 393,
+  "capacity": 78,
+  "seeds": 3,
+  "mean_metrics": {
+    "disc": {
+      "error_auc": 0.8809962802744847,
+      "reviewed": 78.0,
+      "captured_misses": 25.0,
+      "captured_false_positives": 5.333333333333333,
+      "remaining_errors": 35.333333333333336
+    },
+    "disease": {
+      "error_auc": 0.8808978803647393,
+      "reviewed": 78.0,
+      "captured_misses": 25.666666666666668,
+      "captured_false_positives": 6.0,
+      "remaining_errors": 34.0
+    },
+    "off_disc": {
+      "error_auc": 0.8764192100085375,
+      "reviewed": 78.0,
+      "captured_misses": 24.0,
+      "captured_false_positives": 5.666666666666667,
+      "remaining_errors": 36.0
+    },
+    "q": {
+      "error_auc": 0.8803939953811785,
+      "reviewed": 78.0,
+      "captured_misses": 25.333333333333332,
+      "captured_false_positives": 5.666666666666667,
+      "remaining_errors": 34.666666666666664
+    },
+    "q_and_disc": {
+      "error_auc": 0.8801421683473828,
+      "reviewed": 78.0,
+      "captured_misses": 24.0,
+      "captured_false_positives": 5.333333333333333,
+      "remaining_errors": 36.333333333333336
+    }
+  },
+  "additional_misses_vs_q": -1.3333333333333321,
+  "additional_misses_95pct": [
+    -3.3333333333333335,
+    0.6666666666666666
+  ],
+  "error_auc_increment_95pct": [
+    -0.003612218949181839,
+    0.0038004199705565446
+  ],
+  "association_groups": 772,
+  "bootstrap_repeats": 2000,
+  "fit_role": "val only",
+  "evaluation_role": "previously examined boundary development",
+  "features_sha256": "5cd6579bdf90850317526daeda713208e99a0ce445b6d6509031fea6e3b7bd23",
+  "protected_disease_test_inference": 0
+}

@@ -1,0 +1,97 @@
+{
+  "status": "passed",
+  "disease_max_abs_difference": 0.0003046058118344047,
+  "whole_q_max_abs_difference": 0.0001246333122253418,
+  "input_tensors_exactly_equal": true,
+  "changed_disease_calls": 0,
+  "numerical_comparison": "CPU float32 versus archived GPU convolution arithmetic",
+  "disease_images": [
+    {
+      "sample_id": "g:00cc03d2ff77103ee5ef945e",
+      "disease_abs_difference": 2.796587069125306e-07,
+      "input_tensor_abs_difference": 0.0,
+      "changed_call": false,
+      "cpu_seconds": 0.37680189998354763,
+      "localization": "ok"
+    },
+    {
+      "sample_id": "g:013b3c4a5a3843c8febab551",
+      "disease_abs_difference": 0.0003046058118344047,
+      "input_tensor_abs_difference": 0.0,
+      "changed_call": false,
+      "cpu_seconds": 0.30773960007354617,
+      "localization": "ok"
+    },
+    {
+      "sample_id": "g:01aabe3b418e251761632cd9",
+      "disease_abs_difference": 5.128793418397899e-05,
+      "input_tensor_abs_difference": 0.0,
+      "changed_call": false,
+      "cpu_seconds": 0.30404910002835095,
+      "localization": "ok"
+    },
+    {
+      "sample_id": "g:01fcdcd4054f0b53132b737a",
+      "disease_abs_difference": 1.1167139746332206e-06,
+      "input_tensor_abs_difference": 0.0,
+      "changed_call": false,
+      "cpu_seconds": 0.3335870000300929,
+      "localization": "ok"
+    },
+    {
+      "sample_id": "g:029dd0dfd30c0344f3890dfb",
+      "disease_abs_difference": 2.110004425048828e-05,
+      "input_tensor_abs_difference": 0.0,
+      "changed_call": false,
+      "cpu_seconds": 0.29630149994045496,
+      "localization": "ok"
+    },
+    {
+      "sample_id": "g:03a920accac2f84cebcb8258",
+      "disease_abs_difference": 2.712476998651607e-07,
+      "input_tensor_abs_difference": 0.0,
+      "changed_call": false,
+      "cpu_seconds": 0.2903437999775633,
+      "localization": "ok"
+    },
+    {
+      "sample_id": "g:03c3a11f7e9f89a18add1ab7",
+      "disease_abs_difference": 3.337860107421875e-06,
+      "input_tensor_abs_difference": 0.0,
+      "changed_call": false,
+      "cpu_seconds": 0.293450600001961,
+      "localization": "ok"
+    },
+    {
+      "sample_id": "g:04836039d129714154dddfae",
+      "disease_abs_difference": 1.2165633961557475e-05,
+      "input_tensor_abs_difference": 0.0,
+      "changed_call": false,
+      "cpu_seconds": 0.24134690000209957,
+      "localization": "ok"
+    }
+  ],
+  "quality_images": [
+    {
+      "image_id": "F092",
+      "abs_difference": 3.549456596374512e-05
+    },
+    {
+      "image_id": "F019",
+      "abs_difference": 1.2516975402832031e-05
+    },
+    {
+      "image_id": "F066",
+      "abs_difference": 6.952881813049316e-05
+    },
+    {
+      "image_id": "F038",
+      "abs_difference": 0.0001246333122253418
+    }
+  ],
+  "cpu_mean_seconds": 0.30545255000470206,
+  "device": "CPU",
+  "timing_includes_locator_quality_and_disease_excludes_cold_load": true,
+  "data": "8 AIROGS validation photographs, 4 Real Fundus replay photographs",
+  "protected_disease_test_inference": 0
+}

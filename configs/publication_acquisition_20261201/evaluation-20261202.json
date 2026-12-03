@@ -1,0 +1,11 @@
+{
+  "analysis_date": "2026-12-02",
+  "budget_rounding": "ceil separately within each source and simulator condition",
+  "primary_comparison": ["two_step", "detail_tree"],
+  "secondary_comparison": ["two_step", "joint_one_step"],
+  "bootstrap_draws": 2000,
+  "bootstrap_seed": 20261202,
+  "bootstrap_unit": "known association group; compare paired fixed allocations without rerunning the queue",
+  "selection": "use internally selected full-run checkpoints with no evaluation-based model or threshold changes",
+  "evaluation_scope": "source-stratified retrospective simulator replay; AIROGS partly reused from December 1, and both simulator conditions share the same evaluation images"
+}

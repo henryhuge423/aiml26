@@ -1,0 +1,37 @@
+{
+  "status": "complete",
+  "training_pairs": 60,
+  "features": [
+    "q",
+    "global_sharp",
+    "superior",
+    "inferior",
+    "center"
+  ],
+  "weights": [
+    0.40244886464233437,
+    0.40408551414222516,
+    0.4077944372928268,
+    0.41988017827311425,
+    0.4028376996881051
+  ],
+  "evaluation": [
+    {
+      "role": "calibration",
+      "pairs": 60,
+      "higher_reference_selected": 60
+    },
+    {
+      "role": "cross_source_replay",
+      "pairs": 18,
+      "higher_reference_selected": 17
+    },
+    {
+      "role": "within_source_replay",
+      "pairs": 60,
+      "higher_reference_selected": 60
+    }
+  ],
+  "checkpoint_sha256": "67f629060e3c177668d724c8c9648713ecfebf0c14f55777b1496d2954dd5306",
+  "labels": "existing reference higher/lower quality pairs"
+}

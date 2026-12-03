@@ -1,0 +1,6 @@
+{
+  "stage": "complete",
+  "selected": "local_embedding_brier",
+  "training_complete": true,
+  "evaluation_complete": true
+}

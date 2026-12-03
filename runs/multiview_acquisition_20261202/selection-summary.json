@@ -1,0 +1,56 @@
+{
+  "selected_updates": 400,
+  "curve": [
+    {
+      "update": 200,
+      "loss": 0.42706891894340515,
+      "macro_brier": 0.13784997389621034,
+      "macro_auc": 0.9010054999970658
+    },
+    {
+      "update": 400,
+      "loss": 0.3474976122379303,
+      "macro_brier": 0.13277115840930873,
+      "macro_auc": 0.9055193704148987
+    },
+    {
+      "update": 600,
+      "loss": 0.25861018896102905,
+      "macro_brier": 0.13855322868382783,
+      "macro_auc": 0.903144375982568
+    },
+    {
+      "update": 800,
+      "loss": 0.34896788001060486,
+      "macro_brier": 0.1373819647162376,
+      "macro_auc": 0.8994379131065973
+    },
+    {
+      "update": 1000,
+      "loss": 0.255184531211853,
+      "macro_brier": 0.14739897374282646,
+      "macro_auc": 0.9129163365161047
+    },
+    {
+      "update": 1200,
+      "loss": 0.26438048481941223,
+      "macro_brier": 0.14777236243407413,
+      "macro_auc": 0.9033702035981922
+    },
+    {
+      "update": 1400,
+      "loss": 0.24545639753341675,
+      "macro_brier": 0.15463249372879379,
+      "macro_auc": 0.8996610477503761
+    },
+    {
+      "update": 1600,
+      "loss": 0.19740207493305206,
+      "macro_brier": 0.15563426570302402,
+      "macro_auc": 0.9042824541841055
+    }
+  ],
+  "criterion": "macro source Brier over observed histories on internal group holdout",
+  "training_images": 1315,
+  "validation_images": 567
+}

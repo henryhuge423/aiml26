@@ -1,0 +1,365 @@
+{
+  "curve": [
+    {
+      "update": 300,
+      "macro_brier": 0.06527376045978302,
+      "sources": [
+        {
+          "source": "DATASET_101/ODIR-5K",
+          "images": 277,
+          "brier": 0.08245535146565744,
+          "auc": 0.9183407738095237
+        },
+        {
+          "source": "Kaggle-Eye_diseases_classification",
+          "images": 144,
+          "brier": 0.06027324407768073,
+          "auc": 0.9853174603174603
+        },
+        {
+          "source": "airogs-light-v2",
+          "images": 767,
+          "brier": 0.06227359754759145,
+          "auc": 0.9711905895151969
+        },
+        {
+          "source": "beh",
+          "images": 33,
+          "brier": 0.10559871293496337,
+          "auc": 0.9000000000000001
+        },
+        {
+          "source": "chaksu",
+          "images": 86,
+          "brier": 4.329136496130493e-05,
+          "auc": null
+        },
+        {
+          "source": "crfo",
+          "images": 6,
+          "brier": 0.15785837173461914,
+          "auc": 1.0
+        },
+        {
+          "source": "fives",
+          "images": 27,
+          "brier": 0.12409278017680368,
+          "auc": 0.9615384615384616
+        },
+        {
+          "source": "fundus_avseg",
+          "images": 3,
+          "brier": 0.024969586385850562,
+          "auc": 1.0
+        },
+        {
+          "source": "grape",
+          "images": 58,
+          "brier": 0.022880397323551106,
+          "auc": null
+        },
+        {
+          "source": "hrf",
+          "images": 4,
+          "brier": 0.1404552735039033,
+          "auc": 0.75
+        },
+        {
+          "source": "keh",
+          "images": 153,
+          "brier": 0.07361005272434533,
+          "auc": 0.9663247863247864
+        },
+        {
+          "source": "lag_part1",
+          "images": 481,
+          "brier": 0.05735588132985761,
+          "auc": 0.976312395691094
+        },
+        {
+          "source": "les_av",
+          "images": 2,
+          "brier": 0.0014178385026752949,
+          "auc": 1.0
+        },
+        {
+          "source": "mshf",
+          "images": 5,
+          "brier": 0.0005482673645019531,
+          "auc": null
+        }
+      ]
+    },
+    {
+      "update": 600,
+      "macro_brier": 0.05990307105827046,
+      "sources": [
+        {
+          "source": "DATASET_101/ODIR-5K",
+          "images": 277,
+          "brier": 0.0891411163747071,
+          "auc": 0.9110863095238096
+        },
+        {
+          "source": "Kaggle-Eye_diseases_classification",
+          "images": 144,
+          "brier": 0.07084001141513545,
+          "auc": 0.9819444444444445
+        },
+        {
+          "source": "airogs-light-v2",
+          "images": 767,
+          "brier": 0.06320539927867215,
+          "auc": 0.9708302169035153
+        },
+        {
+          "source": "beh",
+          "images": 33,
+          "brier": 0.11131490352501285,
+          "auc": 0.8999999999999999
+        },
+        {
+          "source": "chaksu",
+          "images": 86,
+          "brier": 1.417595565841028e-05,
+          "auc": null
+        },
+        {
+          "source": "crfo",
+          "images": 6,
+          "brier": 0.01098694900671641,
+          "auc": 1.0
+        },
+        {
+          "source": "fives",
+          "images": 27,
+          "brier": 0.10354269801103852,
+          "auc": 0.9615384615384616
+        },
+        {
+          "source": "fundus_avseg",
+          "images": 3,
+          "brier": 0.020724298514930222,
+          "auc": 1.0
+        },
+        {
+          "source": "grape",
+          "images": 58,
+          "brier": 0.02389116676781198,
+          "auc": null
+        },
+        {
+          "source": "hrf",
+          "images": 4,
+          "brier": 0.20786578953266144,
+          "auc": 0.75
+        },
+        {
+          "source": "keh",
+          "images": 153,
+          "brier": 0.07547691017765612,
+          "auc": 0.9646153846153847
+        },
+        {
+          "source": "lag_part1",
+          "images": 481,
+          "brier": 0.05295258074949911,
+          "auc": 0.9778959945380065
+        },
+        {
+          "source": "les_av",
+          "images": 2,
+          "brier": 0.007725358009338379,
+          "auc": 1.0
+        },
+        {
+          "source": "mshf",
+          "images": 5,
+          "brier": 0.0009616374969482422,
+          "auc": null
+        }
+      ]
+    },
+    {
+      "update": 900,
+      "macro_brier": 0.07642675962343855,
+      "sources": [
+        {
+          "source": "DATASET_101/ODIR-5K",
+          "images": 277,
+          "brier": 0.09102219372865229,
+          "auc": 0.9133184523809523
+        },
+        {
+          "source": "Kaggle-Eye_diseases_classification",
+          "images": 144,
+          "brier": 0.05488318811513894,
+          "auc": 0.9857142857142857
+        },
+        {
+          "source": "airogs-light-v2",
+          "images": 767,
+          "brier": 0.062187109166907235,
+          "auc": 0.9715747603182159
+        },
+        {
+          "source": "beh",
+          "images": 33,
+          "brier": 0.1308618399166266,
+          "auc": 0.8899999999999999
+        },
+        {
+          "source": "chaksu",
+          "images": 86,
+          "brier": 0.00032035694166591933,
+          "auc": null
+        },
+        {
+          "source": "crfo",
+          "images": 6,
+          "brier": 0.10151974360148112,
+          "auc": 1.0
+        },
+        {
+          "source": "fives",
+          "images": 27,
+          "brier": 0.09929922350806077,
+          "auc": 0.9780219780219781
+        },
+        {
+          "source": "fundus_avseg",
+          "images": 3,
+          "brier": 0.008025542600080371,
+          "auc": 1.0
+        },
+        {
+          "source": "grape",
+          "images": 58,
+          "brier": 0.01815891837508514,
+          "auc": null
+        },
+        {
+          "source": "hrf",
+          "images": 4,
+          "brier": 0.3638060688972473,
+          "auc": 0.75
+        },
+        {
+          "source": "keh",
+          "images": 153,
+          "brier": 0.07996466280580965,
+          "auc": 0.9637606837606837
+        },
+        {
+          "source": "lag_part1",
+          "images": 481,
+          "brier": 0.055442611793674275,
+          "auc": 0.9794321802457897
+        },
+        {
+          "source": "les_av",
+          "images": 2,
+          "brier": 0.0029442310333251953,
+          "auc": 1.0
+        },
+        {
+          "source": "mshf",
+          "images": 5,
+          "brier": 0.0015389442443847657,
+          "auc": null
+        }
+      ]
+    },
+    {
+      "update": 1200,
+      "macro_brier": 0.06635253692004192,
+      "sources": [
+        {
+          "source": "DATASET_101/ODIR-5K",
+          "images": 277,
+          "brier": 0.077991513864797,
+          "auc": 0.9103422619047619
+        },
+        {
+          "source": "Kaggle-Eye_diseases_classification",
+          "images": 144,
+          "brier": 0.049207228219657666,
+          "auc": 0.9863095238095236
+        },
+        {
+          "source": "airogs-light-v2",
+          "images": 767,
+          "brier": 0.06718324348440294,
+          "auc": 0.9707826205208404
+        },
+        {
+          "source": "beh",
+          "images": 33,
+          "brier": 0.11275624953016687,
+          "auc": 0.91
+        },
+        {
+          "source": "chaksu",
+          "images": 86,
+          "brier": 8.876090506892717e-06,
+          "auc": null
+        },
+        {
+          "source": "crfo",
+          "images": 6,
+          "brier": 0.026600293815135956,
+          "auc": 1.0
+        },
+        {
+          "source": "fives",
+          "images": 27,
+          "brier": 0.09056081879428496,
+          "auc": 0.9725274725274725
+        },
+        {
+          "source": "fundus_avseg",
+          "images": 3,
+          "brier": 0.0020784303693896313,
+          "auc": 1.0
+        },
+        {
+          "source": "grape",
+          "images": 58,
+          "brier": 0.02464846084857809,
+          "auc": null
+        },
+        {
+          "source": "hrf",
+          "images": 4,
+          "brier": 0.34187114238739014,
+          "auc": 1.0
+        },
+        {
+          "source": "keh",
+          "images": 153,
+          "brier": 0.07750709939278895,
+          "auc": 0.9647863247863248
+        },
+        {
+          "source": "lag_part1",
+          "images": 481,
+          "brier": 0.05503739098782092,
+          "auc": 0.9769192838719466
+        },
+        {
+          "source": "les_av",
+          "images": 2,
+          "brier": 0.00045847438741475344,
+          "auc": 1.0
+        },
+        {
+          "source": "mshf",
+          "images": 5,
+          "brier": 0.0030262947082519533,
+          "auc": null
+        }
+      ]
+    }
+  ],
+  "best_macro_brier": 0.05990307105827046
+}

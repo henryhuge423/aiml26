@@ -1,0 +1,29 @@
+{
+  "manifest_sha256": "6761e6d8076999de2e0bee2e5fb7832d490d16afac9341228e21499926fcad66",
+  "initialization_sha256": "d8e30086e2435d2849e057e9d31e7b7a0ec4e4933c02276f6b36541a8505426a",
+  "implementation_sha256": "4a7143d3aa698a33bde895c99485a464a25e5b698337ee5fb8f730108d8ad20e",
+  "train_images": 15480,
+  "validation_images": 2046,
+  "training_sources": {
+    "airogs-light-v2": 7198,
+    "lag_part1": 2887,
+    "DATASET_101/ODIR-5K": 2185,
+    "Kaggle-Eye_diseases_classification": 955,
+    "keh": 918,
+    "chaksu": 517,
+    "grape": 317,
+    "beh": 200,
+    "fives": 176,
+    "crfo": 43,
+    "mshf": 30,
+    "fundus_avseg": 21,
+    "hrf": 16,
+    "les_av": 14,
+    "airogs_original_rg": 3
+  },
+  "seed": 20261202,
+  "additional_updates": 1200,
+  "objective": "BCE for clean and degraded views + 0.2 paired probability consistency",
+  "augmentation": "full-field blur, nonuniform illumination, reflection and persistent colored haze; local analytic simulation",
+  "selection": "minimum macro source clean validation Brier; no external evaluation inference during training"
+}

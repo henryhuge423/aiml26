@@ -1,0 +1,21 @@
+{
+  "selected": "local_embedding_brier",
+  "checkpoint_sha256": "6c8ff4507c6088148fd0589c51736bb17b96972e0fbc52175a0fab4b33a1b2cf",
+  "training_summary_sha256": "05fe539d5b69575e05c0c8cebc16c106b58c1ee7f4555860e0d03b7dd516b585",
+  "manifest_sha256": "6761e6d8076999de2e0bee2e5fb7832d490d16afac9341228e21499926fcad66",
+  "test_manifest_sha256": "85cec06c6eb87859c1ef7ef8381beb0f53daca32ced56d3e6bbc53cd624deac9",
+  "evaluation": "770 reserved AIROGS-light-v2 test images; 385 referable and 385 nonreferable; 770 association groups",
+  "threshold": 0.5991034507751465,
+  "scenario_seed": 20261201,
+  "scenario_definition": "sha256 prefix modulo 12; seed plus sorted image index",
+  "budgets_per_image": [
+    0.3,
+    0.6,
+    0.9,
+    1.2,
+    1.8
+  ],
+  "selection": "fixed development-independent internal selection; no test fitting",
+  "implementation_sha256": "ae24292f9ce335945ddd8dbc95834f7290f9a903cbeacb47ffbcb0a3b9bac9e4",
+  "disease_checkpoint_update": 2400
+}

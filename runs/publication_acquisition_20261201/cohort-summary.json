@@ -1,0 +1,165 @@
+{
+  "images": 8099,
+  "role_counts": {
+    "evaluation": 6217,
+    "policy_train": 1882
+  },
+  "counts": [
+    {
+      "role": "evaluation",
+      "source": "DATASET_101/ACRIMA",
+      "negative": 309,
+      "positive": 396
+    },
+    {
+      "role": "evaluation",
+      "source": "DATASET_101/ODIR-5K",
+      "negative": 311,
+      "positive": 19
+    },
+    {
+      "role": "evaluation",
+      "source": "Kaggle-Eye_diseases_classification",
+      "negative": 48,
+      "positive": 85
+    },
+    {
+      "role": "evaluation",
+      "source": "airogs-light-v2",
+      "negative": 384,
+      "positive": 384
+    },
+    {
+      "role": "evaluation",
+      "source": "beh",
+      "negative": 50,
+      "positive": 17
+    },
+    {
+      "role": "evaluation",
+      "source": "crfo",
+      "negative": 5,
+      "positive": 8
+    },
+    {
+      "role": "evaluation",
+      "source": "fives",
+      "negative": 74,
+      "positive": 71
+    },
+    {
+      "role": "evaluation",
+      "source": "fundus_avseg",
+      "negative": 9,
+      "positive": 6
+    },
+    {
+      "role": "evaluation",
+      "source": "glaucoma_third_party_mirror",
+      "negative": 709,
+      "positive": 295
+    },
+    {
+      "role": "evaluation",
+      "source": "grape",
+      "negative": 0,
+      "positive": 108
+    },
+    {
+      "role": "evaluation",
+      "source": "hrf",
+      "negative": 3,
+      "positive": 3
+    },
+    {
+      "role": "evaluation",
+      "source": "hygd-1.1.0",
+      "negative": 197,
+      "positive": 540
+    },
+    {
+      "role": "evaluation",
+      "source": "keh",
+      "negative": 156,
+      "positive": 149
+    },
+    {
+      "role": "evaluation",
+      "source": "lag_part1",
+      "negative": 625,
+      "positive": 338
+    },
+    {
+      "role": "evaluation",
+      "source": "les_av",
+      "negative": 2,
+      "positive": 2
+    },
+    {
+      "role": "evaluation",
+      "source": "mshf",
+      "negative": 0,
+      "positive": 9
+    },
+    {
+      "role": "evaluation",
+      "source": "papila",
+      "negative": 333,
+      "positive": 87
+    },
+    {
+      "role": "evaluation",
+      "source": "rim_one_dl",
+      "negative": 313,
+      "positive": 172
+    },
+    {
+      "role": "policy_train",
+      "source": "DATASET_101/ODIR-5K",
+      "negative": 256,
+      "positive": 21
+    },
+    {
+      "role": "policy_train",
+      "source": "Kaggle-Eye_diseases_classification",
+      "negative": 60,
+      "positive": 84
+    },
+    {
+      "role": "policy_train",
+      "source": "airogs-light-v2",
+      "negative": 385,
+      "positive": 382
+    },
+    {
+      "role": "policy_train",
+      "source": "beh",
+      "negative": 25,
+      "positive": 8
+    },
+    {
+      "role": "policy_train",
+      "source": "fives",
+      "negative": 14,
+      "positive": 13
+    },
+    {
+      "role": "policy_train",
+      "source": "keh",
+      "negative": 78,
+      "positive": 75
+    },
+    {
+      "role": "policy_train",
+      "source": "lag_part1",
+      "negative": 312,
+      "positive": 169
+    }
+  ],
+  "excluded_extra_images": 16,
+  "known_group_overlap": 0,
+  "manifest_sha256": "82edf12a31a6c7b6388f145becd722bd8a83be69001ad7610e30a1ff272b2397",
+  "original_manifest_sha256": "6761e6d8076999de2e0bee2e5fb7832d490d16afac9341228e21499926fcad66",
+  "extra_data": "RIM unique originals and explicitly identified third-party glaucoma mirror; original author split retained",
+  "date": "2026-12-01"
+}

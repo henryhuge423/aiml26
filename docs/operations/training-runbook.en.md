@@ -1,8 +1,10 @@
 # Training runbook
 
-Updated November 22, 2026 · [中文](training-runbook.md)
+Updated December 1, 2026 · [中文](training-runbook.md)
 
 ## Current experiment and verification entry points
+
+Task-value training, development evaluation on 773 images and the 770-image reserved test are complete. See the [dedicated runbook](task-capture-runbook.en.md) and [bilingual report](../progress/2026-12-01/task-directed-acquisition/task-acquisition.en.md). This round trains 54 action regression heads and retains the disease network at update 2,400.
 
 The five-stage disc-quality and JustRAIGS experiment is complete. Its [dedicated runbook](disc-experiment-runbook.en.md) distinguishes read-only recomputation of published records from execution requiring local images and checkpoints. See the [November 22 directory](../progress/2026-11-22/README.en.md) for results and the [November 21 directory](../progress/2026-11-21/README.en.md) for matched-architecture and review research.
 

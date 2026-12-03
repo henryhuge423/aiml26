@@ -2,7 +2,19 @@
 
 [English](README.en.md) | 中文
 
-Eye Sentinel 研究如何结合眼底照片的青光眼分类分数和图像质量分数，选择需要人工复核的照片。项目将比较质量引导复核与另一疾病模型按不确定性选择相同数量照片的方案，评价复核后自动结果的错误率与青光眼漏诊。
+Eye Sentinel 研究如何结合视盘局部质量、拍摄动作的预计收益和青光眼分类模型，完成主动采集与筛查。系统从当前图像预测下一次拍摄应调整什么，比较重拍前后的信息变化，并在相同采集或复核资源下评价质量改善、分类错误与漏判。
+
+## 当前进度 · 2026 年 12 月 2 日
+
+研究已收敛为面向基层资源约束的两阶段信息获取流程：阶段一使用全部 15,480 张训练图完成成对退化稳健主干（+600 步，2,046 张干净验证分来源平均 Brier 由 0.0839 降至 0.0599；零加拍下退化首拍少 122 / 150 错）与代价可控主动重拍（6,217 张 CoFe 部分改善、3,735 次加拍下融合错误由 1,404 降至 1,372）；阶段二通过共享条件更新头（选中第 600 / 1,600 步），在 6,217 张扩展评价与 6,965 张疾病评价图上仅以 **30% 实际局部调用**（1,866 / 2,090 次）即逐图零差异复现全量判读（错误由 1,234 / 854 降至 1,170 / 802，零补传低分模式为 1,179 / 819），原生数据包减少 73.4% / 72.5%，高分原图（$\ge 1{,}500$ px）JPEG-85 传输量由 807.7 KiB 降至 12.6 KiB/眼（−98.4%）。见[综合进展总览与全球健康叙事评估](docs/progress/2026-12-02/progress-overview/progress-overview.zh.md)（[中文 PDF](docs/progress/2026-12-02/progress-overview/progress-overview.zh.pdf) · [English PDF](docs/progress/2026-12-02/progress-overview/progress-overview.en.pdf)）、[当天全部双语报告](docs/progress/2026-12-02/README.md)与[原生读取运行手册](docs/operations/native-roi-runbook.md)。
+
+## 当前进度 · 2026 年 12 月 1 日
+
+已完成面向筛查任务的动作收益训练：六组合、三个种子，共 54 个回归头。773 张 AIROGS 开发图、相同 464 次追加拍摄下，总错误由局部细节策略的 164 降到 127。770 张此前留出的 AIROGS 测试图、相同 462 次拍摄下，单动作任务策略错误 136（细节策略 152）；连续任务策略错误 108（细节策略 144）。研究主线是学习下一次拍摄怎样改善判断，并用有限拍摄资源主动获取信息。见[新双语报告](docs/progress/2026-12-01/task-directed-acquisition/task-acquisition.zh.md)（[中文 PDF](docs/progress/2026-12-01/task-directed-acquisition/task-acquisition.zh.pdf) · [English PDF](docs/progress/2026-12-01/task-directed-acquisition/task-acquisition.en.pdf)）与[运行说明](docs/operations/task-capture-runbook.md)。
+
+已训练局部细节与三种拍摄动作的收益模型，并完成独立网页与自动采集工作台。1,236 个留出合成情景、相同 742 次调整下，收益策略比按缺陷类型选动作多恢复 5.82 分细节；773 张 AIROGS 局部退化回放、相同 464 次调整下，总错误由 222 降至 164。真实配对校准选图为 Real Fundus 60/60、HRF 17/18。35 项相关测试与网页流程通过。见[主动采集报告](docs/progress/2026-12-01/active-capture.zh.md)（[中文 PDF](docs/progress/2026-12-01/active-capture.zh.pdf) · [English PDF](docs/progress/2026-12-01/active-capture.en.pdf)）与[运行说明](docs/operations/active-capture-runbook.md)。[首轮流程与定位报告](docs/progress/2026-12-01/capture-workflow.zh.md)保留。
+
+直接打开 [site/index.html](site/index.html) 可体验完整交互演示。项目根目录执行 `./tools/serve_capture_app.ps1` 后，主页为 <http://127.0.0.1:8000>，上传入口为 <http://127.0.0.1:8000/capture>。流程自动运行，图像观察可选，追加拍摄预算可选择 0–3 次。
 
 ## 当前进度 · 2026 年 11 月 22 日
 

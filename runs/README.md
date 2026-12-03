@@ -6,6 +6,10 @@
 
 | 实验 | 阅读入口 |
 |---|---|
+| 2026-12-02 部分重拍改善的跨来源评价 | [结果目录](publication_acquisition_20261201/README.md) · [研究报告](../docs/progress/2026-12-02/partial-acquisition.zh.md) |
+| 2026-12-01 任务收益与连续采集 | [结果目录](task_capture_20261201/README.md) · [双语报告](../docs/progress/2026-12-01/task-directed-acquisition/task-acquisition.zh.md) · [运行说明](../docs/operations/task-capture-runbook.md) |
+| 2026-12-01 主动采集与动作收益 | [结果目录](active_capture_20261201/README.md) · [研究报告](../docs/progress/2026-12-01/active-capture.zh.md) · [交互网页](../site/index.html) |
+| 2026-12-01 重拍与视盘采集 | [结果目录](capture_20261201/README.md) · [双语报告](../docs/progress/2026-12-01/capture-workflow.zh.md) · [应用手册](../docs/operations/capture-runbook.md) |
 | 2026-11-22 视盘质量与 JustRAIGS | [结果目录](disc_quality_20261122/README.md) · [完整报告](../docs/progress/2026-11-22/README.md) |
 | 2026-11-21 三种子架构与复核 | [运行说明](research_followup_20261121/README.md) · [研究报告](../docs/progress/2026-11-21/README.md) |
 | 2026-11-15 六方案三种子 | [实验目录](followup_20261115/README.md) · [完成分析](../docs/progress/2026-11-15/completed-experiments/README.md) |

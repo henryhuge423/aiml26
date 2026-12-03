@@ -1,0 +1,13 @@
+{
+  "seed": 20261201,
+  "run_dir": "runs/active_capture_20261201",
+  "source_split": "runs/capture_20261201/training-split.csv",
+  "variants_per_image": 12,
+  "actions": ["refocus", "exposure", "obstruction"],
+  "targets": "regional SSIM and action-specific change in weighted local SSIM",
+  "region_weights": [0.4, 0.4, 0.2],
+  "regressor_iterations": 150,
+  "retake_cost": 0.025,
+  "evaluation": "held-out Chaksu groups, 78 real same-eye pairs, AIROGS development intervention replay",
+  "research_question": "Can an action-conditioned quality model select the next capture action and improve local information at a fixed capture budget?"
+}

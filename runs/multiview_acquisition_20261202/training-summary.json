@@ -1,0 +1,65 @@
+{
+  "status": "complete",
+  "auxiliary_training_images": 15480,
+  "auxiliary_training_sources": {
+    "airogs-light-v2": 7198,
+    "lag_part1": 2887,
+    "DATASET_101/ODIR-5K": 2185,
+    "Kaggle-Eye_diseases_classification": 955,
+    "keh": 918,
+    "chaksu": 517,
+    "grape": 317,
+    "beh": 200,
+    "fives": 176,
+    "crfo": 43,
+    "mshf": 30,
+    "fundus_avseg": 21,
+    "hrf": 16,
+    "les_av": 14,
+    "airogs_original_rg": 3
+  },
+  "policy_training_images": 1882,
+  "policy_training_episodes": 3764,
+  "observed_histories": 16,
+  "policy_training_sources": {
+    "airogs-light-v2": 1534,
+    "lag_part1": 962,
+    "DATASET_101/ODIR-5K": 554,
+    "keh": 306,
+    "Kaggle-Eye_diseases_classification": 288,
+    "beh": 66,
+    "fives": 54
+  },
+  "training_domains": [
+    "arcnet_partial",
+    "cofe_partial"
+  ],
+  "selected_updates": 400,
+  "seeds": [
+    20261202,
+    20261203,
+    20261204
+  ],
+  "value_supervision": "three-fold group-out-of-fold fused Brier reduction; each fold includes clean auxiliary disease training images",
+  "frozen_backbone": "EfficientNet-B0 update 2400; new evidence heads and action regressors trained",
+  "threshold": 0.5,
+  "internal_oof_memory": {
+    "macro_brier": 0.11778761456876165,
+    "macro_auc": 0.8930853146974342
+  },
+  "internal_oof_single": {
+    "macro_brier": 0.1175226518279302,
+    "macro_auc": 0.893160571949189
+  },
+  "evaluation_used_for_fitting": false,
+  "elapsed_seconds": 63.29519534111023,
+  "artifacts": {
+    "evidence-fusion.joblib": "5f8a190e6640052df0780c98d5e629094259bbadded330a6f42d767f29cc574e",
+    "values-memory.joblib": "1eded470c03a465a52d9cbad339c8cd407dd0a043c3af38e0f362a71e057e432",
+    "values-single.joblib": "a63ff639098dbfdca97e649fd5f772f20b92b2f760e3e92e9ee1fb76f817c662"
+  },
+  "code_sha256": {
+    "training/multiview_acquisition.py": "59b777b79665566dc85b40071cb537b66a9b86a65fe2edc8e2c7d5b945b0397d",
+    "tools/train_multiview_acquisition_20261202.py": "7ffdbcb013225107c4d0c3c387aec2e98490fa54cd189ed035a3ecccaaf9e94d"
+  }
+}

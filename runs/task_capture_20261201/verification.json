@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "regression_heads": 54,
+  "iterations_per_head": 150,
+  "policy_training_images": 767,
+  "evaluation_images": 773,
+  "training_evaluation_group_overlap": 0,
+  "primary_outcomes_recomputed": true,
+  "single_and_sequential_budgets_verified": true,
+  "historical_replay_verified": true,
+  "historical_single_action_calls_identical": true,
+  "max_probability_difference": 0.002223491668701172,
+  "protected_test_inference": 0
+}

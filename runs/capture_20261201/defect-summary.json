@@ -1,0 +1,62 @@
+{
+  "label_definition": "injected local defects only; original crops are not clinically certified good",
+  "feature_names": [
+    "mean_green",
+    "green_std",
+    "log_sharpness",
+    "dark_fraction",
+    "clipped_fraction",
+    "edge_mean",
+    "center_dark_fraction"
+  ],
+  "train_crops": 2070,
+  "validation_crops": 515,
+  "classes": [
+    "bright",
+    "dark",
+    "defocus",
+    "obstruction",
+    "original"
+  ],
+  "balanced_accuracy": 0.9902912621359224,
+  "confusion_matrix": [
+    [
+      101,
+      0,
+      0,
+      0,
+      2
+    ],
+    [
+      0,
+      101,
+      0,
+      0,
+      2
+    ],
+    [
+      0,
+      0,
+      103,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      103,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      0,
+      102
+    ]
+  ],
+  "checkpoint_sha256": "f3d4970842cec292125c5bc2c453b0daaf320947a5c531db80029697fe26f120",
+  "group_overlap": 0,
+  "clinical_cause_validation": false
+}

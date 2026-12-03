@@ -2,7 +2,9 @@
 
 [English](README.en.md) | 中文
 
-最新研究见[11 月 29 日老师建议的可行性评估](progress/2026-11-29/capture-feasibility.zh.md)：完成选图、重拍、配准及成本轻量任务，优先研究重拍价值与采集停止；固定 q 门槛跨来源失效。
+最新结果见[学习下一次拍摄的筛查价值](progress/2026-12-01/task-directed-acquisition/task-acquisition.zh.md)：54 个动作回归头完成训练；770 张留出测试、相同 462 次拍摄下，连续任务策略错误从细节策略的 144 降到 108。见[任务收益运行说明](operations/task-capture-runbook.md)。[首轮动作收益与网页](progress/2026-12-01/active-capture.zh.md)及[流程与定位报告](progress/2026-12-01/capture-workflow.zh.md)保留。
+
+此前[11 月 30 日视盘动作分析](progress/2026-11-30/disc-actions.zh.md)比较局部传输、计算分配与实拍；[11 月 29 日可行性评估](progress/2026-11-29/capture-feasibility.zh.md)讨论选图、重拍与采集停止，固定 q 门槛跨来源失效。
 
 此前实验见[11 月 22 日完整视盘质量与 JustRAIGS 结果](progress/2026-11-22/disc-experiment-results.zh.md)：五阶段已完成，定位和捕获收益未达预设门槛，本轮不进入疾病重训。首轮训练快照保持原有内容。
 

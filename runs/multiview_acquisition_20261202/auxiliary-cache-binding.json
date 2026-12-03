@@ -1,0 +1,24 @@
+{
+  "manifest_sha256": "6761e6d8076999de2e0bee2e5fb7832d490d16afac9341228e21499926fcad66",
+  "disease_sha256": "d8e30086e2435d2849e057e9d31e7b7a0ec4e4933c02276f6b36541a8505426a",
+  "implementation_sha256": "89ad6a496578d006edd6e6c3bacc51b87c9e4764e647236b2b7037636a52a7fe",
+  "image_size": 320,
+  "train_images": 15480,
+  "sources": {
+    "airogs-light-v2": 7198,
+    "lag_part1": 2887,
+    "DATASET_101/ODIR-5K": 2185,
+    "Kaggle-Eye_diseases_classification": 955,
+    "keh": 918,
+    "chaksu": 517,
+    "grape": 317,
+    "beh": 200,
+    "fives": 176,
+    "crfo": 43,
+    "mshf": 30,
+    "fundus_avseg": 21,
+    "hrf": 16,
+    "les_av": 14,
+    "airogs_original_rg": 3
+  }
+}

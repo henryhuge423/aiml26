@@ -1,0 +1,23 @@
+{
+  "status": "complete",
+  "policy_images": 1882,
+  "episodes": 3764,
+  "reader_calibration": "train-source weighted logistic calibration for primary and fixed two-reader function",
+  "selected_updates": {
+    "response": 200,
+    "current_only": 200
+  },
+  "seeds": [
+    20261202,
+    20261203,
+    20261204
+  ],
+  "elapsed_seconds": 94.00335645675659,
+  "target": "classification error + 0.1 Brier; immediate actions, direct capture-then-reader gain, recoverable risk",
+  "evaluation_used_for_fitting": false,
+  "artifacts": {
+    "readers.joblib": "3689661dd21681025de5d466d26ae8283382053a6a47d2b5c3ca2555ac5e5987",
+    "values-response.joblib": "c96f9dc330b301db011b3ec910081e627c9369e2fd9f7cb3b8ef66476cb583db",
+    "values-current_only.joblib": "165a0b0eb84e11c9d556ab32366184a1235e50b4584015b22e6587502dffd91a"
+  }
+}

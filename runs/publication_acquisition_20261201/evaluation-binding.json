@@ -1,0 +1,35 @@
+{
+  "plan": {
+    "analysis_date": "2026-12-02",
+    "budget_rounding": "ceil separately within each source and simulator condition",
+    "primary_comparison": [
+      "two_step",
+      "detail_tree"
+    ],
+    "secondary_comparison": [
+      "two_step",
+      "joint_one_step"
+    ],
+    "bootstrap_draws": 2000,
+    "bootstrap_seed": 20261202,
+    "bootstrap_unit": "known association group; compare paired fixed allocations without rerunning the queue",
+    "selection": "use internally selected full-run checkpoints with no evaluation-based model or threshold changes",
+    "evaluation_scope": "source-stratified retrospective simulator replay; AIROGS partly reused from December 1, and both simulator conditions share the same evaluation images"
+  },
+  "plan_sha256": "c0c4580d2f9f179118d92738fb422f8c88691554cd50f7efb934303cdd2433ce",
+  "threshold": 0.5991034507751465,
+  "budget_per_image": 0.6,
+  "manifest_sha256": "82edf12a31a6c7b6388f145becd722bd8a83be69001ad7610e30a1ff272b2397",
+  "cache_binding_sha256": "0a8b4f260bf8e1f8fc9b3c5bac051316efe61d9e72b8a0dcb4bd37b6c7c4cf2a",
+  "training_sha256": "2aa281ae4983a2a3b2b35eca12603f664104b7c4d61e402383d68e29b055478c",
+  "scenario_index_sha256": "6a0b7b6a2539c39cdb307ba5e7866f2e40193b9a0e2cf2c3921b80cef41fb2ea",
+  "evaluator_sha256": "7a34c7280f43f1e8c61dbc2c7c7d19bff671a1ae8d6b5801d669f2ec3805e01f",
+  "models": {
+    "joint": "b9526533c0014991161f7926def3cd1889877e4d88cc77f6d1ddc1c108bceca3",
+    "no_quality": "770de3025629928858e84a4dbae97ea98f9e4ab18cfddcbf2d54722e2d383b3a",
+    "no_auxiliary": "598c5b060a0b2b81a4964ffeadd5f1e7801408fe9e9b069e6478300a6d0c7958",
+    "task_tree": "2b7ddf6b69a863e7a1a689ae29e03cbafce7ad2507922f777e0b9ba2e52984fd",
+    "cofe_only_tree": "5739019d5d63f096663a8311eba2d8ae2771626067503e6d3389d27aa60a63e8",
+    "detail_tree": "9527b466ffc0abb0b89539f5fca7a77c12e300134353d2f4738754975453ebcf"
+  }
+}

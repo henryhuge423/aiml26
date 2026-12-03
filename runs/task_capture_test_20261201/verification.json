@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "original_reserved_test_images": 770,
+  "training_development_test_group_overlap": 0,
+  "fixed_model_and_selection_verified": true,
+  "no_test_fitting": true,
+  "matched_budgets_verified": true,
+  "primary_calls_recomputed": true,
+  "policy_checkpoint_sha256": "6c8ff4507c6088148fd0589c51736bb17b96972e0fbc52175a0fab4b33a1b2cf"
+}

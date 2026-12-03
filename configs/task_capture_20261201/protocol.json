@@ -1,0 +1,20 @@
+{
+  "seed": 20261201,
+  "run_dir": "runs/task_capture_20261201",
+  "policy_training_manifest": "runs/disc_quality_20261122/baseline_20261115_val.csv",
+  "evaluation_manifest": "runs/disc_quality_20261122/baseline_20261115_boundary.csv",
+  "training_scenarios": [1, 2, 3, 7],
+  "training_scenario_seed": 20261217,
+  "evaluation_scenario_seed": 20261201,
+  "internal_validation_fraction": 0.3,
+  "pca_components": 32,
+  "regressor_iterations": 150,
+  "regressor_seeds": [20261201, 20261202, 20261203],
+  "feature_sets": ["local", "local_score", "local_embedding"],
+  "objectives": ["brier", "error"],
+  "capture_budgets_per_image": [0.3, 0.6, 0.9, 1.2, 1.8],
+  "selection_rule": "lowest internal held-out error count at 0.6 extra captures per scenario; ties by Brier score",
+  "actions": ["refocus", "exposure", "obstruction"],
+  "disease_model_config": "configs/capture_20261201/app-models.json",
+  "research_question": "Can learned task-specific acquisition value allocate repeat captures more effectively than local detail value?"
+}

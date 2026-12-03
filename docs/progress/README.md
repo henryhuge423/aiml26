@@ -4,6 +4,7 @@
 
 | 日期 | 内容与阅读入口 |
 |---|---|
+| 2026-12-02 | **[综合研究进展、机制审计与全球健康叙事评估](2026-12-02/progress-overview/progress-overview.zh.md)** · [中文 PDF](2026-12-02/progress-overview/progress-overview.zh.pdf) · [English PDF](2026-12-02/progress-overview/progress-overview.en.pdf)。六组双语图表整合相机端稳健初读/主动重拍与通信/计算端三成稀疏读取，含术语速查、分层机制归因（全幅回退集成 vs 高分原生像素 vs `global_pair` 与 G1020 镜像异常）及创新性与 Global Health 叙事评估。[当天目录](2026-12-02/README.md)。 |
 | 2026-12-02 | [三成局部读取复现全量原生判读](2026-12-02/native-resolution-request/native-resolution.zh.md) · [PDF](2026-12-02/native-resolution-request/native-resolution.zh.pdf)。15,480 张训练图；实际 1,866 / 2,090 次局部调用，1,396 / 1,707 个原生包，在 6,217 / 6,965 张图上逐图复现全量分类；追加计算和数据获取分别配置。[当天目录](2026-12-02/README.md)。 |
 | 2026-12-02 | [多来源诊断与连续证据融合](2026-12-02/multiview-acquisition/multiview-acquisition.zh.md) · [PDF](2026-12-02/multiview-acquisition/multiview-acquisition.zh.pdf)。15,480 张疾病训练图、三个新证据模型、16 种观察历史、18 个来源的等量拍摄评价与成对退化主干训练。[当天目录](2026-12-02/README.md)。 |
 | 2026-12-02 | [部分重拍改善下的跨来源评价](2026-12-02/partial-acquisition.zh.md) · [PDF](2026-12-02/partial-acquisition.zh.pdf)。6,217 张评价图、18 个来源、每种条件 3,735 次等量加拍。两步策略相对局部细节少 51 个及 1 个错误，与即时收益策略表现接近。 |

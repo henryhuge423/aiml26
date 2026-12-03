@@ -6,6 +6,7 @@ Configuration directories identify experiment versions and dates. Their paths an
 
 | Directory | Purpose |
 |---|---|
+| `task_capture_20261201/` | Screening-value training, internal selection, three seeds and sequential capture budgets. |
 | `disc_quality_20261122/` | [Frozen disc-quality protocol](disc_quality_20261122/protocol.json): data roles, locator training, geometry, defocus, ranking, and stopping criteria. |
 | `research_followup_20261121/` | Fixed-budget configurations completing two ResNet-50 seeds. |
 | `calibrated_defocus_20261118/`, `backbone_20261118/` | Same-eye calibrated defocus and architecture controls. |

@@ -1,0 +1,36 @@
+{
+  "artifacts": {
+    "locator": {
+      "path": "runs/capture_20261201/segmentation/best.pt",
+      "sha256": "03da95804f62a634318fafa746452de73eb765da61296eb3f68bdf58a68f1309"
+    },
+    "defects": {
+      "path": "runs/capture_20261201/defect_classifier.joblib",
+      "sha256": "f3d4970842cec292125c5bc2c453b0daaf320947a5c531db80029697fe26f120"
+    },
+    "disease": {
+      "path": "runs/followup_20261115/seed20261115/quota65_mixed50/validation_checkpoints/update_002400.pt",
+      "sha256": "d8e30086e2435d2849e057e9d31e7b7a0ec4e4933c02276f6b36541a8505426a"
+    },
+    "quality": {
+      "path": "runs/formal_v3/quality_student/best.pt",
+      "sha256": "96b2b32a0d9bc5b765e12f343d989ae1572ea5c4d4de3d4d198b93facb42a146"
+    },
+    "actions": {
+      "path": "runs/active_capture_20261201/action-gain.joblib",
+      "sha256": "1085124acd2be2f0176596fe4791691b33fd78b7d51c89999882343c9a6a6936"
+    },
+    "ranker": {
+      "path": "runs/active_capture_20261201/capture-ranker.joblib",
+      "sha256": "67f629060e3c177668d724c8c9648713ecfebf0c14f55777b1496d2954dd5306"
+    }
+  },
+  "disease_threshold": 0.5991034507751465,
+  "calibration": "AIROGS-light-v2 validation, 767 images; negative-score 95th percentile; research threshold",
+  "validation_predictions_sha256": "aeb47e633fce12269ae6df7f3293be81ac8018e3446be0f926a01deda63e69e2",
+  "quality_threshold": null,
+  "disease_checkpoint": "fixed update 2400, seed 20261115",
+  "quality_checkpoint": "validation-selected best, formal_v3",
+  "local_quality": "injected-defect classifier; operator readability required",
+  "workflow": "automatic action-gain recommendations; optional image observations"
+}

@@ -1,0 +1,497 @@
+[
+  {
+    "query": "TITLE:(fundus image quality) AND FIRST_PDATE:[2018-01-01 TO 2025-12-31]",
+    "results": [
+      {
+        "id": "41254095",
+        "source": "MED",
+        "pmid": "41254095",
+        "pmcid": "PMC12627466",
+        "fullTextIdList": {
+          "fullTextId": [
+            "PMC12627466"
+          ]
+        },
+        "doi": "10.1038/s41598-025-24423-8",
+        "title": "Acquire continuous and precise score for fundus image quality assessment: FTHNet and FQS dataset.",
+        "authorString": "Gong Z, Deng Z, Gan R, Niu Z, Chen L, Huang C, Liang J, Gao W, Li F, Zhang S, Ma L.",
+        "journalTitle": "Sci Rep",
+        "issue": "1",
+        "journalVolume": "15",
+        "pubYear": "2025",
+        "journalIssn": "2045-2322",
+        "pageInfo": "40524",
+        "pubType": "research support, non-u.s. gov't; research-article; journal article",
+        "isOpenAccess": "Y",
+        "inEPMC": "Y",
+        "inPMC": "Y",
+        "citedByCount": 1,
+        "hasReferences": "Y",
+        "hasTextMinedTerms": "Y",
+        "hasDbCrossReferences": "N",
+        "hasPDF": "Y",
+        "hasBook": "N",
+        "hasSuppl": "N",
+        "hasLabsLinks": "N",
+        "hasTMAccessionNumbers": "N",
+        "firstPublicationDate": "2025-11-18",
+        "firstIndexDate": "2025-11-19"
+      },
+      {
+        "id": "40702071",
+        "source": "MED",
+        "pmid": "40702071",
+        "pmcid": "PMC12287466",
+        "fullTextIdList": {
+          "fullTextId": [
+            "PMC12287466"
+          ]
+        },
+        "doi": "10.1038/s41598-025-10859-5",
+        "title": "Development and validation of a deep learning image quality feedback system for infant fundus photography.",
+        "authorString": "Wang H, Li L, Wang W, Li Z, Jian T, Yang X, Song B, Li S, Xu F, Liu S, Li Y.",
+        "journalTitle": "Sci Rep",
+        "issue": "1",
+        "journalVolume": "15",
+        "pubYear": "2025",
+        "journalIssn": "2045-2322",
+        "pageInfo": "26852",
+        "pubType": "research-article; validation study; journal article",
+        "isOpenAccess": "Y",
+        "inEPMC": "Y",
+        "inPMC": "Y",
+        "citedByCount": 1,
+        "hasReferences": "Y",
+        "hasTextMinedTerms": "Y",
+        "hasDbCrossReferences": "N",
+        "hasPDF": "Y",
+        "hasBook": "N",
+        "hasSuppl": "N",
+        "hasLabsLinks": "N",
+        "hasTMAccessionNumbers": "N",
+        "firstPublicationDate": "2025-07-23",
+        "firstIndexDate": "2025-07-24"
+      },
+      {
+        "id": "41336551",
+        "source": "MED",
+        "pmid": "41336551",
+        "doi": "10.1109/embc58623.2025.11253410",
+        "title": "Dual-Stream Cross-Fusion Learning For Retinopathy of Prematurity Fundus Image Quality Assessment.",
+        "authorString": "Yuan L, Shen W, Hao J, Ma Y, Ye J, Zhao Y.",
+        "journalTitle": "Annu Int Conf IEEE Eng Med Biol Soc",
+        "journalVolume": "2025",
+        "pubYear": "2025",
+        "journalIssn": "2375-7477; 2694-0604; ",
+        "pageInfo": "1-5",
+        "pubType": "journal article",
+        "isOpenAccess": "N",
+        "inEPMC": "N",
+        "inPMC": "N",
+        "citedByCount": 0,
+        "hasReferences": "Y",
+        "hasTextMinedTerms": "Y",
+        "hasDbCrossReferences": "N",
+        "hasPDF": "N",
+        "hasBook": "N",
+        "hasSuppl": "N",
+        "hasLabsLinks": "Y",
+        "hasTMAccessionNumbers": "N",
+        "firstPublicationDate": "2025-07-01",
+        "firstIndexDate": "2025-12-03"
+      },
+      {
+        "id": "40398939",
+        "source": "MED",
+        "pmid": "40398939",
+        "pmcid": "PMC12096960",
+        "fullTextIdList": {
+          "fullTextId": [
+            "PMC12096960"
+          ]
+        },
+        "doi": "10.1136/bmjopen-2025-100058",
+        "title": "Deep learning-based automatic image quality assessment in ultra-widefield fundus photographs.",
+        "authorString": "Oh R, Park UC, Park KH, Park SJ, Yoon CK.",
+        "journalTitle": "BMJ Open",
+        "issue": "5",
+        "journalVolume": "15",
+        "pubYear": "2025",
+        "journalIssn": "2044-6055",
+        "pageInfo": "e100058",
+        "pubType": "research-article; journal article",
+        "isOpenAccess": "Y",
+        "inEPMC": "Y",
+        "inPMC": "Y",
+        "citedByCount": 2,
+        "hasReferences": "Y",
+        "hasTextMinedTerms": "Y",
+        "hasDbCrossReferences": "N",
+        "hasPDF": "Y",
+        "hasBook": "N",
+        "hasSuppl": "Y",
+        "hasLabsLinks": "N",
+        "hasTMAccessionNumbers": "Y",
+        "tmAccessionTypeList": {
+          "accessionType": [
+            "doi"
+          ]
+        },
+        "firstPublicationDate": "2025-05-21",
+        "firstIndexDate": "2025-05-23"
+      },
+      {
+        "id": "39567563",
+        "source": "MED",
+        "pmid": "39567563",
+        "pmcid": "PMC11579006",
+        "fullTextIdList": {
+          "fullTextId": [
+            "PMC11579006"
+          ]
+        },
+        "doi": "10.1038/s41597-024-04113-2",
+        "title": "Open ultrawidefield fundus image dataset with disease diagnosis and clinical image quality assessment.",
+        "authorString": "He S, Ye X, Xie W, Shen Y, Yang S, Zhong X, Guan H, Zhou X, Wu J, Shen L.",
+        "journalTitle": "Sci Data",
+        "issue": "1",
+        "journalVolume": "11",
+        "pubYear": "2024",
+        "journalIssn": "2052-4463",
+        "pageInfo": "1251",
+        "pubType": "research support, non-u.s. gov't; dataset; data-paper; journal article",
+        "isOpenAccess": "Y",
+        "inEPMC": "Y",
+        "inPMC": "Y",
+        "citedByCount": 7,
+        "hasReferences": "Y",
+        "hasTextMinedTerms": "Y",
+        "hasDbCrossReferences": "N",
+        "hasPDF": "Y",
+        "hasBook": "N",
+        "hasSuppl": "N",
+        "hasLabsLinks": "N",
+        "hasTMAccessionNumbers": "Y",
+        "tmAccessionTypeList": {
+          "accessionType": [
+            "doi"
+          ]
+        },
+        "firstPublicationDate": "2024-11-20",
+        "firstIndexDate": "2024-11-21"
+      },
+      {
+        "id": "40169749",
+        "source": "MED",
+        "pmid": "40169749",
+        "pmcid": "PMC11961762",
+        "fullTextIdList": {
+          "fullTextId": [
+            "PMC11961762"
+          ]
+        },
+        "doi": "10.1038/s41598-025-88444-z",
+        "title": "Versatile cataract fundus image restoration model utilizing unpaired cataract and high-quality images.",
+        "authorString": "Gong Z, Deng Z, Gao W, Zhou W, Yang Y, Zhao H, Shao L, Wei W, Ma L.",
+        "journalTitle": "Sci Rep",
+        "issue": "1",
+        "journalVolume": "15",
+        "pubYear": "2025",
+        "journalIssn": "2045-2322",
+        "pageInfo": "11171",
+        "pubType": "research-article; journal article",
+        "isOpenAccess": "Y",
+        "inEPMC": "Y",
+        "inPMC": "Y",
+        "citedByCount": 1,
+        "hasReferences": "Y",
+        "hasTextMinedTerms": "Y",
+        "hasDbCrossReferences": "N",
+        "hasPDF": "Y",
+        "hasBook": "N",
+        "hasSuppl": "N",
+        "hasLabsLinks": "N",
+        "hasTMAccessionNumbers": "N",
+        "firstPublicationDate": "2025-04-01",
+        "firstIndexDate": "2025-04-02"
+      }
+    ]
+  },
+  {
+    "query": "TITLE_ABS:(fundus) AND TITLE_ABS:(real-time image quality) AND FIRST_PDATE:[2018-01-01 TO 2025-12-31]",
+    "results": [
+      {
+        "id": "37733597",
+        "source": "MED",
+        "pmid": "37733597",
+        "pmcid": "PMC10519839",
+        "fullTextIdList": {
+          "fullTextId": [
+            "PMC10519839"
+          ]
+        },
+        "doi": "10.1016/j.xpro.2023.102565",
+        "title": "Protocol to analyze fundus images for multidimensional quality grading and real-time guidance using deep learning techniques.",
+        "authorString": "Liu L, Li M, Lin D, Yun D, Lin Z, Zhao L, Pang J, Li L, Wu Y, Shang Y, Lin H, Wu X.",
+        "journalTitle": "STAR Protoc",
+        "issue": "4",
+        "journalVolume": "4",
+        "pubYear": "2023",
+        "journalIssn": "2666-1667",
+        "pageInfo": "102565",
+        "pubType": "research support, non-u.s. gov't; research-article; journal article",
+        "isOpenAccess": "Y",
+        "inEPMC": "Y",
+        "inPMC": "Y",
+        "citedByCount": 0,
+        "hasReferences": "Y",
+        "hasTextMinedTerms": "Y",
+        "hasDbCrossReferences": "N",
+        "hasPDF": "Y",
+        "hasBook": "N",
+        "hasSuppl": "N",
+        "hasLabsLinks": "Y",
+        "hasTMAccessionNumbers": "Y",
+        "tmAccessionTypeList": {
+          "accessionType": [
+            "nct"
+          ]
+        },
+        "firstPublicationDate": "2023-09-20",
+        "firstIndexDate": "2023-09-22"
+      },
+      {
+        "id": "37138000",
+        "source": "MED",
+        "pmid": "37138000",
+        "pmcid": "PMC10156681",
+        "fullTextIdList": {
+          "fullTextId": [
+            "PMC10156681"
+          ]
+        },
+        "doi": "10.1038/s41598-023-34212-w",
+        "title": "Retinal image enhancement based on color dominance of image.",
+        "authorString": "C P, R JK.",
+        "journalTitle": "Sci Rep",
+        "issue": "1",
+        "journalVolume": "13",
+        "pubYear": "2023",
+        "journalIssn": "2045-2322",
+        "pageInfo": "7172",
+        "pubType": "research-article; journal article",
+        "isOpenAccess": "Y",
+        "inEPMC": "Y",
+        "inPMC": "Y",
+        "citedByCount": 4,
+        "hasReferences": "Y",
+        "hasTextMinedTerms": "Y",
+        "hasDbCrossReferences": "N",
+        "hasPDF": "Y",
+        "hasBook": "N",
+        "hasSuppl": "N",
+        "hasLabsLinks": "Y",
+        "hasTMAccessionNumbers": "Y",
+        "tmAccessionTypeList": {
+          "accessionType": [
+            "doi"
+          ]
+        },
+        "firstPublicationDate": "2023-05-03",
+        "firstIndexDate": "2023-05-04"
+      },
+      {
+        "id": "36418144",
+        "source": "MED",
+        "pmid": "36418144",
+        "pmcid": "PMC10804038",
+        "fullTextIdList": {
+          "fullTextId": [
+            "PMC10804038"
+          ]
+        },
+        "doi": "10.1136/bjo-2022-321963",
+        "title": "Quality assessment of colour fundus and fluorescein angiography images using deep learning.",
+        "authorString": "König M, Seeböck P, Gerendas BS, Mylonas G, Winklhofer R, Dimakopoulou I, Schmidt-Erfurth UM.",
+        "journalTitle": "Br J Ophthalmol",
+        "issue": "1",
+        "journalVolume": "108",
+        "pubYear": "2023",
+        "journalIssn": "0007-1161; 1468-2079; ",
+        "pageInfo": "98-104",
+        "pubType": "research-article; journal article",
+        "isOpenAccess": "Y",
+        "inEPMC": "Y",
+        "inPMC": "Y",
+        "citedByCount": 8,
+        "hasReferences": "Y",
+        "hasTextMinedTerms": "Y",
+        "hasDbCrossReferences": "N",
+        "hasPDF": "Y",
+        "hasBook": "N",
+        "hasSuppl": "Y",
+        "hasLabsLinks": "Y",
+        "hasTMAccessionNumbers": "Y",
+        "tmAccessionTypeList": {
+          "accessionType": [
+            "doi"
+          ]
+        },
+        "firstPublicationDate": "2023-12-18",
+        "firstIndexDate": "2022-11-24"
+      },
+      {
+        "id": "PPR609020",
+        "source": "PPR",
+        "doi": "10.21203/rs.3.rs-2509155/v1",
+        "title": "Retinal image enhancement based on color dominance of image",
+        "authorString": "C P, Raju JK.",
+        "pubYear": "2023",
+        "pubType": "preprint",
+        "bookOrReportDetails": {
+          "publisher": "Research Square",
+          "yearOfPublication": 2023
+        },
+        "isOpenAccess": "N",
+        "inEPMC": "N",
+        "inPMC": "N",
+        "citedByCount": 0,
+        "hasReferences": "N",
+        "hasTextMinedTerms": "Y",
+        "hasDbCrossReferences": "N",
+        "hasPDF": "N",
+        "hasBook": "N",
+        "hasSuppl": "N",
+        "hasLabsLinks": "N",
+        "hasTMAccessionNumbers": "N",
+        "firstPublicationDate": "2023-01-27",
+        "firstIndexDate": "2023-01-28",
+        "versionNumber": 1
+      },
+      {
+        "id": "PPR891104",
+        "source": "PPR",
+        "doi": "10.1101/2024.08.07.24311607",
+        "title": "Retinograd-AI: An Open-source Automated Fundus Autofluorescence Retinal Image Gradability Assessment for Inherited Retinal Dystrophies",
+        "authorString": "Naik G, Al-Khuzaei S, Moghul I, de Guimaraes TAC, Sen S, Daich Varela M, Liu Y, Bagga P, Fu DJ, Moosajee M, Madhusudhan S, Webster A, De Silva S, Patel PJ, Mahroo O, Downes SM, Michaelides M, Balaskas K, Pontikos N, Woof W.",
+        "pubYear": "2024",
+        "pubType": "preprint",
+        "bookOrReportDetails": {
+          "publisher": "medRxiv",
+          "yearOfPublication": 2024
+        },
+        "isOpenAccess": "N",
+        "inEPMC": "N",
+        "inPMC": "N",
+        "citedByCount": 0,
+        "hasReferences": "Y",
+        "hasTextMinedTerms": "Y",
+        "hasDbCrossReferences": "N",
+        "hasPDF": "N",
+        "hasBook": "N",
+        "hasSuppl": "N",
+        "hasLabsLinks": "Y",
+        "hasTMAccessionNumbers": "N",
+        "firstPublicationDate": "2024-08-07",
+        "firstIndexDate": "2024-08-08"
+      },
+      {
+        "id": "35304672",
+        "source": "MED",
+        "pmid": "35304672",
+        "doi": "10.1007/s11517-022-02546-8",
+        "title": "Automated method for real-time AMD screening of fundus images dedicated for mobile devices.",
+        "authorString": "Sayadia SB, Elloumi Y, Kachouri R, Akil M, Abdallah AB, Bedoui MH.",
+        "journalTitle": "Med Biol Eng Comput",
+        "issue": "5",
+        "journalVolume": "60",
+        "pubYear": "2022",
+        "journalIssn": "0140-0118; 1741-0444; ",
+        "pageInfo": "1449-1479",
+        "pubType": "journal article",
+        "isOpenAccess": "N",
+        "inEPMC": "N",
+        "inPMC": "N",
+        "citedByCount": 7,
+        "hasReferences": "Y",
+        "hasTextMinedTerms": "Y",
+        "hasDbCrossReferences": "N",
+        "hasPDF": "N",
+        "hasBook": "N",
+        "hasSuppl": "N",
+        "hasLabsLinks": "N",
+        "hasTMAccessionNumbers": "N",
+        "firstPublicationDate": "2022-03-18",
+        "firstIndexDate": "2022-03-20"
+      }
+    ]
+  },
+  {
+    "query": "TITLE_ABS:(fundus) AND TITLE_ABS:(retake OR recapture) AND FIRST_PDATE:[2018-01-01 TO 2025-12-31]",
+    "results": [
+      {
+        "id": "29704086",
+        "source": "MED",
+        "pmid": "29704086",
+        "pmcid": "PMC6261197",
+        "fullTextIdList": {
+          "fullTextId": [
+            "PMC6261197"
+          ]
+        },
+        "doi": "10.1007/s10278-018-0084-9",
+        "title": "Automated Quality Assessment of Colour Fundus Images for Diabetic Retinopathy Screening in Telemedicine.",
+        "authorString": "Saha SK, Fernando B, Cuadros J, Xiao D, Kanagasingam Y.",
+        "journalTitle": "J Digit Imaging",
+        "issue": "6",
+        "journalVolume": "31",
+        "pubYear": "2018",
+        "journalIssn": "0897-1889; 1618-727x; ",
+        "pageInfo": "869-878",
+        "pubType": "research-article; journal article",
+        "isOpenAccess": "N",
+        "inEPMC": "Y",
+        "inPMC": "Y",
+        "citedByCount": 48,
+        "hasReferences": "Y",
+        "hasTextMinedTerms": "Y",
+        "hasDbCrossReferences": "N",
+        "hasPDF": "Y",
+        "hasBook": "N",
+        "hasSuppl": "N",
+        "hasLabsLinks": "Y",
+        "hasTMAccessionNumbers": "N",
+        "firstPublicationDate": "2018-12-01",
+        "firstIndexDate": "2018-04-29"
+      },
+      {
+        "id": "32066065",
+        "source": "MED",
+        "pmid": "32066065",
+        "doi": "10.1016/j.media.2020.101654",
+        "title": "Domain-invariant interpretable fundus image quality assessment.",
+        "authorString": "Shen Y, Sheng B, Fang R, Li H, Dai L, Stolte S, Qin J, Jia W, Shen D.",
+        "journalTitle": "Med Image Anal",
+        "journalVolume": "61",
+        "pubYear": "2020",
+        "journalIssn": "1361-8415; 1361-8423; ",
+        "pageInfo": "101654",
+        "pubType": "research support, non-u.s. gov't; journal article",
+        "isOpenAccess": "N",
+        "inEPMC": "N",
+        "inPMC": "N",
+        "citedByCount": 45,
+        "hasReferences": "Y",
+        "hasTextMinedTerms": "Y",
+        "hasDbCrossReferences": "N",
+        "hasPDF": "N",
+        "hasBook": "N",
+        "hasSuppl": "N",
+        "hasLabsLinks": "Y",
+        "hasTMAccessionNumbers": "N",
+        "firstPublicationDate": "2020-01-30",
+        "firstIndexDate": "2020-02-19"
+      }
+    ]
+  }
+]

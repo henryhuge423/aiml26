@@ -1,0 +1,48 @@
+{
+  "overall": {
+    "images": 229,
+    "localized": 229,
+    "localized_fraction": 1.0,
+    "crops_covering_95pct_expert": 221,
+    "coverage_fraction": 0.9650655021834061,
+    "normalized_center_error_p90": 0.02629505297035718,
+    "failed_statuses": {},
+    "cut_crops": 8
+  },
+  "per_camera": {
+    "Bosch": {
+      "images": 39,
+      "localized": 39,
+      "localized_fraction": 1.0,
+      "crops_covering_95pct_expert": 39,
+      "coverage_fraction": 1.0,
+      "normalized_center_error_p90": 0.025976387175453627,
+      "failed_statuses": {},
+      "cut_crops": 0
+    },
+    "Forus": {
+      "images": 24,
+      "localized": 24,
+      "localized_fraction": 1.0,
+      "crops_covering_95pct_expert": 24,
+      "coverage_fraction": 1.0,
+      "normalized_center_error_p90": 0.014863765358783827,
+      "failed_statuses": {},
+      "cut_crops": 0
+    },
+    "Remidio": {
+      "images": 166,
+      "localized": 166,
+      "localized_fraction": 1.0,
+      "crops_covering_95pct_expert": 158,
+      "coverage_fraction": 0.9518072289156626,
+      "normalized_center_error_p90": 0.02813256556062385,
+      "failed_statuses": {},
+      "cut_crops": 8
+    }
+  },
+  "accepted": true,
+  "role": "previously examined 229 Chaksu geometry images; repeated development evaluation",
+  "checkpoint_sha256": "03da95804f62a634318fafa746452de73eb765da61296eb3f68bdf58a68f1309",
+  "protected_disease_test_inference": 0
+}

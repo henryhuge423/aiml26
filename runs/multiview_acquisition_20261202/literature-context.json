@@ -1,0 +1,137 @@
+[
+  {
+    "query": "TITLE_ABS:(\"fundus\" AND \"quality\" AND \"feedback\")",
+    "hit_count": 16,
+    "results": [
+      {
+        "title": "Development and validation of a deep learning image quality feedback system for infant fundus photography.",
+        "authorString": "Wang H, Li L, Wang W, Li Z, Jian T, Yang X, Song B, Li S, Xu F, Liu S, Li Y.",
+        "pubYear": "2025",
+        "journalTitle": "Sci Rep",
+        "doi": "10.1038/s41598-025-10859-5",
+        "id": "40702071",
+        "source": "MED"
+      },
+      {
+        "title": "Fundus Image Enhancement Through Direct Diffusion Bridges.",
+        "authorString": "Kim S, Chung H, Park SH, Chung ES, Yi K, Ye JC.",
+        "pubYear": "2024",
+        "journalTitle": "IEEE J Biomed Health Inform",
+        "doi": "10.1109/jbhi.2024.3446866",
+        "id": "39167517",
+        "source": "MED"
+      },
+      {
+        "title": "Inpatient Implementation of Portable Ocular Fundus Photography Among Neurology Residents.",
+        "authorString": "Schwartz NU, Silverman A, Beres S, Moss HE, Kvam K, Galetta K.",
+        "pubYear": "2025",
+        "journalTitle": "Neurohospitalist",
+        "doi": "10.1177/19418744251317260",
+        "id": "39895825",
+        "source": "MED"
+      },
+      {
+        "title": "Impact of Artificial Intelligence on the Knowledge, Attitude, and Performance of Ophthalmology Residents: A Systematic Review.",
+        "authorString": "Najafi A, Babaei S, Sadoughi MM, Kalantarion M, Sadatmoosavi A.",
+        "pubYear": "2025",
+        "journalTitle": "J Ophthalmic Vis Res",
+        "doi": "10.18502/jovr.v20.17029",
+        "id": "40800623",
+        "source": "MED"
+      },
+      {
+        "title": "Active Gaze Guidance and Pupil Dilation Effects Through Subject Engagement in Ophthalmic Imaging.",
+        "authorString": "Harings D, Bauer N, Mendroch D, Oberheide U, Lubatschowski H.",
+        "pubYear": "2025",
+        "journalTitle": "J Eye Mov Res",
+        "doi": "10.3390/jemr18050045",
+        "id": "40989227",
+        "source": "MED"
+      },
+      {
+        "title": "Quality assessment of colour fundus and fluorescein angiography images using deep learning.",
+        "authorString": "König M, Seeböck P, Gerendas BS, Mylonas G, Winklhofer R, Dimakopoulou I, Schmidt-Erfurth UM.",
+        "pubYear": "2023",
+        "journalTitle": "Br J Ophthalmol",
+        "doi": "10.1136/bjo-2022-321963",
+        "id": "36418144",
+        "source": "MED"
+      }
+    ]
+  },
+  {
+    "query": "TITLE_ABS:(\"glaucoma\" AND \"multi-view\")",
+    "hit_count": 2,
+    "results": [
+      {
+        "title": "Robust multi-view approaches for retinal layer segmentation in glaucoma patients via transfer learning.",
+        "authorString": "Gende M, de Moura J, Fernández-Vigo JI, Martínez-de-la-Casa JM, García-Feijóo J, Novo J, Ortega M.",
+        "pubYear": "2023",
+        "journalTitle": "Quant Imaging Med Surg",
+        "doi": "10.21037/qims-22-959",
+        "id": "37179949",
+        "source": "MED"
+      },
+      {
+        "title": "Full-field displacement measurement of corneoscleral shells by combining multi-camera speckle interferometry with 3D shape reconstruction.",
+        "authorString": "Bianco G, Bruno L, Girkin CA, Fazio MA.",
+        "pubYear": "2020",
+        "journalTitle": "J Mech Behav Biomed Mater",
+        "doi": "10.1016/j.jmbbm.2019.103560",
+        "id": "32090952",
+        "source": "MED"
+      }
+    ]
+  },
+  {
+    "query": "TITLE_ABS:(\"dynamic feature acquisition\" OR \"active feature acquisition\")",
+    "hit_count": 5,
+    "results": [
+      {
+        "title": "JevSpec: Training-Free, Auditable Typed Decision Specs for Budgeted Feature Acquisition",
+        "authorString": "Bloomer H.",
+        "pubYear": "2026",
+        "journalTitle": null,
+        "doi": "10.20944/preprints202610.0033.v1",
+        "id": "PPR1331867",
+        "source": "PPR"
+      },
+      {
+        "title": "Cost-Aware Active Feature Acquisition for Differential Diagnosis under Realistic Clinical Availability Constraints",
+        "authorString": "Bingham J, Arussy N.",
+        "pubYear": "2026",
+        "journalTitle": null,
+        "doi": "10.64898/2026.08.30.26361745",
+        "id": "PPR1310221",
+        "source": "PPR"
+      },
+      {
+        "title": "Active Feature Acquisition Via Explainability-driven Ranking.",
+        "authorString": "Guney OB, Saichandran KS, Elzokm K, Zhang Z, Kolachalama VB.",
+        "pubYear": "2025",
+        "journalTitle": "Proc Mach Learn Res",
+        "doi": null,
+        "id": "41321374",
+        "source": "MED"
+      },
+      {
+        "title": "Dynamic Feature Acquisition Using Denoising Autoencoders.",
+        "authorString": "Kachuee M, Darabi S, Moatamed B, Sarrafzadeh M.",
+        "pubYear": "2019",
+        "journalTitle": "IEEE Trans Neural Netw Learn Syst",
+        "doi": "10.1109/tnnls.2018.2880403",
+        "id": "30530370",
+        "source": "MED"
+      },
+      {
+        "title": "An efficient heuristic method for active feature acquisition and its application to protein-protein interaction prediction.",
+        "authorString": "Thahir M, Sharma T, Ganapathiraju MK.",
+        "pubYear": "2012",
+        "journalTitle": "BMC Proc",
+        "doi": "10.1186/1753-6561-6-s7-s2",
+        "id": "23173746",
+        "source": "MED"
+      }
+    ]
+  }
+]

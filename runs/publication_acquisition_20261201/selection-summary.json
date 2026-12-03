@@ -1,0 +1,199 @@
+{
+  "selected_updates": {
+    "joint": 200,
+    "no_quality": 200,
+    "no_auxiliary": 200
+  },
+  "internal_training_images": 1318,
+  "internal_validation_images": 564,
+  "curves": {
+    "joint": [
+      {
+        "update": 200,
+        "loss": 1.238734245300293,
+        "macro_error_rate": 0.1897446676989551,
+        "macro_brier": 0.1396328029678616
+      },
+      {
+        "update": 400,
+        "loss": 0.5785737633705139,
+        "macro_error_rate": 0.19061997970909195,
+        "macro_brier": 0.13914908544666785
+      },
+      {
+        "update": 600,
+        "loss": 0.5146796703338623,
+        "macro_error_rate": 0.19121521780433004,
+        "macro_brier": 0.1394863383545891
+      },
+      {
+        "update": 800,
+        "loss": 0.6416770815849304,
+        "macro_error_rate": 0.19300093209004435,
+        "macro_brier": 0.14046329525752385
+      },
+      {
+        "update": 1000,
+        "loss": 0.4783535897731781,
+        "macro_error_rate": 0.19705342029950929,
+        "macro_brier": 0.14383618265432258
+      },
+      {
+        "update": 1200,
+        "loss": 0.47074007987976074,
+        "macro_error_rate": 0.19744677694286591,
+        "macro_brier": 0.14219886032379622
+      },
+      {
+        "update": 1400,
+        "loss": 0.3241356313228607,
+        "macro_error_rate": 0.19555491880100775,
+        "macro_brier": 0.1418424035267919
+      },
+      {
+        "update": 1600,
+        "loss": 0.22662463784217834,
+        "macro_error_rate": 0.19555491880100775,
+        "macro_brier": 0.14349982623346524
+      },
+      {
+        "update": 1800,
+        "loss": 0.2617642879486084,
+        "macro_error_rate": 0.19635203834812728,
+        "macro_brier": 0.1433589339968495
+      },
+      {
+        "update": 2000,
+        "loss": 0.1991032063961029,
+        "macro_error_rate": 0.1953521416203825,
+        "macro_brier": 0.14158725064012898
+      }
+    ],
+    "no_quality": [
+      {
+        "update": 200,
+        "loss": 1.2326915264129639,
+        "macro_error_rate": 0.1875438885203278,
+        "macro_brier": 0.137685423529774
+      },
+      {
+        "update": 400,
+        "loss": 0.5749011635780334,
+        "macro_error_rate": 0.19061997970909195,
+        "macro_brier": 0.13841526486596809
+      },
+      {
+        "update": 600,
+        "loss": 0.5002703070640564,
+        "macro_error_rate": 0.1882461662004536,
+        "macro_brier": 0.1379167276937223
+      },
+      {
+        "update": 800,
+        "loss": 0.6368009448051453,
+        "macro_error_rate": 0.19369190778102005,
+        "macro_brier": 0.14158700781900999
+      },
+      {
+        "update": 1000,
+        "loss": 0.4936027228832245,
+        "macro_error_rate": 0.19644777594386492,
+        "macro_brier": 0.14068076503579116
+      },
+      {
+        "update": 1200,
+        "loss": 0.4715932011604309,
+        "macro_error_rate": 0.19548802832714057,
+        "macro_brier": 0.14000290622105052
+      },
+      {
+        "update": 1400,
+        "loss": 0.29968512058258057,
+        "macro_error_rate": 0.19644777594386492,
+        "macro_brier": 0.14082526759315792
+      },
+      {
+        "update": 1600,
+        "loss": 0.21368469297885895,
+        "macro_error_rate": 0.19428714587625812,
+        "macro_brier": 0.14139694998371247
+      },
+      {
+        "update": 1800,
+        "loss": 0.26225972175598145,
+        "macro_error_rate": 0.19674539499148394,
+        "macro_brier": 0.141700197132582
+      },
+      {
+        "update": 2000,
+        "loss": 0.1920490562915802,
+        "macro_error_rate": 0.19488238397149624,
+        "macro_brier": 0.14136110553840295
+      }
+    ],
+    "no_auxiliary": [
+      {
+        "update": 200,
+        "loss": 1.1716675758361816,
+        "macro_error_rate": 0.18944704865133602,
+        "macro_brier": 0.13866667772816021
+      },
+      {
+        "update": 400,
+        "loss": 0.5177356004714966,
+        "macro_error_rate": 0.19061997970909195,
+        "macro_brier": 0.13887346057096944
+      },
+      {
+        "update": 600,
+        "loss": 0.460671067237854,
+        "macro_error_rate": 0.19141709925621148,
+        "macro_brier": 0.1395230298021654
+      },
+      {
+        "update": 800,
+        "loss": 0.5644975900650024,
+        "macro_error_rate": 0.19270331304242524,
+        "macro_brier": 0.14059627120760437
+      },
+      {
+        "update": 1000,
+        "loss": 0.4095427989959717,
+        "macro_error_rate": 0.1968515388476278,
+        "macro_brier": 0.14363987131518297
+      },
+      {
+        "update": 1200,
+        "loss": 0.3706521987915039,
+        "macro_error_rate": 0.19694727644336543,
+        "macro_brier": 0.14212156928653305
+      },
+      {
+        "update": 1400,
+        "loss": 0.2409866750240326,
+        "macro_error_rate": 0.19565065639674542,
+        "macro_brier": 0.14093264504802894
+      },
+      {
+        "update": 1600,
+        "loss": 0.17894786596298218,
+        "macro_error_rate": 0.1921925105537747,
+        "macro_brier": 0.1414008025939938
+      },
+      {
+        "update": 1800,
+        "loss": 0.20754817128181458,
+        "macro_error_rate": 0.19655391980000878,
+        "macro_brier": 0.14189437398222213
+      },
+      {
+        "update": 2000,
+        "loss": 0.13959543406963348,
+        "macro_error_rate": 0.19172185717614457,
+        "macro_brier": 0.14145615162770692
+      }
+    ]
+  },
+  "criterion": "mean source-specific error rate, then mean source-specific Brier at 60% sequential capture capacity",
+  "smoke": false
+}

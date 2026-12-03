@@ -1,0 +1,1033 @@
+[
+  {
+    "id": "40702071",
+    "source": "MED",
+    "pmid": "40702071",
+    "pmcid": "PMC12287466",
+    "fullTextIdList": {
+      "fullTextId": [
+        "PMC12287466"
+      ]
+    },
+    "doi": "10.1038/s41598-025-10859-5",
+    "title": "Development and validation of a deep learning image quality feedback system for infant fundus photography.",
+    "authorString": "Wang H, Li L, Wang W, Li Z, Jian T, Yang X, Song B, Li S, Xu F, Liu S, Li Y.",
+    "authorList": {
+      "author": [
+        {
+          "fullName": "Wang H",
+          "lastName": "Wang",
+          "firstName": "Helei",
+          "initials": "H",
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "School of Instrumentation and Optoelectronic Engineering, Beihang University, Beijing, 100191, China."
+              },
+              {
+                "affiliation": "Department of Ophthalmology, Qilu Hospital of Shandong University, Jinan, 250012, Shandong, China."
+              },
+              {
+                "affiliation": "Institute of Large-scale Scientific Facility and Centre for Zero Magnetic Field Science, Beihang University, Hangzhou, 310051, China."
+              },
+              {
+                "affiliation": "National Institute of Extremely-Weak Magnetic Field Infrastructure, Hangzhou, 310028, China."
+              },
+              {
+                "affiliation": "Shandong Key Laboratory: Magnetic Field-free Medicine & Functional Imaging, Jinan, 250012, Shandong, China."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Li L",
+          "lastName": "Li",
+          "firstName": "Longhui",
+          "initials": "L",
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "State Key Laboratory of Ophthalmology, Zhongshan Ophthalmic Center, Sun Yat-sen University, Guangzhou, 528499, China."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Wang W",
+          "lastName": "Wang",
+          "firstName": "Wenjuan",
+          "initials": "W",
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "Department of Ophthalmology, Qilu Hospital of Shandong University, Jinan, 250012, Shandong, China."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Li Z",
+          "lastName": "Li",
+          "firstName": "Zhiwen",
+          "initials": "Z",
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "Department of Ophthalmology, Qilu Hospital of Shandong University, Jinan, 250012, Shandong, China."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Jian T",
+          "lastName": "Jian",
+          "firstName": "Tianzi",
+          "initials": "T",
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "Department of Hematology, Qilu Hospital, Shandong University, Jinan, 250012, Shandong, China."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Yang X",
+          "lastName": "Yang",
+          "firstName": "Xueying",
+          "initials": "X",
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "Department of Ophthalmology, Qilu Hospital of Shandong University, Jinan, 250012, Shandong, China."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Song B",
+          "lastName": "Song",
+          "firstName": "Boxuan",
+          "initials": "B",
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "Department of Ophthalmology, Qilu Hospital of Shandong University, Jinan, 250012, Shandong, China."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Li S",
+          "lastName": "Li",
+          "firstName": "Shiqiang",
+          "initials": "S",
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "Department of Ophthalmology, Qilu Hospital of Shandong University, Jinan, 250012, Shandong, China."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Xu F",
+          "lastName": "Xu",
+          "firstName": "Fabao",
+          "initials": "F",
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "Department of Ophthalmology, Qilu Hospital of Shandong University, Jinan, 250012, Shandong, China. 517311823@qq.com."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Liu S",
+          "lastName": "Liu",
+          "firstName": "Shaopeng",
+          "initials": "S",
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "School of Computer Science, Guangdong Polytechnic Normal University, Guangzhou, 510006, China. 149265005@qq.com."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Li Y",
+          "lastName": "Li",
+          "firstName": "Ying",
+          "initials": "Y",
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "Department of Dermatology, Qilu Hospital of Shandong University, Jinan, 250012, Shandong, China. dr.liying@email.sdu.edu.cn."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "journalInfo": {
+      "issue": "1",
+      "volume": "15",
+      "journalIssueId": 3968958,
+      "dateOfPublication": "2025 Jul",
+      "monthOfPublication": 7,
+      "yearOfPublication": 2025,
+      "journal": {
+        "medlineAbbreviation": "Sci Rep",
+        "title": "Scientific reports",
+        "essn": "2045-2322",
+        "issn": "2045-2322",
+        "nlmid": "101563288",
+        "isoabbreviation": "Sci Rep"
+      },
+      "printPublicationDate": "2025-07-01"
+    },
+    "pubYear": "2025",
+    "pageInfo": "26852",
+    "abstractText": "Retinopathy of prematurity (ROP) is a significant cause of childhood blindness. Many healthcare institutions face a shortage of well-trained ophthalmologists for conducting screenings. Hence, we have developed the Deep Learning Infant Fundus Quality Feedback System (DLIF-QFS) to assess the overall quality of infant retinal photographs and detect common operational errors to support ROP screening and diagnosis. Our DLIF-QFS has been developed and rigorously validated using datasets comprising 13,372 images. In terms of overall quality classification, the DLIF-QFS demonstrated remarkable performance. The area under the curve (AUC) values for discriminating poor quality, adequate quality, and excellent quality images in the external validation dataset were 0.802, 0.691, and 0.926, respectively. For most classification tasks related to identifying issues in adequate and poor quality images, the AUC values consistently exceeded 0.8. In expert diagnostic tests, the DLIF-QFS improved accuracy and enhanced consistency. Its capability to identify the causes of poor image quality, enhance image quality and assist clinicians in improving diagnostic efficiency makes it a valuable tool for advancing ROP diagnosis.",
+    "affiliation": "School of Instrumentation and Optoelectronic Engineering, Beihang University, Beijing, 100191, China.",
+    "publicationStatus": "epublish",
+    "language": "eng",
+    "pubModel": "Electronic",
+    "pubTypeList": {
+      "pubType": [
+        "research-article",
+        "Validation Study",
+        "Journal Article"
+      ]
+    },
+    "grantsList": {
+      "grant": [
+        {
+          "agency": "Undergraduate Higher Education Teaching Quality and Teaching Reform Engineering Project of Guangdong Province",
+          "grantId": "2022, No. 489",
+          "orderIn": 0
+        },
+        {
+          "agency": "Wellcome Trust",
+          "acronym": "WT_",
+          "grantId": "202202",
+          "orderIn": 0
+        },
+        {
+          "agency": "National Natural Science Foundation of China",
+          "grantId": "82174527",
+          "orderIn": 0
+        },
+        {
+          "agency": "Educational Research Project of the 14th Five-Year Plan for National Higher Education of Traditional Chinese Medicine in 2023",
+          "grantId": "Project No. YB-23-13",
+          "orderIn": 0
+        },
+        {
+          "agency": "Social Science Project of Guangzhou University of Chinese Medicine",
+          "grantId": "Grant No. 2021SKYB01",
+          "orderIn": 0
+        },
+        {
+          "agency": "Natural Science Foundation of Shandong Province",
+          "grantId": "ZR202111120236",
+          "orderIn": 0
+        }
+      ]
+    },
+    "meshHeadingList": {
+      "meshHeading": [
+        {
+          "majorTopic_YN": "Y",
+          "descriptorName": "Fundus Oculi"
+        },
+        {
+          "majorTopic_YN": "N",
+          "descriptorName": "Humans"
+        },
+        {
+          "majorTopic_YN": "Y",
+          "descriptorName": "Retinopathy of Prematurity",
+          "meshQualifierList": {
+            "meshQualifier": [
+              {
+                "majorTopic_YN": "N",
+                "abbreviation": "DG",
+                "qualifierName": "diagnostic imaging"
+              },
+              {
+                "majorTopic_YN": "N",
+                "abbreviation": "DI",
+                "qualifierName": "diagnosis"
+              }
+            ]
+          }
+        },
+        {
+          "majorTopic_YN": "Y",
+          "descriptorName": "Photography",
+          "meshQualifierList": {
+            "meshQualifier": [
+              {
+                "majorTopic_YN": "N",
+                "abbreviation": "MT",
+                "qualifierName": "methods"
+              }
+            ]
+          }
+        },
+        {
+          "majorTopic_YN": "N",
+          "descriptorName": "ROC Curve"
+        },
+        {
+          "majorTopic_YN": "Y",
+          "descriptorName": "Image Processing, Computer-Assisted",
+          "meshQualifierList": {
+            "meshQualifier": [
+              {
+                "majorTopic_YN": "N",
+                "abbreviation": "MT",
+                "qualifierName": "methods"
+              }
+            ]
+          }
+        },
+        {
+          "majorTopic_YN": "N",
+          "descriptorName": "Infant"
+        },
+        {
+          "majorTopic_YN": "N",
+          "descriptorName": "Infant, Newborn"
+        },
+        {
+          "majorTopic_YN": "Y",
+          "descriptorName": "Deep Learning"
+        }
+      ]
+    },
+    "keywordList": {
+      "keyword": [
+        "Image Quality",
+        "Deep Learning",
+        "Capturing Issues",
+        "Infant Fundus Image",
+        "Sample Balanced Strategy"
+      ]
+    },
+    "subsetList": {
+      "subset": [
+        {
+          "code": "IM",
+          "name": "Index Medicus"
+        }
+      ]
+    },
+    "fullTextUrlList": {
+      "fullTextUrl": [
+        {
+          "availability": "Subscription required",
+          "availabilityCode": "S",
+          "documentStyle": "doi",
+          "site": "DOI",
+          "url": "https://doi.org/10.1038/s41598-025-10859-5"
+        },
+        {
+          "availability": "Open access",
+          "availabilityCode": "OA",
+          "documentStyle": "html",
+          "site": "Europe_PMC",
+          "url": "https://europepmc.org/articles/PMC12287466"
+        },
+        {
+          "availability": "Open access",
+          "availabilityCode": "OA",
+          "documentStyle": "pdf",
+          "site": "Europe_PMC",
+          "url": "https://europepmc.org/articles/PMC12287466?pdf=render"
+        }
+      ]
+    },
+    "isOpenAccess": "Y",
+    "inEPMC": "Y",
+    "inPMC": "Y",
+    "citedByCount": 1,
+    "hasReferences": "Y",
+    "hasTextMinedTerms": "Y",
+    "hasDbCrossReferences": "N",
+    "hasPDF": "Y",
+    "hasBook": "N",
+    "hasSuppl": "N",
+    "hasLabsLinks": "N",
+    "hasData": "N",
+    "license": "cc by-nc-nd",
+    "authMan": "N",
+    "epmcAuthMan": "N",
+    "nihAuthMan": "N",
+    "hasTMAccessionNumbers": "N",
+    "dateOfCompletion": "2025-07-23",
+    "dateOfCreation": "2025-07-23",
+    "dateOfRevision": "2025-07-28",
+    "electronicPublicationDate": "2025-07-23",
+    "firstPublicationDate": "2025-07-23",
+    "firstIndexDate": "2025-07-24",
+    "fullTextReceivedDate": "2025-11-29",
+    "hasEvaluations": "N"
+  },
+  {
+    "id": "37733597",
+    "source": "MED",
+    "pmid": "37733597",
+    "pmcid": "PMC10519839",
+    "fullTextIdList": {
+      "fullTextId": [
+        "PMC10519839"
+      ]
+    },
+    "doi": "10.1016/j.xpro.2023.102565",
+    "title": "Protocol to analyze fundus images for multidimensional quality grading and real-time guidance using deep learning techniques.",
+    "authorString": "Liu L, Li M, Lin D, Yun D, Lin Z, Zhao L, Pang J, Li L, Wu Y, Shang Y, Lin H, Wu X.",
+    "authorList": {
+      "author": [
+        {
+          "fullName": "Liu L",
+          "lastName": "Liu",
+          "firstName": "Lixue",
+          "initials": "L",
+          "authorId": {
+            "type": "ORCID",
+            "value": "0009-0004-5973-1067"
+          },
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "State Key Laboratory of Ophthalmology, Zhongshan Ophthalmic Center, Sun Yat-sen University, Guangdong Provincial Key Laboratory of Ophthalmology and Vision Science, Guangdong Provincial Clinical Research Center for Ocular Diseases, Guangzhou, Guangdong, China."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Li M",
+          "lastName": "Li",
+          "firstName": "Mingyuan",
+          "initials": "M",
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "State Key Laboratory of Ophthalmology, Zhongshan Ophthalmic Center, Sun Yat-sen University, Guangdong Provincial Key Laboratory of Ophthalmology and Vision Science, Guangdong Provincial Clinical Research Center for Ocular Diseases, Guangzhou, Guangdong, China."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Lin D",
+          "lastName": "Lin",
+          "firstName": "Duoru",
+          "initials": "D",
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "State Key Laboratory of Ophthalmology, Zhongshan Ophthalmic Center, Sun Yat-sen University, Guangdong Provincial Key Laboratory of Ophthalmology and Vision Science, Guangdong Provincial Clinical Research Center for Ocular Diseases, Guangzhou, Guangdong, China."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Yun D",
+          "lastName": "Yun",
+          "firstName": "Dongyuan",
+          "initials": "D",
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "State Key Laboratory of Ophthalmology, Zhongshan Ophthalmic Center, Sun Yat-sen University, Guangdong Provincial Key Laboratory of Ophthalmology and Vision Science, Guangdong Provincial Clinical Research Center for Ocular Diseases, Guangzhou, Guangdong, China."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Lin Z",
+          "lastName": "Lin",
+          "firstName": "Zhenzhe",
+          "initials": "Z",
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "State Key Laboratory of Ophthalmology, Zhongshan Ophthalmic Center, Sun Yat-sen University, Guangdong Provincial Key Laboratory of Ophthalmology and Vision Science, Guangdong Provincial Clinical Research Center for Ocular Diseases, Guangzhou, Guangdong, China."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Zhao L",
+          "lastName": "Zhao",
+          "firstName": "Lanqin",
+          "initials": "L",
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "State Key Laboratory of Ophthalmology, Zhongshan Ophthalmic Center, Sun Yat-sen University, Guangdong Provincial Key Laboratory of Ophthalmology and Vision Science, Guangdong Provincial Clinical Research Center for Ocular Diseases, Guangzhou, Guangdong, China."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Pang J",
+          "lastName": "Pang",
+          "firstName": "Jianyu",
+          "initials": "J",
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "State Key Laboratory of Ophthalmology, Zhongshan Ophthalmic Center, Sun Yat-sen University, Guangdong Provincial Key Laboratory of Ophthalmology and Vision Science, Guangdong Provincial Clinical Research Center for Ocular Diseases, Guangzhou, Guangdong, China."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Li L",
+          "lastName": "Li",
+          "firstName": "Longhui",
+          "initials": "L",
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "State Key Laboratory of Ophthalmology, Zhongshan Ophthalmic Center, Sun Yat-sen University, Guangdong Provincial Key Laboratory of Ophthalmology and Vision Science, Guangdong Provincial Clinical Research Center for Ocular Diseases, Guangzhou, Guangdong, China."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Wu Y",
+          "lastName": "Wu",
+          "firstName": "Yuxuan",
+          "initials": "Y",
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "State Key Laboratory of Ophthalmology, Zhongshan Ophthalmic Center, Sun Yat-sen University, Guangdong Provincial Key Laboratory of Ophthalmology and Vision Science, Guangdong Provincial Clinical Research Center for Ocular Diseases, Guangzhou, Guangdong, China."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Shang Y",
+          "lastName": "Shang",
+          "firstName": "Yuanjun",
+          "initials": "Y",
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "State Key Laboratory of Ophthalmology, Zhongshan Ophthalmic Center, Sun Yat-sen University, Guangdong Provincial Key Laboratory of Ophthalmology and Vision Science, Guangdong Provincial Clinical Research Center for Ocular Diseases, Guangzhou, Guangdong, China."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Lin H",
+          "lastName": "Lin",
+          "firstName": "Haotian",
+          "initials": "H",
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "State Key Laboratory of Ophthalmology, Zhongshan Ophthalmic Center, Sun Yat-sen University, Guangdong Provincial Key Laboratory of Ophthalmology and Vision Science, Guangdong Provincial Clinical Research Center for Ocular Diseases, Guangzhou, Guangdong, China; Hainan Eye Hospital and Key Laboratory of Ophthalmology, Zhongshan Ophthalmic Center, Sun Yat-sen University, Haikou, Hainan, China; Center for Precision Medicine and Department of Genetics and Biomedical Informatics, Zhongshan School of Medicine, Sun Yat-sen University, Guangzhou, Guangdong, China. Electronic address: linht5@mail.sysu.edu.cn."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Wu X",
+          "lastName": "Wu",
+          "firstName": "Xiaohang",
+          "initials": "X",
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "State Key Laboratory of Ophthalmology, Zhongshan Ophthalmic Center, Sun Yat-sen University, Guangdong Provincial Key Laboratory of Ophthalmology and Vision Science, Guangdong Provincial Clinical Research Center for Ocular Diseases, Guangzhou, Guangdong, China. Electronic address: wxhang@mail2.sysu.edu.cn."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "authorIdList": {
+      "authorId": [
+        {
+          "type": "ORCID",
+          "value": "0009-0004-5973-1067"
+        },
+        {
+          "type": "ORCID",
+          "value": "0009-0006-4394-7132"
+        }
+      ]
+    },
+    "dataLinksTagsList": {
+      "dataLinkstag": [
+        "altmetrics",
+        "supporting_data"
+      ]
+    },
+    "journalInfo": {
+      "issue": "4",
+      "volume": "4",
+      "journalIssueId": 3672843,
+      "dateOfPublication": "2023 Dec",
+      "monthOfPublication": 12,
+      "yearOfPublication": 2023,
+      "journal": {
+        "medlineAbbreviation": "STAR Protoc",
+        "title": "STAR protocols",
+        "essn": "2666-1667",
+        "issn": "2666-1667",
+        "nlmid": "101769501",
+        "isoabbreviation": "STAR Protoc"
+      },
+      "printPublicationDate": "2023-12-01"
+    },
+    "pubYear": "2023",
+    "pageInfo": "102565",
+    "abstractText": "Data quality issues have been acknowledged as one of the greatest obstacles in medical artificial intelligence research. Here, we present DeepFundus, which employs deep learning techniques to perform multidimensional classification of fundus image quality and provide real-time guidance for on-site image acquisition. We describe steps for data preparation, model training, model inference, model evaluation, and the visualization of results using heatmaps. This protocol can be implemented in Python using either the suggested dataset or a customized dataset. For complete details on the use and execution of this protocol, please refer to Liu et al.<sup>1</sup>.",
+    "affiliation": "State Key Laboratory of Ophthalmology, Zhongshan Ophthalmic Center, Sun Yat-sen University, Guangdong Provincial Key Laboratory of Ophthalmology and Vision Science, Guangdong Provincial Clinical Research Center for Ocular Diseases, Guangzhou, Guangdong, China.",
+    "publicationStatus": "ppublish",
+    "language": "eng",
+    "pubModel": "Print-Electronic",
+    "pubTypeList": {
+      "pubType": [
+        "Research Support, Non-U.S. Gov't",
+        "research-article",
+        "Journal Article"
+      ]
+    },
+    "meshHeadingList": {
+      "meshHeading": [
+        {
+          "majorTopic_YN": "Y",
+          "descriptorName": "Biomedical Research"
+        },
+        {
+          "majorTopic_YN": "N",
+          "descriptorName": "Artificial Intelligence"
+        },
+        {
+          "majorTopic_YN": "Y",
+          "descriptorName": "Deep Learning"
+        }
+      ]
+    },
+    "keywordList": {
+      "keyword": [
+        "Bioinformatics",
+        "Clinical Protocol",
+        "Computer Sciences"
+      ]
+    },
+    "subsetList": {
+      "subset": [
+        {
+          "code": "IM",
+          "name": "Index Medicus"
+        }
+      ]
+    },
+    "fullTextUrlList": {
+      "fullTextUrl": [
+        {
+          "availability": "Subscription required",
+          "availabilityCode": "S",
+          "documentStyle": "doi",
+          "site": "DOI",
+          "url": "https://doi.org/10.1016/j.xpro.2023.102565"
+        },
+        {
+          "availability": "Open access",
+          "availabilityCode": "OA",
+          "documentStyle": "html",
+          "site": "Europe_PMC",
+          "url": "https://europepmc.org/articles/PMC10519839"
+        },
+        {
+          "availability": "Open access",
+          "availabilityCode": "OA",
+          "documentStyle": "pdf",
+          "site": "Europe_PMC",
+          "url": "https://europepmc.org/articles/PMC10519839?pdf=render"
+        }
+      ]
+    },
+    "isOpenAccess": "Y",
+    "inEPMC": "Y",
+    "inPMC": "Y",
+    "citedByCount": 0,
+    "hasReferences": "Y",
+    "hasTextMinedTerms": "Y",
+    "hasDbCrossReferences": "N",
+    "hasPDF": "Y",
+    "hasBook": "N",
+    "hasSuppl": "N",
+    "hasLabsLinks": "Y",
+    "hasData": "Y",
+    "license": "cc by-nc-nd",
+    "authMan": "N",
+    "epmcAuthMan": "N",
+    "nihAuthMan": "N",
+    "hasTMAccessionNumbers": "Y",
+    "tmAccessionTypeList": {
+      "accessionType": [
+        "nct"
+      ]
+    },
+    "dateOfCompletion": "2024-03-11",
+    "dateOfCreation": "2023-09-21",
+    "dateOfRevision": "2025-05-14",
+    "electronicPublicationDate": "2023-09-20",
+    "firstPublicationDate": "2023-09-20",
+    "firstIndexDate": "2023-09-22",
+    "fullTextReceivedDate": "2025-02-04",
+    "hasEvaluations": "N"
+  },
+  {
+    "id": "32066065",
+    "source": "MED",
+    "pmid": "32066065",
+    "doi": "10.1016/j.media.2020.101654",
+    "title": "Domain-invariant interpretable fundus image quality assessment.",
+    "authorString": "Shen Y, Sheng B, Fang R, Li H, Dai L, Stolte S, Qin J, Jia W, Shen D.",
+    "authorList": {
+      "author": [
+        {
+          "fullName": "Shen Y",
+          "lastName": "Shen",
+          "firstName": "Yaxin",
+          "initials": "Y",
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "Department of Computer Science and Engineering, Shanghai Jiao Tong University, China."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Sheng B",
+          "lastName": "Sheng",
+          "firstName": "Bin",
+          "initials": "B",
+          "authorId": {
+            "type": "ORCID",
+            "value": "0000-0001-8678-2784"
+          },
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "Department of Computer Science and Engineering, Shanghai Jiao Tong University, China. Electronic address: shengbin@sjtu.edu.cn."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Fang R",
+          "lastName": "Fang",
+          "firstName": "Ruogu",
+          "initials": "R",
+          "authorId": {
+            "type": "ORCID",
+            "value": "0000-0003-3980-3532"
+          },
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "Department of Biomedical Engineering, University of Florida, United States. Electronic address: ruogu.fang@bme.ufl.edu."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Li H",
+          "lastName": "Li",
+          "firstName": "Huating",
+          "initials": "H",
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "Shanghai Jiao Tong University Affiliated Sixth People's Hospital, China. Electronic address: huarting99@sjtu.edu.cn."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Dai L",
+          "lastName": "Dai",
+          "firstName": "Ling",
+          "initials": "L",
+          "authorId": {
+            "type": "ORCID",
+            "value": "0000-0002-2000-8363"
+          },
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "Department of Computer Science and Engineering, Shanghai Jiao Tong University, China."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Stolte S",
+          "lastName": "Stolte",
+          "firstName": "Skylar",
+          "initials": "S",
+          "authorId": {
+            "type": "ORCID",
+            "value": "0000-0002-9300-1322"
+          },
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "Department of Biomedical Engineering, University of Florida, United States."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Qin J",
+          "lastName": "Qin",
+          "firstName": "Jing",
+          "initials": "J",
+          "authorId": {
+            "type": "ORCID",
+            "value": "0000-0002-7059-0929"
+          },
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "School of Nursing, the Hong Kong Polytechnic University, Hong Kong."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Jia W",
+          "lastName": "Jia",
+          "firstName": "Weiping",
+          "initials": "W",
+          "authorId": {
+            "type": "ORCID",
+            "value": "0000-0002-6244-2168"
+          },
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "Shanghai Jiao Tong University Affiliated Sixth People's Hospital, China."
+              }
+            ]
+          }
+        },
+        {
+          "fullName": "Shen D",
+          "lastName": "Shen",
+          "firstName": "Dinggang",
+          "initials": "D",
+          "authorAffiliationDetailsList": {
+            "authorAffiliation": [
+              {
+                "affiliation": "Department of Radiology and Biomedical Research Imaging Center, University of North Carolina at Chapel Hill, Chapel Hill, NC 27510, USA; Department of Brain and Cognitive Engineering, Korea University, Seoul 02841, Republic of Korea. Electronic address: dinggang.shen@gmail.com."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "authorIdList": {
+      "authorId": [
+        {
+          "type": "ORCID",
+          "value": "0000-0001-8678-2784"
+        },
+        {
+          "type": "ORCID",
+          "value": "0000-0002-2000-8363"
+        },
+        {
+          "type": "ORCID",
+          "value": "0000-0002-6244-2168"
+        },
+        {
+          "type": "ORCID",
+          "value": "0000-0002-7059-0929"
+        },
+        {
+          "type": "ORCID",
+          "value": "0000-0002-9300-1322"
+        },
+        {
+          "type": "ORCID",
+          "value": "0000-0003-3980-3532"
+        }
+      ]
+    },
+    "dataLinksTagsList": {
+      "dataLinkstag": [
+        "altmetrics"
+      ]
+    },
+    "journalInfo": {
+      "volume": "61",
+      "journalIssueId": 2922236,
+      "dateOfPublication": "2020 Apr",
+      "monthOfPublication": 4,
+      "yearOfPublication": 2020,
+      "journal": {
+        "medlineAbbreviation": "Med Image Anal",
+        "title": "Medical image analysis",
+        "essn": "1361-8423",
+        "issn": "1361-8415",
+        "nlmid": "9713490",
+        "isoabbreviation": "Med Image Anal"
+      },
+      "printPublicationDate": "2020-04-01"
+    },
+    "pubYear": "2020",
+    "pageInfo": "101654",
+    "abstractText": "Objective and quantitative assessment of fundus image quality is essential for the diagnosis of retinal diseases. The major factors in fundus image quality assessment are image artifact, clarity, and field definition. Unfortunately, most of existing quality assessment methods focus on the quality of overall image, without interpretable quality feedback for real-time adjustment. Furthermore, these models are often sensitive to the specific imaging devices, and cannot generalize well under different imaging conditions. This paper presents a new multi-task domain adaptation framework to automatically assess fundus image quality. The proposed framework provides interpretable quality assessment with both quantitative scores and quality visualization for potential real-time image recapture with proper adjustment. In particular, the present approach can detect optic disc and fovea structures as landmarks, to assist the assessment through coarse-to-fine feature encoding. The framework also exploit semi-tied adversarial discriminative domain adaptation to make the model generalizable across different data sources. Experimental results demonstrated that the proposed algorithm outperforms different state-of-the-art approaches and achieves an area under the ROC curve of 0.9455 for the overall quality classification.",
+    "affiliation": "Department of Computer Science and Engineering, Shanghai Jiao Tong University, China.",
+    "publicationStatus": "ppublish",
+    "language": "eng",
+    "pubModel": "Print-Electronic",
+    "pubTypeList": {
+      "pubType": [
+        "Research Support, Non-U.S. Gov't",
+        "Journal Article"
+      ]
+    },
+    "grantsList": {
+      "grant": [
+        {
+          "agency": "Science and Technology Commission of Shanghai Municipality",
+          "orderIn": 0
+        }
+      ]
+    },
+    "meshHeadingList": {
+      "meshHeading": [
+        {
+          "majorTopic_YN": "N",
+          "descriptorName": "Optic Disk",
+          "meshQualifierList": {
+            "meshQualifier": [
+              {
+                "majorTopic_YN": "Y",
+                "abbreviation": "DG",
+                "qualifierName": "diagnostic imaging"
+              }
+            ]
+          }
+        },
+        {
+          "majorTopic_YN": "Y",
+          "descriptorName": "Fundus Oculi"
+        },
+        {
+          "majorTopic_YN": "N",
+          "descriptorName": "Humans"
+        },
+        {
+          "majorTopic_YN": "N",
+          "descriptorName": "Retinal Diseases",
+          "meshQualifierList": {
+            "meshQualifier": [
+              {
+                "majorTopic_YN": "Y",
+                "abbreviation": "DG",
+                "qualifierName": "diagnostic imaging"
+              }
+            ]
+          }
+        },
+        {
+          "majorTopic_YN": "N",
+          "descriptorName": "Image Interpretation, Computer-Assisted",
+          "meshQualifierList": {
+            "meshQualifier": [
+              {
+                "majorTopic_YN": "Y",
+                "abbreviation": "MT",
+                "qualifierName": "methods"
+              }
+            ]
+          }
+        },
+        {
+          "majorTopic_YN": "Y",
+          "descriptorName": "Photography"
+        },
+        {
+          "majorTopic_YN": "N",
+          "descriptorName": "Artifacts"
+        },
+        {
+          "majorTopic_YN": "N",
+          "descriptorName": "Datasets as Topic"
+        },
+        {
+          "majorTopic_YN": "Y",
+          "descriptorName": "Machine Learning"
+        }
+      ]
+    },
+    "keywordList": {
+      "keyword": [
+        "Interpretability",
+        "Multi-task Learning",
+        "Domain Adaptation",
+        "Fundus Image Quality Assessment"
+      ]
+    },
+    "subsetList": {
+      "subset": [
+        {
+          "code": "IM",
+          "name": "Index Medicus"
+        }
+      ]
+    },
+    "fullTextUrlList": {
+      "fullTextUrl": [
+        {
+          "availability": "Subscription required",
+          "availabilityCode": "S",
+          "documentStyle": "doi",
+          "site": "DOI",
+          "url": "https://doi.org/10.1016/j.media.2020.101654"
+        }
+      ]
+    },
+    "isOpenAccess": "N",
+    "inEPMC": "N",
+    "inPMC": "N",
+    "citedByCount": 45,
+    "hasReferences": "Y",
+    "hasTextMinedTerms": "Y",
+    "hasDbCrossReferences": "N",
+    "hasPDF": "N",
+    "hasBook": "N",
+    "hasSuppl": "N",
+    "hasLabsLinks": "Y",
+    "hasData": "N",
+    "authMan": "N",
+    "epmcAuthMan": "N",
+    "nihAuthMan": "N",
+    "hasTMAccessionNumbers": "N",
+    "dateOfCompletion": "2021-03-15",
+    "dateOfCreation": "2020-02-18",
+    "dateOfRevision": "2021-03-15",
+    "electronicPublicationDate": "2020-01-30",
+    "firstPublicationDate": "2020-01-30",
+    "firstIndexDate": "2020-02-19",
+    "hasEvaluations": "N"
+  }
+]

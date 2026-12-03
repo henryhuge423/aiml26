@@ -1,0 +1,45 @@
+{
+  "evaluation": "773 AIROGS-light-v2 development images, one predefined local synthetic scenario each",
+  "images": 773,
+  "positives": 380,
+  "threshold": 0.5991034507751465,
+  "seed": 20261115,
+  "checkpoint_update": 2400,
+  "methods": {
+    "clean_processed": {
+      "fn": 53,
+      "fp": 16,
+      "errors": 69
+    },
+    "first_capture": {
+      "fn": 208,
+      "fp": 14,
+      "errors": 222
+    },
+    "quality_refocus": {
+      "fn": 190,
+      "fp": 15,
+      "errors": 205,
+      "retakes": 464,
+      "mean_detail_gain": 0.012247133047204286
+    },
+    "defect_type": {
+      "fn": 147,
+      "fp": 19,
+      "errors": 166,
+      "retakes": 464,
+      "mean_detail_gain": 0.16097233250028156
+    },
+    "learned_gain": {
+      "fn": 147,
+      "fp": 17,
+      "errors": 164,
+      "retakes": 464,
+      "mean_detail_gain": 0.22214870889587415
+    }
+  },
+  "matched_retakes": 464,
+  "actions": "correct selected synthetic local defect component; other components remain",
+  "processed_reference": "local crop resized to 128 and pasted back; shared across all versions",
+  "protected_disease_test_inference": 0
+}

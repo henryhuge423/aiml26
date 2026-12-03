@@ -1,0 +1,140 @@
+{
+  "evaluation": "103 held-out Chaksu images, 1236 synthetic scenarios",
+  "records": [
+    {
+      "fraction": 0.3,
+      "method": "quality_refocus",
+      "retakes": 371,
+      "scenarios": 1236,
+      "mean_gain": 0.007934998760518279,
+      "mean_net_gain": 0.00043095345307491307,
+      "resulting_detail": 0.5883006822295989
+    },
+    {
+      "fraction": 0.3,
+      "method": "defect_type",
+      "retakes": 371,
+      "scenarios": 1236,
+      "mean_gain": 0.09194884350094612,
+      "mean_net_gain": 0.08444479819350276,
+      "resulting_detail": 0.6723145269700267
+    },
+    {
+      "fraction": 0.3,
+      "method": "learned_gain",
+      "retakes": 371,
+      "scenarios": 1236,
+      "mean_gain": 0.14100976727193096,
+      "mean_net_gain": 0.1335057219644876,
+      "resulting_detail": 0.7213754507410115
+    },
+    {
+      "fraction": 0.3,
+      "method": "oracle",
+      "retakes": 371,
+      "scenarios": 1236,
+      "mean_gain": 0.14744510494080643,
+      "mean_net_gain": 0.13994105963336306,
+      "resulting_detail": 0.727810788409887
+    },
+    {
+      "fraction": 0.6,
+      "method": "quality_refocus",
+      "retakes": 742,
+      "scenarios": 1236,
+      "mean_gain": 0.01863040963118492,
+      "mean_net_gain": 0.003622319016298189,
+      "resulting_detail": 0.5989960931002655
+    },
+    {
+      "fraction": 0.6,
+      "method": "defect_type",
+      "retakes": 742,
+      "scenarios": 1236,
+      "mean_gain": 0.17416289533864446,
+      "mean_net_gain": 0.15915480472375773,
+      "resulting_detail": 0.7545285788077251
+    },
+    {
+      "fraction": 0.6,
+      "method": "learned_gain",
+      "retakes": 742,
+      "scenarios": 1236,
+      "mean_gain": 0.232313143755995,
+      "mean_net_gain": 0.21730505314110826,
+      "resulting_detail": 0.8126788272250756
+    },
+    {
+      "fraction": 0.6,
+      "method": "oracle",
+      "retakes": 742,
+      "scenarios": 1236,
+      "mean_gain": 0.23956068265108652,
+      "mean_net_gain": 0.2245525920361998,
+      "resulting_detail": 0.8199263661201671
+    },
+    {
+      "fraction": 0.9,
+      "method": "quality_refocus",
+      "retakes": 1113,
+      "scenarios": 1236,
+      "mean_gain": 0.04419171708865049,
+      "mean_net_gain": 0.021679581166320388,
+      "resulting_detail": 0.624557400557731
+    },
+    {
+      "fraction": 0.9,
+      "method": "defect_type",
+      "retakes": 1113,
+      "scenarios": 1236,
+      "mean_gain": 0.1827903620905882,
+      "mean_net_gain": 0.1602782261682581,
+      "resulting_detail": 0.7631560455596688
+    },
+    {
+      "fraction": 0.9,
+      "method": "learned_gain",
+      "retakes": 1113,
+      "scenarios": 1236,
+      "mean_gain": 0.2818906219524307,
+      "mean_net_gain": 0.2593784860301006,
+      "resulting_detail": 0.8622563054215113
+    },
+    {
+      "fraction": 0.9,
+      "method": "oracle",
+      "retakes": 1113,
+      "scenarios": 1236,
+      "mean_gain": 0.2892720668662933,
+      "mean_net_gain": 0.2667599309439632,
+      "resulting_detail": 0.8696377503353738
+    }
+  ],
+  "learned_minus_defect": {
+    "0.3": {
+      "mean": 0.049060923770984824,
+      "paired_95pct": [
+        0.03768819549698707,
+        0.060727714424808586
+      ]
+    },
+    "0.6": {
+      "mean": 0.05815024841735049,
+      "paired_95pct": [
+        0.05023439925538094,
+        0.0660243161084393
+      ]
+    },
+    "0.9": {
+      "mean": 0.09910025986184254,
+      "paired_95pct": [
+        0.09273664280789731,
+        0.1055641558728201
+      ]
+    }
+  },
+  "bootstrap_unit": "known image association groups",
+  "bootstrap_repeats": 2000,
+  "cost_per_retake": 0.025,
+  "actions": "correct only the selected injected component"
+}

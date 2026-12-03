@@ -1,0 +1,66 @@
+{
+  "status": "complete",
+  "training_images": 414,
+  "validation_images": 103,
+  "training_scenarios": 4968,
+  "validation_scenarios": 1236,
+  "actions": [
+    "refocus",
+    "exposure",
+    "obstruction"
+  ],
+  "targets": 6,
+  "first_mean_detail": 0.5803656834690806,
+  "baselines": {
+    "keep": {
+      "mean_gain": 0.0,
+      "mean_net_gain": 0.0,
+      "retake_fraction": 0.0
+    },
+    "fixed_refocus": {
+      "mean_gain": 0.046420851330390395,
+      "mean_net_gain": 0.021420851330390393,
+      "retake_fraction": 1.0
+    },
+    "random_action": {
+      "mean_gain": 0.11185248283275775,
+      "mean_net_gain": 0.08685248283275776,
+      "retake_fraction": 1.0
+    },
+    "defect_type": {
+      "mean_gain": 0.17572592943676968,
+      "mean_net_gain": 0.16017172231702856,
+      "retake_fraction": 0.622168284789644
+    },
+    "learned_gain": {
+      "mean_gain": 0.28420551312913284,
+      "mean_net_gain": 0.2605404645854435,
+      "retake_fraction": 0.9466019417475728
+    },
+    "oracle": {
+      "mean_gain": 0.28972493122926307,
+      "mean_net_gain": 0.26686803281151245,
+      "retake_fraction": 0.9118122977346278
+    }
+  },
+  "mae_per_target": [
+    0.06674471822832824,
+    0.06337392617244127,
+    0.06958772158516108,
+    0.01735906156259086,
+    0.04147375905272265,
+    0.02466980987747275
+  ],
+  "incremental_gain_vs_defect_type": 0.10847958369236319,
+  "incremental_gain_95pct": [
+    0.10234295651916613,
+    0.11453456491503361
+  ],
+  "group_overlap": 0,
+  "iterations": 150,
+  "checkpoint_sha256": "1085124acd2be2f0176596fe4791691b33fd78b7d51c89999882343c9a6a6936",
+  "elapsed_seconds": 131.96830201148987,
+  "training_data": "414 Chaksu training images; 12 synthetic scenarios per image",
+  "evaluation_data": "103 held-out Chaksu images; 12 synthetic scenarios per image",
+  "simulated_actions": "remove the matching defect component; keep other defects fixed"
+}

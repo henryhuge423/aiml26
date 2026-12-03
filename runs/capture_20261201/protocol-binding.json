@@ -1,0 +1,10 @@
+{
+  "protocol_sha256": "d81376320e8d1c83630790990667447c323dbea20ce0442d871664485568838f",
+  "training_manifest_sha256": "3ea315ab033ce913cc86e7d0a9153ae8ca8685cf509fa9e7341f4c7f06309413",
+  "split_sha256": "a7796ddaef0c4cdbee18f4e8709087c863fb2e86afdf2e64967e48bcfbc837e6",
+  "implementation_sha256": {
+    "training/disc_segmenter.py": "ea2ecf25a32dd2e50eacbb0663d1a1925a275b593f72505d2c8ce54269c75ee7",
+    "training/capture_quality.py": "c43387968ee61c7cd116cfe975f1a6b79172df87a6bbbdae441a05bd3d8ce7c3",
+    "tools/train_capture_models_20261201.py": "6e553460aac3d370e7a4d2841fc45ef890d38dc9d5bf90649ada4fbc53a95f6a"
+  }
+}

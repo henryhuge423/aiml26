@@ -1,0 +1,37 @@
+{
+  "status": "complete",
+  "training_images": 1882,
+  "training_episodes": 3764,
+  "training_states": 30112,
+  "seeds": [
+    20261201,
+    20261202,
+    20261203
+  ],
+  "selected_updates": {
+    "joint": 200,
+    "no_quality": 200,
+    "no_auxiliary": 200
+  },
+  "artifacts": {
+    "joint": "b9526533c0014991161f7926def3cd1889877e4d88cc77f6d1ddc1c108bceca3",
+    "no_quality": "770de3025629928858e84a4dbae97ea98f9e4ab18cfddcbf2d54722e2d383b3a",
+    "no_auxiliary": "598c5b060a0b2b81a4964ffeadd5f1e7801408fe9e9b069e6478300a6d0c7958",
+    "task_tree": "2b7ddf6b69a863e7a1a689ae29e03cbafce7ad2507922f777e0b9ba2e52984fd",
+    "cofe_only_tree": "5739019d5d63f096663a8311eba2d8ae2771626067503e6d3389d27aa60a63e8",
+    "detail_tree": "9527b466ffc0abb0b89539f5fca7a77c12e300134353d2f4738754975453ebcf"
+  },
+  "smoke": false,
+  "quality_model_sha256": "686b208ef3ff8eb53956a8cd0755f49008837504c920872160591ec2954c77ce",
+  "training_domains": [
+    "cofe_partial",
+    "arcnet_partial"
+  ],
+  "disease_threshold": 0.5991034507751465,
+  "disease_checkpoint_update": 2400,
+  "original_policy_split": "original disease validation partition; group-split internal acquisition selection",
+  "implementation_sha256": {
+    "training/acquisition_value.py": "2bbda9223cbbb9bba1f303d6d281a90f39a70d7e36497c9a29fd15c6a4d318b9",
+    "tools/train_publication_value_20261201.py": "5c2aa5c23c1b41176a07133ccd8118072edcaf935a15c3acf8d00a70ac24cbcd"
+  }
+}

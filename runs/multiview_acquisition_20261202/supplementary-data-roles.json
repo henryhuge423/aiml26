@@ -1,0 +1,50 @@
+[
+  {
+    "dataset": "FIQS",
+    "role": "historical image-quality model training; human quality scores",
+    "raw_images": 2246
+  },
+  {
+    "dataset": "EyeQ",
+    "role": "historical quality-model training; raw archive includes train and test",
+    "raw_images": 28792
+  },
+  {
+    "dataset": "FunPiQ",
+    "role": "frozen pixel-quality features used by new fusion model",
+    "annotated_images": 100
+  },
+  {
+    "dataset": "Chaksu disc contours",
+    "role": "frozen segmentation locator; auxiliary new disease training and separate original disease test",
+    "locator_train_images": 414,
+    "locator_selection_images": 103,
+    "geometry_evaluation_images": 229
+  },
+  {
+    "dataset": "Real Fundus",
+    "role": "existing 60-pair quality ranking calibration; provides real-image direction of quality change",
+    "pairs": 60
+  },
+  {
+    "dataset": "HRF quality pairs",
+    "role": "existing cross-source quality ranking replay",
+    "pairs": 18
+  },
+  {
+    "dataset": "JustRAIGS",
+    "role": "available structural feature annotations for matched images; no new disease labels assigned",
+    "reliably_matched_images": 8
+  },
+  {
+    "dataset": "GFID / Harvard copy",
+    "role": "same files as official KEH; used under official KEH labels and source identity",
+    "alias_of": "keh"
+  },
+  {
+    "dataset": "AIROGS original 5000-image candidate pool",
+    "role": "original-domain pool; 163 RG audited previously; unique retained RG photographs enter airogs_original_rg",
+    "raw_images": 5000,
+    "retained_training_rg": 3
+  }
+]

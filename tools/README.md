@@ -22,6 +22,8 @@
 
 ## 其他实验
 
+任务收益与连续采集入口：`run_task_capture_20261201.py` 完成状态生成、候选和三种子训练、等量预算与连续评价；`verify_task_capture_20261201.py` 复算主要结果；`report_task_capture_20261201.py` 构建双语报告及逐页预览。见[运行说明](../docs/operations/task-capture-runbook.md)。
+
 | 实验 | 主要入口与报告 |
 |---|---|
 | 2026-11-21 三种子架构与复核 | `run_research_followup_20261121.py`、`analyze_research_followup_20261121.py`、`prepare_disc_review_20261121.py` · [报告目录](../docs/progress/2026-11-21/README.md) |

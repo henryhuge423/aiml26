@@ -1,0 +1,23 @@
+{
+  "objective": "Learn diagnostic evidence from all disease training sources, retain observed photographs, and allocate retakes by marginal fused diagnostic value",
+  "run_dir": "runs/multiview_acquisition_20261202",
+  "auxiliary_training_manifest": "data/prepared/expanded_20261113/manifest.csv",
+  "auxiliary_split": "train",
+  "policy_scenarios": "runs/publication_acquisition_20261201/scenario-index-policy_train.csv",
+  "evaluation_scenarios": "runs/publication_acquisition_20261201/scenario-index-evaluation.csv",
+  "domains": ["cofe_partial", "arcnet_partial"],
+  "disease_backbone": "frozen EfficientNet-B0 update 2400 from seed 20261115 quota65_mixed50",
+  "representation": "32 PCA components fitted exclusively on auxiliary disease training photographs",
+  "memory": "current and mean observed disease representations, current and mean pixel quality, observed score extrema and dispersion, attempted actions",
+  "evidence_training": "source-class inverse-square-root sampling; disease labels; clean auxiliary loss weight 0.5; observed-memory dropout probability 0.3",
+  "selection": "internal 30% group holdout, minimum macro source Brier over all observed histories",
+  "value_training": "three-fold group-out-of-fold Brier reduction of fused disease evidence",
+  "seeds": [20261202, 20261203, 20261204],
+  "threshold": 0.5,
+  "budgets": [0.3, 0.6, 0.9, 1.2, 1.8],
+  "primary_budget": 0.6,
+  "evaluation_status": "exploratory followup using previously evaluated simulator cohort; no evaluation labels used in new fitting",
+  "same_queue_fusion_comparison": ["memory_detail", "newest_detail", "mean_detail"],
+  "acquisition_comparison": ["memory_task", "memory_detail", "newest_task"],
+  "bootstrap": "2000 draws of known association groups with fixed allocations"
+}

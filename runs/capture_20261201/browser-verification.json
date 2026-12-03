@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "browser": "Chromium",
+  "first_capture": {
+    "action": "retake",
+    "best_capture_index": 0,
+    "retakes_remaining": 1,
+    "readable": false,
+    "selection_rule": "operator readability, paired local sharpness when both regions reliable, otherwise whole sharpness; earliest on ties"
+  },
+  "after_retake": {
+    "action": "refer",
+    "best_capture_index": 1,
+    "retakes_remaining": 0,
+    "readable": false,
+    "selection_rule": "operator readability, paired local sharpness when both regions reliable, otherwise whole sharpness; earliest on ties"
+  },
+  "closed": true,
+  "retakes": 1,
+  "persistent_reload": true,
+  "json_export": true,
+  "mobile_horizontal_overflow": false,
+  "page_errors": [],
+  "rating_source": "all-Y UI test fixture; not expert ratings or a clinical evaluation",
+  "session_id": "adc1582e97e94004862bd81d8d2c07f4"
+}

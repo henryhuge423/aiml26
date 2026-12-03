@@ -1,0 +1,22 @@
+const byId=id=>document.getElementById(id), data=window.EYE_SENTINEL_DEMO;
+let stage=0,index=0;
+const labels={refocus:'重新对焦',exposure:'调整曝光',obstruction:'调整睁眼与取景'};
+const make=(tag,value,cls)=>{const node=document.createElement(tag);node.textContent=value;if(cls)node.className=cls;return node;};
+function slider(value){byId('before-image').style.clipPath=`inset(0 ${100-value}% 0 0)`;byId('slider-line').style.left=`${value}%`;}
+function render(){if(!data?.cases?.length){byId('advance').textContent='演示数据正在准备';return;}const item=data.cases[index],first=item.first.active_quality,after=item.second.active_quality;
+  byId('before-image').src=item.first.image;byId('after-image').src=item.second.image;byId('hero-image').src=data.cases[0].second.image;
+  const heroBox=data.cases[0].second.preview_box;if(heroBox)Object.assign(document.querySelector('.hero-target').style,{left:`${100*heroBox[0]}%`,top:`${100*heroBox[1]}%`,width:`${100*(heroBox[2]-heroBox[0])}%`,height:`${100*(heroBox[3]-heroBox[1])}%`});
+  byId('source-label').textContent=item.source;byId('pair-caption').textContent=`同眼照片对 ${item.pair_id}`;byId('image-status').textContent=stage===3?'已回放第二张':stage?'首张已分析':'等待分析';
+  byId('analysis-empty').hidden=stage>0;byId('analysis-content').hidden=stage===0;byId('action-scores').hidden=stage<2;byId('replay-result').hidden=stage<3;
+  document.querySelectorAll('[data-stage]').forEach(b=>b.classList.toggle('active',Number(b.dataset.stage)===Math.max(1,stage)));
+  const current=stage===3?after:first;const quality=current.capture_quality_index??current.detail_index;byId('detail-score').replaceChildren(make('span',quality==null?'—':(100*quality).toFixed(1)),make('small','/ 100'));
+  byId('part-scores').replaceChildren();(current.sharpness_parts??current.parts).forEach(part=>{const row=make('div','','part-row');row.append(make('span',part.label),make('span',`${(100*part.score).toFixed(0)}`));const track=make('div','','track');const bar=document.createElement('i');bar.style.width=`${100*part.score}%`;track.append(bar);row.append(track);byId('part-scores').append(row);});
+  byId('action-scores').replaceChildren();Object.entries(first.action_gains).sort((a,b)=>b[1]-a[1]).forEach(([action,gain])=>{const row=make('div','',`action-row ${action===first.recommended_action?'best':''}`);row.append(make('span',`${labels[action]}${action===first.recommended_action?' · 推荐':''}`),make('strong',`${gain>=0?'+':''}${(100*gain).toFixed(1)} 分`));byId('action-scores').append(row);});
+  byId('recommendation').replaceChildren(make('strong',stage===3?'第二张照片已完成自动分析':`${first.recommended_label} · 预计改善 ${(100*(first.expected_gain||0)).toFixed(1)} 分`),make('span',stage===3?'比较实际细节变化，保留更合适的图像，查看对应筛查结果。':first.advice));
+  if(stage===3){const qa=first.capture_quality_index??first.detail_index,qb=after.capture_quality_index??after.detail_index;const change=qa!=null&&qb!=null?100*(qb-qa):null;byId('replay-result').replaceChildren(make('strong',change==null?'同眼照片比较完成':`影像选优分变化 ${change>=0?'+':''}${change.toFixed(1)} 分`),make('p',`第二张模型分数 ${item.second.disease.score.toFixed(3)} · ${item.second.disease.positive?'筛查判阳':'筛查判阴'}`));}
+  const box=item.first.preview_box;byId('disc-box').style.opacity=stage?1:0;if(box)Object.assign(byId('disc-box').style,{left:`${100*box[0]}%`,top:`${100*box[1]}%`,width:`${100*(box[2]-box[0])}%`,height:`${100*(box[3]-box[1])}%`});
+  byId('slider-line').style.display=stage===3?'block':'none';document.querySelector('.tag-right').style.display=stage===3?'block':'none';byId('comparison-slider').disabled=stage!==3;byId('comparison-slider').value=stage===3?50:100;slider(stage===3?50:100);
+  byId('advance').replaceChildren(make('span',['分析首张照片','比较拍摄动作','回放第二张照片','重新体验'][stage]),make('span',stage===3?'↻':'→'));
+}
+if(data){data.cases.forEach((item,i)=>{const option=make('option',item.title);option.value=i;byId('case-select').append(option);});byId('scenario-count').textContent=data.summary.validation_scenarios.toLocaleString();byId('matched-advantage').textContent=`+${(100*data.summary.matched_advantage).toFixed(1)} 分`;byId('budget-caption').textContent=`同样进行 ${data.summary.matched_retakes} 次调整，收益模型比按缺陷类型选动作恢复更多细节。`;}
+byId('case-select').onchange=e=>{index=Number(e.target.value);stage=0;render();};byId('advance').onclick=()=>{stage=stage===3?0:stage+1;render();};document.querySelectorAll('[data-stage]').forEach(b=>b.onclick=()=>{stage=Number(b.dataset.stage);render();});byId('comparison-slider').oninput=e=>slider(Number(e.target.value));render();

@@ -1,0 +1,94 @@
+{
+  "status": "complete",
+  "policy_training_images": 767,
+  "policy_training_scenarios": 3068,
+  "training_states": 24544,
+  "inner_training_images": 536,
+  "internal_validation_images": 231,
+  "internal_validation_scenarios": 924,
+  "internal_comparisons": [
+    {
+      "features": "local",
+      "objective": "brier",
+      "fn": 148,
+      "fp": 17,
+      "errors": 165,
+      "brier": 0.11294953167485738,
+      "mean_detail": 0.7740948073908654,
+      "retakes": 555
+    },
+    {
+      "features": "local",
+      "objective": "error",
+      "fn": 152,
+      "fp": 20,
+      "errors": 172,
+      "brier": 0.11494234318998087,
+      "mean_detail": 0.7668756084452137,
+      "retakes": 555
+    },
+    {
+      "features": "local_score",
+      "objective": "brier",
+      "fn": 135,
+      "fp": 20,
+      "errors": 155,
+      "brier": 0.11065677012690059,
+      "mean_detail": 0.7615066103711805,
+      "retakes": 555
+    },
+    {
+      "features": "local_score",
+      "objective": "error",
+      "fn": 131,
+      "fp": 23,
+      "errors": 154,
+      "brier": 0.11241375313984829,
+      "mean_detail": 0.7579495071171425,
+      "retakes": 555
+    },
+    {
+      "features": "local_embedding",
+      "objective": "brier",
+      "fn": 128,
+      "fp": 22,
+      "errors": 150,
+      "brier": 0.10678140544225306,
+      "mean_detail": 0.7641528273729035,
+      "retakes": 555
+    },
+    {
+      "features": "local_embedding",
+      "objective": "error",
+      "fn": 126,
+      "fp": 24,
+      "errors": 150,
+      "brier": 0.10766818002093578,
+      "mean_detail": 0.7548458073927227,
+      "retakes": 555
+    }
+  ],
+  "selected": "local_embedding_brier",
+  "selection_rule": "lowest internal held-out error count at 0.6 extra captures per scenario; ties by Brier score",
+  "artifacts": {
+    "local_brier": "77a9e2c8d490182c7f387901eb9f7b9c3e5404513919ebb75a9b6c1f024aeead",
+    "local_error": "03a8d9ed73a5ad9c62f06333e06f77c400a7a24d4da97fb570989b044f766715",
+    "local_score_brier": "82ef7d531731ca0c1a7d2eb684e72f5d8440d9852ba8083663e15b4b8b77b899",
+    "local_score_error": "0714c9900f324b174558dd8477055441e11e1a73ac183026ae7c3621e05f5b87",
+    "local_embedding_brier": "6c8ff4507c6088148fd0589c51736bb17b96972e0fbc52175a0fab4b33a1b2cf",
+    "local_embedding_error": "5b5b647c84b04c9ccf3b65e38d00d43c2b014c888b54ecfc119a71c191abab3f"
+  },
+  "model_seeds": [
+    20261201,
+    20261202,
+    20261203
+  ],
+  "total_regression_heads": 54,
+  "iterations": 150,
+  "group_overlap": 0,
+  "elapsed_seconds": 45.63713026046753,
+  "disease_checkpoint_update": 2400,
+  "disease_model_retrained": false,
+  "policy_training_data": "AIROGS validation partition reused for acquisition-policy training; group-split internal selection",
+  "evaluation_data": "773 AIROGS development images; historical synthetic scenarios retained"
+}

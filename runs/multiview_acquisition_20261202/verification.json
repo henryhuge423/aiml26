@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "decisions": 87038,
+  "images": 6217,
+  "sources": 18,
+  "model_bindings": true,
+  "equal_budgets": true,
+  "exact_fusion_control_queues": true,
+  "history_and_action_counts": true,
+  "recomputed_error_counts": true,
+  "paired_differences": true,
+  "verification_code_sha256": "f96943f27c7e0e9b6b2294245b471c094abd2ebd7c85d3b1b065d4d97236ccc7"
+}

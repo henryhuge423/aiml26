@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Eye Sentinel · 主动采集</title><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/active.css"></head>
+<body>
+<header><a class="brand" href="/"><span class="brand-icon">◎</span><span>Eye Sentinel<small>主动采集与筛查</small></span></a><a class="badge" href="/">项目网页</a><span id="connection" class="connection">连接中</span></header>
+<main>
+<aside class="sidebar"><div class="eyebrow">主动采集工作台</div><h1>让 AI 指导<br>下一次拍摄。</h1><p class="intro">定位视盘细节，比较拍摄动作的预计收益，完成重拍与筛查。</p>
+<ol class="steps"><li id="step-1" class="current"><b>01</b><span>设置本次采集<small>眼别和拍摄预算</small></span></li><li id="step-2"><b>02</b><span>分析与拍摄建议<small>自动计算下一步</small></span></li><li id="step-3"><b>03</b><span>比较改善与结果<small>选图、筛查与导出</small></span></li></ol>
+<div class="sidebar-note"><strong>每只眼单独记录</strong><p>请保持眼别和受检者一致。不同眼的照片分别建立采集记录。</p></div></aside>
+<section class="workspace">
+<div class="page-heading"><div><div class="eyebrow">CAPTURE WORKFLOW</div><h2 id="heading">开始一次采集</h2></div><button id="new-session" class="button secondary" hidden>新建记录</button></div>
+<section id="metadata-panel" class="panel"><div class="panel-title"><h3>采集信息</h3><span class="muted">自动分析 · 无需专家确认</span></div><form id="metadata"><div class="form-grid"><label>受检者编号<input name="subject" required maxlength="80" placeholder="例如 P001" autocomplete="off"></label><label>眼别<select name="eye"><option value="right">右眼 OD</option><option value="left">左眼 OS</option></select></label><label>拍摄设备<input name="device" required maxlength="80" value="演示设备"></label><label>操作者<input name="operator" required maxlength="80" value="小组演示"></label><label>可追加拍摄次数<select name="max_retakes"><option value="1">1 次 · 固定预算对照</option><option value="2" selected>2 次 · 探索模式</option><option value="3">3 次 · 连续改进</option><option value="0">仅分析当前照片</option></select></label></div><button class="button primary" type="submit">开始采集 <span>→</span></button></form></section>
+<div id="session-bar" class="session-bar" hidden></div>
+<section class="panel capture-panel"><div class="panel-title"><h3 id="capture-title">上传首拍照片</h3><span id="budget" class="muted">首拍 + 1 次重拍</span></div>
+<div id="upload-zone" class="upload-zone"><div class="upload-icon">＋</div><strong id="upload-label">选择眼底照片</strong><p>上传原始照片，或用支持拍摄的设备采集</p><label class="button secondary file-button">选择照片<input id="image-input" type="file" accept="image/png,image/jpeg,image/tiff" capture="environment" disabled></label><small>PNG、JPEG、TIFF · 最大 20 MiB</small></div>
+<div id="retake-controls" class="retake-controls" hidden><label>本次重拍采取的动作<select id="capture-action"><option value="refocus">重新对焦</option><option value="recenter">调整取景</option><option value="exposure">调整曝光</option><option value="obstruction">检查遮挡</option><option value="routine">常规重拍</option></select></label><label>补充记录<input id="capture-note" maxlength="1000" placeholder="例如重新对焦后拍摄"></label></div>
+<div id="photos" class="photos" hidden></div><div id="busy" class="busy" hidden><span class="spinner"></span><span>正在检查照片与视盘细节…</span></div></section>
+<section id="comparison-panel" class="panel" hidden><div class="panel-title"><h3>本次拍摄带来了什么</h3><span class="mini-badge">自动比较</span></div><div id="comparison-details"></div></section>
+<section id="readability-panel" class="panel" hidden><details><summary>可选：记录图像观察</summary><div class="panel-title"><h3>观察记录</h3><span id="rating-photo" class="muted"></span></div><p class="muted readable-description">可记录你对图像的观察；不填写也能完成自动分析、重拍与筛查。</p><form id="ratings"><div id="rating-items" class="rating-items"></div><button class="button secondary" type="submit">保存观察记录</button></form></details></section>
+</section>
+<aside class="results"><section class="panel quality-panel"><div class="panel-title"><h3>局部细节与动作收益</h3><span class="mini-badge">自动分析</span></div><div id="quality-empty" class="empty"><div>◉</div><p>上传照片后，比较盘缘细节和不同拍摄动作的预计收益。</p></div><div id="quality-details" hidden></div></section>
+<section class="panel decision-panel"><div class="eyebrow">下一步</div><h3 id="decision-title">等待首拍照片</h3><p id="decision-text">建立采集记录后，上传本只眼的眼底照片。</p><div id="decision-result" hidden></div><button id="finish" class="button primary wide" hidden>完成记录</button><a id="export" class="button secondary wide" hidden>导出采集记录</a></section>
+<p class="research-note">局部细节与动作收益由模型计算，筛查结果随每张照片更新。</p></aside>
+</main><div id="toast" role="alert" hidden></div><script src="/app.js"></script></body></html>

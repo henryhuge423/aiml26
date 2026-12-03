@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "evaluation_images": 6217,
+  "evaluation_episodes": 12434,
+  "source_domain_budget_cells_verified": 216,
+  "paired_results_recomputed": 76,
+  "previous_airogs_test_images_reused": 768,
+  "direct_sha256_overlap_with_quality_train_or_validation": 0,
+  "direct_sha256_overlap_with_locator_train_or_validation": 0,
+  "known_training_evaluation_group_overlap": 0,
+  "known_source_patient_role_overlap": 0
+}
