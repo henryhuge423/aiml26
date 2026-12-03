@@ -348,4 +348,18 @@ runs/certifiable_resdisc_20261202/resglobal/*
 runs/certifiable_resdisc_20261202/unified_stage12/*
 !runs/certifiable_resdisc_20261202/unified_stage12/*summary.json
 !runs/certifiable_resdisc_20261202/unified_stage12/*.csv
+!runs/robust_certifiable_20261202/
+runs/robust_certifiable_20261202/*
+!runs/robust_certifiable_20261202/*audit.json
+!runs/robust_certifiable_20261202/*summary.json
+!runs/robust_certifiable_20261202/*.csv
+!runs/robust_certifiable_20261202/README*.md
+!runs/robust_certifiable_20261202/resglobal/
+runs/robust_certifiable_20261202/resglobal/*
+!runs/robust_certifiable_20261202/resglobal/*summary.json
+!runs/robust_certifiable_20261202/resglobal/*curve.json
+!runs/robust_certifiable_20261202/resdisc/
+runs/robust_certifiable_20261202/resdisc/*
+!runs/robust_certifiable_20261202/resdisc/*summary.json
+!runs/robust_certifiable_20261202/resdisc/*curve.json
 

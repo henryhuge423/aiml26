@@ -6,6 +6,7 @@
 
 | 实验 | 阅读入口 |
 |---|---|
+| 2026-12-02 阶段二成对退化稳健训练与五项审计 | [结果目录](robust_certifiable_20261202/README.md) · [双语审计报告](../docs/progress/2026-12-02/robust-stage2-audit/robust-audit.zh.md) |
 | 2026-12-02 可认证有界残差与零补传分流 | [结果目录](certifiable_resdisc_20261202/README.md) · [双语报告](../docs/progress/2026-12-02/certifiable-zero-upload/certifiable-zero-upload.zh.md) · [复现手册](../docs/operations/certifiable-resdisc-runbook.md) |
 | 2026-12-02 部分重拍改善的跨来源评价 | [结果目录](publication_acquisition_20261201/README.md) · [研究报告](../docs/progress/2026-12-02/partial-acquisition.zh.md) |
 | 2026-12-01 任务收益与连续采集 | [结果目录](task_capture_20261201/README.md) · [双语报告](../docs/progress/2026-12-01/task-directed-acquisition/task-acquisition.zh.md) · [运行说明](../docs/operations/task-capture-runbook.md) |

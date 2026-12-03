@@ -1,0 +1,377 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\PassOptionsToPackage{space}{xeCJK}
+\documentclass[
+  9.5pt,
+]{article}
+\usepackage{xcolor}
+\usepackage[margin=0.55in]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{Cambria}
+  \setmonofont[]{Consolas}
+  \ifXeTeX
+    \usepackage{xeCJK}
+    \setCJKmainfont[]{Microsoft YaHei}
+  \fi
+  \ifLuaTeX
+    \usepackage[]{luatexja-fontspec}
+    \setmainjfont[]{Microsoft YaHei}
+  \fi
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\usepackage{float}
+\usepackage{needspace}
+\setCJKmonofont{Microsoft YaHei}
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.11}
+\setlength{\LTpre}{4pt}
+\setlength{\LTpost}{4pt}
+\setlength{\intextsep}{6pt}
+\setlength{\parskip}{3.8pt plus 1.2pt minus 0.8pt}
+\renewcommand{\figurename}{图}
+\begin{document}
+
+\section{阶段二成对退化稳健训练与五项严格对抗审计：有效性、创新性与基层落地现实核查}\label{ux9636ux6bb5ux4e8cux6210ux5bf9ux9000ux5316ux7a33ux5065ux8badux7ec3ux4e0eux4e94ux9879ux4e25ux683cux5bf9ux6297ux5ba1ux8ba1ux6709ux6548ux6027ux521bux65b0ux6027ux4e0eux57faux5c42ux843dux5730ux73b0ux5b9eux6838ux67e5}
+
+2026 年 12 月 2 日 · 洁净/退化协同有界残差学习、138 对实拍一致性检验与乡村算力/网络现实评估 ·
+\href{robust-audit.en.md}{English} · \href{robust-audit.zh.pdf}{中文 PDF} · \href{robust-audit.en.pdf}{English PDF}
+
+\needspace{12\baselineskip}
+\subsection{一、实验目标与核心审查结论（克制、透明、不过度乐观）}\label{ux4e00ux5b9eux9a8cux76eeux6807ux4e0eux6838ux5fc3ux5ba1ux67e5ux7ed3ux8bbaux514bux5236ux900fux660eux4e0dux8fc7ux5ea6ux4e50ux89c2}
+
+上一轮端到端联合实验暴露出洁净训练阶段二模型的明显短板：当现场照片出现模糊、反光或白内障样混浊时，洁净版
+\texttt{ResGlobal-320} 与 \texttt{ResDisc-2.0×} 出现严重的\textbf{概率过自信漂移}（CoFe 退化集 Brier 由 B0 的 0.1623
+恶化至 0.1771，ArcNet 混浊集由 0.1920 恶化至 0.2244）。为此，本轮在 15,480 张训练图与 2,046 张验证图上，对
+\texttt{ResGlobal-320} 与 \texttt{ResDisc-2.0×}（均保留 \(\alpha_{\max}=2.5\) 严格有界残差）完成了 \textbf{1,000
+步成对解析光学退化微调}（训练中实时运行冻结稳健 B0 获取真实退化 \(z_0\)，叠加 \texttt{0.25} 洁净-退化概率一致性与
+\texttt{0.015} 残差 L2 校准正则，\textbf{不触碰 CoFe/ArcNet 评测代码}；两模型均按洁净＋退化平均验证 Brier 选中第
+\textbf{1,000 步}）。
+
+我们用 \textbf{五项严格对抗基准}
+同时检验其统计有效性、真实相机外推性与乡村诊所部署必要性，结论清晰区分\textbf{站得住的硬进展}与\textbf{必须直面的现实局限}：
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{三项合成/干净大规模基准全面通过（显著超越稳健 B0 与洁净版阶段二）}：
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \textbf{干净 17 来源疾病评价（6,965 张，零回归反创全库新高）}：稳健视野自适应零补传（\textbf{0 新增字节}）将 0.5
+    阈值错误由 B0 的 894 和洁净版的 751 压降至 \textbf{716}（−178 / −35 错），Brier 由 0.0940 / 0.0890 降至
+    \textbf{0.0786}，AUROC 首次突破 0.96 达 \textbf{0.9614}，95\% 特异度灵敏度升至 \textbf{81.0\%（+8.4
+    pp）}；干净高分临床层（2,453 张）同步修复校准（Brier \texttt{0.1126\ →\ 0.0975}，错误 \texttt{346\ →\ 302}）。
+  \item
+    \textbf{CoFe 光学退化（6,217 张退化首拍，0 重拍）}：临床 \(\tau_{95}=0.735\) 下错误由 B0 的 1,412 和洁净版的 1,306
+    降至 \textbf{1,260}（−152 错、\texttt{{[}−3.22,\ −1.67{]}} pp；少 \textbf{161} 例漏判），Brier 由洁净版 0.1771
+    彻底修回 \textbf{0.1576}，AUROC 升至 \textbf{0.8675}，95\% 特异度灵敏度由 48.5\% 升至 \textbf{55.0\%}（剔除 G1020
+    镜像后的 5,213 张达 \textbf{AUROC 0.9098 / 灵敏度 59.4\%}）。
+  \item
+    \textbf{ArcNet 持续白内障混浊（6,217 张，训练从未见过的散射模型）}：临床 \(\tau_{95}\) 下错误由 B0 的 1,848
+    和洁净版的 1,701 降至 \textbf{1,634}（−214 / −67 错；少 \textbf{276} 例漏判），0.5 阈值错误降至 \textbf{1,556}（−178
+    / −105 错），Brier 由洁净版 0.2244 大降 \textbf{−0.0418} 至 \textbf{0.1826}，AUROC 升至 \textbf{0.8208}（剔除镜像后
+    \textbf{0.8572}），95\% 特异度灵敏度由 34.7\% 升至 \textbf{40.9\%}（稀疏
+    40.6\%）。全部干净与退化配置实测\textbf{严格 0 分类差异}。
+  \end{itemize}
+\item
+  \textbf{两项现实审视必须清醒降温（禁止过度乐观）}：
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \textbf{真实临床同眼低/高质量配对（138 眼）结果分化}：在 \textbf{HRF 18 对真实失焦照}上稳健模型明确胜出（同眼 0.5
+    翻转率由洁净版 38.9\%、B0 22.2\% 降至 \textbf{11.1\%}，概率 MAE \texttt{0.295\ →\ 0.214}）；但在 \textbf{Real Fundus
+    120 对复杂实拍缺陷}上并未优于 B0（翻转率 12.5\% 对 B0 8.3\%，对数几率 MAE 3.97 对 3.95
+    持平）。这客观证明：\textbf{解析模拟退化能大幅修补失焦与雾化，但不能替代真实临床劣质照片训练与外部验证。}
+  \item
+    \textbf{算力与传输的真实应用边界（直面``乡村台式机是否需要省算力与省流量''）}：实测无 GPU 普通电脑 CPU 上，跑满
+    100\% \texttt{B0\ +\ ResNet-50} 仅需 \textbf{102.6 ms/眼}（筛查 1,000 只眼仅 \textbf{103 秒}，稀疏 31\% 仅省 50
+    秒）。因此，\textbf{若乡村诊所已有本地电脑，根本没必要为了省 0.05 秒而强调 ResNet-50
+    算力节约}------本地部署的核心价值是\textbf{准确率与抗糊稳健性（+8.4 pp 检出率、少 152--214
+    个退化错误）}，而不是省这几十毫秒；网络带宽（9.8 KiB vs 808
+    KiB）真正有意义的场景是\textbf{无本地主机/云端集中阅片/500 人移动义诊 2G/3G
+    同步}，以及把全分辨率上传压缩到仅需远端眼科医生复核的 \textasciitilde10\% 阳性病例（总流量由 808 MB 降至 90.6 MB，省
+    88.8\%）。
+  \end{itemize}
+\end{enumerate}
+
+\needspace{12\baselineskip}
+\subsection{二、基准 1--3：干净、CoFe 光学退化与 ArcNet
+持续混浊的全面对比}\label{ux4e8cux57faux51c6-13ux5e72ux51c0cofe-ux5149ux5b66ux9000ux5316ux4e0e-arcnet-ux6301ux7eedux6df7ux6d4aux7684ux5168ux9762ux5bf9ux6bd4}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.93\linewidth,height=\textheight,keepaspectratio,alt={三大基准对比（均 0 新增字节）。A：概率校准 Brier（彻底消除洁净版退化过自信）；B：AUROC；C：临床 95\% 特异度下的青光眼检出率。}]{fig1-clean-cofe-arcnet-gains.zh.png}
+\caption{三大基准对比（均 0 新增字节）。A：概率校准 Brier（彻底消除洁净版退化过自信）；B：AUROC；C：临床 95\%
+特异度下的青光眼检出率。}
+\end{figure}
+
+{\footnotesize
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1364}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1818}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1818}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1818}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1364}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1818}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+基准队列与临床阈值（0 新增原生字节）
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+稳健全图 B0
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+洁净版自适应阶段二
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+\textbf{稳健版自适应阶段二（本轮）}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+相对 B0 / 洁净版变化（95\% 区间）
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+认证调用率（差异）
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{干净疾病 6,965 @ 0.5} 错 / Brier / AUC / S95 & 894 / .094 / .949 / 72.6\% & 751 / .089 / .959 / 80.1\% &
+\textbf{716 / .079 / .961 / 81.0\%} & \textbf{−178} \texttt{{[}-3.18,-1.95{]}} / \textbf{−35} \texttt{{[}-0.91,-0.09{]}}
+pp & 31.2\% (\textbf{0}) \\
+\textbf{干净疾病 6,965 @ \(\tau_{95}\)} 错（漏判/误报） & 874 (522 / 352) & 738 (414 / 324) & \textbf{725 (463 / 262)} &
+\textbf{−149}（漏 −59, 误 −90）\texttt{{[}-2.75,-1.56{]}} pp & 35.1\% (\textbf{0}) \\
+干净高分临床 2,453 @ 0.5 错 / Brier / AUC & 346 / .103 / .939 & 321 / .113 / .944 & \textbf{302 / .098 / .946} &
+\textbf{−44} \texttt{{[}-2.87,-0.62{]}} / Brier \textbf{−0.0151} vs 洁净 & 30.3\% (\textbf{0}) \\
+干净扩展 6,217 @ 0.5 错 / Brier / AUC / S95 & 1,306 / .156 / .877 / 57.2\% & 1,211 / .165 / .885 / 60.4\% &
+\textbf{1,170 / .146 / .889 / 62.3\%} & \textbf{−136} \texttt{{[}-2.91,-1.45{]}} / \textbf{−41}
+\texttt{{[}-1.17,-0.14{]}} pp & 40.4\% (\textbf{0}) \\
+\textbf{CoFe 退化 6,217 @ \(\tau_{95}\)} 错（漏/误）/ Brier / S95 & 1,412 (1053/359) / .162 / 48.5\% & 1,306 (907/399) /
+.177 / 52.8\% & \textbf{1,260 (892/368) / .158 / 55.0\%} & \textbf{−152}（漏 \textbf{−161}）\texttt{{[}-3.22,-1.67{]}} /
+\textbf{−46} vs 洁净 & 46.9\% (\textbf{0}) \\
+CoFe 剔除镜像 5,213 @ \(\tau_{95}\) 错（漏/误）/ AUC / S95 & 1,077 (776/301) / .895 / 53.7\% & 974 (635/339) / .903 /
+57.6\% & \textbf{928 (624/304) / .910 / 59.4\%} & \textbf{−149}（漏 \textbf{−152}）\texttt{{[}-3.77,-1.97{]}} /
+\textbf{−46} vs 洁净 & 49.7\% (\textbf{0}) \\
+\textbf{ArcNet 混浊 6,217 @ 0.5} 错（漏/误）/ Brier / AUC & 1,734 (1010/724) / .192 / .793 & 1,661 (1183/478) / .224 /
+.803 & \textbf{1,556 (964/592) / .183 / .821} & \textbf{−178} \texttt{{[}-3.83,-1.94{]}} / \textbf{−105}
+\texttt{{[}-2.45,-0.93{]}} pp & 62.8\% (\textbf{0}) \\
+\textbf{ArcNet 混浊 6,217 @ \(\tau_{95}\)} 错（漏/误）/ S95 & 1,848 (1559/289) / 34.7\% & 1,701 (1321/380) / 37.9\% &
+\textbf{1,634 (1283/351) / 40.6\%} & \textbf{−214}（漏 \textbf{−276}）\texttt{{[}-4.34,-2.50{]}} / \textbf{−67} vs 洁净
+& 57.1\% (\textbf{0}) \\
+\end{longtable}
+}
+
+值得注意的是，本轮的 \texttt{0.015\ *\ Δ²} 残差校准惩罚与``实时输入真实退化 \(z_0\)''彻底解决了此前 Brier
+恶化的核心顽疾：在干净、CoFe 与 ArcNet 三类条件下，稳健阶段二的 Brier 分数\textbf{全部低于 B0 与洁净版}，且在
+\(\tau_{95}\) 稀疏模式下 95\% 特异度灵敏度不再下降（CoFe 54.9\% 全量 vs 55.0\% 稀疏；ArcNet 40.9\% 全量 vs 40.6\%
+稀疏）。
+
+\needspace{12\baselineskip}
+\subsection{三、基准 4：138
+对真实临床同眼高低质量照片的冷峻检验}\label{ux4e09ux57faux51c6-4138-ux5bf9ux771fux5b9eux4e34ux5e8aux540cux773cux9ad8ux4f4eux8d28ux91cfux7167ux7247ux7684ux51b7ux5cfbux68c0ux9a8c}
+
+为检验解析退化训练是否真能外推到\textbf{非模拟、真实临床相机}的劣质照片，我们在无标签泄露的 \textbf{18 对 HRF
+同眼模糊重拍}与 \textbf{120 对 Real Fundus
+真实高低质量照}上测试了同眼预测一致性（同一只眼在差图与好图上应给出相近风险，而非因拍糊翻转转诊结论）。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.93\linewidth,height=\textheight,keepaspectratio,alt={真实临床同眼一致性与全基准配对统计区间。A：138 对真实临床同眼照上的翻转率与概率 MAE（HRF 明确改善，Real Fundus 呈现分化）；B：干净、CoFe 与 ArcNet 全域的 2,000 次关联组配对 Bootstrap 95\% 置信区间。}]{fig2-real-pairs-and-paired-cis.zh.png}
+\caption{真实临床同眼一致性与全基准配对统计区间。A：138 对真实临床同眼照上的翻转率与概率 MAE（HRF 明确改善，Real Fundus
+呈现分化）；B：干净、CoFe 与 ArcNet 全域的 2,000 次关联组配对 Bootstrap 95\% 置信区间。}
+\end{figure}
+
+{\footnotesize
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1154}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1154}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1538}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1538}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1538}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1538}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1538}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+真实临床同眼队列
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+模型
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+概率 MAE
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+对数几率 MAE
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+0.5 阈值翻转例数（比例）
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+\(\tau_{95}\) 翻转例数（比例）
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Spearman 秩相关 \(\rho\)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{HRF 同眼模糊（18 对）} & 稳健全图 B0 & 0.2368 & 2.045 & 4 (22.2\%) & 6 (33.3\%) & 0.6105 \\
+HRF 同眼模糊（18 对） & 洁净版 \texttt{ResGlobal} & 0.2949 & 3.488 & 7 (38.9\%) & 6 (33.3\%) & 0.6116 \\
+\textbf{HRF 同眼模糊（18 对）} & \textbf{稳健版 \texttt{ResGlobal}} & \textbf{0.2141} & \textbf{2.019} & \textbf{2
+(11.1\%)} & 6 (33.3\%) & \textbf{0.6312} \\
+\textbf{Real Fundus（120 对）} & 稳健全图 B0 & 0.1323 & \textbf{3.945} & 10 (8.3\%) & \textbf{2 (1.7\%)} & 0.6654 \\
+Real Fundus（120 对） & 洁净版 \texttt{ResGlobal} & 0.0757* & 4.301 & 7 (5.8\%)* & 5 (4.2\%) & 0.6584 \\
+\textbf{Real Fundus（120 对）} & \textbf{稳健版 \texttt{ResGlobal}} & 0.1435 & 3.968 & 15 (12.5\%) & 6 (5.0\%) &
+\textbf{0.6673} \\
+\end{longtable}
+}
+
+\emph{*审慎解读}：洁净版 \texttt{ResGlobal} 在 Real Fundus 上表面概率 MAE
+偏低（0.0757），并非更稳健，而是其对数几率严重过饱和（\texttt{logit\_MAE\ =\ 4.301} 为三者最差，落在 sigmoid
+饱和尾区掩盖了偏移）。但即便剔除这一饱和假象，稳健版 \texttt{ResGlobal} 在 Real Fundus 上也仅与 B0 持平（秩相关 0.6673
+vs 0.6654，0.5 翻转 15 vs 10 例），未能像在 HRF 失焦对（翻转率 38.9\% →
+11.1\%）那样取得压倒性优势。这提醒我们：\textbf{绝不能宣称解析增强已经彻底解决真实世界所有拍摄伪影}------真实临床多设备劣质配对数据依然不可替代。
+
+\needspace{12\baselineskip}
+\subsection{四、基准
+5：算力与网络传输的基层部署现实审计（直面核心质疑）}\label{ux56dbux57faux51c6-5ux7b97ux529bux4e0eux7f51ux7edcux4f20ux8f93ux7684ux57faux5c42ux90e8ux7f72ux73b0ux5b9eux5ba1ux8ba1ux76f4ux9762ux6838ux5fc3ux8d28ux7591}
+
+针对``\textbf{乡村诊所配一台普通台式机就能轻松跑完
+ResNet-50，为何还要强调省算力与网络传输？}''这一切中要害的系统质疑，我们直接实测了普通无 GPU 笔记本 CPU（4
+线程单眼顺序推理）与 RTX 3060 GPU（32 批）的真实耗时，并换算 500 人乡村移动义诊（1,000 只眼）的通信总量（图 3）：
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.93\linewidth,height=\textheight,keepaspectratio,alt={基层部署算力与网络传输的现实审计。A：无 GPU 普通 CPU 处理 1,000 只眼的实测耗时（全量仅 102.6 秒，即 0.10 秒/眼）；B：500 人移动义诊（1,000 只眼）在 2G/3G 网络下的总上传流量对比。}]{fig3-practical-systems-audit.zh.png}
+\caption{基层部署算力与网络传输的现实审计。A：无 GPU 普通 CPU 处理 1,000 只眼的实测耗时（全量仅 102.6 秒，即 0.10
+秒/眼）；B：500 人移动义诊（1,000 只眼）在 2G/3G 网络下的总上传流量对比。}
+\end{figure}
+
+\needspace{11\baselineskip}
+\subsubsection{严格区分``真实工程价值''与``过度包装的伪需求''}\label{ux4e25ux683cux533aux5206ux771fux5b9eux5de5ux7a0bux4ef7ux503cux4e0eux8fc7ux5ea6ux5305ux88c5ux7684ux4f2aux9700ux6c42}
+
+{\footnotesize
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+常见主张
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+严格现实审视（不夸大）
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+真正站得住脚的定位与适用边界
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{``稀疏跳过 65\% ResNet-50 解决乡村诊所算力瓶颈''} & \textbf{在配台式机的诊所不成立！} 普通 CPU 跑满 100\%
+\texttt{B0\ +\ R50} 仅 \textbf{102.6 ms/眼}（GPU 仅 2.7 ms/眼），1,000 只眼总耗时 103 秒，稀疏 31\% 仅省 50 秒（0.05
+秒/眼），相对 60 秒拍照时间微不足道；且退化图上升至 47\%--63\% 调用，省时更小。 & \textbf{①
+若诊所有本地电脑}：直接全量运行稳健视野自适应模型，真正卖点是\textbf{筛查精度与抗糊鲁棒性}（检出率 +8.4 pp，退化少错
+152--214 张）。\textbf{② 数学有界证书的真正方法价值}：是面向\textbf{重型二阶段模型}（如 307M 参数的 RETFound
+ViT-Large、多模态 VLM 云端 API 或低功耗电池手持端）的\textbf{通用可认证分流机制}，可在任意临床阈值下证明 0\%
+误跳风险；ResNet-50 是其验证载体。 \\
+\textbf{``省 98.8\% 网络传输（9.8 KiB vs 808 KiB）''} & \textbf{若诊所 100\% 离线本地跑 AI 且不传云端，则不成立！}
+只有需要通过弱网把影像传往外部时，带宽才成为真实瓶颈。 & \textbf{在两类真实 LMIC 场景高度成立}：①
+\textbf{云端托管/薄客户端移动义诊}（村医仅持便携相机＋廉价手机，无本地维护 PC，经 2G/3G
+预付费流量接入区域筛查中心），1,000 只眼由 \textbf{808 MB 降至 9.8 MB}；② \textbf{远程眼科医生复核与质控归档}------AI
+仅凭 9.8 KiB 缩略图完成初筛，只对约 10\% 阳性待转诊患者同步高清原图给上级医生确认，500 人义诊总流量由 \textbf{808 MB
+压至 90.6 MB（省 88.8\%）}。 \\
+\end{longtable}
+}
+
+\needspace{11\baselineskip}
+\subsubsection{对创新性与项目交付的最终审定}\label{ux5bf9ux521bux65b0ux6027ux4e0eux9879ux76eeux4ea4ux4ed8ux7684ux6700ux7ec8ux5ba1ux5b9a}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{有效性（已硬核证实）}：成对解析退化训练＋实时冻结 \(z_0\)＋残差校准正则，在干净 17 来源（AUROC
+  \textbf{0.9614}、Sens@95\% \textbf{81.0\%}、Brier \textbf{0.0786}）、CoFe 光学退化（−152 错、−161 漏判）与未见 ArcNet
+  混浊（−214 错、−276 漏判、Brier −0.0418）上均取得统计显著且一致的提升；真实 HRF
+  模糊对翻转率减半以上（38.9\%→11.1\%），Real Fundus 120 对如实呈现未胜过 B0 的边界。
+\item
+  \textbf{创新性（准确界定、绝不拔高）}：核心可辩护的原创贡献由三块拼成------①
+  \textbf{严格有界残差更新的跨阈值零翻转数学证书}（适用于任意医院自定义阈值 \(\tau\) 与未来重型二阶段模型）；②
+  \textbf{严格单变量对照证伪``AI 筛查必须传高清视盘原图''}，并以\textbf{零补传视野自适应路由}刷新多来源记录；③
+  \textbf{将稳健训练、概率校准与可认证分流统一在单一零补传框架内}，同时以 138 对实拍与 CPU
+  实测给出不回避短板的现实系统边界。
+\end{enumerate}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+复现代码：\href{../../../../tools/train_robust_certifiable_20261202.py}{train\_robust\_certifiable} ·
+\href{../../../../tools/evaluate_robust_certifiable_20261202.py}{evaluate\_robust\_certifiable} ·
+\href{../../../../tools/build_robust_audit_report_20261202.py}{build\_robust\_audit\_report}；完整审计数据：\href{../../../../runs/robust_certifiable_20261202/five-benchmark-audit.json}{five-benchmark-audit.json}。
+
+\end{document}
