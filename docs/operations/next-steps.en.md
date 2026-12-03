@@ -1,26 +1,25 @@
-# Next experiments and evaluation
+# Next steps: clinical integration and prospective validation
 
-Updated December 2, 2026 · [中文](next-steps.md)
+Updated December 3, 2026 · [中文](next-steps.md)
 
-The research question is **how limited capture opportunities can obtain more diagnostic information**. This round uses all 15,480 disease training photographs to fit new evidence models, learns actions over 16 observed histories, and completes 1,200 additional paired-degradation backbone updates. See the [dated reports](../progress/2026-12-02/README.en.md) and [runbook](multiview-acquisition-runbook.en.md).
+## Completed retrospective work (frozen)
 
-Next, connect robust disease representations to acquisition, broaden action-training sources, and learn values that reflect misses, false positives and capture cost. Miss weights 1, 2 and 4 are already compared as adjustable task objectives. Selection, fusion and stopping can each support sequential observations; advance them according to their effects on diagnostic outcomes.
+All planned retrospective training, ablation, and packaging milestones are complete and documented under [docs/progress/2026-12-03/](../progress/2026-12-03/README.en.md) and [docs/progress/2026-12-02/](../progress/2026-12-02/README.en.md):
 
-The current objective is to learn the next capture's screening value from the current image, then allocate single or sequential captures by predicted benefit. Six combinations and three seeds have completed 54 regression heads. At 462 matched captures on 770 reserved test images, sequential task value makes 108 errors versus detail value's 144. See the [task-value report](../progress/2026-12-01/task-directed-acquisition/task-acquisition.en.md) and [runbook](task-capture-runbook.en.md). Existing action value, real same-eye selection and the website support the complete acquisition workflow.
+- **Stage 1 (active capture):** 54 screening-value action regression heads evaluated on 770 held-out AIROGS images (sequential errors 144 → 108 at 462 retakes) and cross-source CoFe/ArcNet partial-improvement replay (6,217 images, 18 sources, 1×–4× miss weights), plus real-pair selection calibration (Real Fundus 60/60, HRF 17/18).
+- **Stage 2 (offline local screening):** Paired-degradation robust bounded-residual models (`Robust-ResGlobal-320` and `Robust-ResDisc-2.0x`) on standard 320 px input achieving AUROC 0.9614, swept 81.0% sensitivity at 95% specificity, and Brier 0.0786 on 6,965 clean 17-source images (observed 84.8% sens / 93.3% spec at frozen $\tau_{95}=0.735$), running in 0.10 s/eye on a standard CPU.
+- **Stage 3 (10% specialist triage):** Verified under a realistic 85% sensitivity / 95% specificity simulated reader across clean, CoFe, and ArcNet cohorts, lifting clean combined sensitivity to 92.5% (borderline-negative priority) or 88.0% sens / 95.8% spec (gray-zone uncertainty) while syncing raw originals for only 10% of eyes.
+- **Portable prototype:** Bilingual offline CPU demo released as [`demo-2026-12-03`](https://github.com/henryhuge423/aiml26/releases/tag/demo-2026-12-03) (demonstrating the frozen December 1 capture workbench).
 
-Historical localization, disc quality and JustRAIGS results remain in the [November 22 report](../progress/2026-11-22/disc-experiment-results.en.md); the first website and improved localization remain in the [earlier December 1 report](../progress/2026-12-01/capture-workflow.en.md). They provide controls for new questions, configurations and output directories.
+## Next steps before clinical deployment
 
-Both disease architectures now have three matched seeds at 2,400 updates. Review allocation, second-model and quality increments, shortlisting, and reader-gain experiments are complete. See the [research synthesis](../progress/2026-11-21/research-synthesis.en.md) and [experiment protocol](../progress/2026-11-21/experiment-protocol.json).
+1. **Merge finalized models into the local workbench.** Replace the December 1 single-stage workbench weights in `app/` with the screening-value action heads, the December 2 field-adaptive robust classifier (`Robust-ResGlobal-320` / `Robust-ResDisc-2.0x`), and automatic 10% review-queue packet export, while keeping full local offline CPU execution.
+2. **Build the remote specialist review loop.** Implement the clinician grading portal, resumable upload of the ~10% full-resolution review packets when connectivity is available, status tracking during pending review, and structured return of specialist dispositions to the clinic record.
+3. **Run a prospective multi-site capture and reader validation study.** Freeze the integrated models, threshold ($\tau_{95}$ or site-calibrated referral cutoff), and 10% review rule, then enroll consecutive eligible participants at a new primary-care or outreach site with a confirmed referral pathway:
+   - Compare task-directed guidance against routine retakes and simple quality prompts on real same-eye captures with logged adjustment actions and camera metadata.
+   - Measure operator time, gradability, attempts used, misses and excess referrals per 1,000 participants, and completed referrals against a masked clinical reference.
+   - Report stratified performance with uncertainty by site, camera, cataract status, and disease severity, carrying persistent ungradability forward as an explicit clinical outcome.
+   - Evaluate specialist triage with real timed ophthalmologist readers rather than simulated grading accuracy alone.
+4. **Expand real-world poor-quality training pairs and domain monitoring.** Collect paired real same-eye low/high-quality captures with logged adjustment actions across portable devices to close the remaining gap seen on complex real blur (Real Fundus 120 pairs) and monitor unseen-camera domain shifts (such as the G1020 mirror stratum).
 
-Next, train robust representations, diagnostic costs and acquisition value together, and add real same-eye observations. Compare misses, false positives, local detail and computation at equal capture counts, using existing detail value, uncertainty and both disease architectures as controls.
-
-Current entrypoints are `run_task_capture_20261201.py` for training/development and `evaluate_task_capture_test_20261201.py` for the selected policy's reserved test. Verification and reporting scripts are listed in the runbook; preceding website and real-pair calibration entrypoints remain available.
-
-1. Jointly train local representations, disease classification and action value with existing disc contours and disease-training images. Compare frozen features, a trainable local branch and the joint network.
-2. Model partial improvement, exposure overshoot and obstruction introduced by reframing. Learn the distribution of action benefit and the success of an individual attempt.
-3. Extend diagnostic objectives to different miss weights and capture costs. Compare immediate reassessment, short-horizon planning and selection among observed photographs.
-4. Analyze actions across data sources and cameras. Record device settings, adjustments and before/after same-eye photographs to build direct action supervision.
-5. Connect trained screening value and sequential decisions to the website, showing actions, predicted gains, observed improvement and final screening changes.
-6. Evaluate capture cost, referral volume and review workload together, exploring misses, false positives and acquisition time across resource settings. The original 770-image reserved test was evaluated this round; subsequent methods can continue development exploration and identify their new evaluation data separately.
-
-Dataset payloads, frozen manifests, and training-pipeline paths remain unchanged. See the [November 15 analysis](../progress/2026-11-15/completed-experiments/completed-results.en.md) and [November 18 calibration study](../progress/2026-11-18/calibrated-defocus.en.md) for earlier evidence.
+Original datasets, frozen manifests, and historical training/report paths remain preserved. Earlier December 1–2 experiment records stay in [2026-12-01](../progress/2026-12-01/README.en.md) and [2026-12-02](../progress/2026-12-02/README.en.md).

@@ -2,31 +2,34 @@
 
 English | [中文](DIRECTORY.md)
 
-The Eye Sentinel repository occupies `team_project/` within the course workspace. Documentation is organized into progress, current operations, research, and historical records. Dataset and training-program paths retain their locations.
+The Eye Sentinel repository is organized into application code, training and evaluation pipelines, frozen configurations, bilingual documentation, and local-only data/weight workspaces. Paths referenced by training and data pipelines remain unchanged.
 
 | Location | Contents and entry points |
 |---|---|
-| `README.md`, `README.en.md` | Project goals, latest results, and main entry points. |
-| `proposal-1106.pdf` | Current project proposal. |
-| `docs/README.md`, `docs/README.en.md` | [Documentation guide](README.en.md). |
-| `docs/progress/YYYY-MM-DD/` | Bilingual progress reports, PDFs, LaTeX, figures, and summaries by date. |
-| `docs/progress/2026-11-22/` | [Completed disc-quality experiment and initial training snapshot](progress/2026-11-22/README.en.md), with two bilingual report sets and separate evidence/delivery records. |
-| `docs/progress/2026-11-21/` | [Matched-architecture and review research](progress/2026-11-21/README.en.md), including summaries, candidate protocols, and the blinded-packet inventory. |
-| `docs/progress/2026-11-15/` | [Dated progress index](progress/2026-11-15/README.en.md). `completed-experiments/` holds the 18-run completion analysis, ten bilingual figures, and full statistics; the date root retains the earlier quality-analysis snapshot. |
-| `docs/progress/2026-11-13/` | [Combined dataset and degradation experiment materials](progress/2026-11-13/README.en.md), with `data-review/`, `training-results/`, and `experimental-analysis/`. |
-| `docs/operations/` | Current runbook, readiness checks, protocol, and next steps in both languages. |
-| `docs/superpowers/` | [Existing experiment plan index](superpowers/README.en.md); original report and tool paths are preserved. |
+| `README.md`, `README_ZH.md` | Default English project homepage ([README.md](../README.md)) and Chinese companion ([README_ZH.md](../README_ZH.md)), with the finalized workflow diagram, evidence summary, and release downloads. |
+| `proposal-1106.pdf` | Initial project proposal (November 6, 2026). |
+| `app/`, `site/` | Local active-capture FastAPI workbench (`app/`) and standalone browser replay (`site/index.html`, English default with Chinese toggle). |
+| `docs/README.en.md`, `docs/README.md` | [Documentation guide](README.en.md). |
+| `docs/progress/YYYY-MM-DD/` | Bilingual progress reports, PDFs, LaTeX sources, figures, and summaries by date ([complete index](progress/README.en.md)). |
+| `docs/progress/2026-12-03/` | [Readiness review, finalized bilingual workflow PNG/SVG, and portable demo summary](progress/2026-12-03/README.en.md). |
+| `docs/progress/2026-12-02/` | [Paired-degradation robust Stage-2, 6-benchmark & 10% human-review audit, 320 px equivalence, progress overview, and cross-source partial retake](progress/2026-12-02/README.en.md). |
+| `docs/progress/2026-12-01/` | [Task-directed screening-value acquisition, active capture workbench, and initial capture workflow](progress/2026-12-01/README.en.md). |
+| `docs/progress/2026-11-29/`, `11-30/` | [Capture feasibility & fixed-q failure](progress/2026-11-29/README.en.md) and [optic-disc action analysis](progress/2026-11-30/disc-actions.en.md). |
+| `docs/progress/2026-11-22/` | [Completed disc-quality & JustRAIGS experiment](progress/2026-11-22/README.en.md). |
+| `docs/progress/2026-11-21/` | [Matched-architecture and review research](progress/2026-11-21/README.en.md). |
+| `docs/progress/2026-11-15/` | [Three-seed 18-run completion analysis](progress/2026-11-15/README.en.md). |
+| `docs/progress/2026-11-13/` | [Dataset expansion and initial degradation review](progress/2026-11-13/README.en.md), with `data-review/`, `training-results/`, and `experimental-analysis/`. |
+| `docs/operations/` | Current runbooks, readiness checks, protocols, and [next steps](operations/next-steps.en.md) in English and Chinese. |
+| `docs/superpowers/` | [Experiment plan index](superpowers/README.en.md). |
 | `docs/research/` | Data-expansion research and structured outlines. |
-| `docs/historical/` | [Dated audits and earlier operations](historical/README.en.md), earlier dataset introduction, and speaker notes. `planning/` retains original designs and execution plans. |
-| `configs/` | [Configuration index](../configs/README.en.md), organizing frozen protocols and training settings by version and date. |
-| `training/` | [Shared module index](../training/README.en.md): data, models, training, quality, review, and disc measurements. |
-| `tools/`, `tests/` | [Script entry points by experiment and stage](../tools/README.en.md), with automated checks. |
-| `data/` | [Data guide](../data/README.en.md), source files, manifests, and audits. |
+| `docs/historical/` | [Dated audits and earlier operational documents](historical/README.en.md), dataset introduction, speaker notes, and `planning/`. |
+| `configs/` | [Configuration index](../configs/README.en.md): frozen protocols and training/app configs by date. |
+| `training/` | [Shared module index](../training/README.en.md): data, models, robust bounded residuals, active capture, quality, review, and disc localization. |
+| `tools/`, `tests/` | [Script entry points](../tools/README.en.md), portable demo packaging (`tools/demo_bundle/`), and automated tests. |
+| `data/` | [Data guide](../data/README.en.md), source manifests, and audits. |
 | `models/` | [Model resource guide](../models/README.en.md), local initialization, teacher, and trained weights. |
-| `runs/` | [Run index](../runs/README.en.md). Status, selected derived values, and bootstrap weights are tracked; photographs, model checkpoints, and caches remain local. |
-| `notes/` | Early research, feasibility reviews, and course-review notes. |
-| `archive/`, `references/` | Earlier proposals and local reference materials. |
-| `.envs/` | Local execution environment. |
-| `tmp/`, `.cache/`, `.build/`, `.test_tmp/` | Temporary files, caches, PDF renders, and check artifacts. |
+| `runs/` | [Run index](../runs/README.en.md): tracked numerical summaries and verification JSONs; images, checkpoints, and caches stay local. |
+| `notes/`, `archive/`, `references/` | Early course/research notes, proposal versions, and local references. |
+| `.envs/`, `tmp/`, `.cache/`, `.build/`, `.test_tmp/` | Local Python environments, scratch files, caches, and release build outputs (gitignored). |
 
-Topic directories use lowercase names with hyphens; progress folders use dates. Historical text is retained, with references updated when moved. Raw data, weights, complete logs, environments, and temporary artifacts stay local. GitHub shares code, configurations, documents, PDFs, figures, and selected summaries.
+Topic directories use lowercase hyphenated names; progress folders use `YYYY-MM-DD`. Historical reports retain their original findings and wording. Raw datasets, model weights, complete logs, and build caches remain local.

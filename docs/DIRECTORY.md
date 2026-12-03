@@ -2,31 +2,34 @@
 
 [English](DIRECTORY.en.md) | 中文
 
-Eye Sentinel 仓库位于课程工作区的 `team_project/`。项目文档按进度、当前操作、研究及历史记录组织；数据和训练程序使用的路径保持原位置。
+Eye Sentinel 仓库按应用原型、训练与评价管线、冻结配置、双语文档以及本地数据/权重工作区组织。数据清单与训练脚本依赖的路径保持原位置不变。
 
 | 位置 | 内容与入口 |
 |---|---|
-| `README.md`、`README.en.md` | 项目目标、最新结果与主要入口。 |
-| `proposal-1106.pdf` | 当前项目提案。 |
-| `docs/README.md`、`docs/README.en.md` | [文档导航](README.md)。 |
-| `docs/progress/YYYY-MM-DD/` | 按日期保存的中英文进度报告、PDF、LaTeX、图表与汇总数据。 |
-| `docs/progress/2026-11-22/` | [完整视盘质量实验与首轮训练快照](progress/2026-11-22/README.md)，按主题保留两套双语主报告和各自的证据、交付记录。 |
-| `docs/progress/2026-11-21/` | [三种子架构与复核研究](progress/2026-11-21/README.md)，包含研究汇总、候选协议和盲法材料清单。 |
-| `docs/progress/2026-11-15/` | [当天进度目录](progress/2026-11-15/README.md)；`completed-experiments/` 保存 18 组训练完成分析、十组双语图表和完整统计，目录根保留早期质量分析快照。 |
-| `docs/progress/2026-11-13/` | [新数据集与退化实验整体材料](progress/2026-11-13/README.md)，含 `data-review/`、`training-results/`、`experimental-analysis/`。 |
-| `docs/operations/` | 当前训练运行手册、准备核验、方法协议及下一步工作，中英文对应。 |
-| `docs/superpowers/` | [已有实验计划索引](superpowers/README.md)，保留报告和工具引用的原路径。 |
-| `docs/research/` | 数据扩展研究与结构化调研提纲。 |
-| `docs/historical/` | [按日期归档的审计和旧操作记录](historical/README.md)，以及早期数据介绍与讲稿。`planning/` 保留原设计和执行计划。 |
-| `configs/` | [配置索引](../configs/README.md)，按实验版本和日期列出冻结协议与训练设置。 |
-| `training/` | [公共模块索引](../training/README.md)，包括数据、模型、训练、质量、复核与视盘测量实现。 |
-| `tools/`、`tests/` | [按实验和阶段分类的脚本入口](../tools/README.md)及自动化检查。 |
-| `data/` | [数据说明](../data/README.md)、来源文件、清单与审计。 |
-| `models/` | [模型资源说明](../models/README.md)，本地初始化、教师和训练权重。 |
-| `runs/` | [运行目录索引](../runs/README.md)。状态、精选派生数值和重抽样权重进入 Git；图片、模型权重与缓存保留本地。 |
-| `notes/` | 前期研究、可行性和课程评审笔记。 |
-| `archive/`、`references/` | 早期提案与本地参考资料。 |
-| `.envs/` | 本地运行环境。 |
-| `tmp/`、`.cache/`、`.build/`、`.test_tmp/` | 临时文件、缓存、PDF渲染与检查产物。 |
+| `README.md`、`README_ZH.md` | GitHub 默认英文主页（[README.md](../README.md)）与中文主页（[README_ZH.md](../README_ZH.md)），包含最终方案流程图、核心证据与正式演示包下载。 |
+| `proposal-1106.pdf` | 初始项目提案（2026 年 11 月 6 日）。 |
+| `app/`、`site/` | 本地主动采集 FastAPI 工作台（`app/`）与独立静态浏览器回放（`site/index.html`，默认英文可切换中文）。 |
+| `docs/README.md`、`docs/README.en.md` | [文档总导航](README.md)。 |
+| `docs/progress/YYYY-MM-DD/` | 按日期保存的中英文进度报告、PDF、LaTeX、图表与汇总数据（[完整索引](progress/README.md)）。 |
+| `docs/progress/2026-12-03/` | [研究进度与应用审查、最终双语方案流程图 PNG/SVG 与便携演示包说明](progress/2026-12-03/README.md)。 |
+| `docs/progress/2026-12-02/` | [阶段二成对退化稳健训练、六项对抗审计与 10% 人工复核分流、320px 等价性、综合总览与跨来源部分重拍](progress/2026-12-02/README.md)。 |
+| `docs/progress/2026-12-01/` | [任务驱动主动采集、主动采集工作台与首轮流程定位报告](progress/2026-12-01/README.md)。 |
+| `docs/progress/2026-11-29/`、`11-30/` | [重拍可行性评估与固定 q 门槛失效](progress/2026-11-29/README.md)及[视盘动作分析](progress/2026-11-30/disc-actions.zh.md)。 |
+| `docs/progress/2026-11-22/` | [视盘局部质量与 JustRAIGS 完整实验结果](progress/2026-11-22/README.md)。 |
+| `docs/progress/2026-11-21/` | [三种子架构与复核分流研究](progress/2026-11-21/README.md)。 |
+| `docs/progress/2026-11-15/` | [18 组三种子训练完成分析](progress/2026-11-15/README.md)。 |
+| `docs/progress/2026-11-13/` | [数据扩展审查与首轮退化实验](progress/2026-11-13/README.md)，含 `data-review/`、`training-results/`、`experimental-analysis/`。 |
+| `docs/operations/` | 各阶段运行手册、准备核验、方法协议与[下一步计划](operations/next-steps.md)（中英文对照）。 |
+| `docs/superpowers/` | [实验计划索引](superpowers/README.md)。 |
+| `docs/research/` | 数据扩展调研与结构化提纲。 |
+| `docs/historical/` | [按日期归档的早期审计与旧操作记录](historical/README.md)、数据介绍、讲稿及 `planning/`。 |
+| `configs/` | [配置索引](../configs/README.md)，按日期保存冻结协议与训练/应用配置。 |
+| `training/` | [公共模块索引](../training/README.md)：数据、模型、稳健有界残差、主动采集、质量、复核与视盘定位。 |
+| `tools/`、`tests/` | [脚本入口](../tools/README.md)、便携演示包模板（`tools/demo_bundle/`）与自动化测试。 |
+| `data/` | [数据工作区说明](../data/README.md)、来源清单与审计记录。 |
+| `models/` | [模型资源说明](../models/README.md)，本地初始化、教师与训练权重。 |
+| `runs/` | [运行目录索引](../runs/README.md)：已追踪的数值汇总与验证 JSON；图像、权重和缓存保留本地。 |
+| `notes/`、`archive/`、`references/` | 前期研究与课程笔记、历史提案版本与本地参考资料。 |
+| `.envs/`、`tmp/`、`.cache/`、`.build/`、`.test_tmp/` | 本地运行环境、临时文件、缓存与演示包构建产物（不入库）。 |
 
-文档主题目录使用小写英文和连字符，进度目录统一使用日期。历史正文保留，移动时更新引用。原始数据、权重、完整运行日志、环境及临时产物留在本地；GitHub 同步代码、配置、文档、PDF、图表和选定的汇总结果。
+主题目录使用小写英文和连字符，进度目录统一使用 `YYYY-MM-DD`。历史正文保持原样；原始数据、模型权重、完整日志与构建缓存留在本地，GitHub 同步代码、配置、文档、PDF、图表和核验后的结果汇总。

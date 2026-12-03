@@ -1,32 +1,28 @@
 # Documentation guide
 
-English | [中文](README.md)
+English | [中文](README.md) · [Repository README](../README.md)
 
-The latest [screening-value acquisition report](progress/2026-12-01/task-directed-acquisition/task-acquisition.en.md) completes 54 action regression heads. At 462 matched captures on 770 reserved test images, sequential task value reduces detail-value errors from 144 to 108. See the [task-value runbook](operations/task-capture-runbook.en.md). The [initial action-value and website report](progress/2026-12-01/active-capture.en.md) and [workflow/localization report](progress/2026-12-01/capture-workflow.en.md) are retained.
+The project has converged on a three-stage community glaucoma screening workflow documented in the [December 3 readiness review and finalized workflow](progress/2026-12-03/README.en.md): task-directed active capture at the camera, 100% offline 320 px robust local screening (0.10 s/eye on CPU), and targeted 10% ophthalmologist triage.
 
-The preceding [November 30 disc-action analysis](progress/2026-11-30/disc-actions.en.md) compares local transmission, computation allocation and real pairs. The [November 29 feasibility review](progress/2026-11-29/capture-feasibility.en.md) discusses selection, retakes and stopping; fixed q cutoffs failed across sources.
-
-The [November 22 completed disc-quality and JustRAIGS results](progress/2026-11-22/disc-experiment-results.en.md) close all five stages. Geometry and capture-benefit criteria failed; this approach does not advance to disease retraining. The initial training snapshot is preserved.
-
-The preceding [November 21 research synthesis](progress/2026-11-21/README.en.md) covers review allocation, three-seed architecture controls, and decision theory.
-
-Earlier [completed three-seed results](progress/2026-11-15/completed-experiments/README.en.md) cover all 18 runs and ten bilingual figure sets; the [November 13 directory](progress/2026-11-13/README.en.md) covers data review. Operational documents describe current entry points; historical records retain earlier versions and context.
+Core evidence reports:
+- **December 3, 2026:** [Readiness review, finalized workflow diagrams, and portable demo release](progress/2026-12-03/README.en.md).
+- **December 2, 2026:** [Paired-degradation Stage-2 training, six-benchmark audit & 10% human-review triage](progress/2026-12-02/robust-stage2-audit/robust-audit.en.md), [320 px equivalence & certifiable bounded residual](progress/2026-12-02/certifiable-zero-upload/certifiable-zero-upload.en.md), [progress overview & mechanistic audit](progress/2026-12-02/progress-overview/progress-overview.en.md), and [cross-source partial retake replay](progress/2026-12-02/partial-acquisition.en.md) ([full day index](progress/2026-12-02/README.en.md)).
+- **December 1, 2026:** [Task-directed screening-value acquisition](progress/2026-12-01/task-directed-acquisition/task-acquisition.en.md) (54 action regression heads; 770-image held-out test sequential errors 144 → 108), [active capture & interactive workbench](progress/2026-12-01/active-capture.en.md), and [initial workflow & disc localization](progress/2026-12-01/capture-workflow.en.md) ([day index](progress/2026-12-01/README.en.md)).
+- **November 11 – November 30, 2026:** Earlier milestones—[disc actions](progress/2026-11-30/disc-actions.en.md), [capture feasibility & fixed-q failure](progress/2026-11-29/capture-feasibility.en.md), [disc quality & JustRAIGS](progress/2026-11-22/README.en.md), [three-seed backbone synthesis](progress/2026-11-21/README.en.md), [18-run completion analysis](progress/2026-11-15/completed-experiments/README.en.md), and [data expansion review](progress/2026-11-13/README.en.md)—are preserved intact in the [progress report index](progress/README.en.md).
 
 | Category | Entry point | Contents |
 |---|---|---|
-| Progress reports | [Index by date](progress/README.en.md) | Bilingual Markdown, PDF, LaTeX, figures, and summary data. |
-| Current operations | [Runbook](operations/training-runbook.en.md) | Current release, configurations, completion checks, and report generation. |
-| Disc experiment verification | [Execution and read-only recomputation](operations/disc-experiment-runbook.en.md) | Published derived data, execution order, and historical report preservation. |
+| Progress reports | [Index by date](progress/README.en.md) | All bilingual Markdown, PDF, LaTeX, figures, and summary data (Nov 11 – Dec 3). |
+| Readiness & final workflow | [December 3 index](progress/2026-12-03/README.en.md) | Public-health framing, evidence boundaries, workflow PNG/SVG, and release links. |
+| Planned work | [Next steps](operations/next-steps.en.md) | Client integration, remote specialist grading portal, and prospective clinical validation. |
+| Stage-2 & local screening runbooks | [Certifiable ResDisc](operations/certifiable-resdisc-runbook.en.md) · [Native ROI](operations/native-roi-runbook.en.md) · [Multi-view](operations/multiview-acquisition-runbook.en.md) | Reproducing bounded-residual training, 320 px equivalence, and cross-source audits. |
+| Active-capture runbooks | [Task capture](operations/task-capture-runbook.en.md) · [Active capture](operations/active-capture-runbook.en.md) · [Capture workflow](operations/capture-runbook.en.md) | Reproducing action-value training, held-out replay, and the local workbench. |
+| Demo packaging | [Standalone bundle](../tools/demo_bundle/README.md) · [Portable archives](../tools/demo_bundle/PORTABLE.md) | Exporting ONNX/NumPy CPU inference models and building Win/Mac/Linux archives. |
+| Core training & verification | [Training runbook](operations/training-runbook.en.md) · [Disc verification](operations/disc-experiment-runbook.en.md) · [Readiness](operations/training-readiness.en.md) · [Protocol](operations/training-protocol-2026-11-09.en.md) | Base training cohorts, frozen protocols, and read-only verification scripts. |
+| Code, configs & runs | [Tools](../tools/README.en.md) · [Shared modules](../training/README.en.md) · [Configs](../configs/README.en.md) · [Runs](../runs/README.en.md) | Script entry points, shared code, frozen configs, and tracked numerical summaries. |
 | Experiment plans | [Plan index](superpowers/README.en.md) | Implementation plans and completed outcomes. |
-| Code and configurations | [Tools](../tools/README.en.md) · [Shared modules](../training/README.en.md) · [Configurations](../configs/README.en.md) | Experiment stages and reusable implementation. |
-| Run records | [Run directory](../runs/README.en.md) | Published numerical records and the scope of local data and models. |
-| Planned work | [Next steps](operations/next-steps.en.md) | Sampling and degradation controls, model selection, review rules, and final evaluation. |
-| Readiness checks | [Training readiness](operations/training-readiness.en.md) | Evidence for current experiment inputs and completion. |
-| Methods protocol | [Training and evaluation protocol](operations/training-protocol-2026-11-09.en.md) | Scores, data roles, manual-review comparison, and evaluation measures. |
-| Data research | [Expansion research](research/data-expansion-2026-11-11.md) | November 11 source research, with the [outline](research/data-expansion/outline.yaml) and [field definitions](research/data-expansion/fields.yaml). |
-| Historical records | [Historical index](historical/README.en.md) | Earlier proposals, audits, training snapshots, and original operational documents. |
-| Repository layout | [Directory guide](DIRECTORY.en.md) | Locations of code, data, run artifacts, and project background. |
+| Data research | [Expansion research](research/data-expansion-2026-11-11.md) | November 11 source review, with [outline](research/data-expansion/outline.yaml) and [field definitions](research/data-expansion/fields.yaml). |
+| Historical records | [Historical index](historical/README.en.md) | Earlier proposals, audits, training snapshots, and archived operational notes. |
+| Repository layout | [Directory guide](DIRECTORY.en.md) | Full map of code, data, documentation, runs, and release outputs. |
 
-Folders under `progress/` use `YYYY-MM-DD`. Related work on one date shares a directory, with lowercase topic names separated by hyphens. Main reports use `.zh` and `.en` language suffixes and retain matching `.md`, `.pdf`, and `.tex` files. November 13's `data-review/`, `training-results/`, and `experimental-analysis/` cover data and methods, experiment execution, and interpretation.
-
-Historical material retains its original findings and wording, with locations and references updated. `notes/` holds course reviews and early research notes; `archive/` holds earlier proposals. Dataset, training-configuration, and run paths are preserved.
+Folders under `progress/` use `YYYY-MM-DD`. Related work on one date shares a directory with lowercase hyphenated topic names; main reports provide matching `.en`/`.zh` `.md`, `.pdf`, and `.tex` files. Historical reports retain their original findings and wording, and dataset/training paths remain unchanged.
