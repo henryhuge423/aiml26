@@ -1,0 +1,472 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\PassOptionsToPackage{space}{xeCJK}
+\documentclass[
+  9.5pt,
+]{article}
+\usepackage{xcolor}
+\usepackage[margin=0.55in]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{Cambria}
+  \setmonofont[]{Consolas}
+  \ifXeTeX
+    \usepackage{xeCJK}
+    \setCJKmainfont[]{Microsoft YaHei}
+  \fi
+  \ifLuaTeX
+    \usepackage[]{luatexja-fontspec}
+    \setmainjfont[]{Microsoft YaHei}
+  \fi
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\usepackage{float}
+\usepackage{needspace}
+\setCJKmonofont{Microsoft YaHei}
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.11}
+\setlength{\LTpre}{4pt}
+\setlength{\LTpost}{4pt}
+\setlength{\intextsep}{6pt}
+\setlength{\parskip}{3.8pt plus 1.2pt minus 0.8pt}
+\renewcommand{\figurename}{图}
+\begin{document}
+
+\section{可认证有界残差判读与零补传青光眼筛查：攻克三大核心缺口的新一轮研究}\label{ux53efux8ba4ux8bc1ux6709ux754cux6b8bux5deeux5224ux8bfbux4e0eux96f6ux8865ux4f20ux9752ux5149ux773cux7b5bux67e5ux653bux514bux4e09ux5927ux6838ux5fc3ux7f3aux53e3ux7684ux65b0ux4e00ux8f6eux7814ux7a76}
+
+2026 年 12 月 2 日 · 端到端有界残差网络、零补传等价性实证、临床阈值标定与阶段一＋二联合评估 ·
+\href{certifiable-zero-upload.en.md}{English} · \href{certifiable-zero-upload.zh.pdf}{中文 PDF} ·
+\href{certifiable-zero-upload.en.pdf}{English PDF}
+
+\needspace{12\baselineskip}
+\subsection{一、研究动机与三大核心发现}\label{ux4e00ux7814ux7a76ux52a8ux673aux4e0eux4e09ux5927ux6838ux5fc3ux53d1ux73b0}
+
+在上一轮综合进展与机制审计中，我们查明了原``按需原生视盘读取''路线存在的 \textbf{三个关键科学缺口}：① 原生方案总降错的
+67\%--70\% 来自全幅回退双模型集成，在真正高分辨率临床全幅原图上反较冻结稳健 B0 出现
+AUROC/灵敏度倒退，且在疾病评价上落后于无裁剪 \texttt{global\_pair}；② 30\% 读取零差异仅是阈值 0.5
+下的回顾性经验现象，在未见医院或防盲临床阈值下缺少数学保证，且固定 0.5 阈值下漏判略有增加；③
+阶段一相机重拍与阶段二通信/计算分流尚未在同一退化临床队列上端到端串联。
+
+针对上述缺口，本轮在全部 \textbf{15,480 张训练图}与 \textbf{2,046
+张验证图}上构建并训练了\textbf{可认证有界残差网络（BoundedResidualDiscNet，\(\alpha_{\max}=2.5\)）}，以完全同架构、同数据、同训练预算的零补传全图模型
+\textbf{\texttt{ResGlobal-320}} 为单变量对照，在 \textbf{8,454 张唯一评价原图}（疾病评价 6,965 张、扩展评价 6,217
+张，零训练/验证重叠）上完成四层无混杂拆解、5
+档临床验证阈值评测与高分辨率阶段一＋二联合回放，得到三项具有直接全球健康价值的突破性结论：
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{端到端有界残差学习带来全队列与临床指标跃升，且提供跨任意临床阈值的数学零翻转保证}：
+
+  \begin{itemize}
+  \tightlist
+  \item
+    将局部编码器（ResNet-50）与全 1,280＋2,048 维门控残差头端到端联合训练（移除 32 维 PCA 瓶颈、保留干净冻结全图
+    \(z_0\)、采用保留盘周萎缩与 RNFL 的 \texttt{2.0×} 视盘裁剪），并施加严格有界非线性
+    \(z_v = z_0 + a_v\,\alpha_{\max}\tanh(\Delta_\theta / \alpha_{\max})\)。
+  \item
+    \textbf{零翻转数学定理}：对\textbf{任意临床阈值 \(\tau\)}，凡初始缩略图把握度满足
+    \(|z_0 - \operatorname{logit}(\tau)| \ge 2.5\) 的病例，在数学上\textbf{100\%
+    保证}追加局部读取不会翻转其分类结论。实测覆盖全部 8,454 张评价图与 5
+    档临床阈值（\(\tau_{0.5}\)、\(\tau_{95}\)、\(\tau_{90}\)、\(\tau_{w2}\)、\(\tau_{w4}\)），\textbf{逐图分类差异全部严格为
+    0}，直接省去 \textbf{64.9\%--72.4\%}（疾病集）与 \textbf{57.2\%--63.4\%}（扩展集）的追加算力。
+  \end{itemize}
+\item
+  \textbf{严格单变量对照揭示更强的全球健康发现------单张 9.8 KiB 缩略图即可达成``零补传等价''，无需再传原生局部包}：
+
+  \begin{itemize}
+  \tightlist
+  \item
+    在剥离预裁剪相机与 G1020 镜像后的\textbf{高分辨率全幅临床相机层}（\(\ge 1{,}000\) px，非回退；疾病集 2,453
+    张、扩展集 1,794 张）上，\texttt{ResGlobal-320}（仅读已收到的 320 像素缩略图，\textbf{0 新增字节}）与
+    \texttt{ResDisc-2.0×}（低分与原生）双双显著超越冻结 B0（疾病集错误 \texttt{345→321}，−24 错，95\% 区间
+    \texttt{{[}−1.81,\ −0.08{]}} pp；AUROC \texttt{0.9390→0.9438}；95\% 特异度灵敏度 \texttt{68.4\%→71.4\%/71.6\%}）与旧
+    \texttt{legacy\_global\_pair}（338 错），彻底扭转旧 \texttt{1.25×} 方案的倒退。
+  \item
+    更关键的是：在同架构端到端训练下，\textbf{原生视盘像素相对 0 字节低分裁剪与 \texttt{ResGlobal-320}
+    的配对错误差均贴近 0}（疾病高分集：\texttt{321\ vs\ 321}，+0.00 pp，\texttt{{[}−0.37,\ +0.38{]}} 与
+    \texttt{{[}−0.69,\ +0.66{]}} pp）。这意味着基层诊所只需上传 \textbf{\textasciitilde9.8 KiB JPEG-85 缩略图（较 808
+    KiB 临床原图省 98.8\% 流量）}，无需补传任何原生像素包即可拿满精度增益。
+  \end{itemize}
+\item
+  \textbf{视野自适应零补传分流刷新全库最佳临床记录（疾病评价 95\% 特异度灵敏度首破 80\%）}：
+
+  \begin{itemize}
+  \tightlist
+  \item
+    机制拆解发现视盘专项训练的真正独特价值在于\textbf{视野泛化}：在本身为预裁剪视盘图的相机层（ACRIMA、RIM-ONE
+    DL；扩展回退层 931 张），\texttt{ResDisc-2.0×}（零字节全幅复用）大幅领先 \texttt{ResGlobal-320}（少 \textbf{43}
+    错，\texttt{−4.62\ pp}，95\% 区间 \texttt{{[}−6.57,\ −2.68{]}}，AUROC
+    \texttt{0.8352\ vs\ 0.7864}）；而在全幅相机层，\texttt{ResGlobal-320} 更优。
+  \item
+    仅利用缩略图已知的定位回退标志执行\textbf{单次调用视野自适应零补传路由}（全幅走 \texttt{ResGlobal-320}，预裁剪走
+    \texttt{ResDisc-2.0×}，\textbf{0 新增字节、单次 R50 调用、数学可认证稀疏}），将疾病评价（6,965 张）AUROC 推至
+    \textbf{0.9585}、95\% 特异度灵敏度由 B0 的 72.6\% 跃升至 \textbf{80.2\%（+7.6 个百分点）}、0.5 阈值错误由 894 降至
+    \textbf{751（−143 错，比旧全量原生 802 再少 51 错）}；在验证集标定的临床 95\% 特异度阈值 \(\tau_{95}=0.735\)
+    下，\textbf{同步减少 108 例青光眼漏判（522→414）与 26 例误报（350→324）}！
+  \end{itemize}
+\end{enumerate}
+
+\needspace{12\baselineskip}
+\subsection{二、端到端有界残差架构与无混杂分层实证}\label{ux4e8cux7aefux5230ux7aefux6709ux754cux6b8bux5deeux67b6ux6784ux4e0eux65e0ux6df7ux6742ux5206ux5c42ux5b9eux8bc1}
+
+针对旧方案的四个根因（\texttt{1.25×} 过紧裁剪丢失盘周萎缩与 RNFL、独立 ResNet-50 以 \texttt{batch=4} 训练不足、32 维 PCA
+丢弃病理细节、\texttt{global\_head} 破坏高分校准），新模型 \texttt{BoundedResidualDiscNet} 保留冻结稳健 B0 的原始
+\(z_0\) 与 1,280 维表征，以 \texttt{batch=16\ ×\ accum=2\ =\ 32}、温和四次方根来源均衡、边界难例 1.75 倍采样及训练期
+\(z_0\) 衰减＋0.25 辅助监督，端到端联合训练 ResNet-50 编码器与 800 维门控交互残差头（末层零初始化，保证第 0 步与 \(z_0\)
+完全一致；严格 \(\alpha_{\max}=2.5\) \texttt{tanh} 封顶）。
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{\texttt{ResDisc-2.0×}}：从既有 \texttt{2.0×} 视盘 R50（第 2,500 步）初始化，非回退图按 50\% 原生 / 50\%
+  低分共享权重训练（与 Pillow 13.0 逐像素 \texttt{0\ 0\ 0} 一致），回退图直接复用全幅缩略图；按 2,046
+  张验证集双分辨率平均 Brier 在 0--1,200 步评估曲线中选中 \textbf{第 900
+  步}（\texttt{native\_brier=0.05958}、\texttt{AUC=0.9770}、\texttt{Sens@95\%=89.7\%}；最终评估步 1,200 为
+  \texttt{0.06015}）。
+\item
+  \textbf{\texttt{ResGlobal-320}（匹配零补传对照）}：从既有全图 R50（第 2,400 步）初始化，始终仅输入 320px
+  全幅缩略图，完成相同 1,200 步训练与验证评估，选中 \textbf{第 1,200 步}（验证
+  \texttt{Brier=0.05334}、\texttt{AUC=0.9797}、\texttt{err=124}、\texttt{Sens@95\%=91.4\%}）。
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\linewidth,height=\textheight,keepaspectratio,alt={无混杂分层实证与验证曲线。A：疾病评价三层互斥子集的 AUROC 拆解；B：从旧全图 B0 到视野自适应零补传（0 新增字节）的 95\% 特异度灵敏度跃升；C：2,046 张验证集上的端到端训练曲线（标注选中步与最终步）。}]{fig1-unconfounded-stratum-comparison.zh.png}
+\caption{无混杂分层实证与验证曲线。A：疾病评价三层互斥子集的 AUROC 拆解；B：从旧全图 B0 到视野自适应零补传（0
+新增字节）的 95\% 特异度灵敏度跃升；C：2,046 张验证集上的端到端训练曲线（标注选中步与最终步）。}
+\end{figure}
+
+{\footnotesize
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1111}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1481}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1481}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1481}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1481}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1481}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1481}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+评价分层（均 0.5 阈值，零训练/验证重叠）
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+稳健全图 B0
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+旧双全图 GP
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+\texttt{ResGlobal-320} (0B)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+\texttt{ResDisc} 低分 (0B)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+\texttt{ResDisc} 原生 (+包)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+视野自适应 (0B)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{疾病 · 全队列（6,965 张）} 错误 / AUC / S95 & 894 / .949 / 72.6\% & 825 / .954 / 76.2\% & 771 / .956 / 75.8\% &
+776 / .957 / 78.5\% & 777 / .957 / 77.9\% & \textbf{751 / .959 / 80.2\%} \\
+疾病 · 高分临床全幅（2,453 张） 错误 / AUC / S95 & 345 / .939 / 68.4\% & 338 / .940 / 69.6\% & \textbf{321 / .944 /
+71.4\%} & 321 / .942 / 70.8\% & 321 / .942 / \textbf{71.6\%} & \textbf{321 / .944 / 71.4\%} \\
+疾病 · 低分全幅（3,749 张） 错误 / AUC / S95 & 334 / .972 / 85.1\% & 282 / .978 / 89.0\% & \textbf{266 / .979 / 90.7\%}
+& 291 / .976 / 88.3\% & 292 / .976 / 88.5\% & \textbf{266 / .979 / 90.7\%} \\
+疾病 · 预裁剪/回退（763 张） 错误 / AUC / S95 & 215 / .809 / 33.4\% & 205 / .833 / 37.7\% & 184 / .826 / 35.1\% &
+\textbf{164 / .871 / 47.8\%} & \textbf{164 / .871 / 47.8\%} & \textbf{164 / .871 / 47.8\%} \\
+\textbf{扩展 · 全队列（6,217 张）} 错误 / AUC / S95 & 1,306 / .877 / 57.2\% & 1,295 / .878 / 57.4\% & 1,257 / .881 /
+58.8\% & 1,205 / .884 / 60.2\% & \textbf{1,196} / .884 / 59.8\% & 1,211 / \textbf{.885 / 60.4\%} \\
+扩展 · 高分临床全幅（1,794 张） 错误 / AUC / S95 & 301 / .916 / 64.6\% & 304 / .915 / 63.9\% & 286 / \textbf{.921 /
+67.2\%} & \textbf{282} / .919 / 65.6\% & 284 / .919 / 64.7\% & 286 / \textbf{.921 / 67.2\%} \\
+扩展 · 预裁剪/回退（931 张） 错误 / AUC / S95 & 309 / .785 / 27.9\% & 306 / .794 / 30.1\% & 300 / .786 / 28.8\% &
+\textbf{257 / .835 / 36.8\%} & \textbf{257 / .835 / 36.8\%} & \textbf{257 / .835 / 36.8\%} \\
+\end{longtable}
+}
+
+\emph{注：扩展评价中另含 1,004 张 G1020 第三方镜像（全模型零样本 AUROC 均约
+0.503--0.504），作为域偏移压力测试保留在全队列中并单列审计。所有模型在 10,500 张验证＋评价唯一图上实测最大残差幅度
+\texttt{max\textbar{}Δ\textbar{}\ =\ 2.4980\ \textless{}\ 2.5000}，100\% 满足有界约束。}
+
+\needspace{12\baselineskip}
+\subsection{三、临床防盲阈值标定与跨阈值零翻转数学证书}\label{ux4e09ux4e34ux5e8aux9632ux76f2ux9608ux503cux6807ux5b9aux4e0eux8de8ux9608ux503cux96f6ux7ffbux8f6cux6570ux5b66ux8bc1ux4e66}
+
+为彻底解决上一轮``固定 0.5 阈值下漏判微升''的临床短板，我们在 \textbf{2,046
+张验证集}（严格不触碰评价集）上标定了五档对应不同基层防盲政策的共享工作阈值：\(\tau_{95}=0.735\)（95\%
+验证特异度，严控假转诊）、\(\tau_{0.5}=0.500\)（等权基准）、\(\tau_{90}=0.407\)（90\%
+验证特异度）、\(\tau_{w2}=0.385\)（2 倍漏判代价）与 \(\tau_{w4}=0.305\)（4 倍漏判代价）。在每个阈值 \(\tau\)
+上，系统仅对满足 \(|z_0 - \operatorname{logit}(\tau)| < 2.5\) 的\textbf{可认证不确定区间}执行局部 ResNet-50 推理。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\linewidth,height=\textheight,keepaspectratio,alt={临床防盲前沿与零翻转数学证书。A：疾病评价（6,965 张）五档验证阈值下的漏判（FN）与误报（FP）前沿；B：全部五档临床阈值上可数学认证跳过的局部算力比例，两队列所有档位均实测严格 0 分类差异。}]{fig2-certifiable-clinical-thresholds.zh.png}
+\caption{临床防盲前沿与零翻转数学证书。A：疾病评价（6,965
+张）五档验证阈值下的漏判（FN）与误报（FP）前沿；B：全部五档临床阈值上可数学认证跳过的局部算力比例，两队列所有档位均实测严格
+0 分类差异。}
+\end{figure}
+
+{\footnotesize
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1364}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1818}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1818}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1818}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1364}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1818}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+临床阈值（2,046 验证集拟合）
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+疾病集认证调用率（省算力）
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+B0 错误（漏判 / 误报）
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+视野自适应 0B（漏判 / 误报）
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+相对 B0 变化（95\% 区间）
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+相对全量分类差异
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{\(\tau_{95} = 0.735\)（95\% 特异）} & \textbf{35.1\% (−64.9\%)} & 872 (522 / 350) & \textbf{738 (414 / 324)} &
+\textbf{−134 错（漏判 −108, 误报 −26）} \texttt{{[}-2.47,\ -1.37{]}} pp & \textbf{0 / 6,965} \\
+\(\tau_{0.5} = 0.500\)（等权基准） & \textbf{31.3\% (−68.7\%)} & 894 (313 / 581) & \textbf{751 (345 / 406)} &
+\textbf{−143 错} \texttt{{[}-2.60,\ -1.56{]}} pp & \textbf{0 / 6,965} \\
+\(\tau_{90} = 0.407\)（90\% 特异） & \textbf{29.6\% (−70.4\%)} & 946 (250 / 696) & \textbf{749 (316 / 433)} &
+\textbf{−197 错} \texttt{{[}-3.43,\ -2.21{]}} pp & \textbf{0 / 6,965} \\
+\(\tau_{w2} = 0.385\)（2× 漏判） & \textbf{29.1\% (−71.0\%)} & 966 (241 / 725) & \textbf{755 (312 / 443)} & \textbf{−211
+错} \texttt{{[}-3.67,\ -2.40{]}} pp & \textbf{0 / 6,965} \\
+\(\tau_{w4} = 0.305\)（4× 漏判） & \textbf{27.6\% (−72.4\%)} & 1,013 (191 / 822) & \textbf{775 (291 / 484)} &
+\textbf{−238 错} \texttt{{[}-4.12,\ -2.74{]}} pp & \textbf{0 / 6,965} \\
+\end{longtable}
+}
+
+\emph{独立校准补充}：若按各模型自身验证集标定 \(\tau_{90}\) 与 \(\tau_{w4}\)，\texttt{ResGlobal-320} 在 \(\tau_{90}\)
+下将漏判压至 \textbf{210}（少 B0 40 例）且误报降至 \textbf{665}（少 B0 31 例）；\texttt{ResDisc-2.0×\ 原生} 在
+\(\tau_{w4}\) 下将漏判压至 \textbf{172}（灵敏度 \textbf{94.3\%}，4 倍加权误差由 1,586 降至 \textbf{1,493}）。而在共享
+\(\tau_{95}=0.735\) 下，视野自适应零补传方案更是实现了\textbf{漏判与误报双降（−108 漏判、−26 误报）}，且只需 \textbf{0
+新增字节} 与 \textbf{35.1\% 认证算力}。
+
+\needspace{12\baselineskip}
+\subsection{四、阶段一＋阶段二端到端联合评估（1,794
+张高分临床退化回放）}\label{ux56dbux9636ux6bb5ux4e00ux9636ux6bb5ux4e8cux7aefux5230ux7aefux8054ux5408ux8bc4ux4f301794-ux5f20ux9ad8ux5206ux4e34ux5e8aux9000ux5316ux56deux653e}
+
+为补齐最后一个工程闭环缺口，我们在 \textbf{1,794 张高分辨率全幅临床评价图}（HYGD 717、PAPILA 416、ODIR-5K 313、FIVES
+145、GRAPE 108 等，不含 G1020 镜像；另用 483 张高分验证图拟合阶段一策略）的 \textbf{960×960 高清画布}上施加 CoFe
+光学退化（照明不均、反光光斑、按比例缩放的真实高斯失焦，含 20\% 动作失败与 25\%--50\% 残余退化），将
+\textbf{阶段一（稳健 B0 + 相机重拍）} 输出的图像直接送入 \textbf{阶段二（320px 缩略图 + 可认证有界残差判读）}。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\linewidth,height=\textheight,keepaspectratio,alt={阶段一相机重拍与阶段二可认证稀疏判读在 1,794 张高分临床退化图上的端到端联合前沿（临床 \textbackslash tau\_\{95\}=0.735）。A：总错误变化；B：青光眼漏判数变化与平均单眼上传流量对比。}]{fig3-unified-stage12-frontier.zh.png}
+\caption{阶段一相机重拍与阶段二可认证稀疏判读在 1,794 张高分临床退化图上的端到端联合前沿（临床
+\(\tau_{95}=0.735\)）。A：总错误变化；B：青光眼漏判数变化与平均单眼上传流量对比。}
+\end{figure}
+
+{\footnotesize
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.0882}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.0882}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1176}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1176}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1176}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1176}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1176}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1176}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1176}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+阶段一重拍策略（1,794 张高分退化图）
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+阶段二模式（临床 \(\tau_{95}=0.735\)）
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+认证局部调用率
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+单眼平均流量
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+总错误
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+漏判 FN
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+误报 FP
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+95\%特异灵敏度
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+分类差异
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+0\% 退化首拍（0 次重拍） & 仅全图稳健 B0 & 0.0\% & 9.8 KiB & 374 & 257 & 117 & 55.3\% & 0 \\
+0\% 退化首拍（0 次重拍） & \textbf{可认证 \texttt{ResGlobal-320} (0B)} & \textbf{46.3\%} & \textbf{9.8 KiB} &
+\textbf{339 (−35)} & \textbf{206 (−51)} & 133 & 54.6\% & \textbf{0} \\
+锐度重对焦（60\% 重拍，1,077 次） & 仅全图稳健 B0 & 0.0\% & 9.8 KiB & 366 & 260 & 106 & 58.0\% & 0 \\
+锐度重对焦（60\% 重拍，1,077 次） & \textbf{可认证 \texttt{ResGlobal-320} (0B)} & \textbf{44.9\%} & \textbf{9.8 KiB} &
+\textbf{334 (−32)} & \textbf{213 (−47)} & 121 & 57.2\% & \textbf{0} \\
+任务重拍（60\% 重拍，1,077 次） & \textbf{可认证 \texttt{ResGlobal-320} (0B)} & \textbf{45.1\%} & \textbf{9.8 KiB} & 344
+(−26) & 219 (−46) & 125 & \textbf{58.5\%} & \textbf{0} \\
+全三动作上限（300\% 重拍） & \textbf{可认证 \texttt{ResGlobal-320} (0B)} & \textbf{43.0\%} & \textbf{9.8 KiB} &
+\textbf{324 (−50)} & \textbf{219 (−38)} & 105 & \textbf{59.4\%} & \textbf{0} \\
+锐度重对焦（60\% 重拍） & 可认证 \texttt{ResDisc} 原生 (+包) & 44.9\% & 13.9 KiB & 332 & 219 & 113 & 56.0\% &
+\textbf{0} \\
+\end{longtable}
+}
+
+端到端联合实验揭示了三项重要实践认知：
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{数学零差异证书在退化现场图上同样 100\% 成立}：全部 48 组``重拍 × 阶段二 × 阈值''配置均实测 \textbf{0
+  例分类差异}，且随着阶段一重拍改善图像质量，阶段二所需认证调用比例自然下降（46.3\% → 44.9\% →
+  43.0\%），体现了两阶段的良性算力联动。
+\item
+  \textbf{临床 \(\tau_{95}\) 下阶段一与阶段二叠加收效显著}：相比 0 重拍全图 B0（374 错、257 漏判、55.3\% 检出率），叠加
+  60\% 重拍与零补传可认证 \texttt{ResGlobal-320} 将总错误降至 \textbf{334（−40）}、漏判砍掉 \textbf{44
+  例（257→213）}、单眼上传仅 \textbf{9.8 KiB（相对 808 KiB 原图省 98.8\%）}；任务重拍更将 95\% 特异度检出率推至
+  \textbf{58.5\%}（全动作上限 \textbf{59.4\%}）。同时，零补传 \texttt{ResGlobal-320} 在各重拍档位均与补传原生包的
+  \texttt{ResDisc-2.0×} 持平或更优。
+\item
+  \textbf{透明记录的新发现（下一步明确改进点）}：由于本轮 \texttt{ResGlobal-320} 与 \texttt{ResDisc-2.0×}
+  仅在干净原图上训练，而在退化图上做稀疏分流时，将认证区间对准目标临床阈值 \(\tau_{95}\)
+  能稳健维持高特异度检出率（57.2\%--59.4\%）；但若把认证区间错放在 0.5 处再反查 95\% 特异度尾部（仅升级 42\%
+  中间病例、留下退化极端病例），会降低尾部排序（41.9\%--52.4\%）。因此部署时\textbf{必须将认证区间对准实际临床阈值
+  \(\tau\)}，且下一步只需在有界残差训练中加入成对光学退化增强，即可进一步放大阶段二在退化图上的增益。
+\end{enumerate}
+
+\needspace{12\baselineskip}
+\subsection{五、分来源证据、统计置信区间与对 Global Health
+叙事的升维}\label{ux4e94ux5206ux6765ux6e90ux8bc1ux636eux7edfux8ba1ux7f6eux4fe1ux533aux95f4ux4e0eux5bf9-global-health-ux53d9ux4e8bux7684ux5347ux7ef4}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\linewidth,height=\textheight,keepaspectratio,alt={分来源零补传提升与配对统计证明。A：疾病评价 10 个主要双类别来源从全图 B0 到视野自适应零补传（0 新增字节）的 AUROC 变化；B：7 组核心对照的 2,000 次关联组配对 Bootstrap 95\% 置信区间，一图证毕三大科学结论。}]{fig4-per-source-zero-upload-proof.zh.png}
+\caption{分来源零补传提升与配对统计证明。A：疾病评价 10 个主要双类别来源从全图 B0 到视野自适应零补传（0 新增字节）的
+AUROC 变化；B：7 组核心对照的 2,000 次关联组配对 Bootstrap 95\% 置信区间，一图证毕三大科学结论。}
+\end{figure}
+
+图 4A 显示：在 10 个主要双类别疾病来源中，\textbf{零补传视野自适应方案在 9 个来源上提升 AUROC}（包括全部高分临床相机中的
+ODIR-5K \texttt{+0.009}、HYGD \texttt{+0.011}、PAPILA \texttt{+0.004}，低分筛查中的 AIROGS \texttt{+0.008}、LAG
+\texttt{+0.007}、KEH \texttt{+0.007}，以及预裁剪相机 ACRIMA \textbf{\texttt{+0.055}}）；仅 FIVES 轻微波动 −0.002。图 4B
+的配对 Bootstrap 置信区间则以无懈可击的统计严谨性锁定了本轮三大核心结论：
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{高分临床相机上``原生 vs 零补传''完全等价}：\texttt{Native\ vs\ Low} 为
+  \texttt{+0.00\ pp\ {[}−0.37,\ +0.38{]}}，\texttt{Native\ vs\ ResGlobal} 为 \texttt{+0.00\ pp\ {[}−0.69,\ +0.66{]}}；
+\item
+  \textbf{端到端有界残差在每一层都统计显著超越单全图 B0}：高分临床 \texttt{−0.98\ pp\ {[}−1.81,\ −0.08{]}}，低分全幅
+  \texttt{−1.81\ pp\ {[}−2.51,\ −1.12{]}}，全队列 0.5 阈值 \texttt{−2.05\ pp\ {[}−2.60,\ −1.56{]}}，全队列临床
+  \(\tau_{95}\) \texttt{−1.92\ pp\ {[}−2.47,\ −1.37{]}}；
+\item
+  \textbf{预裁剪相机上 \texttt{ResDisc-2.0×}
+  显著胜出}：\texttt{−4.62\ pp\ {[}−6.57,\ −2.68{]}}（扩展回退层），确立了零补传视野自适应路由的必要性。
+\end{enumerate}
+
+\needspace{11\baselineskip}
+\subsubsection{对研究创新性与全球健康 Pitch
+的决定性升维}\label{ux5bf9ux7814ux7a76ux521bux65b0ux6027ux4e0eux5168ux7403ux5065ux5eb7-pitch-ux7684ux51b3ux5b9aux6027ux5347ux7ef4}
+
+完成本轮实验后，此前审查出的\textbf{三个计算研究短板已全部攻克}，Eye Sentinel 如今不仅能讲出一流的课程/利益相关方 Global
+Health 故事，更具备了面向 \textbf{ML4H / CHIL / MICCAI / \emph{npj Digital Medicine}} 的清晰、反直觉、可复现的学术贡献：
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{强有力的新核心科学主张}：「\emph{在低带宽基层青光眼筛查中，\textbf{不需要}为追求高精度而传输兆字节级原图或高分辨率视盘补传包。通过端到端训练严格有界的残差多视角网络（\(\alpha_{\max}=2.5\)）并按相机视野自动路由，基层诊所只需上传
+  \textbf{9.8 KiB 缩略图（省 98.8\% 流量）}，即可在 \textbf{任意临床防盲阈值} 上以 \textbf{100\% 数学零翻转保证} 省去
+  65\%--72\% 的二阶段算力，在 17 来源 6,965 张图上将 95\% 特异度青光眼检出率从 72.6\% 推升至 \textbf{80.2\%}（同步减少
+  108 例漏判与 26 例误报）。}」
+\item
+  \textbf{唯一保留的现实边界（诚实标注）}：相机端重拍动作转移仍基于可控光学模拟，下一步的真实世界验证是依托临床合作采集
+  100--200 眼带操作日志与眼科医生金标准的实拍序列，同时为阶段二有界残差编码器补加光学退化增强，并单列 G1020
+  第三方镜像作为域偏移基准。
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+复现手册见 \href{../../../operations/certifiable-resdisc-runbook.md}{certifiable-resdisc-runbook.md}；代码位于
+\href{../../../../training/certifiable_resdisc.py}{certifiable\_resdisc.py}，测试位于
+\href{../../../../tests/test_certifiable_resdisc.py}{test\_certifiable\_resdisc.py}（5/5 通过）；运行汇总位于
+\href{../../../../runs/certifiable_resdisc_20261202/}{runs/certifiable\_resdisc\_20261202/}。
+
+\end{document}

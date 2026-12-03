@@ -6,6 +6,7 @@ Runs are organized by experiment date and topic. Git shares selected status and 
 
 | Experiment | Reading entry point |
 |---|---|
+| December 2 certifiable bounded-residual & zero-upload routing | [Run guide](certifiable_resdisc_20261202/README.en.md) · [Bilingual report](../docs/progress/2026-12-02/certifiable-zero-upload/certifiable-zero-upload.en.md) · [Runbook](../docs/operations/certifiable-resdisc-runbook.en.md) |
 | December 2 cross-source replay with partial improvement | [Run guide](publication_acquisition_20261201/README.en.md) · [Research report](../docs/progress/2026-12-02/partial-acquisition.en.md) |
 | December 1 task value and sequential acquisition | [Run guide](task_capture_20261201/README.en.md) · [Bilingual report](../docs/progress/2026-12-01/task-directed-acquisition/task-acquisition.en.md) · [Runbook](../docs/operations/task-capture-runbook.en.md) |
 | December 1 active acquisition and action value | [Run guide](active_capture_20261201/README.en.md) · [Research report](../docs/progress/2026-12-01/active-capture.en.md) · [Website](../site/index.html) |

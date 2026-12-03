@@ -6,6 +6,7 @@
 
 | 实验 | 阅读入口 |
 |---|---|
+| 2026-12-02 可认证有界残差与零补传分流 | [结果目录](certifiable_resdisc_20261202/README.md) · [双语报告](../docs/progress/2026-12-02/certifiable-zero-upload/certifiable-zero-upload.zh.md) · [复现手册](../docs/operations/certifiable-resdisc-runbook.md) |
 | 2026-12-02 部分重拍改善的跨来源评价 | [结果目录](publication_acquisition_20261201/README.md) · [研究报告](../docs/progress/2026-12-02/partial-acquisition.zh.md) |
 | 2026-12-01 任务收益与连续采集 | [结果目录](task_capture_20261201/README.md) · [双语报告](../docs/progress/2026-12-01/task-directed-acquisition/task-acquisition.zh.md) · [运行说明](../docs/operations/task-capture-runbook.md) |
 | 2026-12-01 主动采集与动作收益 | [结果目录](active_capture_20261201/README.md) · [研究报告](../docs/progress/2026-12-01/active-capture.zh.md) · [交互网页](../site/index.html) |

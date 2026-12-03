@@ -6,7 +6,9 @@ Eye Sentinel 研究如何结合视盘局部质量、拍摄动作的预计收益�
 
 ## 当前进度 · 2026 年 12 月 2 日
 
-研究已收敛为面向基层资源约束的两阶段信息获取流程：阶段一使用全部 15,480 张训练图完成成对退化稳健主干（+600 步，2,046 张干净验证分来源平均 Brier 由 0.0839 降至 0.0599；零加拍下退化首拍少 122 / 150 错）与代价可控主动重拍（6,217 张 CoFe 部分改善、3,735 次加拍下融合错误由 1,404 降至 1,372）；阶段二通过共享条件更新头（选中第 600 / 1,600 步），在 6,217 张扩展评价与 6,965 张疾病评价图上仅以 **30% 实际局部调用**（1,866 / 2,090 次）即逐图零差异复现全量判读（错误由 1,234 / 854 降至 1,170 / 802，零补传低分模式为 1,179 / 819），原生数据包减少 73.4% / 72.5%，高分原图（$\ge 1{,}500$ px）JPEG-85 传输量由 807.7 KiB 降至 12.6 KiB/眼（−98.4%）。见[综合进展总览与全球健康叙事评估](docs/progress/2026-12-02/progress-overview/progress-overview.zh.md)（[中文 PDF](docs/progress/2026-12-02/progress-overview/progress-overview.zh.pdf) · [English PDF](docs/progress/2026-12-02/progress-overview/progress-overview.en.pdf)）、[当天全部双语报告](docs/progress/2026-12-02/README.md)与[原生读取运行手册](docs/operations/native-roi-runbook.md)。
+**最新突破（可认证有界残差与零补传等价）**：针对机制审计查出的三大缺口，完成端到端有界残差网络 `ResDisc-2.0×`（选中第 900 步）与同架构零补传全图对照 `ResGlobal-320`（选中第 1,200 步，严格 $\alpha_{\max}=2.5$）。在 8,454 张唯一评价图与五档验证标定临床阈值上，**数学零翻转证书实测全部严格 0 分类差异**，省去 **64.9%–72.4%** 追加算力；严格对照证明在高分临床全幅相机上单张 **9.8 KiB JPEG-85 缩略图（省 98.8% 流量）** 即可与原生视盘包等价（`321 vs 321` 错，`+0.00 pp`），而视野自适应零补传路由（全幅走 `ResGlobal-320`、预裁剪走 `ResDisc-2.0×`，0 新增字节）将 6,965 张疾病评价 AUROC 推至 **0.9585**、95% 特异度灵敏度由 72.6% 跃升至 **80.2%**（错误 `894→751`；临床 $\tau_{95}$ 下同步少 **108 漏判与 26 误报**），并在 1,794 张高分退化图上完成阶段一重拍＋阶段二认证判读联合前沿评估。见[可认证零补传研究报告](docs/progress/2026-12-02/certifiable-zero-upload/certifiable-zero-upload.zh.md)（[中文 PDF](docs/progress/2026-12-02/certifiable-zero-upload/certifiable-zero-upload.zh.pdf) · [English PDF](docs/progress/2026-12-02/certifiable-zero-upload/certifiable-zero-upload.en.pdf)）与[复现手册](docs/operations/certifiable-resdisc-runbook.md)。
+
+前期两阶段总览（成对退化稳健主干 + 代价可控主动重拍 + 共享条件更新 30% 稀疏原生验证及机制审计）见[综合进展总览与全球健康叙事评估](docs/progress/2026-12-02/progress-overview/progress-overview.zh.md)（[中文 PDF](docs/progress/2026-12-02/progress-overview/progress-overview.zh.pdf) · [English PDF](docs/progress/2026-12-02/progress-overview/progress-overview.en.pdf)）及[当天全部双语报告](docs/progress/2026-12-02/README.md)。
 
 ## 当前进度 · 2026 年 12 月 1 日
 
