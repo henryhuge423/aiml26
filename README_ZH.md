@@ -31,20 +31,20 @@ Eye Sentinel 聚焦现场最关键的三项临床决策：
 | **10% 人工复核分流** | 6,965 张干净图（复核 697 张）与 5,213 张剔除镜像 CoFe / ArcNet（复核 522 张），现实医生模拟（85% 灵敏 / 95% 特异） | **判阴边界优先**将干净集漏诊砍半（最终检出率 **84.8% → 92.5%**，特异度 92.8%），CoFe / ArcNet 检出率升至 **83.0% / 68.7%**；**灰区不确定度**达 **88.0% 灵敏 / 95.8% 特异**。仅同步 10% 复核病例高清原图，相对全量传原图省 **90%** 同步流量。 | [10% 人工复核评估](docs/progress/2026-12-02/robust-stage2-audit/robust-audit.zh.md) |
 
 **适用范围与研究边界：**
-- 已发布的桌面演示包使用 12 月 1 日冻结的工作台采集模型，用于演示完整的本地拍摄、重拍建议、同眼对比与 JSON 导出流程；筛查任务收益头、12 月 2 日稳健二阶段分类器与 10% 人工复核分流为独立回顾性实验验证，尚待合入同一客户端。
+- 本地工作台（`app/`）与已发布的跨平台离线 CPU 演示包现已完整合入：主动重拍引导、12 月 2 日成对退化稳健视野自适应阶段二分类器（`Robust-B0` + `Robust-ResGlobal-320` / `Robust-ResDisc-2.0×`，冻结阈值 $\tau_{95}=0.735$）、10% 人工眼科复核分流（支持判阴边界优先与灰区不确定度切换）以及本地 JSON 复核任务包导出；独立训练的 54 头任务收益模型用于回顾性策略对比，工作台实时动作提示采用局部细节收益模型。
 - 动作重拍回放基于可控与光学退化模拟。在真实同眼对的 $\tau_{95}$ 阈值下，18 对 HRF 稳健训练前后均有 6 对判定翻转（0.5 阈值下翻转率由 22.2% 降至 11.1%）；120 对 Real Fundus 上稳健模型有 6 对翻转，B0 为 2 对。
-- 远端医生阅片端、断点续传状态管理及新站点连续入组前瞻验证为下一阶段建设与临床验证目标（见 [12 月 3 日应用审查](docs/progress/2026-12-03/project-review.zh.md) 与 [下一步计划](docs/operations/next-steps.md)）。
+- 远端医生阅片端与回传状态同步（网络层封装）及新站点连续入组前瞻临床验证为下一阶段建设目标（见 [12 月 3 日应用审查](docs/progress/2026-12-03/project-review.zh.md) 与 [下一步计划](docs/operations/next-steps.md)）。
 
 ## 体验原型（正式演示包）
 
-前往 [**`demo-2026-12-03` GitHub Release**](https://github.com/henryhuge423/aiml26/releases/tag/demo-2026-12-03) 下载离线演示包。网页默认英文、右上角一键切换中文，解压后在普通 CPU 电脑即可完全离线运行，内置四组合成同眼案例（失焦、欠曝、遮挡、重拍仍模糊）。
+前往 [**`demo-2026-12-03` GitHub Release**](https://github.com/henryhuge423/aiml26/releases/tag/demo-2026-12-03) 下载离线演示包。网页默认英文、右上角一键切换中文，解压后在普通 CPU 电脑即可完全离线运行已合入稳健阶段二与 10% 人工复核分流的完整工作台，内置四组合成同眼案例（失焦、欠曝、遮挡、重拍仍模糊）。
 
 | 安装包 | 大小 | 启动方式 | 验证状态 |
 |---|---:|---|---|
-| `eye-sentinel-demo-windows-x64.zip` | 125.9 MB | 解压后双击 `Start Demo.cmd` | Windows x64 实测通过（4 案例 + 界面审核） |
-| `eye-sentinel-demo-linux-x64.tar.gz` | 170.5 MB | 解压后运行 `./start-demo.sh` | Ubuntu 24.04（WSL）实测通过 |
-| `eye-sentinel-demo-macos-arm64.tar.gz` | 164.5 MB | Apple Silicon（macOS 14+）解压后打开 `Start Demo.command` | 架构与打包检查通过；待真机复测 |
-| `eye-sentinel-demo.zip` | 44.1 MB | 解压后（需 Python 3.11 / 3.12）运行 `Start Demo.cmd` 或 `start_demo.py` | 轻量 Python 安装版 |
+| `eye-sentinel-demo-windows-x64.zip` | 299.5 MB | 解压后双击 `Start Demo.cmd` | Windows x64 实测通过（4 案例 + 稳健阶段二 + 分流导出 + 界面审核） |
+| `eye-sentinel-demo-linux-x64.tar.gz` | 344.5 MB | 解压后运行 `./start-demo.sh` | 基于核验 Linux x64 运行时与依赖轮子打包 |
+| `eye-sentinel-demo-macos-arm64.tar.gz` | 338.5 MB | Apple Silicon（macOS 14+）解压后打开 `Start Demo.command` | 架构与打包检查通过；待真机复测 |
+| `eye-sentinel-demo.zip` | 218.1 MB | 解压后（需 Python 3.11 / 3.12）运行 `Start Demo.cmd` 或 `start_demo.py` | 含 ONNX 权重的独立 Python 版 |
 
 下载后可使用 Release 附带的 `SHA256SUMS.txt` 核对校验和。
 

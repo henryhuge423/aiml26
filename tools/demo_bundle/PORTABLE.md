@@ -8,12 +8,12 @@ Extract the whole archive to a writable folder. Start the launcher listed below.
 | macOS Apple Silicon (macOS 14+) | Open `Start Demo.command` or run `bash "Start Demo.command"` from the extracted folder. |
 | Linux x64 (glibc 2.28+) | Run `./start-demo.sh` from the extracted folder. |
 
-Python, the CPU inference libraries, frozen inference weights and the English/Chinese web interface are included. Startup runs on the local machine with no dependency downloads. Use an existing web browser.
+Python 3.11, the CPU ONNX inference libraries, frozen capture + Robust Stage-2 screening weights (`Robust-B0`, `Robust-ResGlobal-320`, `Robust-ResDisc-2.0x`), 10% specialist triage cutoffs (`tau95 = 0.735`), and the English/Chinese web interface are all bundled. Startup runs locally with no dependency downloads or internet connection required.
 
-Try the four synthetic cases on the home page. Download the first photo and retake of a case and submit them in the same workbench session. The case descriptions indicate the simulated capture conditions. Model output on these illustrations is for demonstrating the workflow. Uploaded images and sessions are written to `runs/capture_app_local/` in this folder.
+Try the four synthetic cases on the home page. Download the first photo and retake of a case and submit them in the same workbench session to inspect retake guidance, field-adaptive robust screening, 10% triage disposition, and local JSON review-packet export. Uploaded images and sessions stay locally in `runs/capture_app_local/`.
 
 ## 中文
 
-完整解压到可写目录。Windows x64 双击 `Start Demo.cmd`。Apple Silicon Mac（macOS 14 或以上）打开 `Start Demo.command`，也可在终端执行 `bash "Start Demo.command"`。Linux x64（glibc 2.28 或以上）运行 `./start-demo.sh`。浏览器会打开本机演示，右上角可切换中文。运行时、CPU 库和权重都已随包提供，启动时无需联网下载。
+完整解压到可写目录。Windows x64 双击 `Start Demo.cmd`；Apple Silicon Mac（macOS 14+）打开 `Start Demo.command`（或在终端运行 `bash "Start Demo.command"`）；Linux x64（glibc 2.28+）运行 `./start-demo.sh`。浏览器会自动打开本机工作台，右上角可切换中文。包内已自带 Python 运行时、CPU ONNX 推理库、采集与稳健阶段二模型（`Robust-B0`、`Robust-ResGlobal-320`、`Robust-ResDisc-2.0×`）及 10% 人工复核分流配置，启动与分析均无需联网。
 
-首页提供四组同眼合成样例。在工作台里用同一采集记录上传首拍和重拍。照片及记录保存在本目录的 `runs/capture_app_local/`。
+首页提供四组同眼合成样例。在工作台里用同一记录上传首拍与重拍，可体验重拍建议、稳健筛查分数、10% 复核分流结论及复核任务包 JSON 导出。照片与记录保存在本目录的 `runs/capture_app_local/`。

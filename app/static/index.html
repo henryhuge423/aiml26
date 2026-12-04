@@ -1,6 +1,6 @@
 <!doctype html>
-<html lang="en" data-zh-title="Eye Sentinel · 本地采集工作台">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Eye Sentinel | Local capture workbench</title><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/active.css"><link rel="stylesheet" href="/locale.css"></head>
+<html lang="en" data-zh-title="Eye Sentinel · 本地采集与稳健筛查工作台">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Eye Sentinel | Local capture &amp; screening workbench</title><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/active.css"><link rel="stylesheet" href="/locale.css"></head>
 <body>
 <header>
   <a class="brand" href="/" data-language-link><span class="brand-icon" aria-hidden="true">◎</span>Eye Sentinel</a>
@@ -10,8 +10,8 @@
 </header>
 <main>
   <aside class="sidebar">
-    <h1 data-zh="本地采集工作台">Local capture workbench</h1>
-    <p class="intro" data-zh="建立一只眼的拍摄记录，查看模型建议，比较重拍结果。">Start a session for one eye, get capture suggestions, and compare photos.</p>
+    <h1 data-zh="本地采集与筛查工作台">Local screening workbench</h1>
+    <p class="intro" data-zh="一只眼建立一次记录：现场重拍指导、本机 320px 离线稳健判读，以及 10% 人工复核分流。">Run one session per eye: retake guidance, offline 320 px robust screening, and 10% specialist triage.</p>
     <ol class="steps">
       <li id="step-1" class="current"><b>01</b><span data-zh="设置拍摄记录">Set up a session</span></li>
       <li id="step-2"><b>02</b><span data-zh="上传与分析照片">Upload and analyze</span></li>
@@ -30,6 +30,7 @@
           <label><span data-zh="拍摄设备">Camera</span><input name="device" required maxlength="80" value="Demo camera"></label>
           <label><span data-zh="操作者">Operator</span><input name="operator" required maxlength="80" value="Demo operator"></label>
           <label><span data-zh="最多追加拍摄次数">Maximum retakes</span><select name="max_retakes"><option value="0" data-zh="0 次，仅分析首拍">0, analyze first photo only</option><option value="1" data-zh="1 次">1</option><option value="2" selected data-zh="2 次">2</option><option value="3" data-zh="3 次">3</option></select></label>
+          <label><span data-zh="10% 人工复核策略">10% specialist triage rule</span><select name="triage_policy"><option value="borderline_negative" selected data-zh="防漏诊优先（判阴边界）">Miss-reduction (borderline negative)</option><option value="gray_zone_uncertainty" data-zh="控转诊平衡（灰区不确定度）">Balanced referrals (gray-zone)</option></select></label>
         </div>
         <button class="button primary" type="submit" data-zh="开始采集">Start session</button>
       </form>
@@ -54,7 +55,7 @@
   </section>
   <aside class="results">
     <section class="panel quality-panel"><div class="panel-title"><h3 data-zh="局部细节与预计收益">Image detail and predicted gains</h3></div><div id="quality-empty" class="empty"><div aria-hidden="true">◉</div><p data-zh="上传照片后查看视盘细节和各种重拍动作的预计收益。">Upload a photo to view optic disc detail and estimated gains from retaking it.</p></div><div id="quality-details" hidden></div></section>
-    <section class="panel decision-panel"><p class="eyebrow" data-zh="下一步">Next step</p><h3 id="decision-title" data-zh="等待首拍照片">Waiting for first photo</h3><p id="decision-text" data-zh="建立采集记录后，上传这只眼的眼底照片。">Start a session to upload a retinal photograph.</p><div id="decision-result" role="status" hidden></div><button id="finish" class="button primary wide" hidden data-zh="完成记录">Finish session</button><a id="export" class="button secondary wide" hidden data-zh="导出记录（JSON）">Export session (JSON)</a></section>
+    <section class="panel decision-panel"><p class="eyebrow" data-zh="下一步与处置">Next step &amp; disposition</p><h3 id="decision-title" data-zh="等待首拍照片">Waiting for first photo</h3><p id="decision-text" data-zh="建立采集记录后，上传这只眼的眼底照片。">Start a session to upload a retinal photograph.</p><div id="decision-result" role="status" hidden></div><div id="triage-box" class="triage-card" hidden></div><button id="finish" class="button primary wide" hidden data-zh="完成记录">Finish session</button><a id="review-packet" class="button secondary wide" hidden data-zh="导出复核任务包（JSON）">Export review packet (JSON)</a><a id="export" class="button secondary wide" hidden data-zh="导出完整记录（JSON）">Export full session (JSON)</a></section>
     <p class="research-note" data-zh="研究演示。照片和记录保存在运行服务的电脑上，请使用获准用于研究的图像。模型分数仅用于研究。">Research prototype. Photos and sessions are stored on the computer running the service. Use images approved for research. Model scores are experimental.</p>
   </aside>
 </main>

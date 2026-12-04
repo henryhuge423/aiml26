@@ -5,7 +5,10 @@ import sys
 import numpy as np
 import torch
 
-from package_model_release import ROOT, file_hash
+try:
+    from tools.package_model_release import ROOT, file_hash
+except ImportError:
+    from package_model_release import ROOT, file_hash
 
 sys.path.insert(0, str(ROOT))
 from app.inference import Inference
@@ -19,6 +22,28 @@ NODE_FIELDS = [
     ("missing_left", "u1"),
     ("is_leaf", "u1"),
 ]
+
+
+class _DiseaseLogitAndEmbedding(torch.nn.Module):
+    def __init__(self, model):
+        super().__init__()
+        self.features = model.features
+        self.avgpool = model.avgpool
+        self.head = model.classifier[1]
+
+    def forward(self, x):
+        hg = self.avgpool(self.features(x)).flatten(1)
+        z0 = self.head(hg).reshape(-1)
+        return z0, hg
+
+
+class _Stage2Wrapper(torch.nn.Module):
+    def __init__(self, net):
+        super().__init__()
+        self.net = net
+
+    def forward(self, x, z0, h_g, meta):
+        return self.net(x, z0, h_g, meta)
 
 
 def histogram_arrays(model, name):
@@ -49,12 +74,16 @@ def histogram_arrays(model, name):
     }
 
 
-def export_onnx(model, size, output):
-    sample = torch.zeros(1, 3, size, size, dtype=torch.float32)
+def export_onnx(model, sample, output, *, input_names, output_names):
     with torch.inference_mode():
         torch.onnx.export(
-            model.eval(), sample, str(output), opset_version=17,
-            input_names=["retinal_image"], output_names=["prediction"], dynamo=False,
+            model.eval(),
+            sample,
+            str(output),
+            opset_version=17,
+            input_names=input_names,
+            output_names=output_names,
+            dynamo=False,
         )
 
 
@@ -63,13 +92,53 @@ def export_inference_weights(directory, config_path):
     model.load()
     weights = directory / "weights"
     weights.mkdir()
-    neural = {
-        "locator": (torch.nn.Sequential(model.locator.model, torch.nn.Sigmoid()), model.locator.size),
-        "disease": (torch.nn.Sequential(model.models["disease"], torch.nn.Sigmoid()), 320),
-        "quality": (model.models["quality"], 384),
-    }
-    for name, (network, size) in neural.items():
-        export_onnx(network, size, weights / f"{name}.onnx")
+
+    has_stage2 = "resglobal" in model.stage2_models and "resdisc" in model.stage2_models
+    export_onnx(
+        torch.nn.Sequential(model.locator.model, torch.nn.Sigmoid()),
+        torch.zeros(1, 3, model.locator.size, model.locator.size, dtype=torch.float32),
+        weights / "locator.onnx",
+        input_names=["retinal_image"],
+        output_names=["prediction"],
+    )
+    export_onnx(
+        model.models["quality"],
+        torch.zeros(1, 3, 384, 384, dtype=torch.float32),
+        weights / "quality.onnx",
+        input_names=["retinal_image"],
+        output_names=["prediction"],
+    )
+
+    if has_stage2:
+        export_onnx(
+            _DiseaseLogitAndEmbedding(model.models["disease"]),
+            torch.zeros(1, 3, 320, 320, dtype=torch.float32),
+            weights / "disease.onnx",
+            input_names=["retinal_image"],
+            output_names=["z0", "h_g"],
+        )
+        sample_stage2 = (
+            torch.zeros(1, 3, 320, 320, dtype=torch.float32),
+            torch.zeros(1, dtype=torch.float32),
+            torch.zeros(1, 1280, dtype=torch.float32),
+            torch.zeros(1, 5, dtype=torch.float32),
+        )
+        for name in ("resglobal", "resdisc"):
+            export_onnx(
+                _Stage2Wrapper(model.stage2_models[name]),
+                sample_stage2,
+                weights / f"{name}.onnx",
+                input_names=["retinal_image", "z0", "h_g", "meta"],
+                output_names=["zv"],
+            )
+    else:
+        export_onnx(
+            torch.nn.Sequential(model.models["disease"], torch.nn.Sigmoid()),
+            torch.zeros(1, 3, 320, 320, dtype=torch.float32),
+            weights / "disease.onnx",
+            input_names=["retinal_image"],
+            output_names=["prediction"],
+        )
 
     np.savez_compressed(weights / "defects.npz", **histogram_arrays(model.defects, "defects"))
     if model.defects.classes_.size <= 2 or model.actions is None or len(model.actions.models) != 6:
@@ -78,8 +147,10 @@ def export_inference_weights(directory, config_path):
     for index, estimator in enumerate(model.actions.models):
         heads.update(histogram_arrays(estimator, f"head_{index}"))
     np.savez_compressed(weights / "actions.npz", **heads)
-    ranker = {key: np.asarray(model.ranker.payload[key]).tolist()
-              for key in ("mean", "scale", "weights", "local_mean", "local_scale")}
+    ranker = {
+        key: np.asarray(model.ranker.payload[key]).tolist()
+        for key in ("mean", "scale", "weights", "local_mean", "local_scale")
+    }
     (weights / "ranker.json").write_text(json.dumps(ranker, indent=2) + "\n", encoding="utf-8")
 
     config = model.config.copy()

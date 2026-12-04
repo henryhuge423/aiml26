@@ -1,4 +1,4 @@
-"""Build one standalone Eye Sentinel application ZIP from the frozen workbench artifacts."""
+"""Build one standalone Eye Sentinel application ZIP from the frozen robust workbench artifacts."""
 import argparse
 import json
 from pathlib import Path
@@ -9,9 +9,10 @@ import tempfile
 import numpy as np
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageOps
 
-from package_model_release import CONFIG, ROOT, write_bundle
+from package_model_release import ROOT, write_bundle
 from export_demo_inference import export_inference_weights
 
+ROBUST_CONFIG = "configs/robust_workbench_20261203/app-models.json"
 TEMPLATE = ROOT / "tools/demo_bundle"
 APPLICATION_FILES = (
     "app/__init__.py",
@@ -30,6 +31,7 @@ APPLICATION_FILES = (
     "training/capture_quality.py",
     "training/disc_location.py",
     "training/disc_regions.py",
+    "training/triage.py",
 )
 
 
@@ -76,8 +78,10 @@ def make_sample_photos(output):
         "focus": (retina.filter(ImageFilter.GaussianBlur(4.6)), retina),
         "exposure": (ImageEnhance.Brightness(dimmed_eye).enhance(0.42), dimmed_eye),
         "framing": (obstructed_eye, framed_eye),
-        "persistent": (soft_eye.filter(ImageFilter.GaussianBlur(7.0)),
-                       soft_eye.filter(ImageFilter.GaussianBlur(6.4))),
+        "persistent": (
+            soft_eye.filter(ImageFilter.GaussianBlur(7.0)),
+            soft_eye.filter(ImageFilter.GaussianBlur(6.4)),
+        ),
     }
     output.mkdir()
     for name, (first, retake) in pairs.items():
@@ -88,7 +92,9 @@ def make_sample_photos(output):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=ROOT / ".build/eye-sentinel-slim")
-    output = parser.parse_args().output.resolve()
+    parser.add_argument("--config", default=ROBUST_CONFIG)
+    args = parser.parse_args()
+    output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=True)
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
     with tempfile.TemporaryDirectory(dir=output) as staged:
@@ -98,8 +104,8 @@ def main():
             destination.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / path, destination)
         shutil.copyfile(ROOT / "app/compact_inference.py", bundle_root / "app/inference.py")
-        config = export_inference_weights(bundle_root, ROOT / CONFIG)
-        config_path = bundle_root / CONFIG
+        config = export_inference_weights(bundle_root, ROOT / args.config)
+        config_path = bundle_root / args.config
         config_path.parent.mkdir(parents=True)
         config_path.write_text(json.dumps(config, indent=2) + "\n", encoding="utf-8")
         for filename in ("README.md", "Start Demo.cmd", "start_demo.py", "requirements.txt"):
@@ -110,9 +116,16 @@ def main():
         make_sample_photos(site / "samples")
         files = [file.relative_to(bundle_root).as_posix() for file in bundle_root.rglob("*") if file.is_file()]
         checksum = write_bundle(
-            output, "eye-sentinel-demo", files, commit,
-            {"purpose": "Standalone local capture demo", "model_config": CONFIG, "artifacts": config["artifacts"],
-             "demo_images": "Synthetic illustrations generated during packaging"},
+            output,
+            "eye-sentinel-demo",
+            files,
+            commit,
+            {
+                "purpose": "Standalone local capture, robust Stage-2 screening, and 10% triage demo",
+                "model_config": args.config,
+                "artifacts": config["artifacts"],
+                "demo_images": "Synthetic illustrations generated during packaging",
+            },
             source_root=bundle_root,
         )
     (output / "SHA256SUMS.txt").write_text(checksum + "\n", encoding="ascii")

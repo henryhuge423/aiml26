@@ -1,0 +1,58 @@
+{
+  "artifacts": {
+    "locator": {
+      "path": "runs/capture_20261201/segmentation/best.pt",
+      "sha256": "03da95804f62a634318fafa746452de73eb765da61296eb3f68bdf58a68f1309"
+    },
+    "defects": {
+      "path": "runs/capture_20261201/defect_classifier.joblib",
+      "sha256": "f3d4970842cec292125c5bc2c453b0daaf320947a5c531db80029697fe26f120"
+    },
+    "quality": {
+      "path": "runs/formal_v3/quality_student/best.pt",
+      "sha256": "96b2b32a0d9bc5b765e12f343d989ae1572ea5c4d4de3d4d198b93facb42a146"
+    },
+    "actions": {
+      "path": "runs/active_capture_20261201/action-gain.joblib",
+      "sha256": "1085124acd2be2f0176596fe4791691b33fd78b7d51c89999882343c9a6a6936"
+    },
+    "ranker": {
+      "path": "runs/active_capture_20261201/capture-ranker.joblib",
+      "sha256": "67f629060e3c177668d724c8c9648713ecfebf0c14f55777b1496d2954dd5306"
+    },
+    "disease": {
+      "path": "runs/robust_backbone_20261202/best.pt",
+      "sha256": "843b9a6225682a444a806d37a8589930ef3f04047fe2c908171f912ef482b4d8"
+    },
+    "resglobal": {
+      "path": "runs/robust_certifiable_20261202/resglobal/best.pt",
+      "sha256": "3839244c7d9017edf37deebcfed7b584b5be4ba20c1c8b67dba4b0b05d677c8c"
+    },
+    "resdisc": {
+      "path": "runs/robust_certifiable_20261202/resdisc/best.pt",
+      "sha256": "2cda341ada40c8b60caca632214c1541378e00edc48af71a348e7de933449cca"
+    }
+  },
+  "disease_threshold": 0.735071430805966,
+  "alpha_max": 2.5,
+  "calibration": "2,046-image multi-source validation set; frozen tau95 = 0.735 (95% validation specificity); paired-degradation robust Stage-2",
+  "disease_checkpoint": "Robust EfficientNet-B0 (+600) + Robust-ResGlobal-320 / Robust-ResDisc-2.0x (update 1,000, alpha_max=2.5)",
+  "quality_checkpoint": "validation-selected best, formal_v3",
+  "quality_threshold": null,
+  "triage_cutoffs": {
+    "tau95": 0.735071430805966,
+    "tau95_logit": 1.0205067844058415,
+    "borderline_negative": {
+      "min_logit": -2.308594,
+      "min_prob": 0.090414,
+      "max_logit": 1.0205067844058415,
+      "max_prob": 0.735071430805966
+    },
+    "gray_zone_uncertainty": {
+      "max_abs_logit_distance": 1.600586,
+      "min_prob": 0.358914,
+      "max_prob": 0.932207
+    }
+  },
+  "workflow": "active capture + offline robust field-adaptive screening + 10% specialist triage"
+}

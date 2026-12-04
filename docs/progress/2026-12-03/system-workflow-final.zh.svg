@@ -1,171 +1,171 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 1506" role="img" aria-label="Eye Sentinel 最终三阶段方案流程图：相机现场任务驱动主动重拍、诊所本机离线稳健判读、10% 稀缺眼科医生复核分流与最终临床处置">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1720" role="img" aria-label="Eye Sentinel 最终三阶段方案流程图：相机现场任务驱动主动重拍、诊所本机离线稳健判读、10% 稀缺眼科医生复核分流与最终临床处置">
   <defs>
-    <marker id="arr" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <marker id="arr" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
       <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#5a718a"/>
     </marker>
-    <marker id="arr-accent" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <marker id="arr-accent" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
       <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#2d6da8"/>
     </marker>
   </defs>
-  <rect x="0" y="0" width="1680" height="1506" fill="#ffffff"/>
-  <text x="34" y="40" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="24" font-weight="700" fill="#0f2942">Eye Sentinel 最终方案全流程图（基层社区青光眼筛查）</text>
-  <text x="34" y="68" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="13.5" font-weight="400" fill="#5c7085">三阶段人机协同闭环：相机现场任务驱动重拍 → 诊所本机 100% 离线稳健判读（0.10 秒/眼）→ 10% 稀缺眼科医生定向复核</text>
-  <rect x="1182" y="23" width="22" height="16" rx="4" fill="#e9f3fe" stroke="#8eb9e8" stroke-width="1.5"/>
-  <text x="1212" y="36" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="12.2" font-weight="600" fill="#334b63">流程步骤</text>
-  <rect x="1292" y="23" width="22" height="16" rx="4" fill="#ffffff" stroke="#5b89c4" stroke-width="1.5" stroke-dasharray="5,3"/>
-  <text x="1322" y="36" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="12.2" font-weight="600" fill="#334b63">核心决策</text>
-  <rect x="1402" y="23" width="22" height="16" rx="4" fill="#eef9f1" stroke="#7dc495" stroke-width="1.5"/>
-  <text x="1432" y="36" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="12.2" font-weight="600" fill="#334b63">已定稿决策</text>
-  <rect x="1526" y="23" width="22" height="16" rx="4" fill="#fff8ec" stroke="#e0a54b" stroke-width="1.5" stroke-dasharray="5,3"/>
-  <text x="1556" y="36" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="12.2" font-weight="600" fill="#334b63">待建 / 待验证</text>
-  <rect x="32" y="92" width="1616" height="336" rx="16" fill="#f4f9ff" stroke="#b7d4f2" stroke-width="1.4" stroke-dasharray="7,5"/>
-  <rect x="48" y="106" width="404" height="28" rx="14" fill="#dcecfc" stroke="#b7d4f2" stroke-width="1.0"/>
-  <text x="250.0" y="124.5" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="12.8" font-weight="700" fill="#12467b">阶段一 · 相机现场：主动采集与任务驱动重拍（本地离线）</text>
-  <rect x="58" y="152" width="260" height="100" rx="12" fill="#e9f3fe" stroke="#8eb9e8" stroke-width="1.6"/>
-  <text x="188.0" y="182.3" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#0f2942">1. 采集眼底照片</text>
-  <text x="188.0" y="205.3" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="12.6" font-weight="400" fill="#334b63">记录受检者、左右眼、设备与操作员</text>
-  <text x="188.0" y="225.3" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="12.6" font-weight="400" fill="#334b63">本地保留高清原图，生成 320px 缩略图</text>
-  <rect x="364" y="146" width="330" height="112" rx="12" fill="#e9f3fe" stroke="#8eb9e8" stroke-width="1.6"/>
-  <text x="529.0" y="172.3" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#0f2942">2. 本机轻量初筛与动作收益评估</text>
-  <text x="529.0" y="195.3" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="12.6" font-weight="400" fill="#334b63">视盘定位与 4 区域局部特征（上下盘缘/中央）</text>
-  <text x="529.0" y="215.3" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="12.6" font-weight="400" fill="#334b63">稳健 EfficientNet-B0 初读（初始分 z₀）</text>
-  <text x="529.0" y="235.3" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="12.6" font-weight="400" fill="#334b63">预测重对焦 / 调曝光 / 调取景的筛查收益</text>
-  <rect x="740" y="152" width="300" height="100" rx="12" fill="#e9f3fe" stroke="#8eb9e8" stroke-width="1.6"/>
-  <text x="890.0" y="182.3" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#0f2942">3. 更新同眼记录并选出最佳单张</text>
-  <text x="890.0" y="205.3" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="12.6" font-weight="400" fill="#334b63">按同眼局部清晰度与质量校准分排序</text>
-  <text x="890.0" y="225.3" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="12.6" font-weight="400" fill="#334b63">更新当前最佳单张与剩余重拍预算</text>
-  <rect x="1088" y="152" width="290" height="100" rx="12" fill="#ffffff" stroke="#5b89c4" stroke-width="1.8" stroke-dasharray="6,4"/>
-  <text x="1233.0" y="182.3" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#0f2942">是否继续重拍？</text>
-  <text x="1233.0" y="205.3" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="12.6" font-weight="400" fill="#334b63">依据：剩余重拍预算（0–3 次）与</text>
-  <text x="1233.0" y="225.3" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="12.6" font-weight="400" fill="#334b63">最高动作预计筛查收益 vs 重拍成本</text>
-  <rect x="1414" y="152" width="214" height="100" rx="10" fill="#eef9f1" stroke="#7dc495" stroke-width="1.3"/>
-  <text x="1429.0" y="174.5" text-anchor="start" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="13.2" font-weight="700" fill="#145930">✓ 已定稿：固定三阶段顺序</text>
-  <text x="1429.0" y="197.5" text-anchor="start" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="12.0" font-weight="400" fill="#234a34">16/35 状态联合规划未胜过</text>
-  <text x="1429.0" y="215.5" text-anchor="start" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="12.0" font-weight="400" fill="#234a34">固定顺序；先完成重拍再</text>
-  <text x="1429.0" y="233.5" text-anchor="start" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="12.0" font-weight="400" fill="#234a34">进入本机全量稳健判读</text>
-  <rect x="740" y="272" width="300" height="74" rx="10" fill="#eef9f1" stroke="#7dc495" stroke-width="1.3"/>
-  <text x="755.0" y="290.9" text-anchor="start" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="12.8" font-weight="700" fill="#145930">✓ 已定稿：保留最佳单张（不融合多图）</text>
-  <text x="755.0" y="313.9" text-anchor="start" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="11.8" font-weight="400" fill="#234a34">多视图历史融合未见稳定增益</text>
-  <text x="755.0" y="331.4" text-anchor="start" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="11.8" font-weight="400" fill="#234a34">实拍选图校准：Real Fundus 60/60 · HRF 17/18</text>
-  <rect x="364" y="326" width="330" height="86" rx="12" fill="#e9f3fe" stroke="#8eb9e8" stroke-width="1.6"/>
-  <text x="529.0" y="349.3" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#0f2942">给出具体拍摄指导并获取新照片</text>
-  <text x="529.0" y="372.3" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="12.6" font-weight="400" fill="#334b63">动作：重新对焦 / 调整曝光 / 调整睁眼取景</text>
-  <text x="529.0" y="392.3" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="12.6" font-weight="400" fill="#334b63">任务收益驱动：AIROGS 留出测试漏判 127 → 83</text>
-  <path d="M 318 202 L 364 202" fill="none" stroke="#5a718a" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
-  <path d="M 694 202 L 740 202" fill="none" stroke="#5a718a" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
-  <path d="M 1040 202 L 1088 202" fill="none" stroke="#5a718a" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
-  <path d="M 1378 202 L 1414 202" fill="none" stroke="#7dc495" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4,3"/>
-  <path d="M 890 252 L 890 272" fill="none" stroke="#7dc495" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4,3"/>
-  <path d="M 1166 252 L 1166 369 L 694 369" fill="none" stroke="#2d6da8" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr-accent)"/>
-  <rect x="1067.0" y="285.0" width="198" height="26" rx="13.0" fill="#eef5fd" stroke="#a8c7ea" stroke-width="1.2"/>
-  <text x="1166" y="302.2" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="12.0" font-weight="600" fill="#1c4472">预计重拍值得（有预算）</text>
-  <path d="M 364 369 L 188 369 L 188 252" fill="none" stroke="#2d6da8" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr-accent)"/>
-  <rect x="115.0" y="297.0" width="146" height="26" rx="13.0" fill="#eef5fd" stroke="#a8c7ea" stroke-width="1.2"/>
-  <text x="188" y="314.2" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="12.0" font-weight="600" fill="#1c4472">新图录入同眼会话</text>
-  <rect x="32" y="452" width="1616" height="316" rx="16" fill="#f2faf8" stroke="#a9d7ce" stroke-width="1.4" stroke-dasharray="7,5"/>
-  <rect x="48" y="466" width="558" height="28" rx="14" fill="#d4f0ea" stroke="#a9d7ce" stroke-width="1.0"/>
-  <text x="327.0" y="484.5" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="12.8" font-weight="700" fill="#0f5349">阶段二 · 诊所本机：100% 离线抗糊稳健判读（普通 CPU 0.10 秒/眼，0 云端上传）</text>
-  <path d="M 1326 252 L 1326 522 L 176 522 L 176 598" fill="none" stroke="#5a718a" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
-  <rect x="1234.0" y="347.0" width="184" height="26" rx="13.0" fill="#eef5fd" stroke="#a8c7ea" stroke-width="1.2"/>
-  <text x="1326" y="364.2" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="12.0" font-weight="600" fill="#1c4472">无需重拍 / 预算已用尽</text>
-  <rect x="582.0" y="509.0" width="396" height="26" rx="13.0" fill="#eef5fd" stroke="#a8c7ea" stroke-width="1.2"/>
-  <text x="780" y="526.2" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="12.0" font-weight="600" fill="#1c4472">送入同眼最佳单张（320px 标准缩略图 + 视盘视野标志）</text>
-  <rect x="58" y="598" width="236" height="108" rx="12" fill="#ffffff" stroke="#6dbab0" stroke-width="1.8" stroke-dasharray="6,4"/>
-  <text x="176.0" y="622.3" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#0f2942">4. 视野类型自动路由</text>
-  <text x="176.0" y="645.3" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="12.6" font-weight="400" fill="#334b63">依据视盘定位回退标志</text>
-  <text x="176.0" y="665.3" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="12.6" font-weight="400" fill="#334b63">自动识别全幅 / 预裁剪图</text>
-  <text x="176.0" y="685.3" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="12.6" font-weight="400" fill="#334b63">0 新增字节 · 无需手工切换</text>
-  <rect x="452" y="558" width="304" height="82" rx="12" fill="#e6f6f3" stroke="#6dbab0" stroke-width="1.6"/>
-  <text x="604.0" y="579.3" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#0f2942">Robust-ResGlobal-320</text>
-  <text x="604.0" y="602.3" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="12.6" font-weight="400" fill="#334b63">全幅成对退化稳健有界残差网络</text>
-  <text x="604.0" y="622.3" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="12.6" font-weight="400" fill="#334b63">320px 标准输入，无需高分精裁剪</text>
-  <rect x="452" y="662" width="304" height="82" rx="12" fill="#e6f6f3" stroke="#6dbab0" stroke-width="1.6"/>
-  <text x="604.0" y="683.3" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#0f2942">Robust-ResDisc-2.0×</text>
-  <text x="604.0" y="706.3" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="12.6" font-weight="400" fill="#334b63">视盘成对退化稳健有界残差网络</text>
-  <text x="604.0" y="726.3" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="12.6" font-weight="400" fill="#334b63">专治预裁剪相机，320px 标准输入</text>
-  <rect x="814" y="558" width="430" height="186" rx="12" fill="#e6f6f3" stroke="#6dbab0" stroke-width="1.6"/>
-  <text x="1029.0" y="608.3" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#0f2942">5. 生成校准风险分与初步筛查结论</text>
-  <text x="1029.0" y="631.3" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="12.2" font-weight="400" fill="#334b63">有界残差：z = z₀ + 2.5·tanh(Δ / 2.5)</text>
-  <text x="1029.0" y="652.8" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="12.2" font-weight="400" fill="#334b63">冻结主阈值 τ₉₅ = 0.735（干净实测 84.8% 灵敏 / 93.3% 特异）</text>
-  <text x="1029.0" y="674.3" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="12.2" font-weight="400" fill="#334b63">17 来源干净：AUROC 0.9614 · 扫阈值 S95 81.0% · Brier 0.0786</text>
-  <text x="1029.0" y="695.8" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="12.2" font-weight="400" fill="#334b63">CoFe / ArcNet 退化（τ₉₅）：分别少 152 / 214 错</text>
-  <rect x="1276" y="558" width="352" height="186" rx="10" fill="#eef9f1" stroke="#7dc495" stroke-width="1.3"/>
-  <text x="1291.0" y="606.5" text-anchor="start" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="13.2" font-weight="700" fill="#145930">✓ 已定稿：本机 320px 全量离线运行</text>
-  <text x="1291.0" y="629.5" text-anchor="start" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="12.1" font-weight="400" fill="#234a34">• 320px 标准输入追平高分原生视盘裁剪</text>
-  <text x="1291.0" y="651.5" text-anchor="start" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="12.1" font-weight="400" fill="#234a34">• 普通 CPU 全量仅 0.10 秒/眼，无需云端跑 AI</text>
-  <text x="1291.0" y="673.5" text-anchor="start" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="12.1" font-weight="400" fill="#234a34">• 诊所本机直跑满量模型，不依赖云端缩略图推理</text>
-  <text x="1291.0" y="695.5" text-anchor="start" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="12.1" font-weight="400" fill="#234a34">• 有界零翻转证书保留用于未来重型模型与安全审计</text>
-  <path d="M 294 652 L 322 652 L 322 599 L 452 599" fill="none" stroke="#5a718a" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
-  <path d="M 322 652 L 322 703 L 452 703" fill="none" stroke="#5a718a" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
-  <rect x="337.0" y="586.0" width="98" height="26" rx="13.0" fill="#eef5fd" stroke="#a8c7ea" stroke-width="1.2"/>
-  <text x="386" y="603.2" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="12.0" font-weight="600" fill="#1c4472">全幅眼底图</text>
-  <rect x="337.0" y="690.0" width="98" height="26" rx="13.0" fill="#eef5fd" stroke="#a8c7ea" stroke-width="1.2"/>
-  <text x="386" y="707.2" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="12.0" font-weight="600" fill="#1c4472">预裁剪视盘</text>
-  <path d="M 756 599 L 784 599 L 784 651 L 814 651" fill="none" stroke="#5a718a" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
-  <path d="M 756 703 L 784 703 L 784 651" fill="none" stroke="#5a718a" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M 1244 651 L 1276 651" fill="none" stroke="#7dc495" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4,3"/>
-  <path d="M 1029 744 L 1029 786 L 780 786 L 780 860" fill="none" stroke="#5a718a" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
-  <rect x="32" y="804" width="1616" height="678" rx="16" fill="#f7f8fc" stroke="#c7cfe6" stroke-width="1.4" stroke-dasharray="7,5"/>
-  <rect x="48" y="818" width="488" height="28" rx="14" fill="#e1e7f7" stroke="#c7cfe6" stroke-width="1.0"/>
-  <text x="292.0" y="836.5" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="12.8" font-weight="700" fill="#243b6b">阶段三 · 稀缺专科资源分流：10% 人工眼科复核与最终临床处置</text>
-  <rect x="570" y="860" width="420" height="84" rx="12" fill="#ffffff" stroke="#5b89c4" stroke-width="1.8" stroke-dasharray="6,4"/>
-  <text x="780.0" y="892.3" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#0f2942">6. 是否进入人工眼科复核队列？（~10% 名额）</text>
-  <text x="780.0" y="915.3" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="12.6" font-weight="400" fill="#334b63">按验证校准风险分排序 + 持续不可判读病例强制入队</text>
-  <rect x="1026" y="840" width="602" height="124" rx="10" fill="#eef9f1" stroke="#7dc495" stroke-width="1.3"/>
-  <text x="1041.0" y="861.5" text-anchor="start" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="13.2" font-weight="700" fill="#145930">✓ 已定稿：10% 复核分流策略（按现实 85% 灵敏 / 95% 特异医生核算）</text>
-  <text x="1041.0" y="884.5" text-anchor="start" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="12.0" font-weight="400" fill="#234a34">• 防失明优先（判阴边界优先，推荐默认）：干净集漏诊砍半（84.8% → 92.5%）</text>
-  <text x="1055.0" y="904.5" text-anchor="start" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="12.0" font-weight="400" fill="#234a34">CoFe / ArcNet 退化（剔除镜像 5,213 眼）检出率升至 83.0% / 68.7%</text>
-  <text x="1041.0" y="924.5" text-anchor="start" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="12.0" font-weight="400" fill="#234a34">• 控转诊平衡（灰区不确定度优先）：漏诊误报双降（干净集 88.0% 灵敏 / 95.8% 特异）</text>
-  <text x="1041.0" y="944.5" text-anchor="start" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="12.0" font-weight="400" fill="#234a34">• 随机抽查增益微弱；仅用校准分数边界排序即够强，无需叠加双模型分歧</text>
-  <path d="M 990 902 L 1026 902" fill="none" stroke="#7dc495" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4,3"/>
-  <path d="M 660 944 L 660 986 L 280 986 L 280 1026" fill="none" stroke="#2d6da8" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr-accent)"/>
-  <rect x="337.0" y="973.0" width="266" height="26" rx="13.0" fill="#fff4e5" stroke="#e5b56b" stroke-width="1.2"/>
-  <text x="470" y="990.2" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="12.0" font-weight="600" fill="#7a4408">约 10% 边界选中，或持续不可判读</text>
-  <rect x="76" y="1026" width="408" height="70" rx="12" fill="#e9f3fe" stroke="#8eb9e8" stroke-width="1.6"/>
-  <text x="280.0" y="1051.3" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#0f2942">7A. 建立本地复核任务包</text>
-  <text x="280.0" y="1074.3" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="12.6" font-weight="400" fill="#334b63">保存高清原图、重拍动作日志、局部质量与校准风险分</text>
-  <path d="M 280 1096 L 280 1124" fill="none" stroke="#2d6da8" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr-accent)"/>
-  <rect x="76" y="1124" width="408" height="86" rx="12" fill="#e9f3fe" stroke="#8eb9e8" stroke-width="1.6"/>
-  <text x="280.0" y="1147.3" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#0f2942">7B. 有网时仅同步 ~10% 高清原图给远端医生</text>
-  <text x="280.0" y="1170.3" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="12.6" font-weight="400" fill="#334b63">相对全量传原图省 90% 流量（1,000 眼约 808 → 81 MB）</text>
-  <text x="280.0" y="1190.3" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="12.6" font-weight="400" fill="#334b63">眼科医生出具复核意见，必要时要求补充检查</text>
-  <rect x="522" y="1092" width="444" height="120" rx="10" fill="#fff8ec" stroke="#e0a54b" stroke-width="1.5" stroke-dasharray="6,4"/>
-  <text x="537.0" y="1112.5" text-anchor="start" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="13.2" font-weight="700" fill="#8a4b08">待临床落地建设与前瞻验证</text>
-  <text x="537.0" y="1135.5" text-anchor="start" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="12.0" font-weight="400" fill="#5c3b12">① 医生端待建：远端阅片界面、断点续传、复核状态追踪回传</text>
-  <text x="537.0" y="1155.0" text-anchor="start" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="12.0" font-weight="400" fill="#5c3b12">② 工作台合入：现桌面 Demo 跑 12/1 采集模型，待合入稳健版</text>
-  <text x="537.0" y="1174.5" text-anchor="start" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="12.0" font-weight="400" fill="#5c3b12">③ 前瞻验证：真实站点连续入组，检验真机重拍与真医生对照</text>
-  <text x="537.0" y="1194.0" text-anchor="start" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="12.0" font-weight="400" fill="#5c3b12">④ 域偏移监控：Real Fundus 复杂劣质照与未见源（如 G1020）</text>
-  <path d="M 484 1167 L 522 1167" fill="none" stroke="#e0a54b" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4,3"/>
-  <path d="M 900 944 L 900 986 L 1280 986 L 1280 1034" fill="none" stroke="#5a718a" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
-  <rect x="1014.0" y="973.0" width="224" height="26" rx="13.0" fill="#eef5fd" stroke="#a8c7ea" stroke-width="1.2"/>
-  <text x="1126" y="990.2" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="12.0" font-weight="600" fill="#1c4472">约 90% 高把握病例，未入复核</text>
-  <rect x="1090" y="1034" width="380" height="90" rx="12" fill="#e9f3fe" stroke="#8eb9e8" stroke-width="1.6"/>
-  <text x="1280.0" y="1059.3" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#0f2942">7C. 直接采用本机离线自动筛查结论</text>
-  <text x="1280.0" y="1082.3" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="12.6" font-weight="400" fill="#334b63">0 远程高清原图上传 · 0 医生阅片占用</text>
-  <text x="1280.0" y="1102.3" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="12.6" font-weight="400" fill="#334b63">立即归档并输出筛查记录</text>
-  <rect x="670" y="1244" width="340" height="48" rx="12" fill="#ffffff" stroke="#5b89c4" stroke-width="1.8" stroke-dasharray="6,4"/>
-  <text x="840.0" y="1271.3" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#0f2942">8. 最终临床处置</text>
-  <path d="M 280 1210 L 280 1268 L 670 1268" fill="none" stroke="#5a718a" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
-  <path d="M 1280 1124 L 1280 1268 L 1010 1268" fill="none" stroke="#5a718a" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
-  <path d="M 840 1292 L 840 1374" fill="none" stroke="#5a718a" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
-  <path d="M 840 1312 L 310 1312 L 310 1374" fill="none" stroke="#5a718a" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
-  <path d="M 840 1312 L 1370 1312 L 1370 1374" fill="none" stroke="#5a718a" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
-  <rect x="203.0" y="1328.0" width="214" height="26" rx="13.0" fill="#fdeeee" stroke="#e3a1a1" stroke-width="1.2"/>
-  <text x="310" y="1345.2" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="12.0" font-weight="600" fill="#8a2222">筛查阳性，或医生复核可疑</text>
-  <rect x="757.0" y="1328.0" width="166" height="26" rx="13.0" fill="#edf8f0" stroke="#93cca5" stroke-width="1.2"/>
-  <text x="840" y="1345.2" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="12.0" font-weight="600" fill="#185a31">可判读且筛查阴性</text>
-  <rect x="1271.0" y="1328.0" width="198" height="26" rx="13.0" fill="#fff4e5" stroke="#e5b56b" stroke-width="1.2"/>
-  <text x="1370" y="1345.2" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="12.0" font-weight="600" fill="#7a4408">重拍后仍无法可靠判读</text>
-  <rect x="80" y="1374" width="460" height="84" rx="12" fill="#fef6f6" stroke="#dc8c8c" stroke-width="1.6"/>
-  <rect x="81" y="1375" width="458" height="6" rx="3" fill="#c94a4a"/>
-  <text x="310.0" y="1412" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="15.2" font-weight="700" fill="#0f2942">建议进一步临床评估与确诊转诊</text>
-  <text x="310.0" y="1436" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="12.5" font-weight="400" fill="#334b63">对接合作眼科专科完成眼压、视野/OCT 确诊与规范干预</text>
-  <rect x="610" y="1374" width="460" height="84" rx="12" fill="#f4fbf6" stroke="#82c499" stroke-width="1.6"/>
-  <rect x="611" y="1375" width="458" height="6" rx="3" fill="#2d8a56"/>
-  <text x="840.0" y="1412" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="15.2" font-weight="700" fill="#0f2942">记录筛查结果，按既定方案随访</text>
-  <text x="840.0" y="1436" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="12.5" font-weight="400" fill="#334b63">保存本地筛查档案，通知受检者按周期常规复查</text>
-  <rect x="1140" y="1374" width="460" height="84" rx="12" fill="#fffaf0" stroke="#dfb060" stroke-width="1.6"/>
-  <rect x="1141" y="1375" width="458" height="6" rx="3" fill="#c97a16"/>
-  <text x="1370.0" y="1412" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="15.2" font-weight="700" fill="#0f2942">安排进一步成像或眼科临床检查</text>
-  <text x="1370.0" y="1436" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="12.5" font-weight="400" fill="#334b63">如严重白内障混浊或重拍仍糊，绝不直接归为阴性</text>
+  <rect x="0" y="0" width="1920" height="1720" fill="#ffffff"/>
+  <text x="36" y="46" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="28.0" font-weight="700" fill="#0f2942">Eye Sentinel 最终方案全流程图（基层社区青光眼筛查）</text>
+  <text x="36" y="79" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="16.0" font-weight="400" fill="#5c7085">三阶段人机协同闭环：相机现场任务驱动重拍 → 诊所本机 100% 离线稳健判读（0.10 秒/眼）→ 10% 稀缺眼科医生定向复核</text>
+  <rect x="1356" y="28" width="24" height="18" rx="4" fill="#e9f3fe" stroke="#8eb9e8" stroke-width="1.6"/>
+  <text x="1388" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="14.2" font-weight="600" fill="#334b63">流程步骤</text>
+  <rect x="1480" y="28" width="24" height="18" rx="4" fill="#ffffff" stroke="#5b89c4" stroke-width="1.6" stroke-dasharray="5,3"/>
+  <text x="1512" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="14.2" font-weight="600" fill="#334b63">核心决策</text>
+  <rect x="1604" y="28" width="24" height="18" rx="4" fill="#eef9f1" stroke="#7dc495" stroke-width="1.6"/>
+  <text x="1636" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="14.2" font-weight="600" fill="#334b63">已定稿决策</text>
+  <rect x="1744" y="28" width="24" height="18" rx="4" fill="#fff8ec" stroke="#e0a54b" stroke-width="1.6" stroke-dasharray="5,3"/>
+  <text x="1776" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="14.2" font-weight="600" fill="#334b63">待建 / 待验证</text>
+  <rect x="32" y="104" width="1856" height="392" rx="18" fill="#f4f9ff" stroke="#b7d4f2" stroke-width="1.6" stroke-dasharray="8,5"/>
+  <rect x="48" y="120" width="488" height="34" rx="17" fill="#dcecfc" stroke="#b7d4f2" stroke-width="1.1"/>
+  <text x="292.0" y="142.2" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="15.0" font-weight="700" fill="#12467b">阶段一 · 相机现场：主动采集与任务驱动重拍（本地离线）</text>
+  <rect x="58" y="172" width="302" height="122" rx="14" fill="#e9f3fe" stroke="#8eb9e8" stroke-width="1.8"/>
+  <text x="209.0" y="208.6" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="17.8" font-weight="700" fill="#0f2942">1. 采集眼底照片</text>
+  <text x="209.0" y="235.6" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="14.6" font-weight="400" fill="#334b63">记录受检者、左右眼、设备与操作员</text>
+  <text x="209.0" y="259.6" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="14.6" font-weight="400" fill="#334b63">本地保留高清原图，生成 320px 缩略图</text>
+  <rect x="408" y="164" width="384" height="138" rx="14" fill="#e9f3fe" stroke="#8eb9e8" stroke-width="1.8"/>
+  <text x="600.0" y="196.6" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="17.8" font-weight="700" fill="#0f2942">2. 本机轻量初筛与动作收益评估</text>
+  <text x="600.0" y="223.6" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="14.6" font-weight="400" fill="#334b63">视盘定位与 4 区域局部特征（上下盘缘/中央）</text>
+  <text x="600.0" y="247.6" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="14.6" font-weight="400" fill="#334b63">稳健 EfficientNet-B0 初读（初始分 z₀）</text>
+  <text x="600.0" y="271.6" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="14.6" font-weight="400" fill="#334b63">预测重对焦 / 调曝光 / 调取景的筛查收益</text>
+  <rect x="840" y="172" width="346" height="122" rx="14" fill="#e9f3fe" stroke="#8eb9e8" stroke-width="1.8"/>
+  <text x="1013.0" y="208.6" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="17.8" font-weight="700" fill="#0f2942">3. 更新同眼记录并选出最佳单张</text>
+  <text x="1013.0" y="235.6" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="14.6" font-weight="400" fill="#334b63">按同眼局部清晰度与质量校准分排序</text>
+  <text x="1013.0" y="259.6" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="14.6" font-weight="400" fill="#334b63">更新当前最佳单张与剩余重拍预算</text>
+  <rect x="1236" y="172" width="330" height="122" rx="14" fill="#ffffff" stroke="#5b89c4" stroke-width="2.0" stroke-dasharray="7,4"/>
+  <text x="1401.0" y="208.6" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="17.8" font-weight="700" fill="#0f2942">是否继续重拍？</text>
+  <text x="1401.0" y="235.6" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="14.6" font-weight="400" fill="#334b63">依据：剩余重拍预算（0–3 次）与</text>
+  <text x="1401.0" y="259.6" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="14.6" font-weight="400" fill="#334b63">最高动作预计筛查收益 vs 重拍成本</text>
+  <rect x="1604" y="168" width="258" height="130" rx="12" fill="#eef9f1" stroke="#7dc495" stroke-width="1.4"/>
+  <text x="1622.0" y="198.6" text-anchor="start" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="15.0" font-weight="700" fill="#145930">✓ 已定稿：固定三阶段顺序</text>
+  <text x="1622.0" y="225.6" text-anchor="start" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="13.8" font-weight="400" fill="#234a34">16/35 状态联合规划未胜过</text>
+  <text x="1622.0" y="247.6" text-anchor="start" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="13.8" font-weight="400" fill="#234a34">固定顺序；先完成重拍再</text>
+  <text x="1622.0" y="269.6" text-anchor="start" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="13.8" font-weight="400" fill="#234a34">进入本机全量稳健判读</text>
+  <rect x="840" y="318" width="346" height="88" rx="12" fill="#eef9f1" stroke="#7dc495" stroke-width="1.4"/>
+  <text x="858.0" y="339.5" text-anchor="start" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="14.8" font-weight="700" fill="#145930">✓ 已定稿：保留最佳单张（不融合多图）</text>
+  <text x="858.0" y="366.5" text-anchor="start" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="13.4" font-weight="400" fill="#234a34">多视图历史融合未见稳定增益</text>
+  <text x="858.0" y="387.5" text-anchor="start" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="13.4" font-weight="400" fill="#234a34">实拍选图校准：Real Fundus 60/60 · HRF 17/18</text>
+  <rect x="408" y="376" width="384" height="102" rx="14" fill="#e9f3fe" stroke="#8eb9e8" stroke-width="1.8"/>
+  <text x="600.0" y="402.6" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="17.8" font-weight="700" fill="#0f2942">给出具体拍摄指导并获取新照片</text>
+  <text x="600.0" y="429.6" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="14.6" font-weight="400" fill="#334b63">动作：重新对焦 / 调整曝光 / 调整睁眼取景</text>
+  <text x="600.0" y="453.6" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="14.6" font-weight="400" fill="#334b63">任务收益驱动：AIROGS 留出测试漏判 127 → 83</text>
+  <path d="M 360 233 L 408 233" fill="none" stroke="#5a718a" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+  <path d="M 792 233 L 840 233" fill="none" stroke="#5a718a" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+  <path d="M 1186 233 L 1236 233" fill="none" stroke="#5a718a" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+  <path d="M 1566 233 L 1604 233" fill="none" stroke="#7dc495" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4,3"/>
+  <path d="M 1013 294 L 1013 318" fill="none" stroke="#7dc495" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4,3"/>
+  <path d="M 1344 294 L 1344 427 L 792 427" fill="none" stroke="#2d6da8" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr-accent)"/>
+  <rect x="1228.0" y="336.0" width="232" height="32" rx="16.0" fill="#eef5fd" stroke="#a8c7ea" stroke-width="1.3"/>
+  <text x="1344" y="356.9" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="14.2" font-weight="600" fill="#1c4472">预计重拍值得（有预算）</text>
+  <path d="M 408 427 L 209 427 L 209 294" fill="none" stroke="#2d6da8" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr-accent)"/>
+  <rect x="122.0" y="344.0" width="174" height="32" rx="16.0" fill="#eef5fd" stroke="#a8c7ea" stroke-width="1.3"/>
+  <text x="209" y="364.9" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="14.2" font-weight="600" fill="#1c4472">新图录入同眼会话</text>
+  <rect x="32" y="524" width="1856" height="368" rx="18" fill="#f2faf8" stroke="#a9d7ce" stroke-width="1.6" stroke-dasharray="8,5"/>
+  <rect x="48" y="540" width="662" height="34" rx="17" fill="#d4f0ea" stroke="#a9d7ce" stroke-width="1.1"/>
+  <text x="379.0" y="562.2" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="15.0" font-weight="700" fill="#0f5349">阶段二 · 诊所本机：100% 离线抗糊稳健判读（普通 CPU 0.10 秒/眼，0 云端上传）</text>
+  <path d="M 1524 294 L 1524 608 L 200 608 L 200 692" fill="none" stroke="#5a718a" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+  <rect x="1414.0" y="418.0" width="220" height="32" rx="16.0" fill="#eef5fd" stroke="#a8c7ea" stroke-width="1.3"/>
+  <text x="1524" y="438.9" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="14.2" font-weight="600" fill="#1c4472">无需重拍 / 预算已用尽</text>
+  <rect x="645.0" y="592.0" width="470" height="32" rx="16.0" fill="#eef5fd" stroke="#a8c7ea" stroke-width="1.3"/>
+  <text x="880" y="612.9" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="14.2" font-weight="600" fill="#1c4472">送入同眼最佳单张（320px 标准缩略图 + 视盘视野标志）</text>
+  <rect x="58" y="692" width="284" height="128" rx="14" fill="#ffffff" stroke="#6dbab0" stroke-width="2.0" stroke-dasharray="7,4"/>
+  <text x="200.0" y="719.6" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="17.8" font-weight="700" fill="#0f2942">4. 视野类型自动路由</text>
+  <text x="200.0" y="746.6" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="14.6" font-weight="400" fill="#334b63">依据视盘定位回退标志</text>
+  <text x="200.0" y="770.6" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="14.6" font-weight="400" fill="#334b63">自动识别全幅 / 预裁剪图</text>
+  <text x="200.0" y="794.6" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="14.6" font-weight="400" fill="#334b63">0 新增字节 · 无需手工切换</text>
+  <rect x="524" y="648" width="350" height="96" rx="14" fill="#e6f6f3" stroke="#6dbab0" stroke-width="1.8"/>
+  <text x="699.0" y="672.6" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="17.8" font-weight="700" fill="#0f2942">Robust-ResGlobal-320</text>
+  <text x="699.0" y="699.6" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="14.6" font-weight="400" fill="#334b63">全幅成对退化稳健有界残差网络</text>
+  <text x="699.0" y="722.6" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="14.6" font-weight="400" fill="#334b63">320px 标准输入，无需高分精裁剪</text>
+  <rect x="524" y="768" width="350" height="96" rx="14" fill="#e6f6f3" stroke="#6dbab0" stroke-width="1.8"/>
+  <text x="699.0" y="792.6" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="17.8" font-weight="700" fill="#0f2942">Robust-ResDisc-2.0×</text>
+  <text x="699.0" y="819.6" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="14.6" font-weight="400" fill="#334b63">视盘成对退化稳健有界残差网络</text>
+  <text x="699.0" y="842.6" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="14.6" font-weight="400" fill="#334b63">专治预裁剪相机，320px 标准输入</text>
+  <rect x="940" y="648" width="496" height="216" rx="14" fill="#e6f6f3" stroke="#6dbab0" stroke-width="1.8"/>
+  <text x="1188.0" y="705.6" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="17.8" font-weight="700" fill="#0f2942">5. 生成校准风险分与初步筛查结论</text>
+  <text x="1188.0" y="732.6" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="14.2" font-weight="400" fill="#334b63">有界残差：z = z₀ + 2.5·tanh(Δ / 2.5)</text>
+  <text x="1188.0" y="757.6" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="14.2" font-weight="400" fill="#334b63">冻结主阈值 τ₉₅ = 0.735（干净实测 84.8% 灵敏 / 93.3% 特异）</text>
+  <text x="1188.0" y="782.6" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="14.2" font-weight="400" fill="#334b63">17 来源干净：AUROC 0.9614 · 扫阈值 S95 81.0% · Brier 0.0786</text>
+  <text x="1188.0" y="807.6" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="14.2" font-weight="400" fill="#334b63">CoFe / ArcNet 退化（τ₉₅）：分别少 152 / 214 错</text>
+  <rect x="1470" y="648" width="392" height="216" rx="12" fill="#eef9f1" stroke="#7dc495" stroke-width="1.4"/>
+  <text x="1488.0" y="703.7" text-anchor="start" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="15.2" font-weight="700" fill="#145930">✓ 已定稿：本机 320px 全量离线运行</text>
+  <text x="1488.0" y="730.7" text-anchor="start" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="13.8" font-weight="400" fill="#234a34">• 320px 标准输入追平高分原生视盘裁剪</text>
+  <text x="1488.0" y="756.2" text-anchor="start" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="13.8" font-weight="400" fill="#234a34">• 普通 CPU 全量仅 0.10 秒/眼，无需云端 AI</text>
+  <text x="1488.0" y="781.7" text-anchor="start" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="13.8" font-weight="400" fill="#234a34">• 诊所本机直跑满量模型，不依赖云端缩略图</text>
+  <text x="1488.0" y="807.2" text-anchor="start" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="13.8" font-weight="400" fill="#234a34">• 有界零翻转证书保留用于未来重型模型审计</text>
+  <path d="M 342 756 L 376 756 L 376 696 L 524 696" fill="none" stroke="#5a718a" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+  <path d="M 376 756 L 376 816 L 524 816" fill="none" stroke="#5a718a" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+  <rect x="390.0" y="680.0" width="116" height="32" rx="16.0" fill="#eef5fd" stroke="#a8c7ea" stroke-width="1.3"/>
+  <text x="448" y="700.9" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="14.2" font-weight="600" fill="#1c4472">全幅眼底图</text>
+  <rect x="390.0" y="800.0" width="116" height="32" rx="16.0" fill="#eef5fd" stroke="#a8c7ea" stroke-width="1.3"/>
+  <text x="448" y="820.9" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="14.2" font-weight="600" fill="#1c4472">预裁剪视盘</text>
+  <path d="M 874 696 L 906 696 L 906 756 L 940 756" fill="none" stroke="#5a718a" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+  <path d="M 874 816 L 906 816 L 906 756" fill="none" stroke="#5a718a" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M 1436 756 L 1470 756" fill="none" stroke="#7dc495" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4,3"/>
+  <path d="M 1188 864 L 1188 912 L 884 912 L 884 1002" fill="none" stroke="#5a718a" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+  <rect x="32" y="932" width="1856" height="762" rx="18" fill="#f7f8fc" stroke="#c7cfe6" stroke-width="1.6" stroke-dasharray="8,5"/>
+  <rect x="48" y="948" width="584" height="34" rx="17" fill="#e1e7f7" stroke="#c7cfe6" stroke-width="1.1"/>
+  <text x="340.0" y="970.2" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="15.0" font-weight="700" fill="#243b6b">阶段三 · 稀缺专科资源分流：10% 人工眼科复核与最终临床处置</text>
+  <rect x="642" y="1002" width="484" height="96" rx="14" fill="#ffffff" stroke="#5b89c4" stroke-width="2.0" stroke-dasharray="7,4"/>
+  <text x="884.0" y="1037.6" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="17.8" font-weight="700" fill="#0f2942">6. 是否进入人工眼科复核队列？（~10% 名额）</text>
+  <text x="884.0" y="1064.6" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="14.6" font-weight="400" fill="#334b63">按验证校准风险分排序 + 持续不可判读病例强制入队</text>
+  <rect x="1164" y="980" width="698" height="144" rx="12" fill="#eef9f1" stroke="#7dc495" stroke-width="1.4"/>
+  <text x="1182.0" y="1004.7" text-anchor="start" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="15.2" font-weight="700" fill="#145930">✓ 已定稿：10% 复核分流策略（按现实 85% 灵敏 / 95% 特异医生核算）</text>
+  <text x="1182.0" y="1031.7" text-anchor="start" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="13.8" font-weight="400" fill="#234a34">• 防失明优先（判阴边界优先，默认）：干净集漏诊砍半（84.8% → 92.5%）</text>
+  <text x="1198.0" y="1054.7" text-anchor="start" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="13.8" font-weight="400" fill="#234a34">CoFe / ArcNet 退化（剔除镜像 5,213 眼）检出率升至 83.0% / 68.7%</text>
+  <text x="1182.0" y="1077.7" text-anchor="start" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="13.8" font-weight="400" fill="#234a34">• 控转诊平衡（灰区不确定度）：漏诊误报双降（干净集 88.0% / 95.8%）</text>
+  <text x="1182.0" y="1100.7" text-anchor="start" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="13.8" font-weight="400" fill="#234a34">• 随机抽查增益微弱；校准分数边界排序即够强，无需叠加双模型分歧</text>
+  <path d="M 1126 1050 L 1164 1050" fill="none" stroke="#7dc495" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4,3"/>
+  <path d="M 748 1098 L 748 1152 L 314 1152 L 314 1196" fill="none" stroke="#2d6da8" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr-accent)"/>
+  <rect x="372.0" y="1136.0" width="320" height="32" rx="16.0" fill="#fff4e5" stroke="#e5b56b" stroke-width="1.3"/>
+  <text x="532" y="1156.9" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="14.2" font-weight="600" fill="#7a4408">约 10% 边界选中，或持续不可判读</text>
+  <rect x="76" y="1196" width="476" height="82" rx="14" fill="#e9f3fe" stroke="#8eb9e8" stroke-width="1.8"/>
+  <text x="314.0" y="1225.1" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="17.8" font-weight="700" fill="#0f2942">7A. 建立本地复核任务包</text>
+  <text x="314.0" y="1252.1" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="14.6" font-weight="400" fill="#334b63">保存高清原图、重拍动作日志、局部质量与校准风险分</text>
+  <path d="M 314 1278 L 314 1310" fill="none" stroke="#2d6da8" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr-accent)"/>
+  <rect x="76" y="1310" width="476" height="100" rx="14" fill="#e9f3fe" stroke="#8eb9e8" stroke-width="1.8"/>
+  <text x="314.0" y="1335.6" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="17.8" font-weight="700" fill="#0f2942">7B. 有网时仅同步 ~10% 高清原图给远端医生</text>
+  <text x="314.0" y="1362.6" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="14.6" font-weight="400" fill="#334b63">相对全量传原图省 90% 流量（1,000 眼约 808 → 81 MB）</text>
+  <text x="314.0" y="1386.6" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="14.6" font-weight="400" fill="#334b63">眼科医生出具复核意见，必要时要求补充检查</text>
+  <rect x="594" y="1270" width="562" height="144" rx="12" fill="#fff8ec" stroke="#e0a54b" stroke-width="1.6" stroke-dasharray="7,4"/>
+  <text x="612.0" y="1294.7" text-anchor="start" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="15.2" font-weight="700" fill="#8a4b08">待临床落地建设与前瞻验证</text>
+  <text x="612.0" y="1321.7" text-anchor="start" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="13.8" font-weight="400" fill="#5c3b12">✓ 本地工作台与离线演示包已合入稳健阶段二与复核任务包导出</text>
+  <text x="612.0" y="1344.7" text-anchor="start" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="13.8" font-weight="400" fill="#5c3b12">① 远端医生端与回传：阅片界面、断点续传、复核状态同步（网络层）</text>
+  <text x="612.0" y="1367.7" text-anchor="start" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="13.8" font-weight="400" fill="#5c3b12">② 前瞻临床验证：真实站点连续入组，检验真机重拍与真医生复核</text>
+  <text x="612.0" y="1390.7" text-anchor="start" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="13.8" font-weight="400" fill="#5c3b12">③ 域偏移与实拍监控：真实复杂模糊（Real Fundus）与未见设备校准</text>
+  <path d="M 552 1360 L 594 1360" fill="none" stroke="#e0a54b" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4,3"/>
+  <path d="M 1020 1098 L 1020 1152 L 1490 1152 L 1490 1208" fill="none" stroke="#5a718a" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+  <rect x="1155.0" y="1136.0" width="270" height="32" rx="16.0" fill="#eef5fd" stroke="#a8c7ea" stroke-width="1.3"/>
+  <text x="1290" y="1156.9" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="14.2" font-weight="600" fill="#1c4472">约 90% 高把握病例，未入复核</text>
+  <rect x="1266" y="1208" width="448" height="106" rx="14" fill="#e9f3fe" stroke="#8eb9e8" stroke-width="1.8"/>
+  <text x="1490.0" y="1236.6" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="17.8" font-weight="700" fill="#0f2942">7C. 直接采用本机离线自动筛查结论</text>
+  <text x="1490.0" y="1263.6" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="14.6" font-weight="400" fill="#334b63">0 远程高清原图上传 · 0 医生阅片占用</text>
+  <text x="1490.0" y="1287.6" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="14.6" font-weight="400" fill="#334b63">立即归档并输出筛查记录</text>
+  <rect x="766" y="1448" width="388" height="56" rx="14" fill="#ffffff" stroke="#5b89c4" stroke-width="2.0" stroke-dasharray="7,4"/>
+  <text x="960.0" y="1479.6" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="17.8" font-weight="700" fill="#0f2942">8. 最终临床处置</text>
+  <path d="M 314 1410 L 314 1476 L 766 1476" fill="none" stroke="#5a718a" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+  <path d="M 1490 1314 L 1490 1476 L 1154 1476" fill="none" stroke="#5a718a" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+  <path d="M 960 1504 L 960 1584" fill="none" stroke="#5a718a" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+  <path d="M 960 1522 L 350 1522 L 350 1584" fill="none" stroke="#5a718a" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+  <path d="M 960 1522 L 1570 1522 L 1570 1584" fill="none" stroke="#5a718a" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+  <rect x="224.0" y="1536.0" width="252" height="30" rx="15.0" fill="#fdeeee" stroke="#e3a1a1" stroke-width="1.3"/>
+  <text x="350" y="1555.9" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="14.2" font-weight="600" fill="#8a2222">筛查阳性，或医生复核可疑</text>
+  <rect x="861.0" y="1536.0" width="198" height="30" rx="15.0" fill="#edf8f0" stroke="#93cca5" stroke-width="1.3"/>
+  <text x="960" y="1555.9" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="14.2" font-weight="600" fill="#185a31">可判读且筛查阴性</text>
+  <rect x="1454.0" y="1536.0" width="232" height="30" rx="15.0" fill="#fff4e5" stroke="#e5b56b" stroke-width="1.3"/>
+  <text x="1570" y="1555.9" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="14.2" font-weight="600" fill="#7a4408">重拍后仍无法可靠判读</text>
+  <rect x="80" y="1584" width="540" height="92" rx="14" fill="#fef6f6" stroke="#dc8c8c" stroke-width="1.8"/>
+  <rect x="81" y="1585" width="538" height="7" rx="3.5" fill="#c94a4a"/>
+  <text x="350.0" y="1626" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="18.0" font-weight="700" fill="#0f2942">建议进一步临床评估与确诊转诊</text>
+  <text x="350.0" y="1654" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="14.8" font-weight="400" fill="#334b63">对接合作眼科专科完成眼压、视野/OCT 确诊与规范干预</text>
+  <rect x="690" y="1584" width="540" height="92" rx="14" fill="#f4fbf6" stroke="#82c499" stroke-width="1.8"/>
+  <rect x="691" y="1585" width="538" height="7" rx="3.5" fill="#2d8a56"/>
+  <text x="960.0" y="1626" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="18.0" font-weight="700" fill="#0f2942">记录筛查结果，按既定方案随访</text>
+  <text x="960.0" y="1654" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="14.8" font-weight="400" fill="#334b63">保存本地筛查档案，通知受检者按周期常规复查</text>
+  <rect x="1300" y="1584" width="540" height="92" rx="14" fill="#fffaf0" stroke="#dfb060" stroke-width="1.8"/>
+  <rect x="1301" y="1585" width="538" height="7" rx="3.5" fill="#c97a16"/>
+  <text x="1570.0" y="1626" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="18.0" font-weight="700" fill="#0f2942">安排进一步成像或眼科临床检查</text>
+  <text x="1570.0" y="1654" text-anchor="middle" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Inter', system-ui, sans-serif" font-size="14.8" font-weight="400" fill="#334b63">如严重白内障混浊或重拍仍糊，绝不直接归为阴性</text>
 </svg>

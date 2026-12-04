@@ -31,20 +31,20 @@ Eye Sentinel focuses on three practical decisions in that setting:
 | **10% specialist triage** | 6,965 clean (697 reviewed) & 5,213 mirror-excluded CoFe / ArcNet (522 reviewed), simulated realistic reader (85% sens / 95% spec) | **Borderline-negative priority** halves clean misses (combined sensitivity **84.8% → 92.5%**, spec 92.8%) and lifts CoFe / ArcNet sensitivity to **83.0% / 68.7%**. **Gray-zone uncertainty** reaches **88.0% sens / 95.8% spec** on clean eyes. Syncs full-res originals for only 10% of eyes (**−90%** upload volume vs. syncing all originals). | [Human-review triage (EN)](docs/progress/2026-12-02/robust-stage2-audit/robust-audit.en.md) |
 
 **Scope and boundaries:**
-- The packaged desktop demo demonstrates the complete local capture, retake-guidance, comparison, and JSON export workflow using the frozen December 1 workbench models. The screening-value action heads, December 2 paired-degradation robust classifier, and 10% specialist queue were evaluated separately on retrospective cohorts and remain to be merged into the client.
+- The local workbench (`app/`) and packaged offline CPU demo integrate active capture guidance, the December 2 paired-degradation Robust Field-Adaptive Stage-2 classifier (`Robust-B0` + `Robust-ResGlobal-320` / `Robust-ResDisc-2.0x`, frozen $\tau_{95}=0.735$), 10% specialist triage (`borderline_negative` or `gray_zone_uncertainty`), and local JSON review-packet export. The separate 54-head screening-value action models were evaluated in standalone replay benchmarks; the live workbench uses the regional detail-gain heads for real-time capture guidance.
 - Retake transitions were evaluated with controlled and optical-degradation replay. On real same-eye pairs at $\tau_{95}$, 18 HRF pairs had 6 classification flips before and after robust training (at threshold 0.5, flips dropped from 22.2% to 11.1%), while on 120 Real Fundus pairs the robust model had 6 flips versus 2 for B0.
-- The remote specialist grading portal, resumable upload/return state management, and prospective multi-site clinical trial with consecutive enrollment are the next implementation and validation phases (see [December 3 review](docs/progress/2026-12-03/project-review.en.md) and [Next steps](docs/operations/next-steps.en.md)).
+- The remote specialist grading portal (network upload/return layer) and prospective multi-site clinical trial with consecutive enrollment are the next implementation and validation phases (see [December 3 review](docs/progress/2026-12-03/project-review.en.md) and [Next steps](docs/operations/next-steps.en.md)).
 
 ## Try the Prototype (Official Release)
 
-Download the portable offline demo from the [**`demo-2026-12-03` GitHub Release**](https://github.com/henryhuge423/aiml26/releases/tag/demo-2026-12-03). The interface opens in English, switches to Chinese with one click, runs locally on CPU with no internet required after extraction, and includes four synthetic same-eye cases (blur, low exposure, obstruction, and persistent blur).
+Download the portable offline demo from the [**`demo-2026-12-03` GitHub Release**](https://github.com/henryhuge423/aiml26/releases/tag/demo-2026-12-03). The interface opens in English, switches to Chinese with one click, runs the integrated active-capture + Robust Stage-2 + 10% specialist triage workflow locally on CPU with no internet required after extraction, and includes four synthetic same-eye cases (blur, low exposure, obstruction, and persistent blur).
 
 | Package | Size | How to start | Verification status |
 |---|---:|---|---|
-| `eye-sentinel-demo-windows-x64.zip` | 125.9 MB | Extract and double-click `Start Demo.cmd` | Verified on Windows x64 (all 4 cases + UI audit) |
-| `eye-sentinel-demo-linux-x64.tar.gz` | 170.5 MB | Extract and run `./start-demo.sh` | Verified on Ubuntu 24.04 (WSL) |
-| `eye-sentinel-demo-macos-arm64.tar.gz` | 164.5 MB | Extract on Apple Silicon (macOS 14+) and open `Start Demo.command` | Architecture & packaging verified; native Mac run pending |
-| `eye-sentinel-demo.zip` | 44.1 MB | Extract (Python 3.11 / 3.12); run `Start Demo.cmd` or `start_demo.py` | Lightweight Python setup bundle |
+| `eye-sentinel-demo-windows-x64.zip` | 299.5 MB | Extract and double-click `Start Demo.cmd` | Verified on Windows x64 (all 4 cases + Stage-2 triage + UI audit) |
+| `eye-sentinel-demo-linux-x64.tar.gz` | 344.5 MB | Extract and run `./start-demo.sh` | Built from verified Linux x64 wheel cache & CPython runtime |
+| `eye-sentinel-demo-macos-arm64.tar.gz` | 338.5 MB | Extract on Apple Silicon (macOS 14+) and open `Start Demo.command` | Architecture & packaging verified; native Mac run pending |
+| `eye-sentinel-demo.zip` | 218.1 MB | Extract (Python 3.11 / 3.12); run `Start Demo.cmd` or `start_demo.py` | Standalone Python bundle with ONNX weights |
 
 Verify downloads with `SHA256SUMS.txt` attached to the release.
 

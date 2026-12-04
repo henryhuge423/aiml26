@@ -12,6 +12,10 @@ const partLabels = {
   inferior: ['Lower disc rim', '下方盘缘邻域'],
   center: ['Disc center', '视盘中央']
 };
+const routeLabels = {
+  robust_resglobal_320: ['Full-field → Robust-ResGlobal-320', '全幅眼底 → Robust-ResGlobal-320'],
+  robust_resdisc_2x: ['Pre-cropped / fallback → Robust-ResDisc-2.0×', '预裁剪/回退 → Robust-ResDisc-2.0×']
+};
 const englishGuidance = {
   localization: ['Optic disc could not be located', 'Reframe to include the disc and surrounding rim. Confirm the eye before retaking.'],
   coverage: ['Disc area is cut off', 'Include the full disc and about one disc diameter of surrounding retina.'],
@@ -47,6 +51,9 @@ function actionAdvice(active) {
 function partName(part) {
   return partLabels[part.key] ? l(...partLabels[part.key]) : part.label;
 }
+function routeName(route) {
+  return routeLabels[route] ? l(...routeLabels[route]) : route;
+}
 function guidanceText(hint, index) {
   return l(englishGuidance[hint.code]?.[index] ?? l('Check image quality', '检查图像质量'), index ? hint.advice : hint.title);
 }
@@ -60,8 +67,43 @@ function errorText(message) {
   return l(message, chineseErrors[message] ?? message);
 }
 function calibrationText(value) {
+  if (value?.includes('2,046-image')) {
+    return l(value, '2,046 张多来源验证集冻结阈值 τ₉₅ = 0.735（95% 验证特异度）；成对退化稳健阶段二模型。');
+  }
   const label = 'AIROGS-light-v2 validation, 767 images; negative-score 95th percentile; research threshold';
   return value === label ? l(label, 'AIROGS-light-v2 验证集（767 张），研究阈值取阴性分数的第 95 百分位。') : value;
+}
+function triageSummary(triage) {
+  if (!triage) return null;
+  if (triage.disposition === 'further_imaging_or_exam') {
+    return {
+      cls: 'review',
+      title: l('Mandatory specialist / further exam (ungradable)', '强制人工复核 / 进一步检查（无法可靠判读）'),
+      detail: l('Never clear an ungradable eye as negative. Save the local review packet for clinical follow-up.', '不可将无法判读的照片归为阴性。请保留复核任务包并安排进一步眼科检查。')
+    };
+  }
+  if (triage.disposition === 'specialist_review') {
+    const why = triage.reason === 'borderline_negative'
+      ? l('Selected by 10% borderline-negative priority to prevent missed glaucoma. Sync full-res original when online.', '命中 10% 判阴边界优先规则（防漏诊）。有网时仅需同步本例高清原图给远端眼科医生。')
+      : l('Selected by 10% gray-zone uncertainty rule. Sync full-res original when online.', '命中 10% 灰区不确定度规则。有网时仅需同步本例高清原图给远端眼科医生。');
+    return {
+      cls: 'review',
+      title: l('Queued for 10% specialist review', '进入 10% 人工眼科复核队列'),
+      detail: why
+    };
+  }
+  if (triage.disposition === 'refer_clinical_exam') {
+    return {
+      cls: 'refer',
+      title: l('Refer for confirmatory clinical exam', '建议进一步临床评估与确诊转诊'),
+      detail: l('High-confidence screen positive above frozen τ₉₅ = 0.735. Auto-cleared locally (no remote grading slot needed).', '高于冻结主阈值 τ₉₅ = 0.735。本机直接输出转诊建议，无需占用复核名额。')
+    };
+  }
+  return {
+    cls: 'clear',
+    title: l('Auto-cleared locally: routine follow-up', '本机自动通过：按既定方案随访'),
+    detail: l('Gradable, high-confidence screen negative (~90% auto-cleared; 0 remote image upload).', '可判读且高把握阴性（约 90% 本地直接出结果，0 远程高清传图）。')
+  };
 }
 function renderConnection() {
   const labels = {
@@ -88,7 +130,10 @@ function render(){
   $('capture-panel').hidden=false;
   localStorage.setItem('eye-sentinel-session',session.id);
   $('metadata-panel').hidden=true;$('new-session').hidden=false;$('session-bar').hidden=false;
-  $('session-bar').replaceChildren(text('strong',session.subject),text('span',session.eye==='right'?l("Right eye (OD)", "右眼 OD"):l("Left eye (OS)", "左眼 OS")),text('span',session.device),text('span',session.operator));
+  const policyLabel = session.triage_policy === 'gray_zone_uncertainty'
+    ? l('Triage: Gray-zone 10%', '复核策略：灰区 10%')
+    : l('Triage: Borderline-neg 10%', '复核策略：判阴边界 10%');
+  $('session-bar').replaceChildren(text('strong',session.subject),text('span',session.eye==='right'?l("Right eye (OD)", "右眼 OD"):l("Left eye (OS)", "左眼 OS")),text('span',session.device),text('span',session.operator),text('span',policyLabel));
   const count=session.captures.length;
   $('heading').textContent=session.closed?l("Session finished", "采集记录已完成"):count?l("Review this session", "检查本次采集"):l("Upload the first photo", "上传首拍照片");
   $('step-1').classList.remove('current');$('step-2').classList.toggle('current',!session.closed);$('step-3').classList.toggle('current',session.closed);
@@ -117,24 +162,53 @@ function render(){
     if(active?.action_gains){Object.entries(active.action_gains).forEach(([key,gain])=>{if(gain!=null)metric(actionName(key),gainPoints(gain));});}
     q.guidance.forEach(h=>{const hint=text('div','','hint');hint.append(text('strong',guidanceText(h,0)),text('p',guidanceText(h,1)));details.append(hint);});
     if(!q.guidance.length)details.append(text('div',actionAdvice(active)||l("Analysis complete. Review the model output or continue capturing.", "自动分析完成，可直接查看筛查结果或继续拍摄。"),'positive-hint'));
-    const modelDetails=document.createElement('details');modelDetails.append(text('summary',l("Model scores and calibration", "查看模型分数与说明")),text('p',l(`Local log sharpness: ${q.local_sharpness===null?'—':q.local_sharpness.toFixed(2)}. Compare within the same eye.`, `局部对数锐度：${q.local_sharpness===null?'—':q.local_sharpness.toFixed(2)}；仅用于同眼照片比较。`)),text('p',l(`Whole-image quality score: ${q.whole_q===null?'—':q.whole_q.toFixed(3)}.`, `整图质量分：${q.whole_q===null?'—':q.whole_q.toFixed(3)}。不使用统一质量门槛。`)),text('p',l(`Model score: ${capture.disease.score.toFixed(4)}. Research threshold: ${capture.disease.threshold.toFixed(4)}. The score is uncalibrated for population risk.`, `疾病模型分数：${capture.disease.score.toFixed(4)}；研究判阳门槛：${capture.disease.threshold.toFixed(4)}。分数不是患病概率。`)),text('p',calibrationText(capture.disease.calibration)));details.append(modelDetails);
+    const d = capture.disease;
+    const modelDetails=document.createElement('details');
+    modelDetails.append(
+      text('summary',l("Model scores & robust Stage-2 details", "查看模型分数与稳健阶段二详情")),
+      text('p',l(`Local log sharpness: ${q.local_sharpness===null?'—':q.local_sharpness.toFixed(2)}. Compare within the same eye.`, `局部对数锐度：${q.local_sharpness===null?'—':q.local_sharpness.toFixed(2)}；仅用于同眼照片比较。`)),
+      text('p',l(`Whole-image quality score: ${q.whole_q===null?'—':q.whole_q.toFixed(3)}.`, `整图质量分：${q.whole_q===null?'—':q.whole_q.toFixed(3)}。不使用统一质量门槛。`)),
+      text('p',l(`Stage-2 score: ${d.score.toFixed(4)} (threshold τ₉₅ = ${d.threshold.toFixed(4)}).`, `稳健阶段二分数：${d.score.toFixed(4)}（冻结阈值 τ₉₅ = ${d.threshold.toFixed(4)}）。`))
+    );
+    if(d.stage2){
+      modelDetails.append(
+        text('p',l(`Field route: ${routeName(d.route)}. Robust-B0 initial z₀ = ${d.z0.toFixed(3)} (p₀ = ${d.b0_score.toFixed(3)}), bounded residual Δ = ${d.delta>=0?'+':''}${d.delta.toFixed(3)} (|Δ| < ${d.alpha_max}).`, `视野路由：${routeName(d.route)}。稳健 B0 初读 z₀ = ${d.z0.toFixed(3)}（p₀ = ${d.b0_score.toFixed(3)}），有界残差 Δ = ${d.delta>=0?'+':''}${d.delta.toFixed(3)}（|Δ| < ${d.alpha_max}）。`))
+      );
+    }
+    modelDetails.append(text('p',calibrationText(d.calibration)));
+    details.append(modelDetails);
     $('rating-photo').textContent=l(`Photo ${activePhoto+1}`, `第 ${activePhoto+1} 张照片`);$('rating-items').replaceChildren();
     Object.entries(items()).forEach(([key,label])=>{const row=text('label','','rating-row');row.append(text('span',label));const select=document.createElement('select');select.name=key;select.disabled=session.closed;[['U',l("Unsure", "不确定")],['Y',l("Yes", "可以")],['N',l("No", "不可以")]].forEach(([value,label])=>{const option=text('option',label);option.value=value;select.append(option);});select.value=q.requirements[key];row.append(select);$('rating-items').append(row);});
     $('ratings').querySelector('button').hidden=session.closed;
   }
   const decision=session.decision;const selected=count?session.captures[decision.best_capture_index]:null;const active=selected?.active_quality;
-  const states={retake:[l("Suggested retake", "建议下一次拍摄"),actionAdvice(active)||l("Follow the guidance and upload a new photo of the same eye.", "根据提示调整拍摄，上传同一只眼的新照片。")],analyze:[l("Analysis complete", "自动分析已完成"),l("Review the model output and finish when ready.", "当前照片的筛查结果已计算，可以完成记录。")]};
+  const states={retake:[l("Suggested retake", "建议下一次拍摄"),actionAdvice(active)||l("Follow the guidance and upload a new photo of the same eye.", "根据提示调整拍摄，上传同一只眼的新照片。")],analyze:[l("Analysis complete", "自动分析已完成"),l("Review the robust screening output and disposition.", "离线稳健筛查与分流建议已生成，可完成并导出记录。")]};
   const state=decision?states[decision.action]:[l("Waiting for first photo", "等待首拍照片"),l("Upload a photograph of this eye to begin.", "上传本只眼的照片后开始检查。")];$('decision-title').textContent=state[0];$('decision-text').textContent=state[1];
   if(session.closed){
     $('decision-title').textContent=l("Session finished", "记录已完成");
-    $('decision-text').textContent=l("Export the capture log and model results.", "可导出拍摄记录和模型结果。");
+    $('decision-text').textContent=l("Export the review packet or full session log.", "可导出复核任务包或完整采集与模型记录。");
   }
-  $('decision-result').hidden=!count;if(count)$('decision-result').textContent=decision.result==='screen_positive'?l("Research screening result: positive", "筛查判阳 · 建议临床评估"):l("Research screening result: negative", "筛查判阴");
+  $('decision-result').hidden=!count;
+  if(count){
+    $('decision-result').textContent=decision.result==='screen_positive'
+      ? l(`Screen positive (${selected.disease.score.toFixed(3)} > τ₉₅)`, `筛查判阳（${selected.disease.score.toFixed(3)} > τ₉₅）`)
+      : l(`Screen negative (${selected.disease.score.toFixed(3)} ≤ τ₉₅)`, `筛查判阴（${selected.disease.score.toFixed(3)} ≤ τ₉₅）`);
+  }
+  const triageInfo = count ? triageSummary(decision.triage) : null;
+  $('triage-box').hidden = !triageInfo;
+  if(triageInfo){
+    $('triage-box').className = `triage-card ${triageInfo.cls}`;
+    $('triage-box').replaceChildren(text('strong', triageInfo.title), text('p', triageInfo.detail));
+    if(selected?.disease?.route){
+      $('triage-box').append(text('span', routeName(selected.disease.route), 'route-chip'));
+    }
+  }
   if(count&&decision.action==='retake'&&active?.expected_gain!=null)$('decision-title').textContent=l(`${actionName(active.recommended_action)} · predicted ${gainPoints(active.expected_gain)}`, `${actionName(active.recommended_action)} · 预计 ${gainPoints(active.expected_gain)}`);
   $('finish').hidden=!count||session.closed;$('finish').textContent=l("Finish session", "完成当前分析");
   $('comparison-panel').hidden=count<2;
-  if(count>=2){const comparison=$('comparison-details');comparison.replaceChildren();const first=session.captures[0];const a=first.active_quality?.capture_quality_index??first.active_quality?.detail_index,b=selected.active_quality?.capture_quality_index??selected.active_quality?.detail_index;if(a!=null&&b!=null)comparison.append(text('p',l(`Photo selection score: first ${(100*a).toFixed(1)} → selected ${(100*b).toFixed(1)} (${gainPoints(b-a)}).`, `保留结果：首拍 ${ (100*a).toFixed(1)} → 保留照片 ${(100*b).toFixed(1)}；改善 ${b>=a?'+':''}${(100*(b-a)).toFixed(1)} 分。`)));comparison.append(text('p',l(`Selected photo ${decision.best_capture_index+1}. Model score: first ${first.disease.score.toFixed(3)}, selected ${selected.disease.score.toFixed(3)}.`, `系统保留第 ${decision.best_capture_index+1} 张照片；首拍模型分数 ${first.disease.score.toFixed(3)}，保留照片 ${selected.disease.score.toFixed(3)}。`),'muted'));}
-  $('export').hidden=!count;$('export').href=`/api/sessions/${session.id}/export`;
+  if(count>=2){const comparison=$('comparison-details');comparison.replaceChildren();const first=session.captures[0];const a=first.active_quality?.capture_quality_index??first.active_quality?.detail_index,b=selected.active_quality?.capture_quality_index??selected.active_quality?.detail_index;if(a!=null&&b!=null)comparison.append(text('p',l(`Photo selection score: first ${(100*a).toFixed(1)} → selected ${(100*b).toFixed(1)} (${gainPoints(b-a)}).`, `保留结果：首拍 ${(100*a).toFixed(1)} → 保留照片 ${(100*b).toFixed(1)}；改善 ${b>=a?'+':''}${(100*(b-a)).toFixed(1)} 分。`)));comparison.append(text('p',l(`Selected photo ${decision.best_capture_index+1}. Stage-2 score: first ${first.disease.score.toFixed(3)}, selected ${selected.disease.score.toFixed(3)}.`, `系统保留第 ${decision.best_capture_index+1} 张照片；首拍稳健分数 ${first.disease.score.toFixed(3)}，保留照片 ${selected.disease.score.toFixed(3)}。`),'muted'));}
+  $('review-packet').hidden=!count;if(count)$('review-packet').href=`/api/sessions/${session.id}/review-packet`;
+  $('export').hidden=!count;if(count)$('export').href=`/api/sessions/${session.id}/export`;
 }
 $('metadata').onsubmit=async e=>{e.preventDefault();busy(true);try{const data=Object.fromEntries(new FormData(e.target));data.max_retakes=Number(data.max_retakes);session=await api('/api/sessions',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});render();}catch(error){toast(errorText(error.message));}finally{busy(false);}};
 $('capture-action').addEventListener('change', syncUpload);
