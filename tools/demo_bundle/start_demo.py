@@ -38,7 +38,7 @@ def open_when_ready(server, address):
     while server.poll() is None:
         try:
             with opener.open(address + "api/health", timeout=0.5):
-                webbrowser.open(address)
+                webbrowser.open(address + "capture")
                 return
         except (urllib.error.URLError, TimeoutError):
             try:

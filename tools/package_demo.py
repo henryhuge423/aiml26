@@ -6,9 +6,6 @@ import shutil
 import subprocess
 import tempfile
 
-import numpy as np
-from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageOps
-
 from package_model_release import ROOT, write_bundle
 from export_demo_inference import export_inference_weights
 
@@ -20,6 +17,9 @@ APPLICATION_FILES = (
     "app/compact_hist.py",
     "app/server.py",
     "app/static/index.html",
+    "app/static/landing.html",
+    "app/static/website.js",
+    "app/static/demo-data.js",
     "app/static/app.js",
     "app/static/style.css",
     "app/static/active.css",
@@ -33,60 +33,6 @@ APPLICATION_FILES = (
     "training/disc_regions.py",
     "training/triage.py",
 )
-
-
-def make_sample_photos(output):
-    """Draw same-eye pairs that exercise distinct image-quality scenarios."""
-    side = 640
-    grid_y, grid_x = np.mgrid[:side, :side]
-    distance = np.hypot(grid_x - 318, grid_y - 317)
-    rng = np.random.default_rng(41)
-    falloff = np.maximum(0, 1 - (distance / 330) ** 2)
-    disc = np.exp(-((grid_x - 433) ** 2 + (grid_y - 303) ** 2) / (2 * 32 ** 2))
-    texture = rng.normal(0, 1.5, (side, side))
-    center = np.exp(-((grid_x - 275) ** 2 + (grid_y - 326) ** 2) / (2 * 55 ** 2))
-    channels = (
-        (105 + 92 * falloff + 99 * disc - 27 * center) + texture,
-        (32 + 53 * falloff + 126 * disc - 17 * center) + texture,
-        (20 + 29 * falloff + 66 * disc - 8 * center) + texture,
-    )
-    retina = Image.fromarray(np.uint8(np.clip(np.stack(channels, axis=-1), 0, 255)))
-    drawing = ImageDraw.Draw(retina)
-    travel = np.linspace(0, 1, 48)
-    for angle in np.linspace(0, 2 * np.pi, 13, endpoint=False):
-        length = rng.uniform(112, 349)
-        perspective = angle + 0.3 * np.sin(travel * np.pi)
-        x = 429 + np.cos(perspective) * travel * length
-        y = 304 + np.sin(perspective) * travel * length
-        path = list(zip(x, y))
-        drawing.line(path, fill=(126, 48, 36), width=4, joint="curve")
-        branch_x = x[21] + np.cos(angle + 0.4) * travel * (length / 2)
-        branch_y = y[21] + np.sin(angle + 0.4) * travel * (length / 2)
-        drawing.line(list(zip(branch_x, branch_y)), fill=(126, 48, 36), width=2)
-    pixels = np.asarray(retina).copy()
-    pixels[distance >= 302] = (13, 12, 12)
-    retina = Image.fromarray(pixels).filter(ImageFilter.GaussianBlur(0.6))
-    dimmed_eye = ImageOps.mirror(retina)
-    framed_eye = retina.rotate(12, fillcolor=(13, 12, 12), resample=Image.Resampling.BICUBIC)
-    obstructed_eye = framed_eye.copy()
-    ImageDraw.Draw(obstructed_eye).polygon(
-        [(327, 0), (639, 0), (639, 639), (500, 639), (405, 390)],
-        fill=(13, 12, 12),
-    )
-    soft_eye = ImageOps.mirror(framed_eye)
-    pairs = {
-        "focus": (retina.filter(ImageFilter.GaussianBlur(4.6)), retina),
-        "exposure": (ImageEnhance.Brightness(dimmed_eye).enhance(0.42), dimmed_eye),
-        "framing": (obstructed_eye, framed_eye),
-        "persistent": (
-            soft_eye.filter(ImageFilter.GaussianBlur(7.0)),
-            soft_eye.filter(ImageFilter.GaussianBlur(6.4)),
-        ),
-    }
-    output.mkdir()
-    for name, (first, retake) in pairs.items():
-        first.save(output / f"{name}-first.jpg", quality=90)
-        retake.save(output / f"{name}-retake.jpg", quality=90)
 
 
 def main():
@@ -111,9 +57,8 @@ def main():
         for filename in ("README.md", "Start Demo.cmd", "start_demo.py", "requirements.txt"):
             shutil.copyfile(TEMPLATE / filename, bundle_root / filename)
         site = bundle_root / "app/static"
-        shutil.copyfile(TEMPLATE / "landing.html", site / "landing.html")
-        shutil.copyfile(TEMPLATE / "cases.css", site / "cases.css")
-        make_sample_photos(site / "samples")
+        for directory in ("demo-assets", "workbench-samples"):
+            shutil.copytree(ROOT / "app/static" / directory, site / directory)
         files = [file.relative_to(bundle_root).as_posix() for file in bundle_root.rglob("*") if file.is_file()]
         checksum = write_bundle(
             output,
@@ -124,7 +69,7 @@ def main():
                 "purpose": "Standalone local capture, robust Stage-2 screening, and 10% triage demo",
                 "model_config": args.config,
                 "artifacts": config["artifacts"],
-                "demo_images": "Synthetic illustrations generated during packaging",
+                "demo_images": "Real retinal photographs for live analysis and same-eye replay",
             },
             source_root=bundle_root,
         )

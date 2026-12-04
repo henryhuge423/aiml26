@@ -11,7 +11,7 @@ from PIL import Image, ImageOps, UnidentifiedImageError
 from fastapi import FastAPI, UploadFile, File, Form, HTTPException
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 from training.capture_quality import readability_status
 from training.active_capture import active_workflow_decision
 from training.triage import build_review_packet, evaluate_specialist_triage
@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class NewSession(BaseModel):
     subject: str = Field(min_length=1, max_length=80)
-    eye: str = Field(pattern='^(left|right)$')
+    eye: str = Field(pattern='^(left|right|unknown)$')
     device: str = Field(min_length=1, max_length=80)
     operator: str = Field(min_length=1, max_length=80)
     max_retakes: int = Field(default=2, ge=0, le=3)
@@ -30,6 +30,13 @@ class NewSession(BaseModel):
         default='borderline_negative',
         pattern='^(borderline_negative|gray_zone_uncertainty)$',
     )
+    sample_id: str | None = Field(default=None, max_length=40, pattern='^[a-z0-9-]+$')
+
+    @model_validator(mode='after')
+    def require_eye_for_user_uploads(self):
+        if self.eye == 'unknown' and not self.sample_id:
+            raise ValueError('Select the eye for this session')
+        return self
 
 
 class Rating(BaseModel):
@@ -108,7 +115,7 @@ def create_app(storage=None, engine=None):
         record = dict(
             id=uuid.uuid4().hex,
             created_at=now(),
-            **data.model_dump(),
+            **data.model_dump(exclude_none=True),
             closed=False,
             captures=[],
             events=[],

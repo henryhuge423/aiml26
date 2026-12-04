@@ -1,0 +1,86 @@
+[
+  {
+    "id": "routine-follow-up",
+    "en": "Routine follow-up",
+    "zh": "常规随访",
+    "source": "CRFO",
+    "eye": "left",
+    "image": "/workbench-samples/routine-follow-up.jpg"
+  },
+  {
+    "id": "referral",
+    "en": "Clinical referral",
+    "zh": "进一步临床评估",
+    "source": "CRFO",
+    "eye": "left",
+    "image": "/workbench-samples/referral.jpg"
+  },
+  {
+    "id": "borderline-negative",
+    "en": "Borderline negative",
+    "zh": "判阴边界",
+    "source": "FIVES",
+    "eye": "unknown",
+    "image": "/workbench-samples/borderline-negative.jpg"
+  },
+  {
+    "id": "gray-zone-positive",
+    "en": "Gray-zone positive",
+    "zh": "灰区判阳",
+    "source": "HRF same-eye",
+    "eye": "unknown",
+    "image": "/workbench-samples/gray-zone-positive.jpg"
+  },
+  {
+    "id": "refocus",
+    "en": "Refocus suggested",
+    "zh": "建议重新对焦",
+    "source": "Real Fundus",
+    "eye": "unknown",
+    "image": "/workbench-samples/refocus.jpg",
+    "retake": "/workbench-samples/refocus-second.jpg"
+  },
+  {
+    "id": "low-exposure",
+    "en": "Adjust exposure",
+    "zh": "建议调整曝光",
+    "source": "HRF same-eye",
+    "eye": "unknown",
+    "image": "/workbench-samples/low-exposure.jpg",
+    "retake": "/workbench-samples/low-exposure-second.jpg"
+  },
+  {
+    "id": "obstruction-check",
+    "en": "Check obstruction",
+    "zh": "建议检查遮挡",
+    "source": "HRF same-eye",
+    "eye": "unknown",
+    "image": "/workbench-samples/obstruction-check.jpg",
+    "retake": "/workbench-samples/obstruction-check-second.jpg"
+  },
+  {
+    "id": "persistent-low-light",
+    "en": "Low light in both photos",
+    "zh": "两张照片均欠曝",
+    "source": "HRF same-eye",
+    "eye": "unknown",
+    "image": "/workbench-samples/persistent-low-light.jpg",
+    "retake": "/workbench-samples/persistent-low-light-second.jpg"
+  },
+  {
+    "id": "partial-field",
+    "en": "Partial view of the disc",
+    "zh": "视盘取景不完整",
+    "source": "FIVES",
+    "eye": "unknown",
+    "image": "/workbench-samples/partial-field.jpg"
+  },
+  {
+    "id": "ungradable",
+    "en": "Disc not located",
+    "zh": "未能定位视盘",
+    "source": "CRFO",
+    "eye": "left",
+    "image": "/workbench-samples/ungradable.jpg"
+  }
+]

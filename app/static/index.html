@@ -20,10 +20,22 @@
     <div class="sidebar-note"><strong data-zh="每只眼单独记录">Use one session per eye</strong><p data-zh="每次追加照片前，确认是同一受检者的同一只眼。">Confirm the participant and eye before adding each retake.</p></div>
   </aside>
   <section class="workspace">
-    <div class="page-heading"><h2 id="heading" data-zh="开始采集">Start a capture session</h2><button id="new-session" class="button secondary" hidden data-zh="新建记录">New session</button></div>
+    <details id="sample-panel" class="panel sample-panel" open>
+      <summary><span data-zh="试用真实眼底样例">Try a real retinal sample</span></summary>
+      <p class="sample-intro" data-zh="选一张照片，立即运行本机分析。带第二张照片的样例可以继续走同眼重拍流程。">Choose a photo to run the local workflow. Cases with a second photo let you try the same-eye retake.</p>
+      <label class="sample-policy"><span data-zh="样例复核策略">Triage rule for samples</span>
+        <select id="sample-policy">
+          <option value="borderline_negative" data-zh="防漏诊优先（判阴边界）">Miss-reduction (borderline negative)</option>
+          <option value="gray_zone_uncertainty" data-zh="控转诊平衡（灰区不确定度）">Balanced referrals (gray-zone)</option>
+        </select>
+      </label>
+      <div id="sample-gallery" class="sample-gallery"></div>
+      <p id="sample-status" class="sample-status" role="status" hidden></p>
+    </details>
+    <div class="page-heading"><h2 id="heading" data-zh="开始自己的采集记录">Start your own capture session</h2><button id="new-session" class="button secondary" hidden data-zh="新建记录">New session</button></div>
     <section id="metadata-panel" class="panel">
       <div class="panel-title"><h3 data-zh="采集信息">Session details</h3></div>
-      <form id="metadata">
+      <form id="metadata" novalidate>
         <div class="form-grid">
           <label><span data-zh="受检者编码">Participant code</span><input name="subject" required maxlength="80" placeholder="e.g. P001" data-zh-placeholder="例如 P001" autocomplete="off"></label>
           <label><span data-zh="眼别">Eye</span><select name="eye"><option value="right" data-zh="右眼 OD">Right eye (OD)</option><option value="left" data-zh="左眼 OS">Left eye (OS)</option></select></label>
@@ -37,7 +49,11 @@
     </section>
     <div id="session-bar" class="session-bar" hidden></div>
     <section id="capture-panel" class="panel capture-panel" hidden>
-      <div class="panel-title"><h3 id="capture-title"></h3><span id="budget" class="muted"></span></div>
+      <div class="panel-title"><h3 id="capture-title" tabindex="-1"></h3><span id="budget" class="muted"></span></div>
+      <div id="sample-retake" class="sample-retake" hidden>
+        <img id="retake-preview" alt="" width="64" height="64">
+        <div><p data-zh="已准备好这只眼的第二张照片。">A second photo of this eye is ready.</p><button id="run-retake" type="button" class="button secondary"></button></div>
+      </div>
       <div id="retake-controls" class="retake-controls" hidden>
         <label><span data-zh="本次重拍采取的动作">Action taken for this retake</span><select id="capture-action"><option value="" data-zh="请先选择实际采取的动作">Select what you changed before uploading</option><option value="refocus" data-zh="重新对焦">Refocus</option><option value="recenter" data-zh="调整取景">Reframe</option><option value="exposure" data-zh="调整曝光">Adjust exposure</option><option value="obstruction" data-zh="检查遮挡">Check for obstruction</option><option value="routine" data-zh="常规重拍">Routine retake</option></select></label>
         <label><span data-zh="补充记录（可选）">Notes (optional)</span><input id="capture-note" maxlength="1000" placeholder="e.g. Refocused on the disc edge" data-zh-placeholder="例如对焦到视盘边缘"></label>
@@ -54,8 +70,8 @@
     <section id="readability-panel" class="panel" hidden><details><summary data-zh="记录图像观察（可选）">Record image observations (optional)</summary><div class="panel-title"><h3 data-zh="观察记录">Observations</h3><span id="rating-photo" class="muted"></span></div><form id="ratings"><div id="rating-items" class="rating-items"></div><button class="button secondary" type="submit" data-zh="保存观察记录">Save observations</button></form></details></section>
   </section>
   <aside class="results">
-    <section class="panel quality-panel"><div class="panel-title"><h3 data-zh="局部细节与预计收益">Image detail and predicted gains</h3></div><div id="quality-empty" class="empty"><div aria-hidden="true">◉</div><p data-zh="上传照片后查看视盘细节和各种重拍动作的预计收益。">Upload a photo to view optic disc detail and estimated gains from retaking it.</p></div><div id="quality-details" hidden></div></section>
     <section class="panel decision-panel"><p class="eyebrow" data-zh="下一步与处置">Next step &amp; disposition</p><h3 id="decision-title" data-zh="等待首拍照片">Waiting for first photo</h3><p id="decision-text" data-zh="建立采集记录后，上传这只眼的眼底照片。">Start a session to upload a retinal photograph.</p><div id="decision-result" role="status" hidden></div><div id="triage-box" class="triage-card" hidden></div><button id="finish" class="button primary wide" hidden data-zh="完成记录">Finish session</button><a id="review-packet" class="button secondary wide" hidden data-zh="导出复核任务包（JSON）">Export review packet (JSON)</a><a id="export" class="button secondary wide" hidden data-zh="导出完整记录（JSON）">Export full session (JSON)</a></section>
+    <section class="panel quality-panel"><div class="panel-title"><h3 data-zh="局部细节与预计收益">Image detail and predicted gains</h3></div><div id="quality-empty" class="empty"><div aria-hidden="true">◉</div><p data-zh="分析照片后查看视盘细节和重拍动作的预计收益。">Analyze a photo to see optic disc detail and estimated retake gains.</p></div><div id="quality-details" hidden></div></section>
     <p class="research-note" data-zh="研究演示。照片和记录保存在运行服务的电脑上，请使用获准用于研究的图像。模型分数仅用于研究。">Research prototype. Photos and sessions are stored on the computer running the service. Use images approved for research. Model scores are experimental.</p>
   </aside>
 </main>

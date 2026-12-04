@@ -1,6 +1,8 @@
 const $ = id => document.getElementById(id);
 const l = window.eyeLocale.translate;
 let session = null, activePhoto = 0, working = false, connection = 'connecting';
+let samples = [], sampleCatalogFailed = false;
+let toastMessage, toastTimer;
 const actionLabels = {
   refocus: ['Refocus', '重新对焦', 'Focus on the disc edge and steady the head and camera.'],
   exposure: ['Adjust exposure', '调整曝光', 'Adjust lighting and exposure to bring out disc detail.'],
@@ -37,7 +39,10 @@ const chineseErrors = {
   'Capture not found': '找不到照片',
   'Session closed': '采集记录已完成',
   'A capture is required': '请先上传一张照片',
-  'Failed to fetch': '无法连接本地服务'
+  'Cannot connect to the local service.': '无法连接本地服务。',
+  'Check the submitted information.': '请检查填写的信息。',
+  'The local service could not complete the request.': '本地服务未能完成请求。',
+  'The sample photo could not be loaded. Try another sample.': '无法载入样例照片，请尝试其他样例。'
 };
 function actionName(key) {
   const action = actionLabels[key];
@@ -49,7 +54,7 @@ function actionAdvice(active) {
   return l(action?.[2] ?? 'Check the image before retaking.', active.advice);
 }
 function partName(part) {
-  return partLabels[part.key] ? l(...partLabels[part.key]) : part.label;
+  return partLabels[part.key] ? l(...partLabels[part.key]) : l('Disc detail', '视盘细节');
 }
 function routeName(route) {
   return routeLabels[route] ? l(...routeLabels[route]) : route;
@@ -64,7 +69,7 @@ function errorText(message) {
   if (message.startsWith('Models unavailable:')) {
     return l('Model files are missing or invalid. Check the model setup and try again.', '模型文件缺失或校验失败。请检查模型安装后重试。');
   }
-  return l(message, chineseErrors[message] ?? message);
+  return l(message, chineseErrors[message]);
 }
 function calibrationText(value) {
   if (value?.includes('2,046-image')) {
@@ -79,13 +84,13 @@ function triageSummary(triage) {
     return {
       cls: 'review',
       title: l('Mandatory specialist / further exam (ungradable)', '强制人工复核 / 进一步检查（无法可靠判读）'),
-      detail: l('Never clear an ungradable eye as negative. Save the local review packet for clinical follow-up.', '不可将无法判读的照片归为阴性。请保留复核任务包并安排进一步眼科检查。')
+      detail: l('Save the review packet for further imaging or a clinical exam.', '请保留复核任务包，以便进一步拍摄或安排眼科检查。')
     };
   }
   if (triage.disposition === 'specialist_review') {
     const why = triage.reason === 'borderline_negative'
-      ? l('Selected by 10% borderline-negative priority to prevent missed glaucoma. Sync full-res original when online.', '命中 10% 判阴边界优先规则（防漏诊）。有网时仅需同步本例高清原图给远端眼科医生。')
-      : l('Selected by 10% gray-zone uncertainty rule. Sync full-res original when online.', '命中 10% 灰区不确定度规则。有网时仅需同步本例高清原图给远端眼科医生。');
+      ? l('This score falls within the borderline-negative review band. Export the review packet for follow-up.', '分数落在判阴边界复核区间，可导出任务包供人工复核。')
+      : l('This score falls within the gray-zone review band. Export the review packet for follow-up.', '分数落在灰区复核区间，可导出任务包供人工复核。');
     return {
       cls: 'review',
       title: l('Queued for 10% specialist review', '进入 10% 人工眼科复核队列'),
@@ -96,13 +101,13 @@ function triageSummary(triage) {
     return {
       cls: 'refer',
       title: l('Refer for confirmatory clinical exam', '建议进一步临床评估与确诊转诊'),
-      detail: l('High-confidence screen positive above frozen τ₉₅ = 0.735. Auto-cleared locally (no remote grading slot needed).', '高于冻结主阈值 τ₉₅ = 0.735。本机直接输出转诊建议，无需占用复核名额。')
+      detail: l('The screening score exceeds the cutoff and meets the selected rule for direct referral.', '筛查分数高于阈值，按所选规则直接建议转诊。')
     };
   }
   return {
     cls: 'clear',
-    title: l('Auto-cleared locally: routine follow-up', '本机自动通过：按既定方案随访'),
-    detail: l('Gradable, high-confidence screen negative (~90% auto-cleared; 0 remote image upload).', '可判读且高把握阴性（约 90% 本地直接出结果，0 远程高清传图）。')
+    title: l('Routine follow-up', '常规随访'),
+    detail: l('The selected photo is gradable and its score is below the specialist-review band.', '保留照片可判读，分数低于所选策略的人工复核区间。')
   };
 }
 function renderConnection() {
@@ -116,15 +121,142 @@ function renderConnection() {
 }
 const items = () => ({disc_complete:l("Entire optic disc is in frame", "整个视盘在画面内"),superior_rim:l("Upper rim is readable", "上方神经视网膜盘缘可判"),inferior_rim:l("Lower rim is readable", "下方神经视网膜盘缘可判"),cup_boundary:l("Cup boundary is readable", "视杯边界可判")});
 const text = (tag,value,className) => {const el=document.createElement(tag);el.textContent=value;if(className)el.className=className;return el;};
-function toast(message){$('toast').textContent=message;$('toast').hidden=false;setTimeout(()=>$('toast').hidden=true,6000);}
-async function api(path,options={}){const response=await fetch(path,options);if(!response.ok){const error=await response.json().catch(()=>({detail:l("Request failed", "请求失败")}));throw new Error(typeof error.detail==='string'?error.detail:l("Check the submitted information", "请检查填写的信息"));}return response.json();}
+function toast(message) {
+  toastMessage = message;
+  $('toast').textContent = message();
+  $('toast').hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { $('toast').hidden = true; }, 6000);
+}
+function requestError(error) {
+  const message = error.message;
+  const known = message.startsWith('Models unavailable:') || Object.hasOwn(chineseErrors, message);
+  toast(() => errorText(known ? message : 'The local service could not complete the request.'));
+}
+async function fetchLocal(path, options) {
+  try {
+    return await fetch(path, options);
+  } catch {
+    throw new Error('Cannot connect to the local service.');
+  }
+}
+async function api(path, options) {
+  const response = await fetchLocal(path, options);
+  if (response.ok) return response.json();
+  const {detail} = await response.json().catch(() => ({}));
+  if (typeof detail === 'string' && (Object.hasOwn(chineseErrors, detail) || detail.startsWith('Models unavailable:'))) {
+    throw new Error(detail);
+  }
+  if (response.status === 422) throw new Error('Check the submitted information.');
+  throw new Error('The local service could not complete the request.');
+}
+
+function createSession(data) {
+  return api('/api/sessions', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify(data)
+  });
+}
+function submitCapture(identity, file, action, note = '') {
+  const form = new FormData();
+  form.append('image', file);
+  form.append('action', action);
+  form.append('note', note);
+  return api(`/api/sessions/${identity}/captures`, {method: 'POST', body: form});
+}
+function showCapture(record) {
+  session = record;
+  activePhoto = record.captures.length - 1;
+  $('capture-action').value = '';
+  $('capture-note').value = '';
+  render();
+}
+async function sampleFile(path) {
+  const response = await fetchLocal(path);
+  if (!response.ok) throw new Error('The sample photo could not be loaded. Try another sample.');
+  const blob = await response.blob();
+  return new File([blob], path.split('/').pop(), {type: blob.type});
+}
+function activeSample() {
+  return samples.find(sample => sample.id === session?.sample_id);
+}
+function renderSamples() {
+  for (const [index, button] of Array.from($('sample-gallery').children).entries()) {
+    const sample = samples[index];
+    button.querySelector('strong').textContent = l(sample.en, sample.zh);
+    button.querySelector('small').textContent = sample.retake
+      ? l('Two photos', '两张同眼照片')
+      : l('Single photo', '单张照片');
+  }
+  const status = $('sample-status');
+  status.hidden = !working && !sampleCatalogFailed;
+  status.textContent = working
+    ? l('Running local analysis…', '正在本机分析…')
+    : l('Sample photos are unavailable. Reload the workbench to try again.', '样例照片暂不可用，请刷新工作台后重试。');
+  $('run-retake').textContent = l('Analyze second photo', '分析第二张照片');
+}
+async function runSample(sample) {
+  if (working || connection !== 'ready') return;
+  const policy = $('sample-policy').value;
+  busy(true);
+  try {
+    const file = await sampleFile(sample.image);
+    const record = await createSession({
+      subject: sample.id,
+      eye: sample.eye,
+      device: sample.source,
+      operator: 'Eye Sentinel',
+      max_retakes: sample.retake ? 1 : 0,
+      triage_policy: policy,
+      sample_id: sample.id
+    });
+    showCapture(await submitCapture(record.id, file, 'first_capture'));
+    $('sample-panel').open = false;
+    $('capture-title').focus();
+  } catch (error) {
+    requestError(error);
+  } finally {
+    busy(false);
+  }
+}
+async function loadSamples() {
+  try {
+    samples = await api('/workbench-samples/catalog.json');
+    for (const sample of samples) {
+      const button = text('button', '', 'sample-card');
+      button.type = 'button';
+      const image = document.createElement('img');
+      image.alt = '';
+      image.src = sample.image;
+      image.loading = 'lazy';
+      button.append(image, text('strong', ''), text('small', ''));
+      button.onclick = () => runSample(sample);
+      $('sample-gallery').append(button);
+    }
+  } catch {
+    sampleCatalogFailed = true;
+  }
+  renderSamples();
+  syncUpload();
+}
 const capacity=()=>1+(session?.max_retakes??1);
 function syncUpload() {
   const count = session?.captures.length ?? 0;
-  $('image-input').disabled = working || !session || session.closed || count >= capacity()
+  $('image-input').disabled = working || !session || Boolean(session.sample_id) || session.closed || count >= capacity()
     || (count > 0 && !$('capture-action').value);
+  const disableSamples = working || connection !== 'ready';
+  $('sample-policy').disabled = disableSamples;
+  $('sample-gallery').querySelectorAll('button').forEach(button => { button.disabled = disableSamples; });
+  $('run-retake').disabled = disableSamples;
 }
-function busy(value){working=value;$('busy').hidden=!value;syncUpload();document.querySelectorAll('button:not([data-language])').forEach(b=>b.disabled=value);}
+function busy(value) {
+  working = value;
+  $('busy').hidden = !value;
+  document.querySelectorAll('button:not([data-language])').forEach(button => { button.disabled = value; });
+  syncUpload();
+  renderSamples();
+}
 function render(){
   if(!session)return;
   $('capture-panel').hidden=false;
@@ -133,12 +265,24 @@ function render(){
   const policyLabel = session.triage_policy === 'gray_zone_uncertainty'
     ? l('Triage: Gray-zone 10%', '复核策略：灰区 10%')
     : l('Triage: Borderline-neg 10%', '复核策略：判阴边界 10%');
-  $('session-bar').replaceChildren(text('strong',session.subject),text('span',session.eye==='right'?l("Right eye (OD)", "右眼 OD"):l("Left eye (OS)", "左眼 OS")),text('span',session.device),text('span',session.operator),text('span',policyLabel));
+  const eyes = {right: l('Right eye (OD)', '右眼 OD'), left: l('Left eye (OS)', '左眼 OS'), unknown: l('Eye side unavailable', '未提供眼别')};
+  $('session-bar').replaceChildren(text('strong',session.subject),text('span',eyes[session.eye]),text('span',session.device),text('span',session.operator),text('span',policyLabel));
   const count=session.captures.length;
-  $('heading').textContent=session.closed?l("Session finished", "采集记录已完成"):count?l("Review this session", "检查本次采集"):l("Upload the first photo", "上传首拍照片");
+  const sample = activeSample();
+  $('heading').textContent = sample ? l(sample.en, sample.zh)
+    : session.closed ? l('Session finished', '采集记录已完成')
+    : count ? l('Review this session', '检查本次采集') : l('Upload the first photo', '上传首拍照片');
   $('step-1').classList.remove('current');$('step-2').classList.toggle('current',!session.closed);$('step-3').classList.toggle('current',session.closed);
-  $('capture-title').textContent=count?l("First photo and retakes", "首拍与追加照片"):l("Upload the first photo", "上传首拍照片");$('budget').textContent=l(`${count} of ${capacity()} photos`, `已采集 ${count}/${capacity()} 张`);
-  $('upload-zone').hidden=session.closed||count>=capacity();$('retake-controls').hidden=!count||session.closed||count>=capacity();$('upload-label').textContent=count?l("Choose a new photo of the same eye", "选择同一只眼的追加照片"):l("Choose a retinal photo", "选择眼底照片");
+  $('capture-title').textContent = count > 1 ? l('First photo and retake', '首拍与重拍')
+    : count ? l('First photo', '首拍照片') : l('Upload the first photo', '上传首拍照片');
+  $('budget').textContent=l(`${count} of ${capacity()} photos`, `已采集 ${count}/${capacity()} 张`);
+  const canUpload = !session.closed && count < capacity();
+  $('upload-zone').hidden = !canUpload || Boolean(session.sample_id);
+  $('retake-controls').hidden = $('upload-zone').hidden || !count;
+  $('upload-label').textContent=count?l("Choose a new photo of the same eye", "选择同一只眼的追加照片"):l("Choose a retinal photo", "选择眼底照片");
+  const showSampleRetake = canUpload && count === 1 && Boolean(sample?.retake);
+  $('sample-retake').hidden = !showSampleRetake;
+  if (showSampleRetake) $('retake-preview').src = sample.retake;
   syncUpload();
   $('photos').hidden=!count;$('photos').replaceChildren();
   if(activePhoto>=count)activePhoto=Math.max(0,count-1);
@@ -189,7 +333,9 @@ function render(){
     $('decision-text').textContent=l("Export the review packet or full session log.", "可导出复核任务包或完整采集与模型记录。");
   }
   $('decision-result').hidden=!count;
-  if(count){
+  if(count && decision.triage?.reason === 'persistently_ungradable') {
+    $('decision-result').textContent = l('Image ungradable', '图像无法判读');
+  } else if(count){
     $('decision-result').textContent=decision.result==='screen_positive'
       ? l(`Screen positive (${selected.disease.score.toFixed(3)} > τ₉₅)`, `筛查判阳（${selected.disease.score.toFixed(3)} > τ₉₅）`)
       : l(`Screen negative (${selected.disease.score.toFixed(3)} ≤ τ₉₅)`, `筛查判阴（${selected.disease.score.toFixed(3)} ≤ τ₉₅）`);
@@ -204,18 +350,102 @@ function render(){
     }
   }
   if(count&&decision.action==='retake'&&active?.expected_gain!=null)$('decision-title').textContent=l(`${actionName(active.recommended_action)} · predicted ${gainPoints(active.expected_gain)}`, `${actionName(active.recommended_action)} · 预计 ${gainPoints(active.expected_gain)}`);
+  if (showSampleRetake && decision.action === 'retake') {
+    $('decision-text').textContent = l('Analyze the second photo to see which image the workflow keeps.', '分析第二张同眼照片，查看工作流最终保留哪张。');
+  }
   $('finish').hidden=!count||session.closed;$('finish').textContent=l("Finish session", "完成当前分析");
   $('comparison-panel').hidden=count<2;
   if(count>=2){const comparison=$('comparison-details');comparison.replaceChildren();const first=session.captures[0];const a=first.active_quality?.capture_quality_index??first.active_quality?.detail_index,b=selected.active_quality?.capture_quality_index??selected.active_quality?.detail_index;if(a!=null&&b!=null)comparison.append(text('p',l(`Photo selection score: first ${(100*a).toFixed(1)} → selected ${(100*b).toFixed(1)} (${gainPoints(b-a)}).`, `保留结果：首拍 ${(100*a).toFixed(1)} → 保留照片 ${(100*b).toFixed(1)}；改善 ${b>=a?'+':''}${(100*(b-a)).toFixed(1)} 分。`)));comparison.append(text('p',l(`Selected photo ${decision.best_capture_index+1}. Stage-2 score: first ${first.disease.score.toFixed(3)}, selected ${selected.disease.score.toFixed(3)}.`, `系统保留第 ${decision.best_capture_index+1} 张照片；首拍稳健分数 ${first.disease.score.toFixed(3)}，保留照片 ${selected.disease.score.toFixed(3)}。`),'muted'));}
   $('review-packet').hidden=!count;if(count)$('review-packet').href=`/api/sessions/${session.id}/review-packet`;
   $('export').hidden=!count;if(count)$('export').href=`/api/sessions/${session.id}/export`;
 }
-$('metadata').onsubmit=async e=>{e.preventDefault();busy(true);try{const data=Object.fromEntries(new FormData(e.target));data.max_retakes=Number(data.max_retakes);session=await api('/api/sessions',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});render();}catch(error){toast(errorText(error.message));}finally{busy(false);}};
+$('metadata').onsubmit = async event => {
+  event.preventDefault();
+  const data = Object.fromEntries(new FormData(event.target));
+  for (const name of ['subject', 'device', 'operator']) {
+    data[name] = data[name].trim();
+    const input = event.target.elements[name];
+    if (!data[name] || !input.validity.valid) {
+      input.focus();
+      toast(() => l(`Enter a value for ${input.labels[0].querySelector('span').textContent.toLowerCase()}.`,
+        `请填写${input.labels[0].querySelector('span').textContent}。`));
+      return;
+    }
+  }
+  data.max_retakes = Number(data.max_retakes);
+  busy(true);
+  try {
+    session = await createSession(data);
+    $('sample-panel').open = false;
+    render();
+  } catch (error) {
+    requestError(error);
+  } finally {
+    busy(false);
+  }
+};
 $('capture-action').addEventListener('change', syncUpload);
-$('image-input').onchange=async e=>{const file=e.target.files[0];if(!file||!session)return;const form=new FormData();form.append('image',file);form.append('action',session.captures.length?$('capture-action').value:'first_capture');form.append('note',$('capture-note').value);busy(true);try{session=await api(`/api/sessions/${session.id}/captures`,{method:'POST',body:form});activePhoto=session.captures.length-1;$('capture-action').value='';$('capture-note').value='';render();}catch(error){toast(errorText(error.message));}finally{e.target.value='';busy(false);}};
-$('ratings').onsubmit=async e=>{e.preventDefault();busy(true);try{session=await api(`/api/sessions/${session.id}/ratings/${session.captures[activePhoto].id}`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(e.target)))});render();toast(l("Observations saved", "判读确认已保存"));}catch(error){toast(errorText(error.message));}finally{busy(false);}};
-$('finish').onclick=async()=>{busy(true);try{session=await api(`/api/sessions/${session.id}/finish`,{method:'POST'});render();}catch(error){toast(errorText(error.message));}finally{busy(false);}};
+$('image-input').onchange = async event => {
+  const file = event.target.files[0];
+  if (!file || !session) return;
+  const action = session.captures.length ? $('capture-action').value : 'first_capture';
+  busy(true);
+  try {
+    showCapture(await submitCapture(session.id, file, action, $('capture-note').value));
+  } catch (error) {
+    requestError(error);
+  } finally {
+    event.target.value = '';
+    busy(false);
+  }
+};
+$('run-retake').onclick = async () => {
+  const sample = activeSample();
+  if (working || session?.closed || session?.captures.length !== 1 || !sample?.retake) return;
+  busy(true);
+  try {
+    const file = await sampleFile(sample.retake);
+    showCapture(await submitCapture(session.id, file, 'routine'));
+    $('capture-title').focus();
+  } catch (error) {
+    requestError(error);
+  } finally {
+    busy(false);
+  }
+};
+$('ratings').onsubmit=async e=>{e.preventDefault();busy(true);try{session=await api(`/api/sessions/${session.id}/ratings/${session.captures[activePhoto].id}`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(e.target)))});render();toast(()=>l("Observations saved", "观察记录已保存"));}catch(error){requestError(error);}finally{busy(false);}};
+$('finish').onclick=async()=>{busy(true);try{session=await api(`/api/sessions/${session.id}/finish`,{method:'POST'});render();}catch(error){requestError(error);}finally{busy(false);}};
 $('new-session').onclick=()=>{localStorage.removeItem('eye-sentinel-session');location.reload();};
-async function start(){try{const health=await api('/api/health');connection=health.model_config_available?(health.model_artifacts_available===false?'missing':'ready'):'missing';renderConnection();const identity=localStorage.getItem('eye-sentinel-session');if(identity){try{session=await api(`/api/sessions/${identity}`);render();}catch{localStorage.removeItem('eye-sentinel-session');}}}catch{connection='offline';renderConnection();toast(l("Start the local service and reload the page.", "请启动本地服务后刷新页面"));}}
-document.addEventListener('eye-language-change',()=>{renderConnection();render();});
+async function start() {
+  const catalog = loadSamples();
+  try {
+    const health = await api('/api/health');
+    const identity = localStorage.getItem('eye-sentinel-session');
+    if (identity) {
+      try {
+        session = await api(`/api/sessions/${identity}`);
+      } catch {
+        localStorage.removeItem('eye-sentinel-session');
+      }
+    }
+    await catalog;
+    connection = health.model_config_available && health.model_artifacts_available !== false ? 'ready' : 'missing';
+    if (session) {
+      $('sample-panel').open = false;
+      if (session.sample_id) $('sample-policy').value = session.triage_policy;
+      render();
+    }
+  } catch {
+    connection = 'offline';
+    toast(() => l('Start the local service and reload the page.', '请启动本地服务后刷新页面。'));
+  }
+  renderConnection();
+  syncUpload();
+}
+document.addEventListener('eye-language-change', () => {
+  renderConnection();
+  renderSamples();
+  render();
+  if (!$('toast').hidden && toastMessage) $('toast').textContent = toastMessage();
+});
 start();

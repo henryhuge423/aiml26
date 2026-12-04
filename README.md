@@ -37,7 +37,7 @@ Eye Sentinel focuses on three practical decisions in that setting:
 
 ## Try the Prototype (Official Release)
 
-Download the portable offline demo from the [**`demo-2026-12-03` GitHub Release**](https://github.com/henryhuge423/aiml26/releases/tag/demo-2026-12-03). The interface opens in English, switches to Chinese with one click, runs the integrated active-capture + Robust Stage-2 + 10% specialist triage workflow locally on CPU with no internet required after extraction, and includes four synthetic same-eye cases (blur, low exposure, obstruction, and persistent blur).
+Download the portable offline demo from the [**GitHub Release**](https://github.com/henryhuge423/aiml26/releases/tag/demo-2026-12-03-v2). The launcher opens the workbench, where ten real retinal cases can run through the local CPU workflow. Four cases include a second photo of the same eye for the retake comparison. The interface opens in English and can switch to Chinese.
 
 | Package | Size | How to start | Verification status |
 |---|---:|---|---|
