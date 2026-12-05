@@ -41,7 +41,7 @@ Each strategy received exactly 742 adjustments among the 1,236 held-out scenario
 
 Mean first-capture detail was 58.04. Gain-based selection recovered **5.82 more points** than defect-type selection, with paired association-group 95% interval **[5.02, 6.60]**. At capacities of 371 and 1,113 adjustments, increments were 4.91 and 9.91 points. Adjustment counts match exactly at each capacity; differences arise from allocation and action selection.
 
-![Left: mean detail gain at different capacities on 1,236 held-out scenarios. Right: classification errors in local degradation replay on 773 AIROGS development photographs; each adjustment strategy uses 464 capture opportunities.](active-results.en.png){width=96%}
+![Left: mean detail gain at different capacities on 1,236 held-out scenarios. Right: classification errors in local degradation replay on 773 AIROGS development photographs; each adjustment strategy uses 464 capture opportunities.](active-results.en.png)
 
 \newpage
 
@@ -75,7 +75,7 @@ Current action-gain and disease-improvement measurements come from controlled lo
 
 The homepage explains the study through an interactive example: analyze the first image, compare the three action values, drag the comparison between same-eye photographs, and inspect quality and screening results. An evidence section presents equal-capacity experiments; a methods section explains local regions, action value and the acquisition loop.
 
-![Real same-eye photographs and action values in the interactive website. The pair is from Real Fundus, and the trained model computes the action values on the right.](active-website.png){width=96%}
+![Real same-eye photographs and action values in the interactive website. The pair is from Real Fundus, and the trained model computes the action values on the right.](active-website.png)
 
 **Portable website:** [site/index.html](../../../site/index.html) opens directly in a browser. HTML, CSS, JavaScript, image previews and model demonstration data are contained in the directory, suitable for class presentation or static hosting.
 

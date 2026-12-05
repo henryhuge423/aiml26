@@ -34,7 +34,7 @@ Each condition evaluates the same 6,217 photographs. Source-specific allocations
 | Current view + task | 1409 (562 / 847) | 1712 (909 / 803) |
 | Evidence fusion + task | 1394 (547 / 847) | 1752 (921 / 831) |
 
-![Classification error at matched capture budgets; each condition uses 6,217 cross-source photographs.](budget.en.png){width=99%}
+![Classification error at matched capture budgets; each condition uses 6,217 cross-source photographs.](budget.en.png)
 
 - **Fusion under the same queue**：partial correction -5 errors; 95% interval [-0.37, +0.21] percentage points; persistent haze +16 errors; 95% interval [-0.16, +0.64] percentage points.
 
@@ -59,7 +59,7 @@ An additional **18 action regression heads** predict reductions in “miss weigh
 | Evidence fusion / 2 | 547 / 859 | 912 / 837 |
 | Evidence fusion / 4 | 525 / 864 | 884 / 867 |
 
-![Misses and false positives at the same 3,735 additional captures. Numbers indicate miss weights; each condition uses 6,217 photographs.](cost-tradeoff.en.png){width=98%}
+![Misses and false positives at the same 3,735 additional captures. Numbers indicate miss weights; each condition uses 6,217 photographs.](cost-tradeoff.en.png)
 
 For fusion, actions trained on equal-weight classification errors reduce partial-correction errors from detail allocation's **1,404 to 1,372**, a difference of 32; the paired 95% error-rate interval is [−1.04, −0.03] percentage points. Under persistent haze, errors change from 1,721 to 1,727. Raising miss weight from 1 to 4 changes fusion misses from **565 to 525** and **937 to 884**, while false positives change from 807 to 864 and 790 to 867, respectively.
 
@@ -112,7 +112,7 @@ After 1,200 additional training updates, the selected additional update **600** 
 | Validation calibration / prior | 1468 (779 / 689) | 1960 (1542 / 418) |
 | Validation calibration / new | 1394 (1006 / 388) | 1825 (1511 / 314) |
 
-![Misses and false positives on the same first observations after calibration to original validation negatives' 95th percentiles; each condition uses 6,217 photographs.](robust-first-view.en.png){width=98%}
+![Misses and false positives on the same first observations after calibration to original validation negatives' 95th percentiles; each condition uses 6,217 photographs.](robust-first-view.en.png)
 
 Each backbone is calibrated to the original AIROGS validation negatives' 95th percentile: 0.599103 for the prior model and **0.714355** for the new one. Only original validation photographs fit thresholds. New-minus-prior calibrated error counts are **-74 and -135**. Common 0.5-threshold results also show the roles of representation and calibration.
 

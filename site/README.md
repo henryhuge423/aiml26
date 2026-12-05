@@ -4,4 +4,4 @@
 
 Open `index.html` directly in a browser. Three real same-eye image pairs and frozen model outputs support offline interaction. English is the default. Use the language switch in the header to choose 中文. To analyze your own photos, install the [workbench model files](../models/README.en.md#run-the-workbench), start the local service, and follow the workbench link.
 
-`site/` contains all HTML, CSS, JavaScript and previews required for static hosting. Regenerate it with `tools/build_active_website_20261201.py`. The uploaded-image workbench uses the Python backend; the portable demonstration uses embedded model outputs.
+`site/` contains all HTML, CSS, JavaScript and previews required for static hosting. Regenerate it with `tools/build_active_website_20261201.py`. The static replay uses embedded model outputs. The local workbench and the portable release use a Python backend to analyze images.

@@ -183,7 +183,7 @@ def reports(r,s):
 
 ## 数据与 proposal 的关系
 
-[原 proposal](../../../proposal-1106.pdf)提出检验青光眼分数 p 和图像质量分数 q 能否共同定义人工复核区域；它没有预先保证错误必然集中在低 q 一侧。需要检验的是：相同复核量下，加入 q 能否比只用 p 更有效地选中错误和漏诊。
+[原 proposal](../../historical/2026-11-06/proposal-1106.pdf)提出检验青光眼分数 p 和图像质量分数 q 能否共同定义人工复核区域；它没有预先保证错误必然集中在低 q 一侧。需要检验的是：相同复核量下，加入 q 能否比只用 p 更有效地选中错误和漏诊。
 
 主要分析使用冻结版本 expanded_20261113 的 2,053 张规则开发原图，包括 814 张阳性、1,239 张阴性和 1,917 个关联组。关联组将已确认的双眼、同眼重拍或同图变体共同处理，用于划分和统计抽样。疾病分数来自 50% 混合退化方案第 1,200 次更新的预算结束权重；q 来自此前选中的 FTHNet 蒸馏质量学生：该模型学习既有质量模型的连续评分，数值越大表示预测质量越好。另以 2,046 张模型验证原图检查分布，并在相同 4,099 张原图上评价 EyeQ 质量模型。模型验证集已用于选模，规则开发集用于本次探索，最终保留测试尚未推理。
 
@@ -284,7 +284,7 @@ Both earlier disease models, the original quality model, and the EyeQ quality mo
 
 ## Data and the proposal
 
-The [original proposal](../../../proposal-1106.pdf) asks whether glaucoma score p and quality score q can jointly define a review region. It does not guarantee that errors will cluster at low q. The relevant test is whether adding q selects more errors and misses than p alone at the same review volume.
+The [original proposal](../../historical/2026-11-06/proposal-1106.pdf) asks whether glaucoma score p and quality score q can jointly define a review region. It does not guarantee that errors will cluster at low q. The relevant test is whether adding q selects more errors and misses than p alone at the same review volume.
 
 The primary analysis uses 2,053 rule-development originals from frozen release expanded_20261113: 814 positives, 1,239 negatives, and 1,917 linked groups. Linked groups keep confirmed paired eyes, repeat photographs, and related image versions together for split assignment and statistical resampling. Disease scores come from the update-1,200 budget-end checkpoint of the 50% mixed-degradation arm. Quality scores come from the selected FTHNet-distilled student checkpoint. This student is trained to reproduce an existing quality model’s continuous scores, with larger values indicating better predicted quality. A separate 2,046-image model-validation set checks the distribution; the EyeQ quality model is also evaluated on these same 4,099 originals. Model validation has already informed checkpoint selection, and rule development supports this exploratory analysis. Held-out final tests have not been scored.
 

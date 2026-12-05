@@ -278,7 +278,9 @@ runs/publication_acquisition_20261201/*
 
 *.pdf
 *.pptx
-!proposal-1106.pdf
+!docs/historical/2026-11-06/proposal-1106.pdf
+!docs/presentation/Group11_eye_finalpresentation.pptx
+!docs/presentation/Group11_eye_finalpresentation.pdf
 !docs/progress/*.pdf
 !docs/progress/**/*.pdf
 !docs/historical/*.pdf

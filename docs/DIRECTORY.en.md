@@ -7,7 +7,9 @@ The Eye Sentinel repository is organized into application code, training and eva
 | Location | Contents and entry points |
 |---|---|
 | `README.md`, `README_ZH.md` | Default English project homepage ([README.md](../README.md)) and Chinese companion ([README_ZH.md](../README_ZH.md)), with the finalized workflow diagram, evidence summary, and release downloads. |
-| `proposal-1106.pdf` | Initial project proposal (November 6, 2026). |
+| `docs/presentation/` | Group 11 final pitch in [PowerPoint with speaker notes](presentation/Group11_eye_finalpresentation.pptx) and [PDF](presentation/Group11_eye_finalpresentation.pdf). |
+| `docs/course-guidelines/` | Local course guidelines for the final presentation and report. |
+| `docs/historical/2026-11-06/` | [Original proposal](historical/2026-11-06/proposal-1106.pdf). |
 | `app/`, `site/` | Local active-capture FastAPI workbench (`app/`) and standalone browser replay (`site/index.html`, English default with Chinese toggle). |
 | `docs/README.en.md`, `docs/README.md` | [Documentation guide](README.en.md). |
 | `docs/progress/YYYY-MM-DD/` | Bilingual progress reports, PDFs, LaTeX sources, figures, and summaries by date ([complete index](progress/README.en.md)). |

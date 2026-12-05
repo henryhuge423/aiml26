@@ -11,7 +11,7 @@ November 16, 2026 · [中文](proposal-review.zh.md) · [PDF](proposal-review.en
 | Fixed boundary and matched review volume | This round applied a fixed cutoff to held-out development folds and matched the resulting review volume for the same-classifier and independent-classifier baselines. Page 4 of the proposal shows approximately 10% review. Pages 1–2 specify matching the actual volume selected by the boundary. |
 | Independent testing and retakes | There are 3,470 internal and new held-out images, 705 ACRIMA images, and 737 HYGD images. This round scored only validation and rule-development images. The retake branch requires first-capture and repeat photographs of the same eye to estimate how often a repeat restores gradability. |
 
-[Project proposal](../../../proposal-1106.pdf) · [Three-seed results](../2026-11-15/completed-experiments/completed-results.en.md) · [Defocus exposure and quality analysis](quality-alignment.en.md)
+[Project proposal](../../historical/2026-11-06/proposal-1106.pdf) · [Three-seed results](../2026-11-15/completed-experiments/completed-results.en.md) · [Defocus exposure and quality analysis](quality-alignment.en.md)
 
 ## Comparing fixed operating points
 

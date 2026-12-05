@@ -6,6 +6,8 @@ November 13, 2026 · Eye Sentinel
 
 This integration jointly groups the 9,070 admitted November 13 photographs with the original formal_v3 disease cohort and creates a separate frozen release, `expanded_20261113`. One manifest assigns explicit training, model-validation, rule-development, and test roles. Original data retain their paths and historical reports are archived by date; the new release records exclusions, input hashes, and verification results separately.
 
+Some paths below refer to local data, run logs, or reference material. Open them in the corresponding workspace.
+
 ## Findings and corrections before training
 
 The audit rebuilds the transitive closure of photograph and patient relationships: photographs connected directly or through other images share one group. The graph includes original formal_v3 groups, confirmed November 13 associations and exact hashes, known patients, historical confirmed edges, EyeQ patient groups, and original MSHF TIFF files linked to their equal-pixel PNG copies.
@@ -54,5 +56,5 @@ tools/training_python.cmd tools/freeze_expansion_training_20261113.py --verify
 tools/training_python.cmd -m unittest discover -s tests -p test_expansion_cohort_20261113.py
 ```
 
-[Frozen manifest](../../../../data/prepared/expanded_20261113/manifest.csv) · [Release and input binding](../../../../data/prepared/expanded_20261113/release.json) · [Exclusions](../../../../data/prepared/expanded_20261113/exclusions.csv) · [Verification summary](data-cohort-summary.json) · [Freezer](../../../../tools/freeze_expansion_training_20261113.py)
+Frozen manifest (`data/prepared/expanded_20261113/manifest.csv`) · [Release and input binding](../../../../data/prepared/expanded_20261113/release.json) · Exclusions (`data/prepared/expanded_20261113/exclusions.csv`) · [Verification summary](data-cohort-summary.json) · [Freezer](../../../../tools/freeze_expansion_training_20261113.py)
 The [training results](training-results.en.md) follow this audit. The [data and degradation review](../data-review/data-and-degradation-review.en.md) explains source selection.

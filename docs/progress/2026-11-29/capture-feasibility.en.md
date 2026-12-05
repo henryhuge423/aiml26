@@ -51,7 +51,7 @@ A fixed hash ordering divides the 120 Real Fundus pairs into 60 calibration and 
 
 q selects the reference better image in 100% and 88.9% of pairs, with exact binomial 95% intervals [94.0%, 100%] and [65.3%, 98.6%]. Intervals assume independent pairs; patient IDs were unavailable for Real Fundus here. In HRF, sharpness succeeds on one additional pair; both methods fail on one pair and none favors q alone. Learned quality has not shown an advantage over simple sharpness.
 
-![Lines join the two captures within each pair. The dashed cutoff uses Real Fundus calibration only.](capture-quality.en.png){width=95%}
+![Lines join the two captures within each pair. The dashed cutoff uses Real Fundus calibration only.](capture-quality.en.png)
 
 The gate is **q≥0.7544**. The workflow retains the best observed image, allows one retake below the gate, and seeks quality assessment if the best image still fails. When the poor image comes first in the 60 Real Fundus replay pairs, there are 60 retakes, 57 reference better images accepted, and three unresolved pairs. Averaging equally over both capture orders gives 31.5 expected retakes, 28.5 fewer than always taking two images; 57 reference better images are accepted. Ungated best-of-two selection selects all 60 better images.
 
@@ -71,7 +71,7 @@ $$\rho>\frac{C_R}{C_S-R_{good}}.$$
 
 For example, with $L_A=12,C_S=10,C_R=1,R_{good}=2$ in relative loss units, retaking becomes preferable above 12.5% success probability. At $\rho=0,0.25,0.5,1$, minimum expected losses are 10, 9, 7, and 3. If the current automatic risk is already small, automatic classification can remain preferable even when another capture would succeed.
 
-![Minimum expected loss in 45 assumed scenarios. Panels vary residual risk after successful capture. Current automatic loss is 12 and specialist cost is 10.](capture-cost.en.png){width=95%}
+![Minimum expected loss in 45 assumed scenarios. Panels vary residual risk after successful capture. Current automatic loss is 12 and specialist cost is 10.](capture-cost.en.png)
 
 This is cost sensitivity analysis, not clinical efficacy. Calibrated disease probability and false-negative/false-positive costs can define $L_A$, but raw screening scores are not target-population probabilities. Same-eye capture data and reference diagnoses must estimate $\rho$ and $R_{good}$. Existing curated pairs lack repeated failures and cannot estimate field success rates. The main example retains residual loss; the zero-risk panel is an optimistic limiting scenario.
 
@@ -91,7 +91,7 @@ Registration uses the first 12 Real Fundus replay pairs in the original pair-ID 
 
 **Four of 12 pairs pass.** Their median inlier fraction is 70.3%; the median of pairwise median reprojection errors is 0.709 pixels. Errors use fitted inliers, not independent optic-disc or vessel alignment acceptance. The other eight pairs do not support the current automatic fusion workflow.
 
-![Real Fundus 00003 and 00009. Each row: poor capture, better capture, registered poor capture, q-weighted fusion. The last two columns are engineering demonstrations.](registration-examples.png){width=98%}
+![Real Fundus 00003 and 00009. Each row: poor capture, better capture, registered poor capture, q-weighted fusion. The last two columns are engineering demonstrations.](registration-examples.png)
 
 The demonstration blends overlapping pixels with normalized q weights and retains the better image elsewhere. It adds no spatial resolution, and the better image is already an input. Similarity to that same input is not diagnostic-benefit evidence. Super-resolution needs stable same-eye registration, complementary sampling, and independent structural evaluation. Fellow-eye images cannot be stacked this way. Prioritize single-image, best-single-image, and prediction-fusion baselines.
 

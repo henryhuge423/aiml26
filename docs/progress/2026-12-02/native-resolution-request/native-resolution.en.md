@@ -8,7 +8,7 @@ The system starts with a 320-pixel thumbnail and original dimensions, then learn
 
 The main operating point reads the 30% of cases whose shared global scores are closest to 0.5. Every photograph retains its global judgment.
 
-![Form the shared global judgment, allocate local-read slots, then reuse received pixels or request a native packet before the same conditional update.](workflow.en.png){width=99%}
+![Form the shared global judgment, allocate local-read slots, then reuse received pixels or request a native packet before the same conditional update.](workflow.en.png)
 
 | Information processing | Expansion errors | Disease errors | Local calls | Native packets (two scopes) |
 |---|---:|---:|---:|---:|
@@ -29,7 +29,7 @@ Here $x_0$ contains thumbnail statistics, global features, predicted geometry, o
 
 The crop spans 1.25 predicted disc diameters and is displayed at 320×320, with a disc roughly 256 pixels across. The native crop uses original detail and the low-resolution crop uses the received thumbnail; both cover the same physical extent. Localization fallbacks retain the whole field and all sources remain in the workflow.
 
-![A positive PAPILA example: source 2576×1934; predicted disc scales in original and thumbnail approximately 462 / 57 pixels. Low-resolution prediction 0.495, native prediction 0.532; native pixels retain finer vessel and tissue boundaries.](pixel-example.en.png){width=99%}
+![A positive PAPILA example: source 2576×1934; predicted disc scales in original and thumbnail approximately 462 / 57 pixels. Low-resolution prediction 0.495, native prediction 0.532; native pixels retain finer vessel and tissue boundaries.](pixel-example.en.png)
 
 A full-field request produces exactly the same 320-pixel image as the received thumbnail. Its existing pixels can be read directly, at zero native-packet cost and the same local-call cost. This follows from the known processing operation and retains these cases. Final inputs, caches and actual inference share Pillow 13.0 / JPEG 8.0 decoding and resampling.
 
@@ -37,7 +37,7 @@ A full-field request produces exactly the same 320-pixel image as the received t
 
 **Computing existing pixels and acquiring native detail provide two effective operating points.** Thirty-percent thumbnail reading with no native transmission also reproduces every all-thumbnail classification, at **1,179 / 819 errors**. Native detail then reduces errors by a further **9 / 17**.
 
-![Budget curves use uncertainty of the shared global score; dashed lines mark 30% calls. Both input types share the diagnostic update, and each 30% point preserves its corresponding all-read classifications.](pixel-budget.en.png){width=99%}
+![Budget curves use uncertainty of the shared global score; dashed lines mark 30% calls. Both input types share the diagnostic update, and each 30% point preserves its corresponding all-read classifications.](pixel-budget.en.png)
 
 | Scope / processing | Errors | Misses | False positives |
 |---|---:|---:|---:|
@@ -76,7 +76,7 @@ Each native packet has 320×320×3 eight-bit values, or 307,200 raw RGB bytes. A
 
 The global EfficientNet-B0 uses the previously selected robust representation. The local ResNet-50 receives 4,000 updates with update 2,500 selected, then 2,000 updates at the finer crop extent with update 2,000 selected. Both encoders are frozen for the canonical conditional-head training. Sampling uses 50% global-only, 25% native-local and 25% thumbnail-local states. The head's final update is **1,600**; mean validation Brier over the three states selects **update 600**.
 
-![Complete conditional-head validation curve; the dashed line marks the selected update and the final update is retained separately. Brier is the mean squared probability error against binary labels; lower is better.](training.en.png){width=99%}
+![Complete conditional-head validation curve; the dashed line marks the selected update and the final update is retained separately. Brier is the mean squared probability error against binary labels; lower is better.](training.en.png)
 
 FIQS continuous-quality, EyeQ ordered grades and FunPiQ pixel annotations on 100 EyeQ images provide supervision distilled into available global descriptors and thumbnail statistics. Online selection uses lightweight quality predictions. Chákṣu contours from 414 training and 103 validation photographs support disc localization. The existing 78 Real Fundus and HRF capture pairs provide quality and image-selection context.
 

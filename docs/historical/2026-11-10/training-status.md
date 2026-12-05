@@ -1,18 +1,20 @@
 # 2026-11-10 新版训练运行记录
 
+文中的部分路径指向本地数据、运行日志或参考资料，需在相应工作区中查看。
+
 **当前完成状态：** 队列于2026-11-10 16:44:22 UTC（纽约11:44）完成全部五阶段。A/B各20轮、12,960个batch step；质量学生20轮、15,200个batch step；教师缓存13,789条，质量GPU预检通过。batch step包含AMP跳步，不等于有效优化器更新数。三个任务的best/last、20条epoch日志及run_summary均已存在。本次三路Luna复核、最佳权重验证及EyeQ继续处理见 [本次审计](experiment-audit.md)。已完成训练无需重启；下文启动、恢复与质量门控描述保留为运行历史。
 
-**EyeQ 更新：** 28,792 张原图已完成导入、逐图解码、SHA256 和官方标签匹配。后续独立的 `eyeq_quality_v1` 已完成 20 轮训练，使用 4,722 张训练图和 616 张验证图，其中 EyeQ 分别为 1,007 张和 117 张。详见 [EyeQ 训练记录](../../../runs/eyeq_quality_v1/README.md) 和 [运行状态](../../../runs/eyeq_quality_v1/status.json)。
+**EyeQ 更新：** 28,792 张原图已完成导入、逐图解码、SHA256 和官方标签匹配。后续独立的 `eyeq_quality_v1` 已完成 20 轮训练，使用 4,722 张训练图和 616 张验证图，其中 EyeQ 分别为 1,007 张和 117 张。详见 [EyeQ 训练记录](../../../runs/eyeq_quality_v1/README.md) 和 运行状态 (`runs/eyeq_quality_v1/status.json`)。
 
 **本次最终复核：** 65项测试通过。EyeQ全量像素筛查及已知患者/家族闭包完成，确认212条关系，追出2张boundary副本与既有train/val关联。后续开发清单改用 `data/prepared/formal_v3_boundary_repaired_20261110/`（1,230张）；其p_A/p_B/q在 `runs/formal_v3/boundary_development_repaired_20261110/` 已完成，真实验证锚点差均0。原训练/验证/test和checkpoint未改；未锁定灰区、未跑最终测试。下述1,232张为历史冻结规模。
 
 **早间复查与恢复：** A 在第13轮第8077步因原实现未处理 AMP 梯度溢出而停止；已复现、修复并通过42项测试、新版A/B跨epoch GPU证明及真实错误批次重放。纽约08:33从第8000步持久恢复队列。详见 [阶段结果、故障与EyeQ审计](training-review.md)，实际推进以实时状态及step日志为准。下述01:21启动记录是历史快照。
 
-本次按最新数据扩展设计执行，采用独立 `formal_v3`，旧 v2、划分草案、原图及历史工程权重均保留。当前状态以 [队列状态文件](../../../runs/formal_v3/pipeline/status.json) 为准；准备检查不等于完成模型训练。
+本次按最新数据扩展设计执行，采用独立 `formal_v3`，旧 v2、划分草案、原图及历史工程权重均保留。当前状态以 队列状态文件 (`runs/formal_v3/pipeline/status.json`) 为准；准备检查不等于完成模型训练。
 
 2026-11-10 06:21 UTC（纽约01:21）已持久启动队列，监督PID43020，首任务疾病A。37项测试通过；独立复核的两项Important问题已修复，A/B跨epoch恢复权重与loss差均为0。后续PID及阶段以实时状态为准。
 
-06:24:39 UTC的 [启动健康快照](../../../runs/formal_v3/pipeline/launch_health.json) 确认：A已完成1轮、进入第2轮，记录到step976；1,190条验证预测身份集合完全匹配model_val，best/last均存在且checkpoint指纹正确。所有记录的loss/梯度和验证分数有限，step连续，已复核放行输入未变化。该快照不是完整20轮完成报告，后续以实时状态和epoch日志为准。
+06:24:39 UTC的 启动健康快照 (`runs/formal_v3/pipeline/launch_health.json`) 确认：A已完成1轮、进入第2轮，记录到step976；1,190条验证预测身份集合完全匹配model_val，best/last均存在且checkpoint指纹正确。所有记录的loss/梯度和验证分数有限，step连续，已复核放行输入未变化。该快照不是完整20轮完成报告，后续以实时状态和epoch日志为准。
 
 ## 数据与配置
 

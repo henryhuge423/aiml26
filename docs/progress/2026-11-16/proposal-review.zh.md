@@ -11,7 +11,7 @@
 | 固定灰区和等量复核 | 本轮用开发集的留出折演练固定阈值，再让同模型及独立模型各复核同样数量的照片。提案第 4 页标示约 10% 复核，第 1–2 页要求以灰区实际选出的数量为准。 |
 | 独立测试与重拍 | 内部及新增留出测试 3,470 张，另有 ACRIMA 705 张及 HYGD 737 张。本轮只在验证及规则开发图上评分。提案中的重拍分支还需同眼首拍和重拍记录来估计恢复判读的比例。 |
 
-[项目提案](../../../proposal-1106.pdf) · [三种子训练结果](../2026-11-15/completed-experiments/completed-results.zh.md) · [失焦剂量和质量审查](quality-alignment.zh.md)
+[项目提案](../../historical/2026-11-06/proposal-1106.pdf) · [三种子训练结果](../2026-11-15/completed-experiments/completed-results.zh.md) · [失焦剂量和质量审查](quality-alignment.zh.md)
 
 ## 固定工作点怎么比较
 

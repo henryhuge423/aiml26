@@ -103,12 +103,10 @@
 \setlength{\parskip}{3.8pt plus 1.2pt minus 0.8pt}
 \renewcommand{\figurename}{图}
 \begin{document}
+\section{320 像素输入下的有界残差筛查}\label{ux50cfux7d20ux8f93ux5165ux4e0bux7684ux6709ux754cux6b8bux5deeux7b5bux67e5}
 
-\section{可认证有界残差判读与零补传青光眼筛查：攻克三大核心缺口的新一轮研究}\label{ux53efux8ba4ux8bc1ux6709ux754cux6b8bux5deeux5224ux8bfbux4e0eux96f6ux8865ux4f20ux9752ux5149ux773cux7b5bux67e5ux653bux514bux4e09ux5927ux6838ux5fc3ux7f3aux53e3ux7684ux65b0ux4e00ux8f6eux7814ux7a76}
-
-2026 年 12 月 2 日 · 端到端有界残差网络、零补传等价性实证、临床阈值标定与阶段一＋二联合评估 ·
-\href{certifiable-zero-upload.en.md}{English} · \href{certifiable-zero-upload.zh.pdf}{中文 PDF} ·
-\href{certifiable-zero-upload.en.pdf}{English PDF}
+2026 年 12 月 2 日 · 有界残差训练、阈值标定与采集判读联合回放 · \href{certifiable-zero-upload.en.md}{English} ·
+\href{certifiable-zero-upload.zh.pdf}{中文 PDF} · \href{certifiable-zero-upload.en.pdf}{English PDF}
 
 \needspace{12\baselineskip}
 \subsection{一、研究动机与三大核心发现}\label{ux4e00ux7814ux7a76ux52a8ux673aux4e0eux4e09ux5927ux6838ux5fc3ux53d1ux73b0}
@@ -129,7 +127,7 @@ AUROC/灵敏度倒退，且在疾病评价上落后于无裁剪 \texttt{global\_
 \def\labelenumi{\arabic{enumi}.}
 \tightlist
 \item
-  \textbf{端到端有界残差学习带来全队列与临床指标跃升，且提供跨任意临床阈值的数学零翻转保证}：
+  \textbf{有界更新可认证哪些图像的二元分类保持不变。}
 
   \begin{itemize}
   \tightlist
@@ -138,15 +136,14 @@ AUROC/灵敏度倒退，且在疾病评价上落后于无裁剪 \texttt{global\_
     \(z_0\)、采用保留盘周萎缩与 RNFL 的 \texttt{2.0×} 视盘裁剪），并施加严格有界非线性
     \(z_v = z_0 + a_v\,\alpha_{\max}\tanh(\Delta_\theta / \alpha_{\max})\)。
   \item
-    \textbf{零翻转数学定理（方法安全机制）}：对\textbf{任意临床阈值 \(\tau\)}，凡初始把握度满足
-    \(|z_0 - \operatorname{logit}(\tau)| \ge 2.5\) 的病例，在数学上\textbf{100\%
-    保证}追加二阶段模型不会翻转其分类结论。实测覆盖全部 8,454 张评价图与 5 档临床阈值，\textbf{逐图分类差异全部严格为
-    0}，跳过 64.9\%--72.4\%（疾病集）与 57.2\%--63.4\%（扩展集）的二阶段调用。\textbf{现实边界}：后续 CPU
-    实测（见\href{../robust-stage2-audit/robust-audit.zh.md}{六项对抗审计}）表明普通台式机全量运行 ResNet-50 仅需 0.10
-    秒/眼，因此该证书的算力价值仅面向未来重型二阶段模型（如 3 亿参数眼科大模型或计费 API），并非乡村台式机瓶颈。
+    \textbf{判定不变条件。} 在精确算术中，残差更新的绝对值严格小于 \(2.5\)。因此，若
+    \(|z_0 - \operatorname{logit}(\tau)| \ge 2.5\)，则追加第二阶段模型前后在阈值 \(\tau\) 上的二元判定一致。数值评估覆盖
+    8,454 张图像和五档阈值，稀疏调用与全量调用的判定完全一致。稀疏方案在疾病评价集跳过 64.9\%--72.4\%
+    的第二阶段调用，在扩展评价集跳过 57.2\%--63.4\%。\href{../robust-stage2-audit/robust-audit.zh.md}{后续审计}在测试
+    CPU 上实测全量推理平均每张图约 0.10 秒。
   \end{itemize}
 \item
-  \textbf{严格单变量对照确立``320px 标准输入已追平原生高分视盘裁剪''}：
+  \textbf{在匹配的高分辨率对照中，320 像素全图与原生视盘裁剪的错误数接近。}
 
   \begin{itemize}
   \tightlist
@@ -157,10 +154,9 @@ AUROC/灵敏度倒退，且在疾病评价上落后于无裁剪 \texttt{global\_
     \texttt{{[}−1.81,\ −0.08{]}} pp；AUROC \texttt{0.9390→0.9438}；95\% 特异度灵敏度 \texttt{68.4\%→71.4\%/71.6\%}）与旧
     \texttt{legacy\_global\_pair}（338 错），彻底扭转旧 \texttt{1.25×} 方案的倒退。
   \item
-    更关键的是：在同架构端到端训练下，\textbf{高分辨率原生视盘裁剪相对 320px 标准全图与低分裁剪的配对错误差均贴近
-    0}（疾病高分集：\texttt{321\ vs\ 321}，+0.00 pp，\texttt{{[}−0.37,\ +0.38{]}} 与 \texttt{{[}−0.69,\ +0.66{]}}
-    pp）。这直接证明：\textbf{AI 青光眼筛查本身不需要脆弱的高分辨率视盘裁剪管线}，诊所本地离线在 320px
-    分辨率下即可获得同等精度；高清原图仅需保留给进入人工复核队列的眼科医生阅片。
+    在 2,453 张高分辨率疾病评价图上，原生裁剪、低分辨率裁剪和 320 像素全图在阈值 0.5 下均有 321
+    个错误。原生裁剪与低分辨率裁剪、320 像素全图的配对错误率差均为 +0.00 个百分点，95\% 区间分别为 {[}−0.37, +0.38{]} 和
+    {[}−0.69, +0.66{]}。
   \end{itemize}
 \item
   \textbf{视野自适应零补传分流刷新全库最佳临床记录（疾病评价 95\% 特异度灵敏度首破 80\%）}：
@@ -206,11 +202,12 @@ AUROC/灵敏度倒退，且在疾病评价上落后于无裁剪 \texttt{global\_
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.94\linewidth,height=\textheight,keepaspectratio,alt={无混杂分层实证与验证曲线。A：疾病评价三层互斥子集的 AUROC 拆解；B：从旧全图 B0 到视野自适应零补传（0 新增字节）的 95\% 特异度灵敏度跃升；C：2,046 张验证集上的端到端训练曲线（标注选中步与最终步）。}]{fig1-unconfounded-stratum-comparison.zh.png}
+\includegraphics[width=0.99\linewidth,height=\textheight,keepaspectratio,alt={无混杂分层实证与验证曲线。A：疾病评价三层互斥子集的 AUROC 拆解；B：从旧全图 B0 到视野自适应零补传（0 新增字节）的 95\% 特异度灵敏度跃升；C：2,046 张验证集上的端到端训练曲线（标注选中步与最终步）。}]{fig1-unconfounded-stratum-comparison.zh.png}
 \caption{无混杂分层实证与验证曲线。A：疾病评价三层互斥子集的 AUROC 拆解；B：从旧全图 B0 到视野自适应零补传（0
 新增字节）的 95\% 特异度灵敏度跃升；C：2,046 张验证集上的端到端训练曲线（标注选中步与最终步）。}
 \end{figure}
 
+{\def\LTcaptype{none} % do not increment counter
 {\footnotesize
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1111}}
@@ -256,6 +253,7 @@ AUROC/灵敏度倒退，且在疾病评价上落后于无裁剪 \texttt{global\_
 \textbf{257 / .835 / 36.8\%} & \textbf{257 / .835 / 36.8\%} & \textbf{257 / .835 / 36.8\%} \\
 \end{longtable}
 }
+}
 
 \emph{注：扩展评价中另含 1,004 张 G1020 第三方镜像（全模型零样本 AUROC 均约
 0.503--0.504），作为域偏移压力测试保留在全队列中并单列审计。所有模型在 10,500 张验证＋评价唯一图上实测最大残差幅度
@@ -272,12 +270,13 @@ AUROC/灵敏度倒退，且在疾病评价上落后于无裁剪 \texttt{global\_
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.94\linewidth,height=\textheight,keepaspectratio,alt={临床防盲前沿与零翻转数学证书。A：疾病评价（6,965 张）五档验证阈值下的漏判（FN）与误报（FP）前沿；B：全部五档临床阈值上可数学认证跳过的局部算力比例，两队列所有档位均实测严格 0 分类差异。}]{fig2-certifiable-clinical-thresholds.zh.png}
+\includegraphics[width=0.99\linewidth,height=\textheight,keepaspectratio,alt={临床防盲前沿与零翻转数学证书。A：疾病评价（6,965 张）五档验证阈值下的漏判（FN）与误报（FP）前沿；B：全部五档临床阈值上可数学认证跳过的局部算力比例，两队列所有档位均实测严格 0 分类差异。}]{fig2-certifiable-clinical-thresholds.zh.png}
 \caption{临床防盲前沿与零翻转数学证书。A：疾病评价（6,965
 张）五档验证阈值下的漏判（FN）与误报（FP）前沿；B：全部五档临床阈值上可数学认证跳过的局部算力比例，两队列所有档位均实测严格
 0 分类差异。}
 \end{figure}
 
+{\def\LTcaptype{none} % do not increment counter
 {\footnotesize
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1364}}
@@ -316,6 +315,7 @@ B0 错误（漏判 / 误报）
 \textbf{−238 错} \texttt{{[}-4.12,\ -2.74{]}} pp & \textbf{0 / 6,965} \\
 \end{longtable}
 }
+}
 
 \emph{独立校准补充}：若按各模型自身验证集标定 \(\tau_{90}\) 与 \(\tau_{w4}\)，\texttt{ResGlobal-320} 在 \(\tau_{90}\)
 下将漏判压至 \textbf{210}（少 B0 40 例）且误报降至 \textbf{665}（少 B0 31 例）；\texttt{ResDisc-2.0×\ 原生} 在
@@ -334,11 +334,12 @@ B0 错误（漏判 / 误报）
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.94\linewidth,height=\textheight,keepaspectratio,alt={阶段一相机重拍与阶段二可认证稀疏判读在 1,794 张高分临床退化图上的端到端联合前沿（临床 \textbackslash tau\_\{95\}=0.735）。A：总错误变化；B：青光眼漏判数变化与平均单眼上传流量对比。}]{fig3-unified-stage12-frontier.zh.png}
+\includegraphics[width=0.99\linewidth,height=\textheight,keepaspectratio,alt={阶段一相机重拍与阶段二可认证稀疏判读在 1,794 张高分临床退化图上的端到端联合前沿（临床 \textbackslash tau\_\{95\}=0.735）。A：总错误变化；B：青光眼漏判数变化与平均单眼上传流量对比。}]{fig3-unified-stage12-frontier.zh.png}
 \caption{阶段一相机重拍与阶段二可认证稀疏判读在 1,794 张高分临床退化图上的端到端联合前沿（临床
 \(\tau_{95}=0.735\)）。A：总错误变化；B：青光眼漏判数变化与平均单眼上传流量对比。}
 \end{figure}
 
+{\def\LTcaptype{none} % do not increment counter
 {\footnotesize
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.0882}}
@@ -388,6 +389,7 @@ B0 错误（漏判 / 误报）
 \textbf{0} \\
 \end{longtable}
 }
+}
 
 端到端联合实验揭示了三项重要实践认知：
 
@@ -399,10 +401,9 @@ B0 错误（漏判 / 误报）
   例分类差异}，且随着阶段一重拍改善图像质量，阶段二所需认证调用比例自然下降（46.3\% → 44.9\% →
   43.0\%），体现了两阶段的良性算力联动。
 \item
-  \textbf{临床 \(\tau_{95}\) 下阶段一与阶段二叠加收效显著}：相比 0 重拍全图 B0（374 错、257 漏判、55.3\% 检出率），叠加
-  60\% 重拍与 320px 可认证 \texttt{ResGlobal-320} 将总错误降至 \textbf{334（−40）}、漏判砍掉 \textbf{44
-  例（257→213）}；任务重拍更将 95\% 特异度检出率推至 \textbf{58.5\%}（全动作上限 \textbf{59.4\%}）。同时，320px
-  \texttt{ResGlobal-320} 在各重拍档位均与原生视盘包 \texttt{ResDisc-2.0×} 持平或更优。
+  \textbf{阈值 \(\tau_{95}\) 下的联合回放结果。} 按清晰度策略对 60\% 图像重拍时，320 像素模型有 334 个错误和 213
+  个漏判，原生裁剪模型有 332 个错误和 219 个漏判。零重拍的 B0 基线有 374 个错误和 257 个漏判。以扫阈值所得的 95\%
+  特异度比较，320 像素模型的灵敏度在任务驱动重拍下为 58.5\%，在三个动作全用时为 59.4\%。
 \item
   \textbf{透明记录的新发现（下一步明确改进点）}：由于本轮 \texttt{ResGlobal-320} 与 \texttt{ResDisc-2.0×}
   仅在干净原图上训练，而在退化图上做稀疏分流时，将认证区间对准目标临床阈值 \(\tau_{95}\)
@@ -417,7 +418,7 @@ B0 错误（漏判 / 误报）
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.94\linewidth,height=\textheight,keepaspectratio,alt={分来源零补传提升与配对统计证明。A：疾病评价 10 个主要双类别来源从全图 B0 到视野自适应零补传（0 新增字节）的 AUROC 变化；B：7 组核心对照的 2,000 次关联组配对 Bootstrap 95\% 置信区间，一图证毕三大科学结论。}]{fig4-per-source-zero-upload-proof.zh.png}
+\includegraphics[width=0.99\linewidth,height=\textheight,keepaspectratio,alt={分来源零补传提升与配对统计证明。A：疾病评价 10 个主要双类别来源从全图 B0 到视野自适应零补传（0 新增字节）的 AUROC 变化；B：7 组核心对照的 2,000 次关联组配对 Bootstrap 95\% 置信区间，一图证毕三大科学结论。}]{fig4-per-source-zero-upload-proof.zh.png}
 \caption{分来源零补传提升与配对统计证明。A：疾病评价 10 个主要双类别来源从全图 B0 到视野自适应零补传（0 新增字节）的
 AUROC 变化；B：7 组核心对照的 2,000 次关联组配对 Bootstrap 95\% 置信区间，一图证毕三大科学结论。}
 \end{figure}
@@ -431,8 +432,8 @@ ODIR-5K \texttt{+0.009}、HYGD \texttt{+0.011}、PAPILA \texttt{+0.004}，低分
 \def\labelenumi{\arabic{enumi}.}
 \tightlist
 \item
-  \textbf{高分临床相机上``原生 vs 零补传''完全等价}：\texttt{Native\ vs\ Low} 为
-  \texttt{+0.00\ pp\ {[}−0.37,\ +0.38{]}}，\texttt{Native\ vs\ ResGlobal} 为 \texttt{+0.00\ pp\ {[}−0.69,\ +0.66{]}}；
+  \textbf{疾病集高分辨率全幅图的配对错误率差。} 原生与低分辨率裁剪相差 +0.00 个百分点 {[}−0.37, +0.38{]}，原生裁剪与 320
+  像素全图相差 +0.00 个百分点 {[}−0.69, +0.66{]}。
 \item
   \textbf{端到端有界残差在每一层都统计显著超越单全图 B0}：高分临床 \texttt{−0.98\ pp\ {[}−1.81,\ −0.08{]}}，低分全幅
   \texttt{−1.81\ pp\ {[}−2.51,\ −1.12{]}}，全队列 0.5 阈值 \texttt{−2.05\ pp\ {[}−2.60,\ −1.56{]}}，全队列临床
@@ -448,15 +449,11 @@ ODIR-5K \texttt{+0.009}、HYGD \texttt{+0.011}、PAPILA \texttt{+0.004}，低分
 \begin{itemize}
 \tightlist
 \item
-  \textbf{站得住脚的核心主张}：「\emph{AI
-  青光眼筛查本身\textbf{不需要}复杂脆弱的高分辨率原生视盘裁剪管线。通过端到端训练有界残差网络（\(\alpha_{\max}=2.5\)）并按相机视野自动路由，普通诊所电脑在本地离线
-  320px 标准输入下即可把 17 来源 95\% 特异度青光眼检出率从 72.6\% 推升至 \textbf{80.2\%}（后续成对退化微调进一步升至
-  \textbf{81.0\%}），在临床 \(\tau_{95}\) 下同步减少 108 例漏判与 26
-  例误报；同时该结构附带适用于任意临床阈值的零翻转数学安全证书。}」
+  在疾病评价集的 6,965 张图像中，320 像素视野自适应推理将扫阈值所得的 95\% 特异度下灵敏度从 72.6\% 提高至
+  \textbf{80.2\%}，\href{../robust-stage2-audit/robust-audit.zh.md}{后续成对退化微调}达到
+  \textbf{81.0\%}。在固定研究阈值 \(\tau_{95}=0.735\) 下，本轮模型比 B0 少 108 个漏判和 26 个误报。
 \item
-  \textbf{明确剔除的过度申明与保留边界}：普通电脑本地跑 ResNet-50 仅需 0.10 秒/眼，诊所本地部署不存在 ResNet-50
-  算力瓶颈，也无需上传缩略图去云端跑 AI；高清原图传输仅面向进入 \textasciitilde10\%
-  人工复核队列的远端眼科医生。相机端重拍仍基于光学模拟，后续需补真实临床同眼重拍验证。
+  CPU 耗时来自一次硬件配置上的基准测试。相机重拍基于模拟，仍待前瞻性现场验证。人工复核来自独立的模拟研究。
 \end{itemize}
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}

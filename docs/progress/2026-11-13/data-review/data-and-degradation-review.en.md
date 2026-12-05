@@ -6,6 +6,8 @@ November 13, 2026 · Eye Sentinel
 
 This report records the data review and experimental design completed before the new training round on November 13. The [training report](../training-results/training-results.en.md) documents the four subsequent arms, and the [experimental analysis](../experimental-analysis/experimental-analysis.en.md) explains their paired results. Read the three reports in the order of data preparation, training, and interpretation.
 
+Some paths below refer to local data, run logs, or reference material. Open them in the corresponding workspace.
+
 ## Main results
 
 The audit covered 13,176 candidate fundus photographs and admitted **9,070 disease-labeled images, including 3,446 positives**. A separate auxiliary pool retains 204 suspect images. Every candidate image has a decision, and all 315,074 similarity candidate pairs were adjudicated. Admission uses original source labels, permissions, file integrity, and known patient and image relationships.
@@ -196,6 +198,6 @@ Prioritize about 200 independent positives in a main cohort with compatible clin
 
 This review delivered the expansion pool, label/group audits, degradation research catalog, and [experimental design](experiment-proposal.json). Later on the same day, joint allocation, four 1,200-update training arms, and development predictions completed. Grouped learning curves, additional seeds, locked review rules, and final testing remain subsequent work. See the [training report](../training-results/training-results.en.md) and [paired analysis](../experimental-analysis/experimental-analysis.en.md) for results.
 
-[Public-data review](../../../../data/audit/data_expansion_20261113/public_dataset_review.md) · [Per-image audit](../../../../data/audit/data_expansion_20261113/local_decisions.csv) · [Audit summary and input hashes](../../../../data/audit/data_expansion_20261113/local_summary.json) · [Expansion pool](../../../../data/prepared/expansion_20261113/README.en.md) · [Degradation literature and code](../../../../data/audit/data_expansion_20261113/degradation_review.md) · [Release evidence](../../../../data/audit/data_expansion_20261113/degradation_sources.json) · [Development statistics](development_analysis.json) · [Statistics and Figure 1](analyze_splits.py) · [Figure 2 script](plot_admission.py).
+Public-data review (`data/audit/data_expansion_20261113/public_dataset_review.md`) · Per-image audit (`data/audit/data_expansion_20261113/local_decisions.csv`) · Audit summary and input hashes (`data/audit/data_expansion_20261113/local_summary.json`) · [Expansion pool](../../../../data/prepared/expansion_20261113/README.en.md) · Degradation literature and code (`data/audit/data_expansion_20261113/degradation_review.md`) · Release evidence (`data/audit/data_expansion_20261113/degradation_sources.json`) · [Development statistics](development_analysis.json) · [Statistics and Figure 1](analyze_splits.py) · [Figure 2 script](plot_admission.py).
 
 Both languages and figures use common audit and statistical inputs. The LaTeX sources for the PDFs are retained beside the reports.

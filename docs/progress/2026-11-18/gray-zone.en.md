@@ -26,7 +26,7 @@ The automated error rate uses the 1,847 and 696 unreviewed images as denominator
 | Freeze the boundary, run an independent test, and match review workloads | Two candidate cutoffs and an inventory of the reserved images are ready. The equal-workload comparison has been rehearsed on development data. Independent scoring is pending. |
 | Review about 10% and prompt actionable retakes | The current analysis measures triage into review. The proposal diagram also calls for defining how high-scoring positives are handled and assessing gradability and referral after retakes. |
 
-[Proposal, pp. 1–4](../../../proposal-1106.pdf) · [Training results](../2026-11-15/completed-experiments/completed-results.en.md) · [Defocus and quality](../2026-11-16/quality-alignment.en.md) · [November 16 rehearsal](../2026-11-16/proposal-review.en.md)
+[Proposal, pp. 1–4](../../historical/2026-11-06/proposal-1106.pdf) · [Training results](../2026-11-15/completed-experiments/completed-results.en.md) · [Defocus and quality](../2026-11-16/quality-alignment.en.md) · [November 16 rehearsal](../2026-11-16/proposal-review.en.md)
 
 \newpage
 
@@ -34,11 +34,11 @@ The automated error rate uses the 1,847 and 696 unreviewed images as denominator
 
 The review score is \(s=-|\operatorname{logit}(p)-\operatorname{logit}(t)|+1-q\), where \(t\) is A's disease threshold and \(q\) is clipped to 0–1. Review is triggered when \(s\) reaches the cutoff. Figure 1 shows the candidate boundary fitted on the full development cohort. The results table and case swaps use five held folds that keep each linked group together.
 
-![Figure 1. Correct classifications, misses, and false positives in the p–q plane. The dashed line is the disease threshold.](gray-zone-map.en.png){width=98%}
+![Figure 1. Correct classifications, misses, and false positives in the p–q plane. The dashed line is the disease threshold.](gray-zone-map.en.png)
 
 In pooled development, lowering \(q\) from 1 to 0 widens the eligible \(p\) interval from 0.633–0.843 to 0.388–0.936. Even at \(q=0\), 46 of the 124 original misses have disease scores too low to enter the candidate gray zone. The corresponding AIROGS count is 17 of 55. This limit matters when designing a separate route for severe defocus or underexposure.
 
-![Figure 2. Images added to and displaced from review at the same workload. Color shows A's original classification outcome.](review-swaps.en.png){width=98%}
+![Figure 2. Images added to and displaced from review at the same workload. Color shows A's original classification outcome.](review-swaps.en.png)
 
 The pooled review lists share 192 of their 206 images. Quality adds five missed positives and one false positive, while displacing two missed positives and one false positive. AIROGS lists share 66 of 77. Quality adds one missed positive and two false positives while displacing four missed positives. These swaps account for the opposite changes in misses.
 
@@ -46,11 +46,11 @@ The pooled review lists share 192 of their 206 images. Quality adds five missed 
 
 ## Workload and source
 
-![Figure 3. Observed review workload, automated error rate, and remaining misses across six development targets. All methods review the same count at each point.](review-workload.en.png){width=92%}
+![Figure 3. Observed review workload, automated error rate, and remaining misses across six development targets. All methods review the same count at each point.](review-workload.en.png)
 
 Across six review targets from 5% to 20%, quality changed the remaining error count relative to A uncertainty by −3 to +3 pooled and −2 to +3 on AIROGS. At about 10% review, quality weights of 0.5, 1, and 2 changed pooled errors by −2, −3, and +1. On AIROGS they changed errors by +1, +1, and +2 and increased misses by two, three, and four. The weight sweep assesses sensitivity.
 
-![Figure 4. Changes in residual errors by source under the pooled operating point. The pooled policies determine the workload within each source.](review-by-source.en.png){width=90%}
+![Figure 4. Changes in residual errors by source under the pooled operating point. The pooled policies determine the workload within each source.](review-by-source.en.png)
 
 On pooled data, A with quality left 57 fewer errors than B. A uncertainty alone left 54 fewer. LAG and KEH contributed a combined −59, while AIROGS contributed +26. The historical B did not train on LAG or KEH. With AIROGS-only calibration, B left fewer errors and fewer misses at all six operating points. This comparison reflects the classifiers, their training data, and their review policies.
 

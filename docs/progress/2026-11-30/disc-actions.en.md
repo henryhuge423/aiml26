@@ -10,7 +10,7 @@ On November 22, the locator met the crop criterion on 169 of 229 Chákṣu photo
 
 We recomputed error-detection AUROC from the archived per-image rankings. Chance ordering gives 0.5. Whole-image quality alone reached **0.532**, and predicted-disc sharpness alone reached **0.500**. Error risk fitted from the disease score reached **0.881**. Adding whole-image quality gave **0.880**. Further adding local luminance, contrast and sharpness gave **0.879**, an increment of **−0.0015** with a paired 95% interval of **[−0.0049, +0.0020]**. Keeping the lowest-risk 695 of 773 photographs left 34.7 and 35.7 errors on average for the latter two policies.
 
-![Classification error among photographs retained at five coverage levels. Each curve averages three fixed training seeds.](risk-coverage.en.png){width=94%}
+![Classification error among photographs retained at five coverage levels. Each curve averages three fixed training seeds.](risk-coverage.en.png)
 
 The 10th, 50th and 90th percentiles of whole-image quality were 0.340, 0.643 and 0.843. Predicted-disc log sharpness had percentiles of −8.70, −7.74 and −6.99. These scores use different scales, and whole-image versus local sharpness uses different spatial resolutions. Testing the restricted-quality-range explanation requires blinded rim and cup gradability ratings on both this cohort and a consecutively acquired field sample.
 

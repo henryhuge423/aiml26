@@ -34,7 +34,7 @@ AUROC measures discrimination across the full development cohort. Misses and fal
 
 A negative difference indicates fewer remaining errors for the first method. Brackets give 95% intervals from 2,000 paired resamples of linked groups. Each resample matches review capacity at about 10% across policies. These intervals capture variation across development cases. Replication is needed to estimate between-seed variation.
 
-![Validation AUROC every 300 updates for the two backbones. The right panel weights the five designated sources equally.](backbone-validation.en.png){width=96%}
+![Validation AUROC every 300 updates for the two backbones. The right panel weights the five designated sources equally.](backbone-validation.en.png)
 
 The models matched on per-image draw counts, draws by source and class, and degradation exposure. Each run made 38,384 image draws, including repeats. Synthetic degradation was applied on 19,224 draws. ResNet-50 took about 21.5 minutes and skipped 0 updates under mixed precision. Their AIROGS validation AUROC values at update 2,400 were 0.9729 and 0.9743, respectively.
 

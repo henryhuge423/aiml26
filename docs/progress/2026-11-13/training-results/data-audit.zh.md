@@ -6,6 +6,8 @@
 
 本次整合将2026年11月13日审查版本审计通过的9,070张新增眼底照片与原formal_v3疾病数据联合分组，生成独立冻结版本`expanded_20261113`。训练、模型验证、规则开发与测试都使用同一份清单中的明确用途。原数据保持原路径，历史报告按日期归档；新版本单独记录排除项、输入哈希与检查结果。
 
+文中的部分路径指向本地数据、运行日志或参考资料，需在相应工作区中查看。
+
 ## 训练前发现与修正
 
 重新构建照片关联与患者关系的传递闭包，即把直接相连和通过其他照片间接相连的样本归入同一组。图中包含原formal_v3关联组、2026年11月13日审查版本确认与精确哈希关联、已知患者、历史确认关联、EyeQ患者组以及MSHF原TIFF与等像素PNG副本。
@@ -54,5 +56,5 @@ tools/training_python.cmd tools/freeze_expansion_training_20261113.py --verify
 tools/training_python.cmd -m unittest discover -s tests -p test_expansion_cohort_20261113.py
 ```
 
-[冻结清单](../../../../data/prepared/expanded_20261113/manifest.csv) · [版本与输入绑定](../../../../data/prepared/expanded_20261113/release.json) · [排除记录](../../../../data/prepared/expanded_20261113/exclusions.csv) · [数据检查摘要](data-cohort-summary.json) · [冻结代码](../../../../tools/freeze_expansion_training_20261113.py)
+冻结清单 (`data/prepared/expanded_20261113/manifest.csv`) · [版本与输入绑定](../../../../data/prepared/expanded_20261113/release.json) · 排除记录 (`data/prepared/expanded_20261113/exclusions.csv`) · [数据检查摘要](data-cohort-summary.json) · [冻结代码](../../../../tools/freeze_expansion_training_20261113.py)
 [训练结果](training-results.zh.md)承接本审计；[数据与退化方法审查](../data-review/data-and-degradation-review.zh.md)说明公开来源的筛选依据。

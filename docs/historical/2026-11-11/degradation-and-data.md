@@ -1,8 +1,10 @@
 # 眼底照片退化试验与数据扩展
 
+文中的部分路径指向本地数据、运行日志或参考资料，需在相应工作区中查看。
+
 ## 目前进度
 
-两套青光眼模型和原质量模型各完成 20 轮训练，新版 EyeQ 质量模型也已完成 20 轮。修正后的 1,230 张开发图已评分，分类阈值和人工复核范围待定，最终测试待跑。[训练记录](../2026-11-10/training-status.md) · [新版质量模型状态](../../../runs/eyeq_quality_v1/status.json) · [开发集评分](../../../runs/formal_v3/boundary_development_repaired_20261110/verification.json)
+两套青光眼模型和原质量模型各完成 20 轮训练，新版 EyeQ 质量模型也已完成 20 轮。修正后的 1,230 张开发图已评分，分类阈值和人工复核范围待定，最终测试待跑。[训练记录](../2026-11-10/training-status.md) · 新版质量模型状态 (`runs/eyeq_quality_v1/status.json`) · 开发集评分 (`runs/formal_v3/boundary_development_repaired_20261110/verification.json`)
 
 11 月 11 日早些时候取得 AIROGS 5,000 张、Chákṣu 1,009 张和 PAPILA 488 张。第一轮图像关联筛查后，已分别探索 682、265 和 76 张。PAPILA 的探索子集有 13 张原标签为青光眼的照片，来自 7 人。AIROGS 的 682 张均为不需转诊。[前次数据扩展记录](data-expansion-progress.md)
 
@@ -10,14 +12,14 @@
 
 | 数据 | 本地核查 | 用途 |
 | --- | --- | --- |
-| FIVES | 800 张原图和 800 条一一对应的质量标签，青光眼、正常、糖网病和黄斑变性各 200 张。青光眼图中 101 张至少一项质量标差，正常图中有 22 张。1,764,974,308 字节，MD5 与 Figshare 一致。 | 优先观察真实低质量病例。按原疾病和质量分层，糖网病及黄斑变性保留原类别。 [官方发布](https://doi.org/10.6084/m9.figshare.19688169.v1) · [本地归档](../../../data/external/fives/FIVES-v1.rar) · [标签核验](../../../data/external/fives/inventory.json) |
-| MSHF | 官方压缩包 1,136,891,149 字节，MD5 匹配。Original 有 1,302 张，含 52 张青光眼图，其中 50 张在汇总表标为总体质量差。52 张中有 10 张的至少一个质量维度与逐人评分重算的多数票不同。AI-use 归档的训练文件 1,040 张，论文写 1,042 张。 | 保留两版评分，优先核对这 10 张。原图另有 10 对 Local1 字节相同，按同图处理。 [作者论文](https://www.nature.com/articles/s41597-023-02188-x) · [本地归档](../../../data/external_quality/MSHF_dataset_2.0.zip) · [青光眼逐图质量匹配](../../../data/external_quality/mshf_glaucoma_quality_join.csv) |
-| Real Fundus | 1,098,155,164 字节，ZIP CRC 全部通过。高低质量图各 120 张，编号逐对匹配。SHA256 为 `3ea1624b89c8fbe4563c0e74a11202ff31e4007481bbdbea4494d6332b1d5926`。 | 核对同眼质量分数变化。作者发布未列明单独的数据许可。 [作者发布](https://github.com/dengzhuo-AI/Real-Fundus/releases/tag/v.1.0.0) · [本地归档](../../../data/external/real_fundus/Real_Fundus.zip) |
-| HRF | 18 人、36 张同眼重拍图，较差一张主要有局部或整体失焦。 | 检查模拟模糊与真实失焦的分数变化。 [FAU 官方发布](https://www5.informatik.uni-erlangen.de/research/data/fundus-images/) · [本地归档](../../../data/external_quality/HRF_allQuality.zip) |
-| RIM-ONE DL | 485 张，172 张青光眼。两套划分使用同批图像。ZIP 全成员 CRC 通过。 | 按作者条款和医院划分使用，检查来源差异。 [作者发布](https://github.com/miag-ull/rim-one-dl) · [本地记录](../../../data/external_glaucoma/ACQUISITION.md) |
-| BEH | 634 张，171 张青光眼，ZIP 全成员 CRC 通过。 | 增加达卡医院来源，先核对图像关联和标签定义。 [作者发布](https://github.com/mirtanvirislam/Deep-Learning-Based-Glaucoma-Detection-with-Cropped-Optic-Cup-and-Disc-and-Blood-Vessel-Segmentation/tree/master/Dataset) · [本地记录](../../../data/external_glaucoma/ACQUISITION.md) |
+| FIVES | 800 张原图和 800 条一一对应的质量标签，青光眼、正常、糖网病和黄斑变性各 200 张。青光眼图中 101 张至少一项质量标差，正常图中有 22 张。1,764,974,308 字节，MD5 与 Figshare 一致。 | 优先观察真实低质量病例。按原疾病和质量分层，糖网病及黄斑变性保留原类别。 [官方发布](https://doi.org/10.6084/m9.figshare.19688169.v1) · 本地归档 (`data/external/fives/FIVES-v1.rar`) · 标签核验 (`data/external/fives/inventory.json`) |
+| MSHF | 官方压缩包 1,136,891,149 字节，MD5 匹配。Original 有 1,302 张，含 52 张青光眼图，其中 50 张在汇总表标为总体质量差。52 张中有 10 张的至少一个质量维度与逐人评分重算的多数票不同。AI-use 归档的训练文件 1,040 张，论文写 1,042 张。 | 保留两版评分，优先核对这 10 张。原图另有 10 对 Local1 字节相同，按同图处理。 [作者论文](https://www.nature.com/articles/s41597-023-02188-x) · 本地归档 (`data/external_quality/MSHF_dataset_2.0.zip`) · 青光眼逐图质量匹配 (`data/external_quality/mshf_glaucoma_quality_join.csv`) |
+| Real Fundus | 1,098,155,164 字节，ZIP CRC 全部通过。高低质量图各 120 张，编号逐对匹配。SHA256 为 `3ea1624b89c8fbe4563c0e74a11202ff31e4007481bbdbea4494d6332b1d5926`。 | 核对同眼质量分数变化。作者发布未列明单独的数据许可。 [作者发布](https://github.com/dengzhuo-AI/Real-Fundus/releases/tag/v.1.0.0) · 本地归档 (`data/external/real_fundus/Real_Fundus.zip`) |
+| HRF | 18 人、36 张同眼重拍图，较差一张主要有局部或整体失焦。 | 检查模拟模糊与真实失焦的分数变化。 [FAU 官方发布](https://www5.informatik.uni-erlangen.de/research/data/fundus-images/) · 本地归档 (`data/external_quality/HRF_allQuality.zip`) |
+| RIM-ONE DL | 485 张，172 张青光眼。两套划分使用同批图像。ZIP 全成员 CRC 通过。 | 按作者条款和医院划分使用，检查来源差异。 [作者发布](https://github.com/miag-ull/rim-one-dl) · 本地记录 (`data/external_glaucoma/ACQUISITION.md`) |
+| BEH | 634 张，171 张青光眼，ZIP 全成员 CRC 通过。 | 增加达卡医院来源，先核对图像关联和标签定义。 [作者发布](https://github.com/mirtanvirislam/Deep-Learning-Based-Glaucoma-Detection-with-Cropped-Optic-Cup-and-Disc-and-Blood-Vessel-Segmentation/tree/master/Dataset) · 本地记录 (`data/external_glaucoma/ACQUISITION.md`) |
 
-另取得 KEH/Harvard 官方原包，逐字节核实第三方版本的 1,544 张图都能在官方包找到。官方包自身也有四对图片分别列为正常和早期青光眼，已登记冲突。G1020 第三方镜像取到完整标签表和 70 张图。FunPiQ 取得 300 张局部质量标注图，其中 100 张来自 EyeQ，另 200 张对应 BRSET 和 mBRSET 原照片。BrG 作者入口本次无法打开，Drishti-GS1 官方入口需要账号。[KEH 审计](../../../data/external_glaucoma/keh/AUDIT.md) · [获取记录](../../../data/external_glaucoma/ACQUISITION.md) · [FunPiQ 作者发布](https://zenodo.org/records/21838047) · [FunPiQ 本地归档](../../../data/external_quality/FunPiQ_v1.zip)
+另取得 KEH/Harvard 官方原包，逐字节核实第三方版本的 1,544 张图都能在官方包找到。官方包自身也有四对图片分别列为正常和早期青光眼，已登记冲突。G1020 第三方镜像取到完整标签表和 70 张图。FunPiQ 取得 300 张局部质量标注图，其中 100 张来自 EyeQ，另 200 张对应 BRSET 和 mBRSET 原照片。BrG 作者入口本次无法打开，Drishti-GS1 官方入口需要账号。KEH 审计 (`data/external_glaucoma/keh/AUDIT.md`) · 获取记录 (`data/external_glaucoma/ACQUISITION.md`) · [FunPiQ 作者发布](https://zenodo.org/records/21838047) · FunPiQ 本地归档 (`data/external_quality/FunPiQ_v1.zip`)
 
 ## 配对试验结果
 

@@ -246,7 +246,7 @@ def reports(r,candidate):
 
 ## 数据与实验设计
 
-数据版本为 expanded_20261113。原数据对照使用 10,338 张训练图，扩展方案使用 15,480 张。共同的模型验证集有 2,046 张图，用来选择权重；规则开发集有 2,053 张原图，包括 814 张阳性、1,239 张阴性和 1,917 个关联组，用来分析分类错误和复核方法。已确认的双眼、重拍或同图变体按关联组共同处理。疾病分数 p 越高表示模型越倾向判阳性；质量分数 q 越高表示模型预测照片质量越好。[项目提案](../../../../proposal-1106.pdf)使用两种分数选择人工复核照片，本轮评价相同复核量下加入 q 的额外收益。最终测试安排在模型、分类阈值和复核规则固定之后。
+数据版本为 expanded_20261113。原数据对照使用 10,338 张训练图，扩展方案使用 15,480 张。共同的模型验证集有 2,046 张图，用来选择权重；规则开发集有 2,053 张原图，包括 814 张阳性、1,239 张阴性和 1,917 个关联组，用来分析分类错误和复核方法。已确认的双眼、重拍或同图变体按关联组共同处理。疾病分数 p 越高表示模型越倾向判阳性；质量分数 q 越高表示模型预测照片质量越好。[项目提案](../../../historical/2026-11-06/proposal-1106.pdf)使用两种分数选择人工复核照片，本轮评价相同复核量下加入 q 的额外收益。最终测试安排在模型、分类阈值和复核规则固定之后。
 
 五个主要来源的规则开发图为 AIROGS 773 张（380 阳性）、ODIR 305 张（28 阳性，19 个阳性关联组）、Kaggle 142 张（95 阳性）、LAG 481 张（169 阳性）、KEH 153 张（75 阳性）。其他来源合计 199 张，计入全体漏诊与误报。AIROGS 使用转诊标签，其他来源按各自疾病定义保留标签；来源内 AUROC 用来比较同一来源的阳性、阴性排序。
 
@@ -381,7 +381,7 @@ Across the 18 selected disease models, ranking errors by low quality scores give
 
 ## Data and experiment design
 
-The data version is expanded_20261113. The original-data control uses 10,338 training photographs; expanded conditions use 15,480. The shared model-validation set contains 2,046 photographs and selects checkpoints. The rule-development set contains 2,053 originals: 814 positives, 1,239 negatives, and 1,917 linked groups. Confirmed fellow-eye images, repeat photographs, and image variants are handled together within these groups. Higher disease scores p indicate a greater tendency to classify positive; higher quality scores q indicate better predicted photographic quality. The [project proposal](../../../../proposal-1106.pdf) uses both scores to select images for manual review; this round evaluates the additional value of q at equal review workloads. Final testing follows the selection of models, classification thresholds, and review rules.
+The data version is expanded_20261113. The original-data control uses 10,338 training photographs; expanded conditions use 15,480. The shared model-validation set contains 2,046 photographs and selects checkpoints. The rule-development set contains 2,053 originals: 814 positives, 1,239 negatives, and 1,917 linked groups. Confirmed fellow-eye images, repeat photographs, and image variants are handled together within these groups. Higher disease scores p indicate a greater tendency to classify positive; higher quality scores q indicate better predicted photographic quality. The [project proposal](../../../historical/2026-11-06/proposal-1106.pdf) uses both scores to select images for manual review; this round evaluates the additional value of q at equal review workloads. Final testing follows the selection of models, classification thresholds, and review rules.
 
 The five principal sources contribute AIROGS 773 photographs (380 positives), ODIR 305 (28 positives in 19 positive linked groups), Kaggle 142 (95 positives), LAG 481 (169 positives), and KEH 153 (75 positives). The other sources contribute 199 photographs and enter the overall miss and false-alarm counts. AIROGS uses referral labels; the remaining sources retain their own disease definitions. Within-source AUROC compares positive and negative ranking within the same source.
 

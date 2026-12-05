@@ -1,5 +1,7 @@
 # Eye Sentinel proposal 与 dataset 介绍检查
 
+文中的部分路径指向本地数据、运行日志或参考资料，需在相应工作区中查看。
+
 检查日期：2026-10-22。
 
 本次以当前 Proposal v3 的五页正文、双语演讲备注、七页 dataset PDF、dataset Markdown、项目原始 brief、清理手册及 current 审计表为依据。未修改原 PPT/PDF，未重新训练模型，未重新逐图审查；统计结论复算自现有审计 CSV，不代表重新扫描全部原始文件。本次不复核历史 related-work 文献与 WHO 统计。
@@ -130,7 +132,7 @@ Global health 的联系可写为：理解低成本眼部图像模型在噪声数
 
 - [Proposal v3](../archive/proposal_versions/Eye_Sentinel_Project_Proposal_v3.pptx)
 - [Dataset Markdown](../docs/historical/Eye_Sentinel_Dataset_Introduction.md)；[Dataset PDF](../docs/historical/Eye_Sentinel_Dataset_Introduction.pdf)
-- [项目 brief](../references/Project%20Opportunity_EyeSentinel.pdf)；[清理手册](../references/Instructions%20to%20Derm-FrontofEyeDx%20Database.pdf)
-- [当前图像清单](../data/audit/current/image_files.csv)；[类别数量](../data/audit/current/class_counts.csv)
-- [按子集合的类别数量](../data/audit/current/source_class_counts.csv)
-- [元数据统计](../data/audit/current/metadata_summary.json)；[补充审计](../data/audit/current/supplementary.json)
+- 项目 brief (`references/Project Opportunity_EyeSentinel.pdf`)；清理手册 (`references/Instructions to Derm-FrontofEyeDx Database.pdf`)
+- 当前图像清单 (`data/audit/current/image_files.csv`)；类别数量 (`data/audit/current/class_counts.csv`)
+- 按子集合的类别数量 (`data/audit/current/source_class_counts.csv`)
+- 元数据统计 (`data/audit/current/metadata_summary.json`)；补充审计 (`data/audit/current/supplementary.json`)

@@ -2,12 +2,13 @@
 
 English | [中文](README_ZH.md)
 
-Eye Sentinel is a community glaucoma screening workflow built for low-resource clinics and outreach sites. Globally, an estimated 7.7 million people have distance vision impairment or blindness linked to glaucoma, while the global eye-care workforce averages about 34 ophthalmologists per million people. In primary-care outreach with portable cameras, the first retinal photograph is often blurred, underexposed, or obstructed, yet the operator only has time for one or two retakes before the next participant arrives.
+Eye Sentinel is a research prototype for glaucoma screening in resource-limited clinics and outreach programs. WHO estimates that glaucoma accounts for distance vision impairment or blindness in 7.7 million people. A study of the 2023 eye-care workforce estimated 34 ophthalmologists per million people worldwide. The project studies how to use limited retakes after blur, underexposure, or obstruction in the first retinal photograph. [WHO fact sheet](https://www.who.int/news-room/fact-sheets/detail/blindness-and-visual-impairment) · [2023 workforce estimates](https://doi.org/10.1016/j.ajoint.2026.100260)
 
-Eye Sentinel focuses on three practical decisions in that setting:
-1. **At the camera (offline):** Predict which retake action (*refocus*, *adjust exposure*, or *adjust framing*) will best improve screening accuracy under a fixed retake budget (0–3 retakes), and know when to stop.
-2. **On the local clinic PC (100% offline):** Run a paired-degradation robust, field-adaptive classifier on standard 320 px input (0.10 s/eye on a standard CPU, with no cloud AI dependency and no brittle high-resolution optic-disc cropping pipeline).
-3. **For scarce specialist capacity:** Reserve roughly 10% human ophthalmologist review—and full-resolution image sync—for the highest-risk borderline cases and persistently ungradable eyes, cutting raw-image uploads and specialist grading volume by 90% relative to reviewing every eye.
+The workflow addresses three decisions.
+
+1. **At the camera** · Choose whether to stop or retake after adjusting focus, exposure, or framing. The research policy predicts screening benefit in replay. The workbench recommends actions based on expected image-detail gain.
+2. **On the clinic computer** · Run the screening model offline at 320 px. Training with paired clean and degraded images improves robustness, and the second-stage model is selected according to the camera field of view. Full inference averaged about 0.10 s per image on the benchmark CPU.
+3. **For specialist review** · Prioritize borderline results and route persistently ungradable images for further assessment. The study simulated a 10% review budget. The workbench exports a review packet locally, and remote image transfer is planned.
 
 ## System Workflow
 
@@ -18,8 +19,8 @@ Eye Sentinel focuses on three practical decisions in that setting:
 **Architecture choices settled by experiments:**
 - **Fixed three-stage sequence:** 16- and 35-state joint capture/readout planners did not consistently beat finishing capture first and then running full local inference.
 - **Keep the best single photo:** Multi-view history fusion gave no stable gain over keeping the best same-eye photograph (real-pair ranking calibration achieved 60/60 on Real Fundus and 17/18 on HRF).
-- **Full local 320 px inference:** Controlled comparisons showed standard 320 px input matches native high-resolution optic-disc crops for AI screening, while full `EfficientNet-B0 + ResNet-50` inference runs in 0.10 s/eye on CPU. The bounded-residual 0-flip certificate ($\alpha_{\max}=2.5$) is retained for future heavier second-stage models and safety audits.
-- **Targeted 10% specialist review:** Fixed whole-image quality cutoffs failed across cameras (rejecting 18/18 clear HRF reference photos), and random 10% review gave minimal gain. Ranking by calibrated risk score—either *borderline-negative priority* (to cut misses) or *gray-zone uncertainty* (to balance referrals)—drove the improvement; persistently ungradable eyes are never cleared as negative.
+- **Local 320 px inference** · On 2,453 high-resolution full-field Disease Evaluation images, the matched 320 px full-image model and native optic-disc model each made 321 errors at threshold 0.5. The bounded-residual method also certifies when a second-stage update cannot change the model's binary decision.
+- **Targeted specialist review** · A fixed quality cutoff calibrated on Real Fundus rejected all 18 reference-quality HRF photos. In the simulated review, prioritizing borderline negatives reduced missed cases and prioritizing uncertain scores balanced sensitivity and specificity.
 
 ## Key Experimental Evidence
 
@@ -27,8 +28,8 @@ Eye Sentinel focuses on three practical decisions in that setting:
 |---|---|---|---|
 | **Task-directed active capture** | 770 held-out AIROGS test images, 462 matched simulated retakes per policy | Sequential task-value policy cuts total errors from **144 → 108** vs. detail-first policy (glaucoma misses **127 → 83**; single-action **152 → 136**). | [Task acquisition (EN)](docs/progress/2026-12-01/task-directed-acquisition/task-acquisition.en.md) |
 | **Cross-source partial retake** | 6,217 images across 18 sources, 3,735 matched simulated retakes per condition | Under CoFe optical degradation, two-step task value makes **51 fewer errors** than local detail (cost-weighted replay supports 1×–4× miss weights). With persistent ArcNet cataract haze added, the difference narrows to **1 error**. | [Partial acquisition (EN)](docs/progress/2026-12-02/partial-acquisition.en.md) |
-| **Offline robust local screening** | 15,480 training images; 6,965 clean 17-source evaluation images; 6,217 CoFe & ArcNet degraded images | Clean 17-source: **AUROC 0.9614**, **81.0%** sensitivity at swept 95% specificity, **Brier 0.0786** (at frozen threshold $\tau_{95}=0.735$: observed **84.8%** sens / **93.3%** spec). At $\tau_{95}$, cuts **152 / 214 errors** (**161 / 276 misses**) on full 6,217 CoFe / ArcNet (mirror-excluded 5,213: CoFe AUROC **0.9098**, ArcNet **0.8572**). | [Six-benchmark audit (EN)](docs/progress/2026-12-02/robust-stage2-audit/robust-audit.en.md) |
-| **10% specialist triage** | 6,965 clean (697 reviewed) & 5,213 mirror-excluded CoFe / ArcNet (522 reviewed), simulated realistic reader (85% sens / 95% spec) | **Borderline-negative priority** halves clean misses (combined sensitivity **84.8% → 92.5%**, spec 92.8%) and lifts CoFe / ArcNet sensitivity to **83.0% / 68.7%**. **Gray-zone uncertainty** reaches **88.0% sens / 95.8% spec** on clean eyes. Syncs full-res originals for only 10% of eyes (**−90%** upload volume vs. syncing all originals). | [Human-review triage (EN)](docs/progress/2026-12-02/robust-stage2-audit/robust-audit.en.md) |
+| **Offline robust local screening** | 15,480 training images; 6,965 clean 17-source evaluation images; 6,217 CoFe & ArcNet degraded images | Clean 17-source: **AUROC 0.9614**, **81.0%** sensitivity at swept 95% specificity, **Brier 0.0786** (at frozen threshold $\tau_{95}=0.735$: observed **84.8%** sens / **93.3%** spec). Relative to the frozen B0 baseline at $\tau_{95}$, reduces errors by **152 / 214** and misses by **161 / 276** on the full 6,217-image CoFe / ArcNet cohorts (mirror-excluded 5,213: CoFe AUROC **0.9098**, ArcNet **0.8572**). | [Six-benchmark audit (EN)](docs/progress/2026-12-02/robust-stage2-audit/robust-audit.en.md) |
+| **10% specialist triage** | 6,965 clean (697 reviewed) & 5,213 mirror-excluded CoFe / ArcNet (522 reviewed), simulated realistic reader (85% sens / 95% spec) | **Borderline-negative priority** halves clean misses (combined sensitivity **84.8% → 92.5%**, spec 92.8%) and lifts CoFe / ArcNet sensitivity to **83.0% / 68.7%**. **Gray-zone uncertainty** reaches **88.0% sens / 95.8% spec** on clean images. | [Human-review triage (EN)](docs/progress/2026-12-02/robust-stage2-audit/robust-audit.en.md) |
 
 **Scope and boundaries:**
 - The local workbench (`app/`) and packaged offline CPU demo integrate active capture guidance, the December 2 paired-degradation Robust Field-Adaptive Stage-2 classifier (`Robust-B0` + `Robust-ResGlobal-320` / `Robust-ResDisc-2.0x`, frozen $\tau_{95}=0.735$), 10% specialist triage (`borderline_negative` or `gray_zone_uncertainty`), and local JSON review-packet export. The separate 54-head screening-value action models were evaluated in standalone replay benchmarks; the live workbench uses the regional detail-gain heads for real-time capture guidance.
@@ -41,14 +42,14 @@ Download the portable offline demo from the [**GitHub Release**](https://github.
 
 | Package | Size | How to start | Verification status |
 |---|---:|---|---|
-| `eye-sentinel-demo-windows-x64.zip` | 299.5 MB | Extract and double-click `Start Demo.cmd` | Verified on Windows x64 (all 4 cases + Stage-2 triage + UI audit) |
-| `eye-sentinel-demo-linux-x64.tar.gz` | 344.5 MB | Extract and run `./start-demo.sh` | Built from verified Linux x64 wheel cache & CPython runtime |
-| `eye-sentinel-demo-macos-arm64.tar.gz` | 338.5 MB | Extract on Apple Silicon (macOS 14+) and open `Start Demo.command` | Architecture & packaging verified; native Mac run pending |
-| `eye-sentinel-demo.zip` | 218.1 MB | Extract (Python 3.11 / 3.12); run `Start Demo.cmd` or `start_demo.py` | Standalone Python bundle with ONNX weights |
+| `eye-sentinel-demo-windows-x64.zip` | 315.9 MB | Extract and double-click `Start Demo.cmd` | Ran on Windows x64 with local Stage-2 scoring and review-packet export |
+| `eye-sentinel-demo-linux-x64.tar.gz` | 363.2 MB | Extract and run `./start-demo.sh` | Built from verified Linux x64 wheel cache & CPython runtime |
+| `eye-sentinel-demo-macos-arm64.tar.gz` | 356.9 MB | Extract on Apple Silicon (macOS 14+) and open `Start Demo.command` | Architecture & packaging verified; native Mac run pending |
+| `eye-sentinel-demo.zip` | 230.6 MB | Extract (Python 3.11 / 3.12); run `Start Demo.cmd` or `start_demo.py` | Standalone Python bundle with ONNX weights |
 
 Verify downloads with `SHA256SUMS.txt` attached to the release.
 
-- **No-install browser replay:** Open [site/index.html](site/index.html) directly to inspect real same-eye retinal photo pairs (English default, Chinese toggle).
+- **No-install browser replay:** Open [site/index.html](site/index.html) from a local copy of the repository to replay three same-eye retinal photo pairs. The page opens in English and can switch to Chinese.
 - **Run locally from source:** Execute `./tools/serve_capture_app.ps1` (homepage at `http://127.0.0.1:8000`, workbench at `http://127.0.0.1:8000/capture`), or see [tools/demo_bundle/README.md](tools/demo_bundle/README.md) and [tools/demo_bundle/PORTABLE.md](tools/demo_bundle/PORTABLE.md) to rebuild bundles.
 - **Research weights & reproducibility:** See [models/README.en.md](models/README.en.md).
 
@@ -67,11 +68,12 @@ All main reports are provided in English and Chinese as Markdown, LaTeX source, 
 **Navigation:**
 - [Documentation hub](docs/README.en.md) · [Complete progress report index](docs/progress/README.en.md) · [Next steps & prospective validation](docs/operations/next-steps.en.md)
 - [Directory guide](docs/DIRECTORY.en.md) · [Tool entry points](tools/README.en.md) · [Shared modules](training/README.en.md) · [Configurations](configs/README.en.md) · [Run records](runs/README.en.md)
-- [Original project proposal (Nov 6)](proposal-1106.pdf)
+- Group 11 final presentation: [editable PowerPoint with speaker notes](docs/presentation/Group11_eye_finalpresentation.pptx) · [PDF](docs/presentation/Group11_eye_finalpresentation.pdf)
+- [Original project proposal (Nov 6)](docs/historical/2026-11-06/proposal-1106.pdf)
 
 ## Data and Repository Scope
 
-Training and evaluation span 18 public retinal sources with strict identity-group deduplication between training (15,480 images), validation (2,046 images), and held-out/external evaluation cohorts (8,454 unique originals across the 6,965-image 17-source Disease set and 6,217-image 18-source Extended set). Core sources include AIROGS-Light, ODIR-5K, Kaggle Eye Diseases, LAG, GRAPE, KEH, BEH, PAPILA, FIVES, MSHF, Fundus-AVSeg, LES-AV, HRF, CRFO, Chákṣu, ACRIMA, HYGD, RIM-ONE DL, and G1020 (tracked separately as an out-of-domain mirror sensitivity test), with FIQS, EyeQ, and FunPiQ supporting quality supervision and Real Fundus / HRF providing real same-eye pairs.
+The Stage-2 protocol uses 15,480 training images and 2,046 validation images. Audit groups based on file and pixel matching are disjoint across training, validation, and evaluation. The 17-source Disease set (6,965 images) and 18-source Extended set (6,217 images) overlap and contain 8,454 unique originals together. The Extended set includes 1,004 images from a third-party G1020 mirror, which are also analyzed separately. See the [data preparation protocol](data/prepared/expanded_20261113/README.en.md) and [Stage-2 audit](docs/progress/2026-12-02/robust-stage2-audit/robust-audit.en.md).
 
 `app/` and `site/` contain the local capture workbench and browser replay; `configs/`, `training/`, `tools/`, and `tests/` contain reproducible protocols, implementations, packaging scripts, and automated tests; `docs/` holds bilingual reports, PDFs, LaTeX sources, and figures. Raw datasets, model weights, and full logs stay local; git tracks code, documentation, figures, and verified result summaries.
 

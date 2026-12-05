@@ -106,22 +106,14 @@
 
 \section{阶段二成对退化稳健训练、六项严格对抗审计与人工复核分流评估}\label{ux9636ux6bb5ux4e8cux6210ux5bf9ux9000ux5316ux7a33ux5065ux8badux7ec3ux516dux9879ux4e25ux683cux5bf9ux6297ux5ba1ux8ba1ux4e0eux4ebaux5de5ux590dux6838ux5206ux6d41ux8bc4ux4f30}
 
-2026 年 12 月 2 日 · 洁净/退化协同有界残差学习、138 对实拍一致性、本地算力现实核查与 10\% 人工眼科复核分流 ·
-\href{robust-audit.en.md}{English} · \href{robust-audit.zh.pdf}{中文 PDF} · \href{robust-audit.en.pdf}{English PDF}
+2026 年 12 月 2 日 · 洁净/退化协同有界残差学习、138 对实拍一致性、本地算力现实核查与 10\% 人工眼科复核分流 · \href{robust-audit.en.md}{English} · \href{robust-audit.zh.pdf}{中文 PDF} · \href{robust-audit.en.pdf}{English PDF}
 
-\needspace{12\baselineskip}
+\needspace{8\baselineskip}
 \subsection{一、实验目标与核心审查结论（严格去掉站不住脚的申明）}\label{ux4e00ux5b9eux9a8cux76eeux6807ux4e0eux6838ux5fc3ux5ba1ux67e5ux7ed3ux8bbaux4e25ux683cux53bbux6389ux7ad9ux4e0dux4f4fux811aux7684ux7533ux660e}
 
-针对前期洁净版阶段二模型在模糊、反光与白内障混浊照片上出现的严重\textbf{概率过自信漂移}（CoFe 退化集 Brier 由 B0 的
-0.1623 恶化至 0.1771，ArcNet 混浊集恶化至 0.2244），本轮在 15,480 张训练图与 2,046 张验证图上，对 \texttt{ResGlobal-320}
-与 \texttt{ResDisc-2.0×}（均保留 \(\alpha_{\max}=2.5\) 有界残差结构）完成了 \textbf{1,000
-步成对解析光学退化微调}（训练中实时运行冻结稳健 B0 取真实退化 \(z_0\)，叠加 \texttt{0.25} 洁净-退化概率一致性与
-\texttt{0.015} 残差 L2 校准正则，\textbf{零接触 CoFe/ArcNet 测试代码}；两模型均按洁净＋退化平均验证 Brier 选中第
-\textbf{1,000 步}）。
+针对前期洁净版阶段二模型在模糊、反光与白内障混浊照片上出现的严重\textbf{概率过自信漂移}（CoFe 退化集 Brier 由 B0 的 0.1623 恶化至 0.1771，ArcNet 混浊集恶化至 0.2244），本轮在 15,480 张训练图与 2,046 张验证图上，对 \texttt{ResGlobal-320} 与 \texttt{ResDisc-2.0×}（均保留 \(\alpha_{\max}=2.5\) 有界残差结构）完成了 \textbf{1,000 步成对解析光学退化微调}（训练中实时运行冻结稳健 B0 取真实退化 \(z_0\)，叠加 \texttt{0.25} 洁净-退化概率一致性与 \texttt{0.015} 残差 L2 校准正则，\textbf{零接触 CoFe/ArcNet 测试代码}；两模型均按洁净＋退化平均验证 Brier 选中第 \textbf{1,000 步}）。
 
-本轮执行了 \textbf{六项严格对抗基准}，并\textbf{彻底删除两项经不起一线临床推敲的旧申明}------不再宣称``跳过 ResNet-50
-解决了乡村台式机算力瓶颈''，也不再宣称``无本地电脑的诊所必须靠上传 9.8 KB 缩略图去云端跑 AI
-筛查''。核心审定结论分为三部分：
+本轮执行了 \textbf{六项严格对抗基准}，并\textbf{彻底删除两项经不起一线临床推敲的旧申明}------不再宣称``跳过 ResNet-50 解决了乡村台式机算力瓶颈''，也不再宣称``无本地电脑的诊所必须靠上传 9.8 KB 缩略图去云端跑 AI 筛查''。核心审定结论分为三部分：
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
@@ -132,20 +124,11 @@
   \begin{itemize}
   \tightlist
   \item
-    \textbf{干净 17 来源疾病评价（6,965 张）}：稳健视野自适应模型（仅用 320px 标准输入，无需高分视盘裁剪）将 0.5 错误由
-    B0 的 894 和洁净版的 751 压降至 \textbf{716}（−178 / −35 错），Brier 降至 \textbf{0.0786}，AUROC 首次突破 0.96 达
-    \textbf{0.9614}，95\% 特异度灵敏度升至 \textbf{81.0\%（+8.4 pp）}；干净高分临床层（2,453 张）同步修复校准（Brier
-    \texttt{0.1126\ →\ 0.0975}，错误 \texttt{346\ →\ 302}）。
+    \textbf{干净 17 来源疾病评价（6,965 张）}：稳健视野自适应模型（仅用 320px 标准输入，无需高分视盘裁剪）将 0.5 错误由 B0 的 894 和洁净版的 751 压降至 \textbf{716}（−178 / −35 错），Brier 降至 \textbf{0.0786}，AUROC 首次突破 0.96 达 \textbf{0.9614}，95\% 特异度灵敏度升至 \textbf{81.0\%（+8.4 pp）}；干净高分临床层（2,453 张）同步修复校准（Brier \texttt{0.1126\ →\ 0.0975}，错误 \texttt{346\ →\ 302}）。
   \item
-    \textbf{CoFe 光学退化（6,217 张首拍，0 重拍）}：临床 \(\tau_{95}=0.735\) 下错误由 B0 的 1,412 和洁净版的 1,306 降至
-    \textbf{1,260}（−152 错、\texttt{{[}−3.22,\ −1.67{]}} pp；少 \textbf{161} 例漏判），Brier 修回
-    \textbf{0.1576}，AUROC 升至 \textbf{0.8675}，95\% 特异度灵敏度升至 \textbf{55.0\%}（剔除 G1020 镜像的 5,213 张达
-    \textbf{AUROC 0.9098 / 灵敏度 59.4\%}）。
+    \textbf{CoFe 光学退化（6,217 张首拍，0 重拍）}：临床 \(\tau_{95}=0.735\) 下错误由 B0 的 1,412 和洁净版的 1,306 降至 \textbf{1,260}（−152 错、\texttt{{[}−3.22,\ −1.67{]}} pp；少 \textbf{161} 例漏判），Brier 修回 \textbf{0.1576}，AUROC 升至 \textbf{0.8675}，95\% 特异度灵敏度升至 \textbf{55.0\%}（剔除 G1020 镜像的 5,213 张达 \textbf{AUROC 0.9098 / 灵敏度 59.4\%}）。
   \item
-    \textbf{ArcNet 未见白内障混浊（6,217 张）}：临床 \(\tau_{95}\) 下错误由 B0 的 1,848 和洁净版的 1,701 降至
-    \textbf{1,634}（−214 / −67 错；少 \textbf{276} 例漏判），0.5 错误降至 \textbf{1,556}（−178 / −105 错），Brier 大降
-    \textbf{−0.0418} 至 \textbf{0.1826}，AUROC 升至 \textbf{0.8208}（剔除镜像后 \textbf{0.8572}），95\% 特异度灵敏度由
-    34.7\% 升至 \textbf{40.9\%}。
+    \textbf{ArcNet 未见白内障混浊（6,217 张）}：临床 \(\tau_{95}\) 下错误由 B0 的 1,848 和洁净版的 1,701 降至 \textbf{1,634}（−214 / −67 错；少 \textbf{276} 例漏判），0.5 错误降至 \textbf{1,556}（−178 / −105 错），Brier 大降 \textbf{−0.0418} 至 \textbf{0.1826}，AUROC 升至 \textbf{0.8208}（剔除镜像后 \textbf{0.8572}），95\% 特异度灵敏度由 34.7\% 升至 \textbf{40.9\%}。
   \end{itemize}
 \item
   \textbf{两项必须清醒直面的现实边界}：
@@ -153,44 +136,32 @@
   \begin{itemize}
   \tightlist
   \item
-    \textbf{138 对真实临床同眼高低质量照片分化}：在 \textbf{HRF 18 对真实失焦重拍}上稳健模型明确大胜（0.5
-    同眼翻转率由洁净版 38.9\%、B0 22.2\% 降至 \textbf{11.1\%}，概率 MAE \texttt{0.295\ →\ 0.214}）；但在 \textbf{Real
-    Fundus 120 对复杂劣质照}上未超越 B0（翻转率 12.5\% 对 B0 8.3\%，对数几率 MAE 3.97 对 3.95
-    持平）。解析模拟不能替代真实临床多设备劣质数据。
+    \textbf{138 对真实临床同眼高低质量照片分化}：在 \textbf{HRF 18 对真实失焦重拍}上稳健模型明确大胜（0.5 同眼翻转率由洁净版 38.9\%、B0 22.2\% 降至 \textbf{11.1\%}，概率 MAE \texttt{0.295\ →\ 0.214}）；但在 \textbf{Real Fundus 120 对复杂劣质照}上未超越 B0（翻转率 12.5\% 对 B0 8.3\%，对数几率 MAE 3.97 对 3.95 持平）。解析模拟不能替代真实临床多设备劣质数据。
   \item
-    \textbf{算力与传输的真实角色}：实测无 GPU 普通电脑 CPU 上，跑满 100\% \texttt{B0\ +\ ResNet-50} 仅需 \textbf{102.6
-    ms/眼}（1,000 只眼仅 \textbf{103 秒}）。配备眼底相机与普通台式机（或现代手机）的诊所\textbf{完全可以 100\%
-    本地离线跑满 AI}，无需云端上传，也无需为省 0.05 秒跳过 ResNet-50。
+    \textbf{算力与传输的真实角色}：实测无 GPU 普通电脑 CPU 上，跑满 100\% \texttt{B0\ +\ ResNet-50} 仅需 \textbf{102.6 ms/眼}（1,000 只眼仅 \textbf{103 秒}）。该时间仅适用于受测 CPU，其他电脑或手机尚未验证；受测模型可在本地离线推理。
   \end{itemize}
 \item
-  \textbf{真实场景仍然必须筛选人工眼科复核（基准 6 实证）}：
+  \textbf{10\% 专科复核模拟（基准 6）}：
 
   \begin{itemize}
   \tightlist
   \item
-    即使使用我们目前最强的稳健模型，在临床 \(\tau_{95}\) 下纯 AI 在干净 17 来源上仍会漏诊 15.2\%（463 例），在 CoFe 与
-    ArcNet 退化条件下漏诊率升至 26.1\%--42.5\%。
+    即使使用我们目前最强的稳健模型，在临床 \(\tau_{95}\) 下纯 AI 在干净 17 来源上仍会漏诊 15.2\%（463 例），在 CoFe 与 ArcNet 退化条件下漏诊率升至 26.1\%--42.5\%。
   \item
-    引入 \textbf{10\% 稀缺人工眼科医生复核}（按现实会犯错的医生标准：\textbf{85\% 灵敏度 / 95\% 特异度}，绝不假设 100\%
-    完美），仅用\textbf{判阴边界优先策略}就能把干净集剩余漏诊直接砍半（\texttt{463\ →\ 227.6}，最终检出率由
-    \textbf{84.8\% 跃升至 92.5\%}），在 CoFe 与 ArcNet 退化集上分别额外挽回 \textbf{216.8 / 268.6 例青光眼漏诊}（检出率
-    \texttt{73.9\%\ →\ 83.0\%} 与 \texttt{57.5\%\ →\ 68.7\%}）；而采用\textbf{灰区不确定度复核}则把干净集同时推至
-    \textbf{88.0\% 灵敏度与 95.8\% 特异度}。\textbf{远程网络传输的真正意义}在于：AI 在本地离线筛完后，只将这
-    \textasciitilde10\% 进入人工复核队列的病例上传高清原图给远端眼科医生（相对全量传原图省 \textbf{90\%} 同步流量）。
+    模拟 \textbf{10\% 图像复核}（假设复核者 \textbf{85\% 灵敏度 / 95\% 特异度}），仅用\textbf{判阴边界优先策略}就能把干净集剩余漏诊直接砍半（\texttt{463\ →\ 227.6}，最终检出率由 \textbf{84.8\% 跃升至 92.5\%}），在 CoFe 与 ArcNet 退化集上分别额外挽回 \textbf{216.8 / 268.6 例青光眼漏诊}（检出率 \texttt{73.9\%\ →\ 83.0\%} 与 \texttt{57.5\%\ →\ 68.7\%}）；而采用\textbf{灰区不确定度复核}则把干净集同时推至 \textbf{88.0\% 灵敏度与 95.8\% 特异度}。示例传输方案仅发送 10\% 队列的原图：假设各原图大小相同，相比发送全部原图减少 90\%；实际节省取决于现有工作流程。
   \end{itemize}
 \end{enumerate}
 
-\needspace{12\baselineskip}
-\subsection{二、基准 1--3：干净、CoFe 光学退化与 ArcNet
-持续混浊的全面对比}\label{ux4e8cux57faux51c6-13ux5e72ux51c0cofe-ux5149ux5b66ux9000ux5316ux4e0e-arcnet-ux6301ux7eedux6df7ux6d4aux7684ux5168ux9762ux5bf9ux6bd4}
+\needspace{8\baselineskip}
+\subsection{二、基准 1--3：干净、CoFe 光学退化与 ArcNet 持续混浊的全面对比}\label{ux4e8cux57faux51c6-13ux5e72ux51c0cofe-ux5149ux5b66ux9000ux5316ux4e0e-arcnet-ux6301ux7eedux6df7ux6d4aux7684ux5168ux9762ux5bf9ux6bd4}
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.93\linewidth,height=\textheight,keepaspectratio,alt={三大基准对比（均 320px 标准输入，无需高分视盘裁剪）。A：概率校准 Brier（消除洁净版退化过自信）；B：AUROC；C：临床 95\% 特异度下的青光眼检出率。}]{fig1-clean-cofe-arcnet-gains.zh.png}
-\caption{三大基准对比（均 320px 标准输入，无需高分视盘裁剪）。A：概率校准
-Brier（消除洁净版退化过自信）；B：AUROC；C：临床 95\% 特异度下的青光眼检出率。}
+\caption{三大基准对比（均 320px 标准输入，无需高分视盘裁剪）。A：概率校准 Brier（消除洁净版退化过自信）；B：AUROC；C：临床 95\% 特异度下的青光眼检出率。}
 \end{figure}
 
+{\def\LTcaptype{none} % do not increment counter
 {\footnotesize
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1667}}
@@ -214,46 +185,30 @@ Brier（消除洁净版退化过自信）；B：AUROC；C：临床 95\% 特异�
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-\textbf{干净疾病 6,965 @ 0.5} 错 / Brier / AUC / S95 & 894 / .094 / .949 / 72.6\% & 751 / .089 / .959 / 80.1\% &
-\textbf{716 / .079 / .961 / 81.0\%} & \textbf{−178} \texttt{{[}-3.18,-1.95{]}} / \textbf{−35} \texttt{{[}-0.91,-0.09{]}}
-pp \\
-\textbf{干净疾病 6,965 @ \(\tau_{95}\)} 错（漏判/误报） & 874 (522 / 352) & 738 (414 / 324) & \textbf{725 (463 / 262)} &
-\textbf{−149}（漏 −59, 误 −90）\texttt{{[}-2.75,-1.56{]}} pp \\
-干净高分临床 2,453 @ 0.5 错 / Brier / AUC & 346 / .103 / .939 & 321 / .113 / .944 & \textbf{302 / .098 / .946} &
-\textbf{−44} \texttt{{[}-2.87,-0.62{]}} / Brier \textbf{−0.0151} vs 洁净 \\
-干净扩展 6,217 @ 0.5 错 / Brier / AUC / S95 & 1,306 / .156 / .877 / 57.2\% & 1,211 / .165 / .885 / 60.4\% &
-\textbf{1,170 / .146 / .889 / 62.3\%} & \textbf{−136} \texttt{{[}-2.91,-1.45{]}} / \textbf{−41}
-\texttt{{[}-1.17,-0.14{]}} pp \\
-\textbf{CoFe 退化 6,217 @ \(\tau_{95}\)} 错（漏/误）/ Brier / S95 & 1,412 (1053/359) / .162 / 48.5\% & 1,306 (907/399) /
-.177 / 52.8\% & \textbf{1,260 (892/368) / .158 / 55.0\%} & \textbf{−152}（漏 \textbf{−161}）\texttt{{[}-3.22,-1.67{]}} /
-\textbf{−46} vs 洁净 \\
-CoFe 剔除镜像 5,213 @ \(\tau_{95}\) 错（漏/误）/ AUC / S95 & 1,077 (776/301) / .895 / 53.7\% & 974 (635/339) / .903 /
-57.6\% & \textbf{928 (624/304) / .910 / 59.4\%} & \textbf{−149}（漏 \textbf{−152}）\texttt{{[}-3.77,-1.97{]}} /
-\textbf{−46} vs 洁净 \\
-\textbf{ArcNet 混浊 6,217 @ 0.5} 错（漏/误）/ Brier / AUC & 1,734 (1010/724) / .192 / .793 & 1,661 (1183/478) / .224 /
-.803 & \textbf{1,556 (964/592) / .183 / .821} & \textbf{−178} \texttt{{[}-3.83,-1.94{]}} / \textbf{−105}
-\texttt{{[}-2.45,-0.93{]}} pp \\
-\textbf{ArcNet 混浊 6,217 @ \(\tau_{95}\)} 错（漏/误）/ S95 & 1,848 (1559/289) / 34.7\% & 1,701 (1321/380) / 37.9\% &
-\textbf{1,634 (1283/351) / 40.6\%} & \textbf{−214}（漏 \textbf{−276}）\texttt{{[}-4.34,-2.50{]}} / \textbf{−67} vs
-洁净 \\
+\textbf{干净疾病 6,965 @ 0.5} 错 / Brier / AUC / S95 & 894 / .094 / .949 / 72.6\% & 751 / .089 / .959 / 80.1\% & \textbf{716 / .079 / .961 / 81.0\%} & \textbf{−178} \texttt{{[}-3.18,-1.95{]}} / \textbf{−35} \texttt{{[}-0.91,-0.09{]}} pp \\
+\textbf{干净疾病 6,965 @ \(\tau_{95}\)} 错（漏判/误报） & 874 (522 / 352) & 738 (414 / 324) & \textbf{725 (463 / 262)} & \textbf{−149}（漏 −59, 误 −90）\texttt{{[}-2.75,-1.56{]}} pp \\
+干净高分临床 2,453 @ 0.5 错 / Brier / AUC & 346 / .103 / .939 & 321 / .113 / .944 & \textbf{302 / .098 / .946} & \textbf{−44} \texttt{{[}-2.87,-0.62{]}} / Brier \textbf{−0.0151} vs 洁净 \\
+干净扩展 6,217 @ 0.5 错 / Brier / AUC / S95 & 1,306 / .156 / .877 / 57.2\% & 1,211 / .165 / .885 / 60.4\% & \textbf{1,170 / .146 / .889 / 62.3\%} & \textbf{−136} \texttt{{[}-2.91,-1.45{]}} / \textbf{−41} \texttt{{[}-1.17,-0.14{]}} pp \\
+\textbf{CoFe 退化 6,217 @ \(\tau_{95}\)} 错（漏/误）/ Brier / S95 & 1,412 (1053/359) / .162 / 48.5\% & 1,306 (907/399) / .177 / 52.8\% & \textbf{1,260 (892/368) / .158 / 55.0\%} & \textbf{−152}（漏 \textbf{−161}）\texttt{{[}-3.22,-1.67{]}} / \textbf{−46} vs 洁净 \\
+CoFe 剔除镜像 5,213 @ \(\tau_{95}\) 错（漏/误）/ AUC / S95 & 1,077 (776/301) / .895 / 53.7\% & 974 (635/339) / .903 / 57.6\% & \textbf{928 (624/304) / .910 / 59.4\%} & \textbf{−149}（漏 \textbf{−152}）\texttt{{[}-3.77,-1.97{]}} / \textbf{−46} vs 洁净 \\
+\textbf{ArcNet 混浊 6,217 @ 0.5} 错（漏/误）/ Brier / AUC & 1,734 (1010/724) / .192 / .793 & 1,661 (1183/478) / .224 / .803 & \textbf{1,556 (964/592) / .183 / .821} & \textbf{−178} \texttt{{[}-3.83,-1.94{]}} / \textbf{−105} \texttt{{[}-2.45,-0.93{]}} pp \\
+\textbf{ArcNet 混浊 6,217 @ \(\tau_{95}\)} 错（漏/误）/ S95 & 1,848 (1559/289) / 34.7\% & 1,701 (1321/380) / 37.9\% & \textbf{1,634 (1283/351) / 40.6\%} & \textbf{−214}（漏 \textbf{−276}）\texttt{{[}-4.34,-2.50{]}} / \textbf{−67} vs 洁净 \\
 \end{longtable}
 }
+}
 
-\texttt{0.015\ *\ Δ²} 残差校准惩罚与``实时输入真实退化 \(z_0\)''彻底消除了洁净版在退化图上的过自信：三类条件 Brier
-全部低于 B0 与洁净版，且全部配置在有界残差证书区间 \(|z_0 - \operatorname{logit}(\tau)| < 2.5\) 上实测严格 \textbf{0
-分类差异}。
+\texttt{0.015\ *\ Δ²} 残差校准惩罚与``实时输入真实退化 \(z_0\)''彻底消除了洁净版在退化图上的过自信：三类条件 Brier 全部低于 B0 与洁净版，且全部配置在有界残差证书区间 \(|z_0 - \operatorname{logit}(\tau)| < 2.5\) 上实测严格 \textbf{0 分类差异}。
 
-\needspace{12\baselineskip}
-\subsection{三、基准 4：138
-对真实临床同眼高低质量照片的冷峻检验}\label{ux4e09ux57faux51c6-4138-ux5bf9ux771fux5b9eux4e34ux5e8aux540cux773cux9ad8ux4f4eux8d28ux91cfux7167ux7247ux7684ux51b7ux5cfbux68c0ux9a8c}
+\needspace{8\baselineskip}
+\subsection{三、基准 4：138 对真实临床同眼高低质量照片的冷峻检验}\label{ux4e09ux57faux51c6-4138-ux5bf9ux771fux5b9eux4e34ux5e8aux540cux773cux9ad8ux4f4eux8d28ux91cfux7167ux7247ux7684ux51b7ux5cfbux68c0ux9a8c}
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.93\linewidth,height=\textheight,keepaspectratio,alt={真实临床同眼一致性与全基准配对统计区间。A：138 对真实临床同眼照上的翻转率与概率 MAE（HRF 明确改善，Real Fundus 呈现分化）；B：干净、CoFe 与 ArcNet 全域的 2,000 次关联组配对 Bootstrap 95\% 置信区间。}]{fig2-real-pairs-and-paired-cis.zh.png}
-\caption{真实临床同眼一致性与全基准配对统计区间。A：138 对真实临床同眼照上的翻转率与概率 MAE（HRF 明确改善，Real Fundus
-呈现分化）；B：干净、CoFe 与 ArcNet 全域的 2,000 次关联组配对 Bootstrap 95\% 置信区间。}
+\caption{真实临床同眼一致性与全基准配对统计区间。A：138 对真实临床同眼照上的翻转率与概率 MAE（HRF 明确改善，Real Fundus 呈现分化）；B：干净、CoFe 与 ArcNet 全域的 2,000 次关联组配对 Bootstrap 95\% 置信区间。}
 \end{figure}
 
+{\def\LTcaptype{none} % do not increment counter
 {\footnotesize
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1154}}
@@ -285,62 +240,45 @@ Spearman \(\rho\)
 \endlastfoot
 \textbf{HRF 同眼模糊（18 对）} & 稳健全图 B0 & 0.2368 & 2.045 & 4 (22.2\%) & 6 (33.3\%) & 0.6105 \\
 HRF 同眼模糊（18 对） & 洁净版 \texttt{ResGlobal} & 0.2949 & 3.488 & 7 (38.9\%) & 6 (33.3\%) & 0.6116 \\
-\textbf{HRF 同眼模糊（18 对）} & \textbf{稳健版 \texttt{ResGlobal}} & \textbf{0.2141} & \textbf{2.019} & \textbf{2
-(11.1\%)} & 6 (33.3\%) & \textbf{0.6312} \\
+\textbf{HRF 同眼模糊（18 对）} & \textbf{稳健版 \texttt{ResGlobal}} & \textbf{0.2141} & \textbf{2.019} & \textbf{2 (11.1\%)} & 6 (33.3\%) & \textbf{0.6312} \\
 \textbf{Real Fundus（120 对）} & 稳健全图 B0 & 0.1323 & \textbf{3.945} & 10 (8.3\%) & \textbf{2 (1.7\%)} & 0.6654 \\
 Real Fundus（120 对） & 洁净版 \texttt{ResGlobal} & 0.0757* & 4.301 & 7 (5.8\%)* & 5 (4.2\%) & 0.6584 \\
-\textbf{Real Fundus（120 对）} & \textbf{稳健版 \texttt{ResGlobal}} & 0.1435 & 3.968 & 15 (12.5\%) & 6 (5.0\%) &
-\textbf{0.6673} \\
+\textbf{Real Fundus（120 对）} & \textbf{稳健版 \texttt{ResGlobal}} & 0.1435 & 3.968 & 15 (12.5\%) & 6 (5.0\%) & \textbf{0.6673} \\
 \end{longtable}
 }
+}
 
-\emph{*审慎解读}：洁净版在 Real Fundus 上表面概率 MAE
-偏低（0.0757），源自其对数几率严重过饱和（\texttt{logit\_MAE\ =\ 4.301} 最差）。在同样良好校准的模型之间，稳健版在 HRF
-真实失焦对上将翻转率减半以上（38.9\% / 22.2\% → 11.1\%），但在 Real Fundus 120 对复杂缺陷上仅与 B0 持平（翻转 15 vs 10
-例）。解析退化训练无法替代真实临床多相机劣质数据。
+\emph{*审慎解读}：洁净版在 Real Fundus 上表面概率 MAE 偏低（0.0757），源自其对数几率严重过饱和（\texttt{logit\_MAE\ =\ 4.301} 最差）。在同样良好校准的模型之间，稳健版在 HRF 真实失焦对上将翻转率减半以上（38.9\% / 22.2\% → 11.1\%），但在 Real Fundus 120 对复杂缺陷上仅与 B0 持平（翻转 15 vs 10 例）。解析退化训练无法替代真实临床多相机劣质数据。
 
-\needspace{12\baselineskip}
-\subsection{四、基准
-5：本地算力与远程传输的现实边界（去掉过度包装）}\label{ux56dbux57faux51c6-5ux672cux5730ux7b97ux529bux4e0eux8fdcux7a0bux4f20ux8f93ux7684ux73b0ux5b9eux8fb9ux754cux53bbux6389ux8fc7ux5ea6ux5305ux88c5}
+\needspace{8\baselineskip}
+\subsection{四、基准 5：本地算力与远程传输的现实边界（去掉过度包装）}\label{ux56dbux57faux51c6-5ux672cux5730ux7b97ux529bux4e0eux8fdcux7a0bux4f20ux8f93ux7684ux73b0ux5b9eux8fb9ux754cux53bbux6389ux8fc7ux5ea6ux5305ux88c5}
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.93\linewidth,height=\textheight,keepaspectratio,alt={本地算力与远程人工复核传输的现实审计。A：无 GPU 普通 CPU 处理 1,000 只眼的实测耗时（全量仅 102.6 秒，即 0.10 秒/眼）；B：AI 全程本地离线运行后，仅把进入人工复核队列的高清原图传给远端眼科医生的同步总量。}]{fig3-practical-systems-audit.zh.png}
-\caption{本地算力与远程人工复核传输的现实审计。A：无 GPU 普通 CPU 处理 1,000 只眼的实测耗时（全量仅 102.6 秒，即 0.10
-秒/眼）；B：AI 全程本地离线运行后，仅把进入人工复核队列的高清原图传给远端眼科医生的同步总量。}
+\caption{本地算力与远程人工复核传输的现实审计。A：无 GPU 普通 CPU 处理 1,000 只眼的实测耗时（全量仅 102.6 秒，即 0.10 秒/眼）；B：AI 全程本地离线运行后，仅把进入人工复核队列的高清原图传给远端眼科医生的同步总量。}
 \end{figure}
 
 \begin{itemize}
 \tightlist
 \item
-  \textbf{算力现实}：实测无 GPU 普通 CPU（4 线程）跑满 100\% \texttt{B0\ +\ ResNet-50} 仅 \textbf{102.6 ms/眼}（GPU 仅
-  2.7 ms/眼），1,000 只眼仅耗时 103 秒；稀疏 31\% 仅省 50 秒（0.05 秒/眼），且退化图调用率升至
-  47\%--63\%。因此，\textbf{对配备电脑的基层诊所应直接 100\% 本地离线运行本模型}，不把省 ResNet-50
-  算力当诊所痛点。有界残差数学证书的真正定位是\textbf{面向未来重型二阶段模型（如 3 亿参数眼科基础模型 RETFound
-  或云端计费 API）与安全审计的通用方法}。
+  \textbf{算力现实}：实测无 GPU 普通 CPU（4 线程）跑满 100\% \texttt{B0\ +\ ResNet-50} 仅 \textbf{102.6 ms/眼}（GPU 仅 2.7 ms/眼），1,000 只眼仅耗时 103 秒；稀疏 31\% 仅省 50 秒（0.05 秒/眼），且退化图调用率升至 47\%--63\%。该时间仅适用于受测 CPU，其他设备与工作流程需另行测量。
 \item
-  \textbf{传输现实}：AI 筛查在诊所本地离线完成，\textbf{不需要上传图片给云端跑
-  AI}；真正需要网络上传的是\textbf{远端人类眼科医生人工复核的高清原图}（医生无法靠 320px 缩略图诊断青光眼）。当本地 AI
-  将人工复核量精准筛到 10\% 时，500 人筛查（1,000 眼）的远程高清原图同步量由 \textbf{807.7 MB 自然降至 80.8 MB（省
-  90\%）}。
+  \textbf{示例传输量}：本地推理无需上传图片。若只发送 10\% 复核队列且原图大小相同，500 人筛查的估计传输量为 80.8 MB，而全部发送原图为 807.7 MB（减少 90\%）；实际节省取决于图片大小和原有流程。
 \end{itemize}
 
-\needspace{12\baselineskip}
-\subsection{五、基准 6：真实临床必须保留人工复核------10\%
-专家名额的分流实证}\label{ux4e94ux57faux51c6-6ux771fux5b9eux4e34ux5e8aux5fc5ux987bux4fddux7559ux4ebaux5de5ux590dux683810-ux4e13ux5bb6ux540dux989dux7684ux5206ux6d41ux5b9eux8bc1}
+\needspace{8\baselineskip}
+\subsection{五、基准 6：真实临床必须保留人工复核------10\% 专家名额的分流实证}\label{ux4e94ux57faux51c6-6ux771fux5b9eux4e34ux5e8aux5fc5ux987bux4fddux7559ux4ebaux5de5ux590dux683810-ux4e13ux5bb6ux540dux989dux7684ux5206ux6d41ux5b9eux8bc1}
 
-即使在最新稳健模型上，自治 AI 仍无法替代人类眼科医生：干净 17 来源上在 \(\tau_{95}\) 下仍漏诊 463 例（15.2\%），CoFe 与
-ArcNet 退化下漏诊 624 / 1,017 例（26.1\% / 42.5\%）。我们在三个队列上比较了 \textbf{10\% 有限人工复核名额}
-的四种筛选策略，并同时按\textbf{理想金标准}与\textbf{现实会犯错的眼科医生（灵敏度 85\%、特异度
-95\%）}核算最终剩余漏判与误报（图 4）：
+即使在最新稳健模型上，自治 AI 仍无法替代人类眼科医生：干净 17 来源上在 \(\tau_{95}\) 下仍漏诊 463 例（15.2\%），CoFe 与 ArcNet 退化下漏诊 624 / 1,017 例（26.1\% / 42.5\%）。我们在三个队列上比较了 \textbf{10\% 有限人工复核名额} 的四种筛选策略，并同时按\textbf{理想金标准}与\textbf{模拟复核者（灵敏度 85\%、特异度 95\%）}核算最终剩余漏判与误报（图 4）：
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.93\linewidth,height=\textheight,keepaspectratio,alt={10\% 人工眼科复核分流效果（临床 \textbackslash tau\_\{95\}=0.735，按现实 85\% 灵敏 / 95\% 特异医生核算）。A：剩余青光眼漏判数 FN；B：AI＋人工协同最终检出率。}]{fig4-human-review-triage.zh.png}
-\caption{10\% 人工眼科复核分流效果（临床 \(\tau_{95}=0.735\)，按现实 85\% 灵敏 / 95\%
-特异医生核算）。A：剩余青光眼漏判数 FN；B：AI＋人工协同最终检出率。}
+\caption{10\% 人工眼科复核分流效果（临床 \(\tau_{95}=0.735\)，按现实 85\% 灵敏 / 95\% 特异医生核算）。A：剩余青光眼漏判数 FN；B：AI＋人工协同最终检出率。}
 \end{figure}
 
+{\def\LTcaptype{none} % do not increment counter
 {\footnotesize
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1200}}
@@ -370,28 +308,19 @@ ArcNet 退化下漏诊 624 / 1,017 例（26.1\% / 42.5\%）。我们在三个队
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-\textbf{干净 17 来源（6,965 眼，复核 697 眼）} & 0\% 无复核（纯 AI） & 0 (0 / 0) & 463.0 & 262.0 & 84.8\% / 93.3\% &
-基线（总错 725.0） \\
+\textbf{干净 17 来源（6,965 眼，复核 697 眼）} & 0\% 无复核（纯 AI） & 0 (0 / 0) & 463.0 & 262.0 & 84.8\% / 93.3\% & 基线（总错 725.0） \\
 干净 17 来源（6,965 眼） & 10\% 随机抽查 & 77 (49 / 28) & 460.4 & 253.4 & 84.9\% / 93.5\% & 相对无复核仅降 11.2 错 \\
-干净 17 来源（6,965 眼） & \textbf{10\% 灰区不确定度} & 273 (162 / 111) & \textbf{366.4 (−96.6)} & \textbf{164.1
-(−97.9)} & \textbf{88.0\% / 95.8\%} & vs 随机 \textbf{−183.3 错} \texttt{{[}-3.07,-2.21{]}} pp \\
-干净 17 来源（6,965 眼） & 10\% 不确定度＋双模型分歧 & 279 (165 / 114) & 362.1 & 161.5 & 88.1\% / 95.9\% & vs 灰区仅
-−6.9 错 \texttt{{[}-0.19,-0.01{]}} pp \\
-干净 17 来源（6,965 眼） & \textbf{10\% 判阴边界优先} & \textbf{277 (277 / 0)} & \textbf{227.6 (−235.4)} & 283.0 &
-\textbf{92.5\% / 92.8\%} & 漏判 vs 灰区 \textbf{−138.8} \texttt{{[}-2.29,-1.74{]}} pp \\
-\textbf{CoFe 退化（5,213 眼，复核 522 眼）} & 0\% 无复核（纯 AI） & 0 (0 / 0) & 624.0 & 304.0 & 73.9\% / 89.2\% &
-基线（总错 928.0） \\
-CoFe 退化（5,213 眼） & 10\% 灰区不确定度 & 225 (129 / 96) & 539.9 (−84.1) & \textbf{219.2 (−84.8)} & 77.4\% /
-\textbf{92.2\%} & vs 随机 \textbf{−121.9 错} \texttt{{[}-2.91,-1.76{]}} pp \\
-CoFe 退化（5,213 眼） & \textbf{10\% 判阴边界优先} & \textbf{255 (255 / 0)} & \textbf{407.2 (−216.8)} & 317.4 &
-\textbf{83.0\% / 88.7\%} & vs 灰区 \textbf{−34.4 错} \texttt{{[}-1.19,-0.15{]}} pp \\
-\textbf{ArcNet 混浊（5,213 眼，复核 522 眼）} & 0\% 无复核（纯 AI） & 0 (0 / 0) & 1,017.0 & 291.0 & 57.5\% / 89.7\% &
-基线（总错 1,308.0） \\
-ArcNet 混浊（5,213 眼） & 10\% 灰区不确定度 & 247 (157 / 90) & 909.8 (−107.2) & \textbf{210.5 (−80.5)} & 62.0\% /
-\textbf{92.5\%} & vs 随机 \textbf{−105.6 错} \texttt{{[}-2.66,-1.42{]}} pp \\
-ArcNet 混浊（5,213 眼） & \textbf{10\% 判阴边界优先} & \textbf{316 (316 / 0)} & \textbf{748.4 (−268.6)} & 301.3 &
-\textbf{68.7\% / 89.3\%} & vs 灰区 \textbf{−70.6 错} \texttt{{[}-1.88,-0.84{]}} pp \\
+干净 17 来源（6,965 眼） & \textbf{10\% 灰区不确定度} & 273 (162 / 111) & \textbf{366.4 (−96.6)} & \textbf{164.1 (−97.9)} & \textbf{88.0\% / 95.8\%} & vs 随机 \textbf{−183.3 错} \texttt{{[}-3.07,-2.21{]}} pp \\
+干净 17 来源（6,965 眼） & 10\% 不确定度＋双模型分歧 & 279 (165 / 114) & 362.1 & 161.5 & 88.1\% / 95.9\% & vs 灰区仅 −6.9 错 \texttt{{[}-0.19,-0.01{]}} pp \\
+干净 17 来源（6,965 眼） & \textbf{10\% 判阴边界优先} & \textbf{277 (277 / 0)} & \textbf{227.6 (−235.4)} & 283.0 & \textbf{92.5\% / 92.8\%} & 漏判 vs 灰区 \textbf{−138.8} \texttt{{[}-2.29,-1.74{]}} pp \\
+\textbf{CoFe 退化（5,213 眼，复核 522 眼）} & 0\% 无复核（纯 AI） & 0 (0 / 0) & 624.0 & 304.0 & 73.9\% / 89.2\% & 基线（总错 928.0） \\
+CoFe 退化（5,213 眼） & 10\% 灰区不确定度 & 225 (129 / 96) & 539.9 (−84.1) & \textbf{219.2 (−84.8)} & 77.4\% / \textbf{92.2\%} & vs 随机 \textbf{−121.9 错} \texttt{{[}-2.91,-1.76{]}} pp \\
+CoFe 退化（5,213 眼） & \textbf{10\% 判阴边界优先} & \textbf{255 (255 / 0)} & \textbf{407.2 (−216.8)} & 317.4 & \textbf{83.0\% / 88.7\%} & vs 灰区 \textbf{−34.4 错} \texttt{{[}-1.19,-0.15{]}} pp \\
+\textbf{ArcNet 混浊（5,213 眼，复核 522 眼）} & 0\% 无复核（纯 AI） & 0 (0 / 0) & 1,017.0 & 291.0 & 57.5\% / 89.7\% & 基线（总错 1,308.0） \\
+ArcNet 混浊（5,213 眼） & 10\% 灰区不确定度 & 247 (157 / 90) & 909.8 (−107.2) & \textbf{210.5 (−80.5)} & 62.0\% / \textbf{92.5\%} & vs 随机 \textbf{−105.6 错} \texttt{{[}-2.66,-1.42{]}} pp \\
+ArcNet 混浊（5,213 眼） & \textbf{10\% 判阴边界优先} & \textbf{316 (316 / 0)} & \textbf{748.4 (−268.6)} & 301.3 & \textbf{68.7\% / 89.3\%} & vs 灰区 \textbf{−70.6 错} \texttt{{[}-1.88,-0.84{]}} pp \\
 \end{longtable}
+}
 }
 
 这项实证给出了极为清晰的基层闭环结论：
@@ -400,28 +329,15 @@ ArcNet 混浊（5,213 眼） & \textbf{10\% 判阴边界优先} & \textbf{316 (3
 \def\labelenumi{\arabic{enumi}.}
 \tightlist
 \item
-  \textbf{必须保留 10\% 人工复核，且筛选规则决定成败}：随机抽查 10\%
-  在现实医生下几乎无效，而用良好校准的稳健分数做\textbf{灰区不确定度复核}可同步压缩漏诊与误报（干净集达到 \textbf{88.0\%
-  灵敏度 / 95.8\% 特异度}）；若基层以\textbf{防不可逆失明为第一目标}，改用\textbf{判阴边界优先复核}可将 10\%
-  人工名额全部集中到最可能漏诊的边界阴性病例，使干净集漏判腰斩（\textbf{检出率 84.8\% → 92.5\%}）、CoFe 与 ArcNet
-  检出率各暴涨 \textbf{+9.1 / +11.2 个百分点}。
+  \textbf{必须保留 10\% 人工复核，且筛选规则决定成败}：随机抽查 10\% 在现实医生下几乎无效，而用良好校准的稳健分数做\textbf{灰区不确定度复核}可同步压缩漏诊与误报（干净集达到 \textbf{88.0\% 灵敏度 / 95.8\% 特异度}）；若基层以\textbf{防不可逆失明为第一目标}，改用\textbf{判阴边界优先复核}可将 10\% 人工名额全部集中到最可能漏诊的边界阴性病例，使干净集漏判腰斩（\textbf{检出率 84.8\% → 92.5\%}）、CoFe 与 ArcNet 检出率各暴涨 \textbf{+9.1 / +11.2 个百分点}。
 \item
-  \textbf{如实记录阴性对照（不堆花哨特征）}：额外叠加 B0 与阶段二的双模型分歧 \(|\Delta|\)（验证集选中
-  \(\lambda=0.1\)）在干净集仅少 6.9 错，在 CoFe（+4.2 错）和 ArcNet（−0.1
-  错）上均为零增益------简单直接的校准分数边界排序就已经足够强。
+  \textbf{如实记录阴性对照（不堆花哨特征）}：额外叠加 B0 与阶段二的双模型分歧 \(|\Delta|\)（验证集选中 \(\lambda=0.1\)）在干净集仅少 6.9 错，在 CoFe（+4.2 错）和 ArcNet（−0.1 错）上均为零增益------简单直接的校准分数边界排序就已经足够强。
 \item
-  \textbf{真正站得住脚的三步基层临床闭环}：\textbf{① 相机端离线引导重拍}（减少可修复失焦/曝光失败）→ \textbf{②
-  诊所普通电脑 100\% 本地离线运行抗糊稳健＋视野自适应筛查模型}（0.10 秒/眼，无需高分视盘精裁剪）→ \textbf{③
-  按临床目标将最关键的 \textasciitilde10\%
-  边界病例同步高清原图交给稀缺眼科医生复核}（既大幅防盲，又将远程同步与医生阅片负担压缩 90\%）。
+  \textbf{拟议三阶段流程}：相机引导、本地筛查与定向专科复核。重拍变化和复核结果均为模拟，需要前瞻拍摄与阅片研究验证；0.10 秒/眼仅为受测 CPU 的结果。
 \end{enumerate}
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
-复现代码：\href{../../../../tools/train_robust_certifiable_20261202.py}{train\_robust\_certifiable} ·
-\href{../../../../tools/evaluate_robust_certifiable_20261202.py}{evaluate\_robust\_certifiable} ·
-\href{../../../../tools/evaluate_human_review_triage_20261202.py}{evaluate\_human\_review\_triage}；数据：\href{../../../../runs/robust_certifiable_20261202/five-benchmark-audit.json}{five-benchmark-audit.json}
-·
-\href{../../../../runs/robust_certifiable_20261202/human-review-triage-summary.json}{human-review-triage-summary.json}。
+复现代码：\href{../../../../tools/train_robust_certifiable_20261202.py}{train\_robust\_certifiable} · \href{../../../../tools/evaluate_robust_certifiable_20261202.py}{evaluate\_robust\_certifiable} · \href{../../../../tools/evaluate_human_review_triage_20261202.py}{evaluate\_human\_review\_triage}；数据：\href{../../../../runs/robust_certifiable_20261202/five-benchmark-audit.json}{five-benchmark-audit.json} · \href{../../../../runs/robust_certifiable_20261202/human-review-triage-summary.json}{human-review-triage-summary.json}。
 
 \end{document}

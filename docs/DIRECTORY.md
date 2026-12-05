@@ -7,7 +7,9 @@ Eye Sentinel 仓库按应用原型、训练与评价管线、冻结配置、双�
 | 位置 | 内容与入口 |
 |---|---|
 | `README.md`、`README_ZH.md` | GitHub 默认英文主页（[README.md](../README.md)）与中文主页（[README_ZH.md](../README_ZH.md)），包含最终方案流程图、核心证据与正式演示包下载。 |
-| `proposal-1106.pdf` | 初始项目提案（2026 年 11 月 6 日）。 |
+| `docs/presentation/` | 第 11 组期末演示，[PowerPoint](presentation/Group11_eye_finalpresentation.pptx) 含逐页讲稿，另有 [PDF](presentation/Group11_eye_finalpresentation.pdf)。 |
+| `docs/course-guidelines/` | 本地课程指南，包括期末演示和报告要求。 |
+| `docs/historical/2026-11-06/` | [原始项目提案](historical/2026-11-06/proposal-1106.pdf)。 |
 | `app/`、`site/` | 本地主动采集 FastAPI 工作台（`app/`）与独立静态浏览器回放（`site/index.html`，默认英文可切换中文）。 |
 | `docs/README.md`、`docs/README.en.md` | [文档总导航](README.md)。 |
 | `docs/progress/YYYY-MM-DD/` | 按日期保存的中英文进度报告、PDF、LaTeX、图表与汇总数据（[完整索引](progress/README.md)）。 |

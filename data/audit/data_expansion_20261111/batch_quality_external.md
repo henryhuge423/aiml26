@@ -1,8 +1,10 @@
 # 第二批外部数据质量审计（2026-11-11）
 
+文中的部分路径指向本地数据、运行日志或参考资料，需在相应工作区中查看。
+
 ## 范围与结论
 
-仅核查 FIVES、MSHF、Real Fundus、HRF 同眼质量对、FunPiQ。此轮完成本地文件枚举、Real Fundus ZIP CRC、四个已解包来源对 formal_v3 的精确 SHA-256 比对；**图像近似关联筛查未完成**。因此以下用途建议是风险分层，不是放行声明。机器可读计数见 [evidence JSON](batch_quality_external_evidence.json)。
+仅核查 FIVES、MSHF、Real Fundus、HRF 同眼质量对、FunPiQ。此轮完成本地文件枚举、Real Fundus ZIP CRC、四个已解包来源对 formal_v3 的精确 SHA-256 比对；**图像近似关联筛查未完成**。因此以下用途建议是风险分层，不是放行声明。机器可读计数见 evidence JSON (`data/audit/data_expansion_20261111/batch_quality_external_evidence.json`)。
 
 | 数据 | 本地可见内容 | 质量标签/配对 | 初步建议 |
 |---|---|---|---|

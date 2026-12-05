@@ -10,7 +10,7 @@ Both earlier disease models, the original quality model, and the EyeQ quality mo
 
 ## Data and the proposal
 
-The [original proposal](../../../proposal-1106.pdf) asks whether glaucoma score p and quality score q can jointly define a review region. It does not guarantee that errors will cluster at low q. The relevant test is whether adding q selects more errors and misses than p alone at the same review volume.
+The [original proposal](../../historical/2026-11-06/proposal-1106.pdf) asks whether glaucoma score p and quality score q can jointly define a review region. It does not guarantee that errors will cluster at low q. The relevant test is whether adding q selects more errors and misses than p alone at the same review volume.
 
 The primary analysis uses 2,053 rule-development originals from frozen release expanded_20261113: 814 positives, 1,239 negatives, and 1,917 linked groups. Linked groups keep confirmed paired eyes, repeat photographs, and related image versions together for split assignment and statistical resampling. Disease scores come from the update-1,200 budget-end checkpoint of the 50% mixed-degradation arm. Quality scores come from the selected FTHNet-distilled student checkpoint. This student is trained to reproduce an existing quality model’s continuous scores, with larger values indicating better predicted quality. A separate 2,046-image model-validation set checks the distribution; the EyeQ quality model is also evaluated on these same 4,099 originals. Model validation has already informed checkpoint selection, and rule development supports this exploratory analysis. Held-out final tests have not been scored.
 

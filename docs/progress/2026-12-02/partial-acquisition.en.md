@@ -27,7 +27,7 @@ Capture budgets are assigned separately by source. The primary comparison uses a
 | Same network, immediate value | 1,324 (609 / 715) | 1,884 (1,488 / 396) |
 | **Same network, two-step value** | **1,327 (610 / 717)** | **1,883 (1,485 / 398)** |
 
-![Classification errors across matched budgets. Each point summarizes all 6,217 images under one simulator condition.](capture-budget.en.png){width=99%}
+![Classification errors across matched budgets. Each point summarizes all 6,217 images under one simulator condition.](capture-budget.en.png)
 
 Against local detail, the two-step policy changed the error rate by **−0.82 percentage points** in CoFe replay (paired 95% interval **[−1.23, −0.42]**) and by **−0.02 points** with ArcNet added (**[−0.36, +0.34]**). With ArcNet, 23 fewer misses came with 22 more false positives. The two-step and immediate network policies differed by three errors and one error, respectively, with both intervals crossing zero. The results support task-based ranking under CoFe, while the incremental benefit of two-step estimates remains uncertain.
 
@@ -35,7 +35,7 @@ Against local detail, the two-step policy changed the error rate by **−0.82 pe
 
 ## Variation across sources
 
-![Paired error-rate difference between two-step value and local detail at the matched primary budget. Negative values favor two-step value. Lines show 95% intervals from 2,000 association-group bootstrap draws. The plot shows the pooled result and sources with at least 300 images.](source-comparison.en.png){width=95%}
+![Paired error-rate difference between two-step value and local detail at the matched primary budget. Negative values favor two-step value. Lines show 95% intervals from 2,000 association-group bootstrap draws. The plot shows the pooled result and sources with at least 300 images.](source-comparison.en.png)
 
 On 485 RIM-ONE DL images with 291 retakes, errors declined from 281 to 271 under CoFe and from 246 to 245 with ArcNet added. Under CoFe, the two-step policy still called 250 of 313 normal images positive, highlighting how results varied by source under a common threshold. The third-party mirror accounted for 18 of the 51 fewer CoFe errors. AIROGS replay yielded three fewer errors and four more errors in the two conditions, respectively, with both intervals crossing zero. Source-level intervals are descriptive.
 

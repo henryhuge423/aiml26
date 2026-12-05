@@ -2,9 +2,10 @@
 
 English | [中文](README.md) · [Repository README](../README.md)
 
-The project has converged on a three-stage community glaucoma screening workflow documented in the [December 3 readiness review and finalized workflow](progress/2026-12-03/README.en.md): task-directed active capture at the camera, 100% offline 320 px robust local screening (0.10 s/eye on CPU), and targeted 10% ophthalmologist triage.
+Eye Sentinel studies active capture, offline 320 px screening, and targeted specialist review for community glaucoma screening. The December 3 readiness review explains the workflow, the CPU benchmark, and the simulated 10% review policy. [December 3 review and workflow](progress/2026-12-03/README.en.md)
 
-Core evidence reports:
+## Core evidence reports
+
 - **December 3, 2026:** [Readiness review, finalized workflow diagrams, and portable demo release](progress/2026-12-03/README.en.md).
 - **December 2, 2026:** [Paired-degradation Stage-2 training, six-benchmark audit & 10% human-review triage](progress/2026-12-02/robust-stage2-audit/robust-audit.en.md), [320 px equivalence & certifiable bounded residual](progress/2026-12-02/certifiable-zero-upload/certifiable-zero-upload.en.md), [progress overview & mechanistic audit](progress/2026-12-02/progress-overview/progress-overview.en.md), and [cross-source partial retake replay](progress/2026-12-02/partial-acquisition.en.md) ([full day index](progress/2026-12-02/README.en.md)).
 - **December 1, 2026:** [Task-directed screening-value acquisition](progress/2026-12-01/task-directed-acquisition/task-acquisition.en.md) (54 action regression heads; 770-image held-out test sequential errors 144 → 108), [active capture & interactive workbench](progress/2026-12-01/active-capture.en.md), and [initial workflow & disc localization](progress/2026-12-01/capture-workflow.en.md) ([day index](progress/2026-12-01/README.en.md)).
@@ -14,7 +15,7 @@ Core evidence reports:
 |---|---|---|
 | Progress reports | [Index by date](progress/README.en.md) | All bilingual Markdown, PDF, LaTeX, figures, and summary data (Nov 11 – Dec 3). |
 | Readiness & final workflow | [December 3 index](progress/2026-12-03/README.en.md) | Public-health framing, evidence boundaries, workflow PNG/SVG, and release links. |
-| Planned work | [Next steps](operations/next-steps.en.md) | Client integration, remote specialist grading portal, and prospective clinical validation. |
+| Planned work | [Next steps](operations/next-steps.en.md) | Field integration, a remote specialist portal, and prospective clinical validation. |
 | Stage-2 & local screening runbooks | [Certifiable ResDisc](operations/certifiable-resdisc-runbook.en.md) · [Native ROI](operations/native-roi-runbook.en.md) · [Multi-view](operations/multiview-acquisition-runbook.en.md) | Reproducing bounded-residual training, 320 px equivalence, and cross-source audits. |
 | Active-capture runbooks | [Task capture](operations/task-capture-runbook.en.md) · [Active capture](operations/active-capture-runbook.en.md) · [Capture workflow](operations/capture-runbook.en.md) | Reproducing action-value training, held-out replay, and the local workbench. |
 | Demo packaging | [Standalone bundle](../tools/demo_bundle/README.md) · [Portable archives](../tools/demo_bundle/PORTABLE.md) | Exporting ONNX/NumPy CPU inference models and building Win/Mac/Linux archives. |

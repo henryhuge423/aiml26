@@ -36,7 +36,7 @@ Geometric evaluation reused the 229 Chákṣu official Test photographs examined
 
 The 90th percentile of center error, divided by true disc diameter, fell from 0.8278 to 0.0263. All 229 photographs yielded a location. Eight crops still exceeded the image boundary, all from Remidio. The model passed the original geometric criteria; continuous acquisition on new devices remains to be assessed.
 
-![Left: qualified crops on the same geometric images; the dashed line is the 90% criterion. Right: validation soft Dice on 103 held-out training-cohort images; the marker identifies selected epoch 29.](training-geometry.en.png){width=96%}
+![Left: qualified crops on the same geometric images; the dashed line is the 90% criterion. Right: validation soft Dice on 103 held-out training-cohort images; the marker identifies selected epoch 29.](training-geometry.en.png)
 
 **Injected local defects.** Expert-centered 128×128 crops from those photographs were used to generate five versions: unchanged, defocused, darkened, brightened and stripe-obstructed. Unchanged means no added defect, not clinically certified good quality. A gradient boosting classifier used seven brightness and sharpness features, with 2,070 training crops and 515 validation crops held out by the same groups. Balanced accuracy was 99.0%. This measures recognition of the injected defects, not identification of real causes or the effectiveness of suggested actions.
 
@@ -78,7 +78,7 @@ Suggestions appeared on 43/60 reference poorer and 19/60 reference better Real F
 
 The application treats one eye as one record: enter acquisition information, upload the first photograph, inspect the disc region and suggestions, record the retake action, compare images, open the original to confirm structures, finish and export. The current interface is Chinese; desktop and mobile widths have been inspected.
 
-![Frontend replay using real same-eye photographs. The reference poorer image is on the left and the better image on the right. Green boxes show automatically located regions. Operator confirmations have not yet been entered, so the page shows pending human assessment.](frontend-retake.png){width=96%}
+![Frontend replay using real same-eye photographs. The reference poorer image is on the left and the better image on the right. Green boxes show automatically located regions. Operator confirmations have not yet been entered, so the page shows pending human assessment.](frontend-retake.png)
 
 The backend retains photographs, operator observations, actions, timestamps, quality measures, model scores and checkpoint hashes. Records bind subject, eye and device. The second upload must identify the retake action; a third upload is rejected. Closed records cannot accept new images or edited confirmations. A worse retake may leave the first image selected. Refresh restores the current record, and JSON export preserves every attempt.
 

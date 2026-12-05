@@ -1,5 +1,7 @@
 # 数据划分、质量监督扩展与本机训练效率
 
+文中的部分路径指向本地数据、运行日志或参考资料，需在相应工作区中查看。
+
 2026-11-09。依据用户本轮要求：明确划分、核查 EyeQ/HYGD/EyePACS-AIROGS-Light-V2、Luna 重复与图像质量审计，以及更大 batch 的实际收益。本文是经过数据核对的下一版设计，不是新的已放行训练版本。现有 `formal_v2` 原件和正式配置未改动，正式长训练未启动。
 
 ## 明确的四个数据角色
@@ -21,7 +23,7 @@
 
 正式模型尚未训练；此前工程预检/资源探针确实使用了旧v2允许的train/val，可能包含发布者test图片，因此不把770张描述成“从未被工程流程看到”。短程权重仅保留工程证据，全部不用于正式初始化、模型选择或疾病成绩；当前runs仅有preflight和resource_probe，未运行边界选择或正式测试评价。下一版从官方 ImageNet 初始化重新训练，不恢复这些工程权重。没有证据表明旧项目test中74张的疾病成绩被用于调参；人工/技术审图暴露与模型性能调参分开披露。Light-V2 发布者的 test 本身仍不是原 AIROGS 挑战隐藏测试集，也没有可验证患者 crosswalk。
 
-本次生成了逐图、可检查且**未放行**的 [划分草案](../../../../data/audit/expansion_20261109/split_proposal/proposal.json)，而不是覆盖 v2：
+本次生成了逐图、可检查且**未放行**的 划分草案 (`data/audit/expansion_20261109/split_proposal/proposal.json`)，而不是覆盖 v2：
 
 - Light-V2 原 test 770 张整体作为项目 test 的 AIROGS 部分。
 - 原 validation 中通过现有技术清洗的 769 张整体作为 model_val 的 AIROGS 部分。
@@ -63,7 +65,7 @@ BasiQA 作者说公开 FTHNet 权重训练于 FQS，论文在 EyeQ 上做外部�
 
 ## 数据审计结果与覆盖范围
 
-三路 Luna 的证据分别在 [EyeQ](../../../../data/audit/expansion_20261109/eyeq/audit.md)、[HYGD](../../../../data/audit/expansion_20261109/hygd/audit.md)、[AIROGS](../../../../data/audit/expansion_20261109/airogs/audit.md)。本轮实际查看 EyeQ 5 张、HYGD 12 张、AIROGS 12 张；技术审阅不替代眼科诊断或全量可判读仲裁。
+三路 Luna 的证据分别在 EyeQ (`data/audit/expansion_20261109/eyeq/audit.md`)、HYGD (`data/audit/expansion_20261109/hygd/audit.md`)、AIROGS (`data/audit/expansion_20261109/airogs/audit.md`)。本轮实际查看 EyeQ 5 张、HYGD 12 张、AIROGS 12 张；技术审阅不替代眼科诊断或全量可判读仲裁。
 
 HYGD 重新逐文件 SHA256 确认 10 对精确重复，其中跨 patient ID 的别名需要连接成组。AIROGS 本地 9,540 张，v2 纳入 9,538，另外两张严重技术问题已隔离。本轮没有把两个数据集当成“新下载未使用”的数据重复纳入。
 
@@ -94,7 +96,7 @@ batch32 三模型均通过有限 loss/梯度及参数更新，但质量模型只
 
 扩大 batch 会减少每 epoch 优化器更新次数，因此相同20 epoch的速度提升不保证相同收敛或最终性能。A/B 应采用一致的 batch/样本预算；不自动将学习率乘 4/8，不据资源探针的疾病 loss 选择模型。并行加载还必须保证每图/epoch 随机变换、采样序列、恢复 RNG、源文件哈希验证和患者/家族隔离不退化。质量与疾病模型顺序训练，教师离线打分，不要求同时占用GPU。
 
-原始可复现数据在 [batch sweep 脚本目录](../../../../runs/resource_probe_20261109/README.md)。这些是新增工程探针，不替代正式配置变更后的实际 forward/backward/validation/save/resume 和准备门验证。
+原始可复现数据在 batch sweep 脚本目录 (`runs/resource_probe_20261109/README.md`)。这些是新增工程探针，不替代正式配置变更后的实际 forward/backward/validation/save/resume 和准备门验证。
 
 ## 后续执行边界
 

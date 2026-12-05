@@ -11,6 +11,6 @@
 3. 6,217 张未见 ArcNet 混浊（$\tau_{95}$ 少 **214** 错、少 **276** 漏判、Brier 降 **0.0418**）；
 4. 138 对真实临床同眼照（HRF 18 眼翻转率 38.9%→11.1%，Real Fundus 120 眼未超越 B0）；
 5. 无 GPU 普通电脑 CPU 延迟（102.6 ms/眼，证实本地可 100% 离线运行 AI）；
-6. **10% 人工眼科复核分流**（现实 85%/95% 医生下，判阴边界优先将干净集漏判砍半、检出率由 84.8% 升至 **92.5%**，CoFe/ArcNet 分别升至 **83.0% / 68.7%**，且远程仅需同步这 10% 复核原图、省 90% 流量）。
+6. **10% 图像的模拟复核分流**（假设复核者灵敏度 85%、特异度 95%，判阴边界优先将干净集漏判约减半、检出率由 84.8% 升至 **92.5%**，CoFe/ArcNet 分别升至 **83.0% / 68.7%**）。
 
 完整数据：[five-benchmark-audit.json](../../../../runs/robust_certifiable_20261202/five-benchmark-audit.json) · [human-review-triage-summary.json](../../../../runs/robust_certifiable_20261202/human-review-triage-summary.json)。

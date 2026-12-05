@@ -43,19 +43,19 @@ Whole-image quality comes from the joint EyeQ/FTHNet model, clipped to 0–1 wit
 
 Shortlisting uses already computed R scores to simulate selection and assess the cost of fewer second-model calls. A deployed cascade would score only candidates; end-to-end speed still needs measurement.
 
-![Each point is a trained seed. The left panel fixes update count; the right uses each classifier's weights selected by the established validation criterion.](routing-seeds.en.png){width=98%}
+![Each point is a trained seed. The left panel fixes update count; the right uses each classifier's weights selected by the established validation criterion.](routing-seeds.en.png)
 
 \newpage
 
 ## 2. Separate capacity allocation, model complementarity, and quality
 
-![Filled points show three-seed means, hollow points show individual seeds, and lines show paired 95% linked-group bootstrap intervals. Negative differences mean fewer remaining misses.](routing-effects.en.png){width=96%}
+![Filled points show three-seed means, hollow points show individual seeds, and lines show paired 95% linked-group bootstrap intervals. Negative differences mean fewer remaining misses.](routing-effects.en.png)
 
 With 78 reviews, the **call-allocation effect is -14.67 [-19.31, -9.35] misses**. Holding all reviews within negative calls, the second model adds **-5.33 [-9.31, -1.67] misses**, and whole-image quality then adds **+0.33 [-1.67, +1.33] misses**. Restricting the second model to a 156-photo shortlist changes misses by **+0.67 [-0.67, +2.00]** relative to scoring all negative calls. Intervals use 2,000 paired resamples of linked groups and match capacity within each resample. The three trained seeds and fitted policies remain fixed; the intervals do not include all retraining or refitting variation.
 
 These controls separate three explanations. If changing allocation helps, begin with a policy that does not require another model. A second model must add value beyond main-model ranking at the same call allocation and capacity. Quality must add information after disease scores have entered the ranking. Comparing a new disease model plus quality against an older disease model cannot identify that last effect.
 
-![Among E misses, counts flagged by R and missed by both. A positive R call provides another judgment under its threshold; it does not establish that a reader will correct the case.](complementarity.en.png){width=98%}
+![Among E misses, counts flagged by R and missed by both. A positive R call provides another judgment under its threshold; it does not establish that a reader will correct the case.](complementarity.en.png)
 
 Mean AIROGS development AUROC is **E / R / stacked classifier = 0.9760 / 0.9780 / 0.9839**. AUROC measures overall positive-negative ordering; remaining misses measure the workflow at a specified threshold and capacity. Architecture and ImageNet initialization both change here, so their combined effect is estimated.
 
@@ -98,7 +98,7 @@ About half of AIROGS development photos are referable. The table changes class w
 | E + R, total-error priority | 2.09 | 0.00 | 6.10 | 2.57 |
 | E + R, expected gain; miss cost 10 | 1.19 | 5.84 | 2.56 | 9.09 |
 
-![Lower values on both axes are better under the stated assumptions. Total-error priority, miss priority, and explicit error costs yield different operating points.](human-tradeoff.en.png){width=96%}
+![Lower values on both axes are better under the stated assumptions. Total-error priority, miss priority, and explicit error costs yield different operating points.](human-tradeoff.en.png)
 
 Reviewing only negative calls can preserve more referable cases while giving up review-based correction of automatic false positives. Total-error priority can instead send many correctly classified positives to a reader, reducing false positives while introducing new misses. The expected-gain policy with miss cost 10 incorporates both error costs and reader performance. **Ten is a sensitivity-analysis parameter, not a cost derived from clinical resources or outcomes.**
 
@@ -110,7 +110,7 @@ Under the reader assumption, two-model all-negative review prevents 1.59 final m
 
 ## 5. Address shared misses through diagnostic information
 
-![Proposed workflow. The disease-review branch has development evidence; disc assessability, retakes, and clinical disposition require annotations and patient outcomes.](proposed-workflow.en.png){width=98%}
+![Proposed workflow. The disease-review branch has development evidence; disc assessability, retakes, and clinical disposition require annotations and patient outcomes.](proposed-workflow.en.png)
 
 Both models use the same photos, 320 × 320 inputs, and whole-image binary labels. They have some complementary predictions but share limitations of missing image information and reference definitions. Images are padded to a square before resizing. If disc diameter is a fraction $d$ of that square's width, resizing to 320 leaves approximately $320d$ pixels across the disc. Localization annotations should measure this quantity before selecting a higher-resolution or local-disc architecture.
 

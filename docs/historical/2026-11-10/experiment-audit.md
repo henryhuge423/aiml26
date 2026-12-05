@@ -1,8 +1,10 @@
 # 2026-11-10 实验复核与EyeQ继续处理
 
+文中的部分路径指向本地数据、运行日志或参考资料，需在相应工作区中查看。
+
 用户本次要求：检查team-project进度，发现问题修复并继续，使用Luna子代理审计。主代理已派出三路Luna，分别检查训练产物、EyeQ标签/原图和代码可靠性。报告在 `data/audit/session_20261110/{luna_training,luna_eyeq,luna_code}.md`。
 
-**最终状态：** 三个正式模型各 20 轮完成，最佳权重复算、65 项测试和逐条产物验收通过。关联审计发现两张边界图与 train/model_val 图像相同，修正后的开发集为 1,230 张，已完成 p_A/p_B/q 推理。EyeQ 原图导入和关联筛查完成，随后独立的 `eyeq_quality_v1` 也完成了 20 轮训练。正式训练验收记录见 `data/audit/session_20261110/final_verification.json`，新版质量训练见 [运行状态](../../../runs/eyeq_quality_v1/status.json)。
+**最终状态：** 三个正式模型各 20 轮完成，最佳权重复算、65 项测试和逐条产物验收通过。关联审计发现两张边界图与 train/model_val 图像相同，修正后的开发集为 1,230 张，已完成 p_A/p_B/q 推理。EyeQ 原图导入和关联筛查完成，随后独立的 `eyeq_quality_v1` 也完成了 20 轮训练。正式训练验收记录见 `data/audit/session_20261110/final_verification.json`，新版质量训练见 运行状态 (`runs/eyeq_quality_v1/status.json`)。
 
 ## 已确认的训练进度
 

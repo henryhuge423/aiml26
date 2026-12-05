@@ -14,14 +14,14 @@ We audited both models across **six strict benchmarks** and **explicitly retired
    - **ArcNet unseen cataract haze (6,217 shots):** At $\tau_{95}$, errors drop from 1,848 (B0) and 1,701 (Clean) to **1,634** (−214 / −67; **−276 misses**); at 0.5, errors fall to **1,556** (−178 / −105), Brier improves **−0.0418** to **0.1826**, AUROC reaches **0.8208** (**0.8572** excluding mirror), and Sens@95%Spec climbs from 34.7% to **40.9%**.
 2. **Two sober real-world boundaries:**
    - **138 real clinical same-eye pairs are mixed:** On **HRF (18 real defocus pairs)**, `Robust-ResGlobal` cuts 0.5 flips from 38.9% (Clean) and 22.2% (B0) to **11.1%** (`prob MAE 0.295 → 0.214`). On **Real Fundus (120 complex low/high pairs)**, it ties B0 (`logit MAE 3.97 vs. 3.95`, 0.5 flips `12.5% vs. 8.3%`). Analytic simulation cannot replace real clinical low-quality training pairs.
-   - **Compute & upload reality:** Plain CPU (no GPU) runs **100% `B0 + ResNet-50`** in **102.6 ms/eye** (**103 s per 1,000 eyes**). Any clinic with a desktop PC (paired with a fundus camera) or modern smartphone runs AI **100% locally offline**—no cloud upload is needed for AI inference, and saving 0.05 s/eye on ResNet-50 is operationally trivial.
-3. **Targeted 10% human ophthalmologist review remains essential in real clinics (Benchmark 6):**
+   - **Compute & upload reality:** Plain CPU (no GPU) runs **100% `B0 + ResNet-50`** in **102.6 ms/eye** (**103 s per 1,000 eyes**). This was measured on one tested CPU; latency and feasibility on other computers or phones are unverified. The tested model can run locally without uploading images for inference.
+3. **Simulated 10% specialist review (Benchmark 6):**
    - Autonomous AI alone still misses 15.2% of clean glaucoma at $\tau_{95}$ (463 cases) and 26.1%–42.5% under severe blur/haze.
-   - Allocating **10% human specialist capacity** under a **realistic fallible ophthalmologist (85% sensitivity / 95% specificity)** via **borderline negative-call priority** cuts clean missed glaucoma **in half** (`463 → 227.6`, combined sensitivity **`84.8% → 92.5%`**) and rescues **216.8 / 268.6 misses** on CoFe and ArcNet (`73.9% → 83.0%` and `57.5% → 68.7%`); bidirectional **gray-zone uncertainty** lifts clean performance to **88.0% sensitivity / 95.8% specificity**. **The genuine role of network transfer** is uploading full-resolution photos *only* for this ~10% human-reviewed queue (−90% remote sync vs. uploading all eyes).
+   - Simulating **10% image review** with a **reader at 85% sensitivity / 95% specificity** via **borderline negative-call priority** cuts clean missed glaucoma **in half** (`463 → 227.6`, combined sensitivity **`84.8% → 92.5%`**) and rescues **216.8 / 268.6 misses** on CoFe and ArcNet (`73.9% → 83.0%` and `57.5% → 68.7%`); bidirectional **gray-zone uncertainty** lifts clean performance to **88.0% sensitivity / 95.8% specificity**. An illustrative upload scenario sends originals for the 10% queue: assuming equal-size images, this is 90% less volume than sending every original; actual savings depend on the existing workflow.
 
 ## 2. Benchmarks 1–3: Clean, CoFe Optical Degradation, and ArcNet Cataract Haze
 
-![Three-benchmark comparison at standard 320px input (no native disc cropping required). A: Brier calibration recovery. B: AUROC progression. C: Clinical sensitivity at 95% specificity.](fig1-clean-cofe-arcnet-gains.en.png){width=99%}
+![Three-benchmark comparison at standard 320px input (no native disc cropping required). A: Brier calibration recovery. B: AUROC progression. C: Clinical sensitivity at 95% specificity.](fig1-clean-cofe-arcnet-gains.en.png)
 
 | Benchmark & clinical threshold (320px input) | Global Robust B0 | Clean-trained Stage 2 | **Robust Stage 2 (New)** | Delta vs. B0 / Clean (95% CI) |
 |---|---:|---:|---:|---|
@@ -38,7 +38,7 @@ Residual calibration regularization (`0.015 * Δ²`) with live degraded $z_0$ be
 
 ## 3. Benchmark 4: Sober Check on 138 Real Clinical Same-Eye Pairs
 
-![Real clinical same-eye consistency and paired bootstrap proof. A: Referral flip rates and probability MAE across 18 HRF defocus pairs (clear gain) and 120 Real Fundus pairs (mixed). B: 2,000-group paired bootstrap 95% CIs across Clean, CoFe, and ArcNet.](fig2-real-pairs-and-paired-cis.en.png){width=99%}
+![Real clinical same-eye consistency and paired bootstrap proof. A: Referral flip rates and probability MAE across 18 HRF defocus pairs (clear gain) and 120 Real Fundus pairs (mixed). B: 2,000-group paired bootstrap 95% CIs across Clean, CoFe, and ArcNet.](fig2-real-pairs-and-paired-cis.en.png)
 
 | Real same-eye cohort | Model | Prob MAE | Logit MAE | Flips @ 0.5 (%) | Flips @ $\tau_{95}$ (%) | Spearman $\rho$ |
 |---|---|---:|---:|---:|---:|---:|
@@ -53,18 +53,18 @@ Residual calibration regularization (`0.015 * Δ²`) with live degraded $z_0$ be
 
 ## 4. Benchmark 5: Local Compute and Remote Upload Reality Check
 
-![Practical clinic deployment audit. A: Plain-CPU latency for 1,000 eyes (100% B0 + ResNet-50 takes only 102.6 s, or 0.10 s/eye). B: Honest role of network uploads—AI screens offline locally and only the human-reviewed queue uploads full-resolution images to remote ophthalmologists.](fig3-practical-systems-audit.en.png){width=99%}
+![Practical clinic deployment audit. A: Plain-CPU latency for 1,000 eyes (100% B0 + ResNet-50 takes only 102.6 s, or 0.10 s/eye). B: Honest role of network uploads—AI screens offline locally and only the human-reviewed queue uploads full-resolution images to remote ophthalmologists.](fig3-practical-systems-audit.en.png)
 
-- **Compute reality:** Plain CPU (4 threads, no GPU) executes 100% `B0 + ResNet-50` in **102.6 ms/eye** (GPU: 2.7 ms/eye)—103 s per 1,000 eyes vs. 52.5 s sparse (saving 0.05 s/eye, trivial during a 60 s visit). Clinics with a local PC should run the full robust model offline; the **bounded-residual zero-flip certificate** is a general safety mechanism relevant if Stage 2 is later replaced by a **heavy foundation model (e.g., 307M-param RETFound ViT-L) or metered cloud API**, not for local ResNet-50 speed.
-- **Upload reality:** Offline local AI needs **zero bytes uploaded for inference**. Network transfer matters solely for sending **high-resolution photographs of the ~10% AI-triaged cases to remote ophthalmologists** (who require full detail, not 320px thumbnails), cutting remote upload volume per 500-patient screening camp from **807.7 MB to 80.8 MB (−90%)**.
+- **Compute reality:** Plain CPU (4 threads, no GPU) executes 100% `B0 + ResNet-50` in **102.6 ms/eye** (GPU: 2.7 ms/eye)—103 s per 1,000 eyes vs. 52.5 s sparse (saving 0.05 s/eye, trivial during a 60 s visit). This timing is specific to the tested CPU; other devices and workflows need measurement.
+- **Illustrative upload scenario:** Local inference need not upload images. If only the 10% selected queue is sent and all originals are equal in size, the projected volume is 80.8 MB rather than 807.7 MB per 500-patient camp (−90%). Actual savings depend on image sizes and the existing transfer workflow.
 
 \newpage
 
-## 5. Benchmark 6: Targeted 10% Human Ophthalmologist Review Triage
+## 5. Benchmark 6: Simulated 10% Specialist Review Triage
 
-Because autonomous AI still misses 15.2%–42.5% of glaucoma across clean and optically degraded conditions at $\tau_{95}$, targeted human specialist review remains clinically indispensable. We compared four 10% review-selection rules on `Robust Field-Adaptive` under both ideal reference reading and a **realistic fallible ophthalmologist (85% sensitivity / 95% specificity)** (Figure 4):
+Because autonomous AI still misses 15.2%–42.5% of glaucoma across clean and optically degraded conditions at $\tau_{95}$, targeted human specialist review remains clinically indispensable. We compared four 10% review-selection rules on `Robust Field-Adaptive` under both ideal reference reading and a **simulated reader (85% sensitivity / 95% specificity)** (Figure 4):
 
-![Targeted 10% human specialist review at clinical $\tau_{95}=0.735$ under a realistic 85% sensitivity / 95% specificity grader. A: Remaining missed glaucoma cases (FN). B: Combined AI + human sensitivity (%).](fig4-human-review-triage.en.png){width=99%}
+![Targeted 10% human specialist review at clinical $\tau_{95}=0.735$ under a simulated 85% sensitivity / 95% specificity reader. A: Remaining missed glaucoma cases (FN). B: Combined AI + human sensitivity (%).](fig4-human-review-triage.en.png)
 
 | Cohort ($\tau_{95}=0.735$, 10% review) | Triage selection rule | Captured AI err (FN/FP) | Realistic rem. FN | Realistic rem. FP | Combined Sens / Spec | Paired 95% CI (realistic errors) |
 |---|---|---:|---:|---:|---:|---|
@@ -80,9 +80,9 @@ Because autonomous AI still misses 15.2%–42.5% of glaucoma across clean and op
 | ArcNet haze (5,213) | 10% Gray-zone uncertainty | 247 (157 / 90) | 909.8 (−107.2) | **210.5 (−80.5)** | 62.0% / **92.5%** | vs. random **−105.6** `[-2.66,-1.42]` pp |
 | ArcNet haze (5,213) | **10% Borderline negative priority** | **316 (316 / 0)** | **748.4 (−268.6)** | 301.3 | **68.7% / 89.3%** | vs. gray-zone **−70.6** `[-1.88,-0.84]` pp |
 
-1. **Targeted 10% human review transforms real-world screening safety:** Random 10% review barely moves realistic error rates, whereas **gray-zone uncertainty** lifts clean screening to **88.0% sensitivity / 95.8% specificity**, and **borderline negative-call priority** cuts missed glaucoma **in half** on clean data (`463 → 227.6`, **92.5% combined sensitivity**) while rescuing **217 / 269 misses** on CoFe and ArcNet.
+1. **Simulated 10% review changes screening outcomes:** Random 10% review barely moves realistic error rates, whereas **gray-zone uncertainty** lifts clean screening to **88.0% sensitivity / 95.8% specificity**, and **borderline negative-call priority** cuts missed glaucoma **in half** on clean data (`463 → 227.6`, **92.5% combined sensitivity**) while rescuing **217 / 269 misses** on CoFe and ArcNet.
 2. **Honest negative finding on model disagreement:** Adding B0-vs-Stage-2 disagreement $|\Delta|$ ($\lambda=0.1$ on val) yields a negligible −6.9 errors on clean data and zero gain on CoFe (+4.2) and ArcNet (−0.1). Well-calibrated final score ranking alone suffices.
-3. **Defensible, realistic three-step clinic workflow:** **(1) Offline active capture guidance at the camera** (fixing recoverable blur/exposure within tight operator time) → **(2) 100% local offline robust & field-adaptive screening at 320px** (0.10 s/eye on plain CPU, no brittle native disc cropping) → **(3) Targeted ~10% high-resolution sync to scarce remote ophthalmologists** (slashing missed blindness while cutting specialist workload and remote uploads by 90%).
+3. **Proposed three-step workflow:** camera guidance, local screening, and targeted specialist review. Retake transitions and review outcomes are simulated; prospective capture and reader studies are needed. The 0.10 s/eye measurement is specific to the tested CPU.
 
 ---
 

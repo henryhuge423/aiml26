@@ -11,6 +11,6 @@ This report presents a strict six-benchmark audit of `Robust-ResGlobal-320` and 
 3. Unseen ArcNet 6,217 cataract haze (−214 errors, −276 misses, Brier −0.0418);
 4. 138 real clinical same-eye pairs (HRF flips cut 38.9% → 11.1%; Real Fundus mixed);
 5. Plain-CPU latency (102.6 ms/eye, confirming 100% local offline AI execution on clinic PCs);
-6. **Targeted 10% human ophthalmologist review** (under a realistic 85%/95% grader, borderline negative priority cuts clean missed glaucoma in half to **92.5%** combined sensitivity and lifts CoFe/ArcNet to **83.0% / 68.7%**, requiring remote raw uploads only for the 10% reviewed queue, −90%).
+6. **Simulated review of 10% of images** (assuming 85% sensitivity and 95% specificity, borderline-negative priority approximately halves clean missed glaucoma to **92.5%** combined sensitivity and lifts CoFe/ArcNet to **83.0% / 68.7%**).
 
 Data: [five-benchmark-audit.json](../../../../runs/robust_certifiable_20261202/five-benchmark-audit.json) · [human-review-triage-summary.json](../../../../runs/robust_certifiable_20261202/human-review-triage-summary.json).

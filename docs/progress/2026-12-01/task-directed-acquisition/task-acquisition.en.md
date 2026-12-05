@@ -54,7 +54,7 @@ Evaluation uses **773 AIROGS development images: 380 referable, 393 nonreferable
 
 Screening value minus detail value changes total errors by **-37**, with a paired association-group bootstrap 95% interval of **[-51.0, -23.0]**. Individual seed fits make **128 / 127 / 129** errors at 464 captures; the main table uses mean action values across the three seeds.
 
-![Left: capture budget and classification errors with at most one adjustment per image. Right: reassessment after each adjustment, allowing several distinct actions on the same image. Both panels use the same 773 AIROGS development photographs; dashed lines show the complete reference after shared local resizing.](acquisition-results.en.png){width=98%}
+![Left: capture budget and classification errors with at most one adjustment per image. Right: reassessment after each adjustment, allowing several distinct actions on the same image. Both panels use the same 773 AIROGS development photographs; dashed lines show the complete reference after shared local resizing.](acquisition-results.en.png)
 
 The experiment connects local information to screening: the same capture count can yield different outcomes through the images selected, actions chosen and execution sequence. The existing detail model supports structural recovery, while the new model predicts classification value.
 
@@ -74,7 +74,7 @@ The policy, three-seed models, referral threshold and capture budgets were recor
 
 Single-action task value makes **16 fewer errors** than detail value, with a paired association-group 95% interval of **[-29, -2]** for the error difference. Sequential task value makes **36 fewer errors**, interval **[-53, -20]**. Misses decrease from 127 to 83, while false positives change from 17 to 25. Both policies use 462 opportunities; sequential task value directs some opportunities to additional adjustments of the same image.
 
-![Capture budget and errors on 770 reserved AIROGS test images. Left: at most one adjustment per image. Right: reassess after every adjustment. Dashed lines show the complete reference after shared local resizing; policies have equal capture counts at each budget.](reserved-test.en.png){width=98%}
+![Capture budget and errors on 770 reserved AIROGS test images. Left: at most one adjustment per image. Right: reassess after every adjustment. Dashed lines show the complete reference after shared local resizing; policies have equal capture counts at each budget.](reserved-test.en.png)
 
 The reserved test reproduces the research mechanism: current-image task information helps predict useful adjustments, and repeated observation improves budget allocation. These actions remain controlled corrections of local degradation; real-action supervision is the next training direction. The [test summary](../../../../runs/task_capture_test_20261201/evaluation-summary.json) and [image decisions](../../../../runs/task_capture_test_20261201/selected-decisions.csv) retain the full records.
 

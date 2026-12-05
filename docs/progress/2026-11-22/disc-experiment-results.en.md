@@ -14,7 +14,7 @@ Disease analyses use AIROGS-light-v2 from **expanded_20261113**: 767 val photogr
 
 The locator completed 20 epochs and 340 updates on 517 audited Chákṣu project-train photographs and official majority-expert contours, freezing epoch 20. All **336 official Test photographs and contours** were acquired. The existing SIFT/geometric association method screened 85,530 historical unique file hashes; 105 photographs had confirmed or unresolved associations and two were acceptance duplicates, leaving **229** eligible images. This is an image-association audit; patient IDs remain unknown.
 
-![Dashed lines show the 90% proportion and 0.5 expert-diameter center-error criteria.](disc-geometry.en.png){width=98%}
+![Dashed lines show the 90% proportion and 0.5 expert-diameter center-error criteria.](disc-geometry.en.png)
 
 All 229 images returned locations, but only **169/229 (73.8%)** had an intact crop covering at least 95% of expert-disc area, below the required 90%. The 90th percentile of center error divided by expert diameter was **0.828**, above 0.5. Bosch/Forus/Remidio denominators were 39/24/166, with 32/16/121 adequate crops and five cut crops overall. Subsequent measurements and defocus therefore describe **exploratory predicted-region results**, rather than validated anatomical disc locations.
 
@@ -28,7 +28,7 @@ All 26 original whole-image-q matched pairs had the primary metric. Shared misse
 
 Across all 380 development positives, the 26 shared misses had median local sharpness −7.629, versus −7.893 in the other 354; their whole-image q was also higher. This population comparison differs from the matched-pair mean and shows why selection matters. The 26 negative controls had median local sharpness −7.720 and overlapped both positive groups in range.
 
-![Bars show paired 95% bootstrap intervals. Panels have different units; positive defocus effects mean a greater score decrease at the predicted-disc location.](disc-real-and-defocus.en.png){width=98%}
+![Bars show paired 95% bootstrap intervals. Panels have different units; positive defocus effects mean a greater score decrease at the predicted-disc location.](disc-real-and-defocus.en.png)
 
 Defocus included **729/773 (94.3%)** photographs: 352/380 positives and 377/393 negatives. Two locations and two strengths produced four variants per image; six frozen checkpoints completed **17,496 variant inferences**. Circular soft masks shared radius, total weight, and Gaussian settings. Each model's 16 original-image anchors exactly matched archived scores, with maximum difference **zero**. CPU normalization and archived batch membership preserved the original inference procedure.
 
@@ -54,7 +54,7 @@ E and its disease threshold remain fixed. Baseline error risk uses threshold-cen
 
 Average precision (AP) measures identification of all historical errors across the risk ordering. Misses are considered against 380 reference positives and false positives against 393 negatives. Captured historical errors are list entries, not proof that readers will correct every case.
 
-![Solid points show three-seed mean differences, bars shared-group bootstrap intervals, and hollow points the individual seeds.](disc-ranking.en.png){width=98%}
+![Solid points show three-seed mean differences, bars shared-group bootstrap intervals, and hollow points the individual seeds.](disc-ranking.en.png)
 
 Predicted-disc metrics changed misses captured by **−1.00 [−3.00, +1.67]**, with seed differences **−1, −5, +3**; mean false-positive capture changed by −0.33. Differences versus whole-image/off-disc metrics were +1.00 [−1.67, +2.67]/+1.33 [−2.00, +3.67], without a clear advantage. Adding predicted-disc metrics when q was already present gave **−1.00 [−3.00, +2.00]**.
 

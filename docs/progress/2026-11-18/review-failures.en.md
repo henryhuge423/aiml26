@@ -17,7 +17,7 @@ Uncertainty ranking prioritizes scores closest to the referral threshold. The qu
 
 The development set contained 380 referable photos. The 3.2% scenario changes their weight to match the public AIROGS training share and reviews 100 photos per 1,000. Coverage divides reviewed errors by the initial errors of that type. Misses left per 1,000 uses all photos. Compared with the quality gray zone, two-model ranking sent 8 extra misses to review, with a 95% interval of [1, 12]. At 3.2% positives, the gain was 0.93 per 1,000 [0.09, 1.60]. To estimate the intervals, we resampled same-patient or related photos together and compared both rules on each draw. [Original AIROGS study](https://arxiv.org/html/2302.01738)
 
-![Each point represents a referable photo. E is EfficientNet-B0 and R is ResNet-50. Each model calls a photo positive above its own dashed threshold.](review-model-disagreement.en.png){width=88%}
+![Each point represents a referable photo. E is EfficientNet-B0 and R is ResNet-50. Each model calls a photo positive above its own dashed threshold.](review-model-disagreement.en.png)
 
 EfficientNet-B0 initially missed 50 photographs. ResNet-50 flagged 27, including 15 of the 34 misses outside the quality gray zone. Both models called the other 19 outside-review misses negative. Both saved models came from update 2,400. We fit the combined score on 767 validation photos and evaluated it on a separate set of 773 development photos. [Matched training record](backbone-comparison.en.md)
 
@@ -27,7 +27,7 @@ EfficientNet-B0 initially missed 50 photographs. ResNet-50 flagged 27, including
 
 We applied two levels of simulated blur to the same 773 AIROGS photos and kept the original disease classification threshold. Misses changed from **50/380** on original photos to **109/380** and **230/380**. Under strong blur, scores fell on 348/380 and rose on 32/380 reference-positive photos. 185 crossed from a positive call to a miss and 5 changed in the reverse direction. Scores rose on 340/393 reference-negative photos. The scores moved in opposite directions across the two reference classes, making the initially high-scoring positives and low-scoring negatives harder to tell apart.
 
-![The left panel shows simulated blur on labeled AIROGS photos. The right panel shows clearer and poorer same-eye photos from Real Fundus. The dashed line indicates equal scores.](review-paired-focus.en.png){width=98%}
+![The left panel shows simulated blur on labeled AIROGS photos. The right panel shows clearer and poorer same-eye photos from Real Fundus. The dashed line indicates equal scores.](review-paired-focus.en.png)
 
 Among **120 real same-eye pairs** in Real Fundus, the poorer photo scored **lower in 45 pairs and higher in 75**. Only 1 pair crossed the threshold, from a negative call on the clearer photo to a positive call on the poorer photo. Real pairs can vary in focus, illumination and framing. The release supplies image-quality pairs without a glaucoma reference for this analysis. The results measure sensitivity to the choice of photo. [Real Fundus study](https://arxiv.org/abs/2201.00466)
 

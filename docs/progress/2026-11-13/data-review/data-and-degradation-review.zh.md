@@ -6,6 +6,8 @@
 
 本文记录 11 月 13 日新训练开始前的数据审查与实验设计。随后完成的四组训练，以及对其结果的配对分析，分别见[训练结果](../training-results/training-results.zh.md)和[实验分析](../experimental-analysis/experimental-analysis.zh.md)。三份报告按数据准备、训练、结果解释的顺序阅读。
 
+文中的部分路径指向本地数据、运行日志或参考资料，需在相应工作区中查看。
+
 ## 核心结果
 
 本次审计覆盖 13,176 张候选眼底照片，最终纳入 **9,070 张疾病标签图像，其中 3,446 张阳性**；另保留 204 张疑似图像作辅助监督。所有候选图像均有逐图决定，315,074 个相似候选对均完成裁决。入选依据为原始来源标签、使用许可、文件完整性以及已知患者和图像关联。
@@ -196,6 +198,6 @@ HRF 同眼失焦重拍、Real Fundus 配对、FIVES/MSHF 真实质量标签用�
 
 审查交付了扩展池、标签与分组审计、退化研究目录以及[实验设计](experiment-proposal.json)。同日后续工作完成联合划分、四组各 1,200 次更新的训练和开发预测；分组学习曲线、多种子重复、复核规则锁定及最终测试仍是后续工作。具体结果见[训练报告](../training-results/training-results.zh.md)及[配对分析](../experimental-analysis/experimental-analysis.zh.md)。
 
-[公开数据审查](../../../../data/audit/data_expansion_20261113/public_dataset_review.md) · [逐图审计](../../../../data/audit/data_expansion_20261113/local_decisions.csv) · [审计汇总与输入哈希](../../../../data/audit/data_expansion_20261113/local_summary.json) · [扩展池](../../../../data/prepared/expansion_20261113/README.md) · [退化文献与代码](../../../../data/audit/data_expansion_20261113/degradation_review.md) · [文献发布证据](../../../../data/audit/data_expansion_20261113/degradation_sources.json) · [开发统计](development_analysis.json) · [统计与图 1 脚本](analyze_splits.py) · [图 2 脚本](plot_admission.py)。
+公开数据审查 (`data/audit/data_expansion_20261113/public_dataset_review.md`) · 逐图审计 (`data/audit/data_expansion_20261113/local_decisions.csv`) · 审计汇总与输入哈希 (`data/audit/data_expansion_20261113/local_summary.json`) · [扩展池](../../../../data/prepared/expansion_20261113/README.md) · 退化文献与代码 (`data/audit/data_expansion_20261113/degradation_review.md`) · 文献发布证据 (`data/audit/data_expansion_20261113/degradation_sources.json`) · [开发统计](development_analysis.json) · [统计与图 1 脚本](analyze_splits.py) · [图 2 脚本](plot_admission.py)。
 
 中英文报告及图表共用同一审计与统计输入；PDF 的 LaTeX 源码保存在报告旁。

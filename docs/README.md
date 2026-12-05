@@ -2,9 +2,10 @@
 
 [English](README.en.md) | 中文 · [项目主页](../README_ZH.md)
 
-项目已收敛为面向基层社区青光眼筛查的三阶段工作流，详见 [12 月 3 日应用审查与最终方案流程图](progress/2026-12-03/README.md)：相机现场任务驱动重拍、诊所本机 320px 离线稳健判读（普通 CPU 0.10 秒/眼）以及 10% 稀缺眼科医生定向复核分流。
+Eye Sentinel 研究基层社区青光眼筛查中的主动重拍、320 像素本机离线推理与定向专科复核。12 月 3 日审查说明了三阶段工作流、CPU 实测和模拟的 10% 复核策略。见 [12 月 3 日应用审查与流程图](progress/2026-12-03/README.md)。
 
-核心证据报告：
+## 核心证据报告
+
 - **2026 年 12 月 3 日：** [应用审查、最终方案流程图与便携演示包索引](progress/2026-12-03/README.md)。
 - **2026 年 12 月 2 日：** [阶段二成对退化稳健训练、六项对抗审计与 10% 人工复核分流](progress/2026-12-02/robust-stage2-audit/robust-audit.zh.md)、[可认证有界残差与 320px 输入等价性](progress/2026-12-02/certifiable-zero-upload/certifiable-zero-upload.zh.md)、[综合进展总览与机制审计](progress/2026-12-02/progress-overview/progress-overview.zh.md)及[跨来源部分重拍回放](progress/2026-12-02/partial-acquisition.zh.md)（[当天完整索引](progress/2026-12-02/README.md)）。
 - **2026 年 12 月 1 日：** [学习下一次拍摄的筛查价值](progress/2026-12-01/task-directed-acquisition/task-acquisition.zh.md)（54 个动作回归头；770 张留出测试连续错误 144 → 108）、[主动采集与交互工作台](progress/2026-12-01/active-capture.zh.md)与[首轮流程与视盘定位](progress/2026-12-01/capture-workflow.zh.md)（[当天索引](progress/2026-12-01/README.md)）。
@@ -14,7 +15,7 @@
 |---|---|---|
 | 进度报告 | [按日期索引](progress/README.md) | 全部中英文 Markdown、PDF、LaTeX、图表与汇总数据（11 月 11 日 – 12 月 3 日）。 |
 | 终期审查与流程图 | [12 月 3 日目录](progress/2026-12-03/README.md) | 公共卫生叙事、证据边界、最终方案流程图 PNG/SVG 与正式演示包链接。 |
-| 后续工作 | [下一步计划](operations/next-steps.md) | 客户端合入稳健模型、远端医生端建设与前瞻性多站点临床验证。 |
+| 后续工作 | [下一步计划](operations/next-steps.md) | 现场端集成、远端专科复核系统和前瞻性多站点临床验证。 |
 | 阶段二与本地判读手册 | [有界残差](operations/certifiable-resdisc-runbook.md) · [原生视盘](operations/native-roi-runbook.md) · [多视图](operations/multiview-acquisition-runbook.md) | 复现有界残差训练、320px 等价性验证与跨来源审计。 |
 | 主动采集运行手册 | [任务收益采集](operations/task-capture-runbook.md) · [主动采集](operations/active-capture-runbook.md) · [首轮工作台](operations/capture-runbook.md) | 复现动作价值训练、留出测试回放与本地采集工作台。 |
 | 演示包打包 | [独立演示包](../tools/demo_bundle/README.md) · [跨平台免安装包](../tools/demo_bundle/PORTABLE.md) | 导出 ONNX/NumPy CPU 推理权重并构建 Win/Mac/Linux 便携压缩包。 |
