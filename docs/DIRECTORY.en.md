@@ -7,7 +7,7 @@ The Eye Sentinel repository is organized into application code, training and eva
 | Location | Contents and entry points |
 |---|---|
 | `README.md`, `README_ZH.md` | Default English project homepage ([README.md](../README.md)) and Chinese companion ([README_ZH.md](../README_ZH.md)), with the finalized workflow diagram, evidence summary, and release downloads. |
-| `docs/presentation/` | Group 11 final pitch in [PowerPoint with speaker notes](presentation/Group11_eye_finalpresentation.pptx) and [PDF](presentation/Group11_eye_finalpresentation.pdf). |
+| `docs/presentation/` | Group 11 final pitch: [original-style source and version guide](presentation/README.en.md), [PowerPoint with a smooth 25-second animation](presentation/Group11_eye_finalpresentation_original_style_animated.pptx), and [PDF](presentation/Group11_eye_finalpresentation_original_style_animated.pdf). Previous versions are in the [archive](../archive/presentation_versions/README.en.md). |
 | `docs/course-guidelines/` | Local course guidelines for the final presentation and report. |
 | `docs/historical/2026-11-06/` | [Original proposal](historical/2026-11-06/proposal-1106.pdf). |
 | `app/`, `site/` | Local active-capture FastAPI workbench (`app/`) and standalone browser replay (`site/index.html`, English default with Chinese toggle). |
@@ -31,7 +31,7 @@ The Eye Sentinel repository is organized into application code, training and eva
 | `data/` | [Data guide](../data/README.en.md), source manifests, and audits. |
 | `models/` | [Model resource guide](../models/README.en.md), local initialization, teacher, and trained weights. |
 | `runs/` | [Run index](../runs/README.en.md): tracked numerical summaries and verification JSONs; images, checkpoints, and caches stay local. |
-| `notes/`, `archive/`, `references/` | Early course/research notes, proposal versions, and local references. |
+| `notes/`, `archive/`, `references/` | Early course/research notes, archived proposal and presentation versions (`archive/proposal_versions/`, `archive/presentation_versions/`), and local references. |
 | `.envs/`, `tmp/`, `.cache/`, `.build/`, `.test_tmp/` | Local Python environments, scratch files, caches, and release build outputs (gitignored). |
 
 Topic directories use lowercase hyphenated names; progress folders use `YYYY-MM-DD`. Historical reports retain their original findings and wording. Raw datasets, model weights, complete logs, and build caches remain local.

@@ -1,12 +1,14 @@
 """Build one standalone Eye Sentinel application ZIP from the frozen robust workbench artifacts."""
 import argparse
+import hashlib
 import json
 from pathlib import Path
 import shutil
 import subprocess
 import tempfile
+from zipfile import ZipFile
 
-from package_model_release import ROOT, write_bundle
+from package_model_release import ROOT, file_hash, write_bundle
 from export_demo_inference import export_inference_weights
 
 ROBUST_CONFIG = "configs/robust_workbench_20261203/app-models.json"
@@ -23,6 +25,8 @@ APPLICATION_FILES = (
     "app/static/app.js",
     "app/static/style.css",
     "app/static/active.css",
+    "app/static/workbench.css",
+    "app/static/workbench.js",
     "app/static/website.css",
     "app/static/locale.css",
     "app/static/locale.js",
@@ -35,10 +39,35 @@ APPLICATION_FILES = (
 )
 
 
+def reuse_inference_weights(directory, source_archive, config_path):
+    """Reuse verified ONNX files only when their frozen training sources match."""
+    expected = json.loads((ROOT / config_path).read_text(encoding='utf-8'))
+    with ZipFile(source_archive) as archive:
+        config = json.loads(archive.read(config_path))
+        if {k: v for k, v in config.items() if k != 'artifacts'} != {k: v for k, v in expected.items() if k != 'artifacts'}:
+            raise ValueError('The reused model configuration differs from the current frozen configuration')
+        if set(config['artifacts']) != set(expected['artifacts']):
+            raise ValueError('The reused inference model set differs')
+        for name, artifact in config['artifacts'].items():
+            source = expected['artifacts'][name]
+            if artifact['source_sha256'] != source['sha256'] or file_hash(ROOT / source['path']) != source['sha256']:
+                raise ValueError(f'The reused model has a different frozen source: {name}')
+            content = archive.read(artifact['path'])
+            if hashlib.sha256(content).hexdigest() != artifact['sha256']:
+                raise ValueError(f'The reused inference model checksum differs: {name}')
+            target = (directory / artifact['path']).resolve()
+            if not target.is_relative_to(directory.resolve()):
+                raise ValueError('An inference path leaves the bundle directory')
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(content)
+    return config
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=ROOT / ".build/eye-sentinel-slim")
     parser.add_argument("--config", default=ROBUST_CONFIG)
+    parser.add_argument("--reuse-weights", type=Path, help="Reuse verified ONNX weights from a matching prior application ZIP")
     args = parser.parse_args()
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=True)
@@ -50,7 +79,8 @@ def main():
             destination.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / path, destination)
         shutil.copyfile(ROOT / "app/compact_inference.py", bundle_root / "app/inference.py")
-        config = export_inference_weights(bundle_root, ROOT / args.config)
+        config = (reuse_inference_weights(bundle_root, args.reuse_weights, args.config)
+                  if args.reuse_weights else export_inference_weights(bundle_root, ROOT / args.config))
         config_path = bundle_root / args.config
         config_path.parent.mkdir(parents=True)
         config_path.write_text(json.dumps(config, indent=2) + "\n", encoding="utf-8")

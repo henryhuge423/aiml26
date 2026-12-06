@@ -2,6 +2,8 @@
 
 [English](README.md) | 中文
 
+**第 11 组：** Xinhao Jin · Zihan Fan · Jax Jian · Barzin Badiee
+
 Eye Sentinel 是面向资源受限基层诊所和社区外展点的青光眼筛查研究原型。世界卫生组织估计，全球约有 770 万人因青光眼出现远距离视力受损或失明。一项眼科人力研究估算，2023 年全球平均每百万人约有 34 名眼科医生。本项目研究如何在首张眼底照片失焦、曝光不足或受遮挡时利用有限的重拍机会。见 [WHO 事实清单](https://www.who.int/news-room/fact-sheets/detail/blindness-and-visual-impairment)和 [2023 年眼科人力估算](https://doi.org/10.1016/j.ajoint.2026.100260)。
 
 工作流涉及三项决策。
@@ -38,14 +40,14 @@ Eye Sentinel 是面向资源受限基层诊所和社区外展点的青光眼筛�
 
 ## 体验原型（正式演示包）
 
-前往 [**GitHub Release**](https://github.com/henryhuge423/aiml26/releases/tag/demo-2026-12-03-v2) 下载离线演示包。启动后直接打开工作台，点选 10 个真实眼底样例之一即可在本机 CPU 上运行完整流程。其中四组提供第二张同眼照片供重拍比较。界面默认英文，右上角可切换中文。
+前往 [**GitHub Release**](https://github.com/henryhuge423/aiml26/releases/tag/demo-2026-12-06) 下载离线演示包。启动后打开适配常见桌面窗口的四步工作台，从 10 个真实眼底样例中选择，或打开正常字号的样例弹窗。其中四组提供第二张同眼照片供重拍比较。界面默认英文，右上角可切换中文。Release 同时提供 original-style 演示原版和带平滑光标的最新动画版。
 
 | 安装包 | 大小 | 启动方式 | 验证状态 |
 |---|---:|---|---|
-| `eye-sentinel-demo-windows-x64.zip` | 315.9 MB | 解压后双击 `Start Demo.cmd` | 已在 Windows x64 实测本机第二阶段推理及复核任务包导出 |
-| `eye-sentinel-demo-linux-x64.tar.gz` | 363.2 MB | 解压后运行 `./start-demo.sh` | 基于核验 Linux x64 运行时与依赖轮子打包 |
-| `eye-sentinel-demo-macos-arm64.tar.gz` | 356.9 MB | Apple Silicon（macOS 14+）解压后打开 `Start Demo.command` | 架构与打包检查通过；待真机复测 |
-| `eye-sentinel-demo.zip` | 230.6 MB | 解压后（需 Python 3.11 / 3.12）运行 `Start Demo.cmd` 或 `start_demo.py` | 含 ONNX 权重的独立 Python 版 |
+| `eye-sentinel-demo-windows-x64.zip` | 约 316 MB | 解压后双击 `Start Demo.cmd` | 已在 Windows x64 实测本机第二阶段推理及复核任务包导出 |
+| `eye-sentinel-demo-linux-x64.tar.gz` | 约 363 MB | 解压后运行 `./start-demo.sh` | 基于核验 Linux x64 运行时与依赖轮子打包 |
+| `eye-sentinel-demo-macos-arm64.tar.gz` | 约 357 MB | Apple Silicon（macOS 14+）解压后打开 `Start Demo.command` | 架构与打包检查通过；待真机复测 |
+| `eye-sentinel-demo.zip` | 约 231 MB | 解压后（需 Python 3.11 / 3.12）运行 `Start Demo.cmd` 或 `start_demo.py` | 含 ONNX 权重的独立 Python 版 |
 
 下载后可使用 Release 附带的 `SHA256SUMS.txt` 核对校验和。
 
@@ -68,7 +70,7 @@ Eye Sentinel 是面向资源受限基层诊所和社区外展点的青光眼筛�
 **主要索引：**
 - [文档总导航](docs/README.md) · [进度报告总索引](docs/progress/README.md) · [下一步与前瞻验证计划](docs/operations/next-steps.md)
 - [完整目录说明](docs/DIRECTORY.md) · [工具入口](tools/README.md) · [公共模块](training/README.md) · [配置索引](configs/README.md) · [运行结果目录](runs/README.md)
-- 第 11 组期末演示：[含讲稿的 PowerPoint](docs/presentation/Group11_eye_finalpresentation.pptx) · [PDF](docs/presentation/Group11_eye_finalpresentation.pdf)
+- 第 11 组期末演示：[含最新动图的 PowerPoint](docs/presentation/Group11_eye_finalpresentation_original_style_animated.pptx) · [PDF](docs/presentation/Group11_eye_finalpresentation_original_style_animated.pdf) · [original-style 原版与版本说明](docs/presentation/README.md)
 - [早期项目提案（11 月 6 日）](docs/historical/2026-11-06/proposal-1106.pdf)
 
 ## 数据与仓库范围

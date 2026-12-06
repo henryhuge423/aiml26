@@ -1,0 +1,109 @@
+{
+  "url": "http://127.0.0.1:8010/capture?lang=en",
+  "sample_id": "refocus",
+  "viewport": [
+    1440,
+    900
+  ],
+  "events": [
+    {
+      "name": "initial",
+      "time": 0.846,
+      "scroll_y": 0
+    },
+    {
+      "name": "first_click",
+      "time": 3.438,
+      "scroll_y": 0
+    },
+    {
+      "name": "first_ready",
+      "time": 13.795,
+      "scroll_y": 0
+    },
+    {
+      "name": "second_ready",
+      "time": 19.437,
+      "scroll_y": 0
+    },
+    {
+      "name": "second_click",
+      "time": 21.014,
+      "scroll_y": 0
+    },
+    {
+      "name": "second_done",
+      "time": 22.491,
+      "scroll_y": 0
+    },
+    {
+      "name": "comparison",
+      "time": 28.035,
+      "scroll_y": 112
+    },
+    {
+      "name": "end",
+      "time": 33.113,
+      "scroll_y": 112
+    }
+  ],
+  "bounds": {
+    "sample-panel": {
+      "x": 290,
+      "y": 144,
+      "width": 762,
+      "height": 75.6875
+    },
+    "capture-panel": {
+      "x": 290,
+      "y": 372.734375,
+      "width": 762,
+      "height": 467.53125
+    },
+    "photos": {
+      "x": 313,
+      "y": 440.125,
+      "width": 716,
+      "height": 377.140625
+    },
+    "decision-result": {
+      "x": 1103,
+      "y": 296.390625,
+      "width": 272,
+      "height": 26.390625
+    },
+    "decision-title": {
+      "x": 1103,
+      "y": 199.796875,
+      "width": 272,
+      "height": 33
+    },
+    "triage-box": {
+      "x": 1103,
+      "y": 336.78125,
+      "width": 272,
+      "height": 104
+    },
+    "quality-details": {
+      "x": 1103,
+      "y": 724.5625,
+      "width": 272,
+      "height": 517.734375
+    },
+    "comparison-panel": {
+      "x": 290,
+      "y": 860.265625,
+      "width": 762,
+      "height": 151.265625
+    },
+    "run-retake": {
+      "x": 0,
+      "y": 112,
+      "width": 0,
+      "height": 0
+    }
+  },
+  "browser_errors": [],
+  "raw_video": ".build/presentation-demo-faithful-20261205/workbench-raw.webm",
+  "interface_changes": false
+}

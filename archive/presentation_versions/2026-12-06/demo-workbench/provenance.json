@@ -1,0 +1,23 @@
+{
+  "duration_seconds": 25,
+  "frames": 600,
+  "fps": 24,
+  "sample_id": "refocus",
+  "pixels": "Actual whole main panel from the running redesigned workbench",
+  "edits": [
+    "Crop to the main panel",
+    "Uniform scaling and letterboxing",
+    "Reading holds and shorter waits"
+  ],
+  "panels_reassembled": false,
+  "synthetic_controls": false,
+  "api_capture_count": 2,
+  "browser_errors": [],
+  "frontend_sha256": {
+    "app\\static\\app.js": "e7893c588d95c5256f9113918dfa71c5bab443baeb143752f58928698d6b3b5a",
+    "app\\static\\index.html": "c4da762ecbcc97de96432d4878c61a7a94ad8c9ee5d0d5783ba101ee068e5495",
+    "app\\static\\workbench.css": "40870dfa1642ddfbfa67156f5e085eff77348c4c9ea58e3de61a75fa12f1f01b",
+    "app\\static\\workbench.js": "883d8e1d5d98757825735ef7d8f4efb3915c2967cb107044bd709c9d340f57ff"
+  },
+  "deck": "archive\\presentation_versions\\2026-12-06\\Group11_eye_finalpresentation_original_style_demo_workbench.pptx"
+}

@@ -86,7 +86,7 @@ panel(s,9.0,2.95,3.5,2.8)
 text(s,9.25,3.25,3.0,.5,'Our course project',22,NAVY,True)
 text(s,9.25,4.05,3.0,1.35,'4 students\nExisting eye photos\nAn offline prototype',20)
 text(s,.78,6.05,11.7,.55,'Compare image-selection strategies under a simulated review allowance.',19,NAVY)
-text(s,.78,6.8,11.6,.35,'Xinhao Jin   ·   Zihan Fan   ·   Zheng Jian   ·   Barzin Badiee',15,NAVY)
+text(s,.78,6.8,11.6,.35,'Xinhao Jin   ·   Zihan Fan   ·   Jax Jian   ·   Barzin Badiee',15,NAVY)
 text(s,12.25,6.98,.38,.23,'01',11,MUTED)
 
 s=prs.slides[1]
@@ -149,7 +149,7 @@ for i, slide in enumerate(prs.slides):
     )
 prs.core_properties.title = 'Eye Sentinel: project proposal v3'
 prs.core_properties.subject = 'Five-minute course presentation with bilingual speaker notes'
-prs.core_properties.author = 'Xinhao Jin; Zihan Fan; Zheng Jian; Barzin Badiee'
+prs.core_properties.author = 'Xinhao Jin; Zihan Fan; Jax Jian; Barzin Badiee'
 prs.save(OUTPUT)
 assert before == hashlib.sha256(SOURCE.read_bytes()).hexdigest(), 'Original deck changed'
 

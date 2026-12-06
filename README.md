@@ -2,6 +2,8 @@
 
 English | [中文](README_ZH.md)
 
+**Group 11:** Xinhao Jin · Zihan Fan · Jax Jian · Barzin Badiee
+
 Eye Sentinel is a research prototype for glaucoma screening in resource-limited clinics and outreach programs. WHO estimates that glaucoma accounts for distance vision impairment or blindness in 7.7 million people. A study of the 2023 eye-care workforce estimated 34 ophthalmologists per million people worldwide. The project studies how to use limited retakes after blur, underexposure, or obstruction in the first retinal photograph. [WHO fact sheet](https://www.who.int/news-room/fact-sheets/detail/blindness-and-visual-impairment) · [2023 workforce estimates](https://doi.org/10.1016/j.ajoint.2026.100260)
 
 The workflow addresses three decisions.
@@ -38,14 +40,14 @@ The workflow addresses three decisions.
 
 ## Try the Prototype (Official Release)
 
-Download the portable offline demo from the [**GitHub Release**](https://github.com/henryhuge423/aiml26/releases/tag/demo-2026-12-03-v2). The launcher opens the workbench, where ten real retinal cases can run through the local CPU workflow. Four cases include a second photo of the same eye for the retake comparison. The interface opens in English and can switch to Chinese.
+Download the portable offline demo from the [**GitHub Release**](https://github.com/henryhuge423/aiml26/releases/tag/demo-2026-12-06). The launcher opens the four-step workbench, which fits common desktop browser windows. Choose one of ten real retinal cases, or open the full-size sample browser. Four cases include a second photo of the same eye for the retake comparison. The interface opens in English and can switch to Chinese. The release also includes the original-style presentation and the latest animation with a smooth cursor.
 
 | Package | Size | How to start | Verification status |
 |---|---:|---|---|
-| `eye-sentinel-demo-windows-x64.zip` | 315.9 MB | Extract and double-click `Start Demo.cmd` | Ran on Windows x64 with local Stage-2 scoring and review-packet export |
-| `eye-sentinel-demo-linux-x64.tar.gz` | 363.2 MB | Extract and run `./start-demo.sh` | Built from verified Linux x64 wheel cache & CPython runtime |
-| `eye-sentinel-demo-macos-arm64.tar.gz` | 356.9 MB | Extract on Apple Silicon (macOS 14+) and open `Start Demo.command` | Architecture & packaging verified; native Mac run pending |
-| `eye-sentinel-demo.zip` | 230.6 MB | Extract (Python 3.11 / 3.12); run `Start Demo.cmd` or `start_demo.py` | Standalone Python bundle with ONNX weights |
+| `eye-sentinel-demo-windows-x64.zip` | ≈316 MB | Extract and double-click `Start Demo.cmd` | Ran on Windows x64 with local Stage-2 scoring and review-packet export |
+| `eye-sentinel-demo-linux-x64.tar.gz` | ≈363 MB | Extract and run `./start-demo.sh` | Built from verified Linux x64 wheel cache & CPython runtime |
+| `eye-sentinel-demo-macos-arm64.tar.gz` | ≈357 MB | Extract on Apple Silicon (macOS 14+) and open `Start Demo.command` | Architecture & packaging verified; native Mac run pending |
+| `eye-sentinel-demo.zip` | ≈231 MB | Extract (Python 3.11 / 3.12); run `Start Demo.cmd` or `start_demo.py` | Standalone Python bundle with ONNX weights |
 
 Verify downloads with `SHA256SUMS.txt` attached to the release.
 
@@ -68,7 +70,7 @@ All main reports are provided in English and Chinese as Markdown, LaTeX source, 
 **Navigation:**
 - [Documentation hub](docs/README.en.md) · [Complete progress report index](docs/progress/README.en.md) · [Next steps & prospective validation](docs/operations/next-steps.en.md)
 - [Directory guide](docs/DIRECTORY.en.md) · [Tool entry points](tools/README.en.md) · [Shared modules](training/README.en.md) · [Configurations](configs/README.en.md) · [Run records](runs/README.en.md)
-- Group 11 final presentation: [editable PowerPoint with speaker notes](docs/presentation/Group11_eye_finalpresentation.pptx) · [PDF](docs/presentation/Group11_eye_finalpresentation.pdf)
+- Group 11 final presentation: [PowerPoint with the latest animated demo](docs/presentation/Group11_eye_finalpresentation_original_style_animated.pptx) · [PDF](docs/presentation/Group11_eye_finalpresentation_original_style_animated.pdf) · [original-style source and version guide](docs/presentation/README.en.md)
 - [Original project proposal (Nov 6)](docs/historical/2026-11-06/proposal-1106.pdf)
 
 ## Data and Repository Scope

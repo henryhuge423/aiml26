@@ -1,0 +1,18 @@
+{
+  "source": "Real Fundus",
+  "pair_id": "00001",
+  "recorded_data_sha256": "a493da5b5ab6e9d80fceb25859fddab46903f1d9b161b57b38b4789c65bdd58f",
+  "mode": "workflow illustration with existing same-eye photographs and recorded outputs",
+  "first_image_sha256": "2ec723d2363872b5e021559cd2d493d04b4c670a470cc2144d390556737def30",
+  "second_image_sha256": "e52429784afbcc94c587f0d5250522b94f5d2e1798259ea2f115136ae6b6bdae",
+  "duration_seconds": 25,
+  "mp4_resolution": [
+    1600,
+    664
+  ],
+  "mp4_fps": 24,
+  "gif_fps": 12,
+  "gif_width": 1120,
+  "slide": 4,
+  "deck": "archive\\presentation_versions\\2026-12-06\\Group11_eye_finalpresentation_original_style_demo.pptx"
+}

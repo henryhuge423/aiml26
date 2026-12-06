@@ -7,7 +7,7 @@ Eye Sentinel 仓库按应用原型、训练与评价管线、冻结配置、双�
 | 位置 | 内容与入口 |
 |---|---|
 | `README.md`、`README_ZH.md` | GitHub 默认英文主页（[README.md](../README.md)）与中文主页（[README_ZH.md](../README_ZH.md)），包含最终方案流程图、核心证据与正式演示包下载。 |
-| `docs/presentation/` | 第 11 组期末演示，[PowerPoint](presentation/Group11_eye_finalpresentation.pptx) 含逐页讲稿，另有 [PDF](presentation/Group11_eye_finalpresentation.pdf)。 |
+| `docs/presentation/` | 第 11 组期末演示：[original-style 原版与版本说明](presentation/README.md)、[含 25 秒流畅动画的 PowerPoint](presentation/Group11_eye_finalpresentation_original_style_animated.pptx)与[PDF](presentation/Group11_eye_finalpresentation_original_style_animated.pdf)。历史版本移至 [archive](../archive/presentation_versions/README.md)。 |
 | `docs/course-guidelines/` | 本地课程指南，包括期末演示和报告要求。 |
 | `docs/historical/2026-11-06/` | [原始项目提案](historical/2026-11-06/proposal-1106.pdf)。 |
 | `app/`、`site/` | 本地主动采集 FastAPI 工作台（`app/`）与独立静态浏览器回放（`site/index.html`，默认英文可切换中文）。 |
@@ -31,7 +31,7 @@ Eye Sentinel 仓库按应用原型、训练与评价管线、冻结配置、双�
 | `data/` | [数据工作区说明](../data/README.md)、来源清单与审计记录。 |
 | `models/` | [模型资源说明](../models/README.md)，本地初始化、教师与训练权重。 |
 | `runs/` | [运行目录索引](../runs/README.md)：已追踪的数值汇总与验证 JSON；图像、权重和缓存保留本地。 |
-| `notes/`、`archive/`、`references/` | 前期研究与课程笔记、历史提案版本与本地参考资料。 |
+| `notes/`、`archive/`、`references/` | 前期研究与课程笔记、历史提案与演示版本（`archive/proposal_versions/`、`archive/presentation_versions/`）与本地参考资料。 |
 | `.envs/`、`tmp/`、`.cache/`、`.build/`、`.test_tmp/` | 本地运行环境、临时文件、缓存与演示包构建产物（不入库）。 |
 
 主题目录使用小写英文和连字符，进度目录统一使用 `YYYY-MM-DD`。历史正文保持原样；原始数据、模型权重、完整日志与构建缓存留在本地，GitHub 同步代码、配置、文档、PDF、图表和核验后的结果汇总。

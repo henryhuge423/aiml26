@@ -1,0 +1,666 @@
+{
+  "status": "passed",
+  "checks": [
+    {
+      "label": "input-1920x1080",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "bodyHeight": 1080,
+      "boardBottom": 1033,
+      "controls": [
+        {
+          "id": "Try a sample",
+          "bottom": 405.546875
+        },
+        {
+          "id": "Upload your own",
+          "bottom": 405.546875
+        },
+        {
+          "id": "sample-select",
+          "bottom": 495.046875
+        },
+        {
+          "id": "run-sample",
+          "bottom": 670.046875
+        }
+      ],
+      "scale": "1.000"
+    },
+    {
+      "label": "input-1440x900",
+      "viewport": [
+        1440,
+        900
+      ],
+      "bodyHeight": 900,
+      "boardBottom": 853,
+      "controls": [
+        {
+          "id": "Try a sample",
+          "bottom": 405.546875
+        },
+        {
+          "id": "Upload your own",
+          "bottom": 405.546875
+        },
+        {
+          "id": "sample-select",
+          "bottom": 495.046875
+        },
+        {
+          "id": "run-sample",
+          "bottom": 670.046875
+        }
+      ],
+      "scale": "1.000"
+    },
+    {
+      "label": "input-1366x768",
+      "viewport": [
+        1366,
+        768
+      ],
+      "bodyHeight": 768,
+      "boardBottom": 721,
+      "controls": [
+        {
+          "id": "Try a sample",
+          "bottom": 396.375
+        },
+        {
+          "id": "Upload your own",
+          "bottom": 396.375
+        },
+        {
+          "id": "sample-select",
+          "bottom": 478.4375
+        },
+        {
+          "id": "run-sample",
+          "bottom": 641.8125
+        }
+      ],
+      "scale": "0.932"
+    },
+    {
+      "label": "input-1280x720",
+      "viewport": [
+        1280,
+        720
+      ],
+      "bodyHeight": 720,
+      "boardBottom": 675,
+      "controls": [
+        {
+          "id": "Try a sample",
+          "bottom": 363.125
+        },
+        {
+          "id": "Upload your own",
+          "bottom": 363.125
+        },
+        {
+          "id": "sample-select",
+          "bottom": 440.65625
+        },
+        {
+          "id": "run-sample",
+          "bottom": 597.453125
+        }
+      ],
+      "scale": "0.894"
+    },
+    {
+      "label": "input-1024x768",
+      "viewport": [
+        1024,
+        768
+      ],
+      "bodyHeight": 768,
+      "boardBottom": 721,
+      "controls": [
+        {
+          "id": "Try a sample",
+          "bottom": 396.375
+        },
+        {
+          "id": "Upload your own",
+          "bottom": 396.375
+        },
+        {
+          "id": "sample-select",
+          "bottom": 478.4375
+        },
+        {
+          "id": "run-sample",
+          "bottom": 641.8125
+        }
+      ],
+      "scale": "0.932"
+    },
+    {
+      "label": "guidance-en-1920x1080",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "bodyHeight": 1080,
+      "boardBottom": 1033,
+      "controls": [
+        {
+          "id": "prepare-retake",
+          "bottom": 743.046875
+        },
+        {
+          "id": "view-result",
+          "bottom": 743.046875
+        }
+      ],
+      "scale": "1.000"
+    },
+    {
+      "label": "guidance-en-1440x900",
+      "viewport": [
+        1440,
+        900
+      ],
+      "bodyHeight": 900,
+      "boardBottom": 853,
+      "controls": [
+        {
+          "id": "prepare-retake",
+          "bottom": 743.046875
+        },
+        {
+          "id": "view-result",
+          "bottom": 743.046875
+        }
+      ],
+      "scale": "1.000"
+    },
+    {
+      "label": "guidance-en-1366x768",
+      "viewport": [
+        1366,
+        768
+      ],
+      "bodyHeight": 768,
+      "boardBottom": 721,
+      "controls": [
+        {
+          "id": "prepare-retake",
+          "bottom": 704.515625
+        },
+        {
+          "id": "view-result",
+          "bottom": 704.515625
+        }
+      ],
+      "scale": "0.917"
+    },
+    {
+      "label": "guidance-en-1280x720",
+      "viewport": [
+        1280,
+        720
+      ],
+      "bodyHeight": 720,
+      "boardBottom": 675,
+      "controls": [
+        {
+          "id": "prepare-retake",
+          "bottom": 639.546875
+        },
+        {
+          "id": "view-result",
+          "bottom": 639.546875
+        }
+      ],
+      "scale": "0.838"
+    },
+    {
+      "label": "guidance-en-1024x768",
+      "viewport": [
+        1024,
+        768
+      ],
+      "bodyHeight": 768,
+      "boardBottom": 721,
+      "controls": [
+        {
+          "id": "prepare-retake",
+          "bottom": 704.578125
+        },
+        {
+          "id": "view-result",
+          "bottom": 704.578125
+        }
+      ],
+      "scale": "0.873"
+    },
+    {
+      "label": "guidance-zh-1920x1080",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "bodyHeight": 1080,
+      "boardBottom": 1033.5,
+      "controls": [
+        {
+          "id": "prepare-retake",
+          "bottom": 743.046875
+        },
+        {
+          "id": "view-result",
+          "bottom": 743.046875
+        }
+      ],
+      "scale": "1.000"
+    },
+    {
+      "label": "guidance-zh-1440x900",
+      "viewport": [
+        1440,
+        900
+      ],
+      "bodyHeight": 900,
+      "boardBottom": 853.5,
+      "controls": [
+        {
+          "id": "prepare-retake",
+          "bottom": 743.046875
+        },
+        {
+          "id": "view-result",
+          "bottom": 743.046875
+        }
+      ],
+      "scale": "1.000"
+    },
+    {
+      "label": "guidance-zh-1366x768",
+      "viewport": [
+        1366,
+        768
+      ],
+      "bodyHeight": 768,
+      "boardBottom": 721.5,
+      "controls": [
+        {
+          "id": "prepare-retake",
+          "bottom": 704.515625
+        },
+        {
+          "id": "view-result",
+          "bottom": 704.515625
+        }
+      ],
+      "scale": "0.917"
+    },
+    {
+      "label": "guidance-zh-1280x720",
+      "viewport": [
+        1280,
+        720
+      ],
+      "bodyHeight": 720,
+      "boardBottom": 675.5,
+      "controls": [
+        {
+          "id": "prepare-retake",
+          "bottom": 658.4375
+        },
+        {
+          "id": "view-result",
+          "bottom": 658.4375
+        }
+      ],
+      "scale": "0.879"
+    },
+    {
+      "label": "guidance-zh-1024x768",
+      "viewport": [
+        1024,
+        768
+      ],
+      "bodyHeight": 768,
+      "boardBottom": 721.5,
+      "controls": [
+        {
+          "id": "prepare-retake",
+          "bottom": 704.515625
+        },
+        {
+          "id": "view-result",
+          "bottom": 704.515625
+        }
+      ],
+      "scale": "0.917"
+    },
+    {
+      "label": "retake-1920x1080",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "bodyHeight": 1080,
+      "boardBottom": 1033.5,
+      "controls": [
+        {
+          "id": "run-retake",
+          "bottom": 606.046875
+        }
+      ],
+      "scale": "1.000"
+    },
+    {
+      "label": "retake-1440x900",
+      "viewport": [
+        1440,
+        900
+      ],
+      "bodyHeight": 900,
+      "boardBottom": 853.5,
+      "controls": [
+        {
+          "id": "run-retake",
+          "bottom": 606.046875
+        }
+      ],
+      "scale": "1.000"
+    },
+    {
+      "label": "retake-1366x768",
+      "viewport": [
+        1366,
+        768
+      ],
+      "bodyHeight": 768,
+      "boardBottom": 721.5,
+      "controls": [
+        {
+          "id": "run-retake",
+          "bottom": 606.046875
+        }
+      ],
+      "scale": "1.000"
+    },
+    {
+      "label": "retake-1280x720",
+      "viewport": [
+        1280,
+        720
+      ],
+      "bodyHeight": 720,
+      "boardBottom": 675.5,
+      "controls": [
+        {
+          "id": "run-retake",
+          "bottom": 577.9375
+        }
+      ],
+      "scale": "1.000"
+    },
+    {
+      "label": "retake-1024x768",
+      "viewport": [
+        1024,
+        768
+      ],
+      "bodyHeight": 768,
+      "boardBottom": 721.5,
+      "controls": [
+        {
+          "id": "run-retake",
+          "bottom": 606.046875
+        }
+      ],
+      "scale": "1.000"
+    },
+    {
+      "label": "result-en-1920x1080",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "bodyHeight": 1080,
+      "boardBottom": 1033,
+      "controls": [
+        {
+          "id": "finish",
+          "bottom": 763.03125
+        },
+        {
+          "id": "review-packet",
+          "bottom": 789.03125
+        },
+        {
+          "id": "export",
+          "bottom": 789.03125
+        }
+      ],
+      "scale": "1.000"
+    },
+    {
+      "label": "result-en-1440x900",
+      "viewport": [
+        1440,
+        900
+      ],
+      "bodyHeight": 900,
+      "boardBottom": 853,
+      "controls": [
+        {
+          "id": "finish",
+          "bottom": 763.03125
+        },
+        {
+          "id": "review-packet",
+          "bottom": 789.03125
+        },
+        {
+          "id": "export",
+          "bottom": 789.03125
+        }
+      ],
+      "scale": "1.000"
+    },
+    {
+      "label": "result-en-1366x768",
+      "viewport": [
+        1366,
+        768
+      ],
+      "bodyHeight": 768,
+      "boardBottom": 721,
+      "controls": [
+        {
+          "id": "finish",
+          "bottom": 682.96875
+        },
+        {
+          "id": "review-packet",
+          "bottom": 704.65625
+        },
+        {
+          "id": "export",
+          "bottom": 704.65625
+        }
+      ],
+      "scale": "0.835"
+    },
+    {
+      "label": "result-en-1280x720",
+      "viewport": [
+        1280,
+        720
+      ],
+      "bodyHeight": 720,
+      "boardBottom": 675,
+      "controls": [
+        {
+          "id": "finish",
+          "bottom": 637.71875
+        },
+        {
+          "id": "review-packet",
+          "bottom": 658.53125
+        },
+        {
+          "id": "export",
+          "bottom": 658.53125
+        }
+      ],
+      "scale": "0.801"
+    },
+    {
+      "label": "result-en-1024x768",
+      "viewport": [
+        1024,
+        768
+      ],
+      "bodyHeight": 768,
+      "boardBottom": 721,
+      "controls": [
+        {
+          "id": "finish",
+          "bottom": 682.96875
+        },
+        {
+          "id": "review-packet",
+          "bottom": 704.65625
+        },
+        {
+          "id": "export",
+          "bottom": 704.65625
+        }
+      ],
+      "scale": "0.835"
+    },
+    {
+      "label": "result-zh-1920x1080",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "bodyHeight": 1080,
+      "boardBottom": 1033.5,
+      "controls": [
+        {
+          "id": "finish",
+          "bottom": 763.03125
+        },
+        {
+          "id": "review-packet",
+          "bottom": 789.03125
+        },
+        {
+          "id": "export",
+          "bottom": 789.03125
+        }
+      ],
+      "scale": "1.000"
+    },
+    {
+      "label": "result-zh-1440x900",
+      "viewport": [
+        1440,
+        900
+      ],
+      "bodyHeight": 900,
+      "boardBottom": 853.5,
+      "controls": [
+        {
+          "id": "finish",
+          "bottom": 763.03125
+        },
+        {
+          "id": "review-packet",
+          "bottom": 789.03125
+        },
+        {
+          "id": "export",
+          "bottom": 789.03125
+        }
+      ],
+      "scale": "1.000"
+    },
+    {
+      "label": "result-zh-1366x768",
+      "viewport": [
+        1366,
+        768
+      ],
+      "bodyHeight": 768,
+      "boardBottom": 721.5,
+      "controls": [
+        {
+          "id": "finish",
+          "bottom": 682.96875
+        },
+        {
+          "id": "review-packet",
+          "bottom": 704.65625
+        },
+        {
+          "id": "export",
+          "bottom": 704.65625
+        }
+      ],
+      "scale": "0.835"
+    },
+    {
+      "label": "result-zh-1280x720",
+      "viewport": [
+        1280,
+        720
+      ],
+      "bodyHeight": 720,
+      "boardBottom": 675.5,
+      "controls": [
+        {
+          "id": "finish",
+          "bottom": 637.71875
+        },
+        {
+          "id": "review-packet",
+          "bottom": 658.53125
+        },
+        {
+          "id": "export",
+          "bottom": 658.53125
+        }
+      ],
+      "scale": "0.801"
+    },
+    {
+      "label": "result-zh-1024x768",
+      "viewport": [
+        1024,
+        768
+      ],
+      "bodyHeight": 768,
+      "boardBottom": 721.5,
+      "controls": [
+        {
+          "id": "finish",
+          "bottom": 682.96875
+        },
+        {
+          "id": "review-packet",
+          "bottom": 704.65625
+        },
+        {
+          "id": "export",
+          "bottom": 704.65625
+        }
+      ],
+      "scale": "0.835"
+    }
+  ],
+  "browser_errors": []
+}

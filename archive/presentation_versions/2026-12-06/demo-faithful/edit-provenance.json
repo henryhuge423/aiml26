@@ -1,0 +1,36 @@
+{
+  "duration_seconds": 25,
+  "fps": 24,
+  "interface": "actual local workbench",
+  "frontend_changed": false,
+  "ui_panels_redrawn": false,
+  "layout": "cropped panels composed for a presentation; not an uncut full-page recording",
+  "editorial_changes": [
+    "crop and enlarge original UI panels",
+    "compose panel crops",
+    "omit long model-load wait",
+    "external step captions",
+    "brief shot transitions"
+  ],
+  "controls": "real sample selection and Analyze second photo button",
+  "sample_id": "refocus",
+  "source": "Real Fundus",
+  "photo_scores": [
+    11.620840895786056,
+    86.24717267968582
+  ],
+  "screening_scores": [
+    0.12296175646989203,
+    0.0005861603084468518
+  ],
+  "recommended_action": "refocus",
+  "final_disposition": "routine_follow_up",
+  "frontend_sha256": {
+    "app\\static\\index.html": "62f1e07be4821a740a5233df284a4203a4633683d343d539fd1e2c194d5aa8f0",
+    "app\\static\\app.js": "e747fd4f32bd058a953b47faed6abca79efefb63e402d114a0dad03d9134133d",
+    "app\\static\\style.css": "280a1954aa551df176a71bc2bd380ece55f591d949e27f47e73540abca5178fe",
+    "app\\static\\active.css": "23715976ed6a42b2ffcad99e4978b8f322019e94c670eb577dc12d9b83fecca9",
+    "app\\static\\locale.js": "834e84635f08bf13410f5b999d6c75f5455acc188dcd9670b0817ae71c47318d"
+  },
+  "deck": "archive\\presentation_versions\\2026-12-06\\Group11_eye_finalpresentation_original_style_demo_faithful.pptx"
+}

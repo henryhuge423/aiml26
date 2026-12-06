@@ -93,7 +93,7 @@ def build_deck():
     photo(s,fundus,9.0,2.95,3.35,2.75)
     text(s,9.02,5.85,3.4,.55,'ACRIMA fundus image\nFolder label: Glaucoma',12,MUTED)
     text(s,.78,6.38,11.6,.3,'Offline prototype with a 10% expert-review allowance',18,NAVY,True)
-    text(s,.78,6.94,11.5,.28,'Xinhao Jin   ·   Zihan Fan   ·   Zheng Jian   ·   Barzin Badiee',14,NAVY)
+    text(s,.78,6.94,11.5,.28,'Xinhao Jin   ·   Zihan Fan   ·   Jax Jian   ·   Barzin Badiee',14,NAVY)
     text(s,12.25,6.98,.38,.23,'01',11,MUTED)
 
     s = prs.slides[1]
@@ -159,7 +159,7 @@ def build_deck():
         s.notes_slide.notes_text_frame.text='ENGLISH SCRIPT\n'+SCRIPTS[i]+'\n\n中文理解稿\n'+CHINESE[i]+'\n\nSOURCES AND PROJECT DETAILS\n'+NOTES[i]
     prs.core_properties.title='Eye Sentinel: Quality-Aware Selective Screening and Referral, v4'
     prs.core_properties.subject='Five-minute proposal with bilingual speaker notes'
-    prs.core_properties.author='Xinhao Jin; Zihan Fan; Zheng Jian; Barzin Badiee'
+    prs.core_properties.author='Xinhao Jin; Zihan Fan; Jax Jian; Barzin Badiee'
     prs.save(OUT)
     saved=Presentation(OUT)
     assert len(saved.slides)==5

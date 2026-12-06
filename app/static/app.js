@@ -168,9 +168,11 @@ function submitCapture(identity, file, action, note = '') {
 function showCapture(record) {
   session = record;
   activePhoto = record.captures.length - 1;
+  window.workbench.capture(record);
   $('capture-action').value = '';
   $('capture-note').value = '';
   render();
+  window.workbench.focusPane();
 }
 async function sampleFile(path) {
   const response = await fetchLocal(path);
@@ -198,6 +200,7 @@ function renderSamples() {
 }
 async function runSample(sample) {
   if (working || connection !== 'ready') return;
+  window.workbench.sample(sample);
   const policy = $('sample-policy').value;
   busy(true);
   try {
@@ -213,7 +216,6 @@ async function runSample(sample) {
     });
     showCapture(await submitCapture(record.id, file, 'first_capture'));
     $('sample-panel').open = false;
-    $('capture-title').focus();
   } catch (error) {
     requestError(error);
   } finally {
@@ -239,11 +241,12 @@ async function loadSamples() {
   }
   renderSamples();
   syncUpload();
+  render();
 }
 const capacity=()=>1+(session?.max_retakes??1);
 function syncUpload() {
   const count = session?.captures.length ?? 0;
-  $('image-input').disabled = working || !session || Boolean(session.sample_id) || session.closed || count >= capacity()
+  $('image-input').disabled = working || connection !== 'ready' || !session || Boolean(session.sample_id) || session.closed || count >= capacity()
     || (count > 0 && !$('capture-action').value);
   const disableSamples = working || connection !== 'ready';
   $('sample-policy').disabled = disableSamples;
@@ -256,9 +259,11 @@ function busy(value) {
   document.querySelectorAll('button:not([data-language])').forEach(button => { button.disabled = value; });
   syncUpload();
   renderSamples();
+  render();
 }
 function render(){
-  if(!session)return;
+  const viewState = () => ({session, activePhoto, working, connection, samples});
+  if(!session){window.workbench.render(viewState());return;}
   $('capture-panel').hidden=false;
   localStorage.setItem('eye-sentinel-session',session.id);
   $('metadata-panel').hidden=true;$('new-session').hidden=false;$('session-bar').hidden=false;
@@ -272,7 +277,6 @@ function render(){
   $('heading').textContent = sample ? l(sample.en, sample.zh)
     : session.closed ? l('Session finished', '采集记录已完成')
     : count ? l('Review this session', '检查本次采集') : l('Upload the first photo', '上传首拍照片');
-  $('step-1').classList.remove('current');$('step-2').classList.toggle('current',!session.closed);$('step-3').classList.toggle('current',session.closed);
   $('capture-title').textContent = count > 1 ? l('First photo and retake', '首拍与重拍')
     : count ? l('First photo', '首拍照片') : l('Upload the first photo', '上传首拍照片');
   $('budget').textContent=l(`${count} of ${capacity()} photos`, `已采集 ${count}/${capacity()} 张`);
@@ -293,7 +297,7 @@ function render(){
     const caption=text('div','','photo-caption');caption.append(text('span',i?l(`Retake ${i}`, `追加 ${i}`):l("First photo", "首拍")));
     const original=text('a',l("Open image", "查看原图 ↗"));original.href=capture.image_url;original.target='_blank';original.rel='noopener';original.onclick=e=>e.stopPropagation();caption.append(original);
     if(session.decision?.best_capture_index===i)caption.append(text('span',l("Selected photo", "保留候选"),'best-label'));
-    card.append(view,caption);card.onclick=()=>{activePhoto=i;render();};card.onkeydown=e=>{if(e.target===card&&(e.key==='Enter'||e.key===' ')){e.preventDefault();activePhoto=i;render();$('photos').children[i].focus();}};$('photos').append(card);
+    card.append(view,caption);card.onclick=()=>{activePhoto=i;window.workbench.singlePhoto();render();};card.onkeydown=e=>{if(e.target===card&&(e.key==='Enter'||e.key===' ')){e.preventDefault();activePhoto=i;window.workbench.singlePhoto();render();$('photos').children[i].focus();}};$('photos').append(card);
   });
   $('quality-empty').hidden=!!count;$('quality-details').hidden=!count;$('readability-panel').hidden=!count;
   if(count){
@@ -358,6 +362,7 @@ function render(){
   if(count>=2){const comparison=$('comparison-details');comparison.replaceChildren();const first=session.captures[0];const a=first.active_quality?.capture_quality_index??first.active_quality?.detail_index,b=selected.active_quality?.capture_quality_index??selected.active_quality?.detail_index;if(a!=null&&b!=null)comparison.append(text('p',l(`Photo selection score: first ${(100*a).toFixed(1)} → selected ${(100*b).toFixed(1)} (${gainPoints(b-a)}).`, `保留结果：首拍 ${(100*a).toFixed(1)} → 保留照片 ${(100*b).toFixed(1)}；改善 ${b>=a?'+':''}${(100*(b-a)).toFixed(1)} 分。`)));comparison.append(text('p',l(`Selected photo ${decision.best_capture_index+1}. Stage-2 score: first ${first.disease.score.toFixed(3)}, selected ${selected.disease.score.toFixed(3)}.`, `系统保留第 ${decision.best_capture_index+1} 张照片；首拍稳健分数 ${first.disease.score.toFixed(3)}，保留照片 ${selected.disease.score.toFixed(3)}。`),'muted'));}
   $('review-packet').hidden=!count;if(count)$('review-packet').href=`/api/sessions/${session.id}/review-packet`;
   $('export').hidden=!count;if(count)$('export').href=`/api/sessions/${session.id}/export`;
+  window.workbench.render(viewState());
 }
 $('metadata').onsubmit = async event => {
   event.preventDefault();
@@ -366,6 +371,8 @@ $('metadata').onsubmit = async event => {
     data[name] = data[name].trim();
     const input = event.target.elements[name];
     if (!data[name] || !input.validity.valid) {
+      const settings = input.closest('details');
+      if (settings) settings.open = true;
       input.focus();
       toast(() => l(`Enter a value for ${input.labels[0].querySelector('span').textContent.toLowerCase()}.`,
         `请填写${input.labels[0].querySelector('span').textContent}。`));
@@ -376,6 +383,7 @@ $('metadata').onsubmit = async event => {
   busy(true);
   try {
     session = await createSession(data);
+    window.workbench.newSession();
     $('sample-panel').open = false;
     render();
   } catch (error) {
@@ -389,6 +397,8 @@ $('image-input').onchange = async event => {
   const file = event.target.files[0];
   if (!file || !session) return;
   const action = session.captures.length ? $('capture-action').value : 'first_capture';
+  if (working || !action) return;
+  window.workbench.preview(file);
   busy(true);
   try {
     showCapture(await submitCapture(session.id, file, action, $('capture-note').value));
@@ -396,6 +406,7 @@ $('image-input').onchange = async event => {
     requestError(error);
   } finally {
     event.target.value = '';
+    window.workbench.clearPreview();
     busy(false);
   }
 };
@@ -406,7 +417,6 @@ $('run-retake').onclick = async () => {
   try {
     const file = await sampleFile(sample.retake);
     showCapture(await submitCapture(session.id, file, 'routine'));
-    $('capture-title').focus();
   } catch (error) {
     requestError(error);
   } finally {
@@ -431,6 +441,7 @@ async function start() {
     await catalog;
     connection = health.model_config_available && health.model_artifacts_available !== false ? 'ready' : 'missing';
     if (session) {
+      activePhoto = session.decision?.best_capture_index ?? 0;
       $('sample-panel').open = false;
       if (session.sample_id) $('sample-policy').value = session.triage_policy;
       render();
@@ -441,7 +452,17 @@ async function start() {
   }
   renderConnection();
   syncUpload();
+  if (session) window.workbench.restore(session);
+  render();
 }
+document.addEventListener('workbench-stage', event => {
+  if (event.detail.photo !== undefined && session?.captures.length) activePhoto = event.detail.photo;
+  render();
+});
+document.addEventListener('workbench-sample', event => {
+  const sample = samples.find(item => item.id === event.detail.id);
+  if (sample) runSample(sample);
+});
 document.addEventListener('eye-language-change', () => {
   renderConnection();
   renderSamples();

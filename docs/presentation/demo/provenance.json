@@ -1,0 +1,26 @@
+{
+  "version": "viewport-smooth-cursor",
+  "duration_seconds": 25,
+  "fps": 60,
+  "gif_fps": 25,
+  "interface": "Actual current workbench frames",
+  "sample_id": "refocus",
+  "cursor": "Scripted smooth motion and four click cues",
+  "native_slider_frames": 211,
+  "api_capture_count": 2,
+  "photo_scores": [
+    11.620840895786056,
+    86.24717267968582
+  ],
+  "model_scores": [
+    0.12296175646989203,
+    0.0005861603084468518
+  ],
+  "frontend_sha256": {
+    "app\\static\\app.js": "e7893c588d95c5256f9113918dfa71c5bab443baeb143752f58928698d6b3b5a",
+    "app\\static\\index.html": "f7d900eae5ec315820d93d45f5748cb57acfc5e7f35c1824b0239a459661fad0",
+    "app\\static\\workbench.css": "a7c576baad23d3c36823a5edb2f7270f6e0203e948454a6a6798ac1338c24c32",
+    "app\\static\\workbench.js": "befa286ddc661efb6d51971801d5b9e8e07d722ddb81c706221c90d112d67260"
+  },
+  "deck": "docs\\presentation\\Group11_eye_finalpresentation_original_style_animated.pptx"
+}

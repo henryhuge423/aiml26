@@ -1,0 +1,305 @@
+{
+  "files": [
+    {
+      "original": "docs\\presentation\\Group11_eye_finalpresentation.pdf",
+      "archived": "archive\\presentation_versions\\2026-12-06\\Group11_eye_finalpresentation.pdf",
+      "sha256": "1c250b1fa2c2e729c4c7c875fa2b937bafabdb288ebb134e4f49c32a492de2ef",
+      "archived_sha256": "1c250b1fa2c2e729c4c7c875fa2b937bafabdb288ebb134e4f49c32a492de2ef"
+    },
+    {
+      "original": "docs\\presentation\\Group11_eye_finalpresentation.pptx",
+      "archived": "archive\\presentation_versions\\2026-12-06\\Group11_eye_finalpresentation.pptx",
+      "sha256": "a1528b6d469b8b02c5f1d7db1196b4af632fc75a187e9e5ec326722571f03d51",
+      "archived_sha256": "a1528b6d469b8b02c5f1d7db1196b4af632fc75a187e9e5ec326722571f03d51"
+    },
+    {
+      "original": "docs\\presentation\\Group11_eye_finalpresentation_original_style_demo.pdf",
+      "archived": "archive\\presentation_versions\\2026-12-06\\Group11_eye_finalpresentation_original_style_demo.pdf",
+      "sha256": "acf79bf8565039135ea6e27d7948eb68aa9fc821d582c6ad9c49f2e41ece64b2",
+      "archived_sha256": "acf79bf8565039135ea6e27d7948eb68aa9fc821d582c6ad9c49f2e41ece64b2"
+    },
+    {
+      "original": "docs\\presentation\\Group11_eye_finalpresentation_original_style_demo.pptx",
+      "archived": "archive\\presentation_versions\\2026-12-06\\Group11_eye_finalpresentation_original_style_demo.pptx",
+      "sha256": "7bc5c53ec2f24c66a78ab5a6c80c64d36e86adddda53c6780c66ebd50d14dd13",
+      "archived_sha256": "7bc5c53ec2f24c66a78ab5a6c80c64d36e86adddda53c6780c66ebd50d14dd13"
+    },
+    {
+      "original": "docs\\presentation\\Group11_eye_finalpresentation_original_style_demo_faithful.pdf",
+      "archived": "archive\\presentation_versions\\2026-12-06\\Group11_eye_finalpresentation_original_style_demo_faithful.pdf",
+      "sha256": "d3ba3865d89a24f033e719d7908ee9599527ef33c8885268b06180f9cebfa192",
+      "archived_sha256": "d3ba3865d89a24f033e719d7908ee9599527ef33c8885268b06180f9cebfa192"
+    },
+    {
+      "original": "docs\\presentation\\Group11_eye_finalpresentation_original_style_demo_faithful.pptx",
+      "archived": "archive\\presentation_versions\\2026-12-06\\Group11_eye_finalpresentation_original_style_demo_faithful.pptx",
+      "sha256": "e376b1e4c85fe75e9c16c5fe5aa471017c5b50596d29d7d4bea0927e927534a3",
+      "archived_sha256": "e376b1e4c85fe75e9c16c5fe5aa471017c5b50596d29d7d4bea0927e927534a3"
+    },
+    {
+      "original": "docs\\presentation\\Group11_eye_finalpresentation_original_style_demo_gif.pptx",
+      "archived": "archive\\presentation_versions\\2026-12-06\\Group11_eye_finalpresentation_original_style_demo_gif.pptx",
+      "sha256": "d2932fad0b3f9f3c4737771c8a7e0105702d2e57188035c01a4e883795db0045",
+      "archived_sha256": "d2932fad0b3f9f3c4737771c8a7e0105702d2e57188035c01a4e883795db0045"
+    },
+    {
+      "original": "docs\\presentation\\Group11_eye_finalpresentation_original_style_demo_workbench.pdf",
+      "archived": "archive\\presentation_versions\\2026-12-06\\Group11_eye_finalpresentation_original_style_demo_workbench.pdf",
+      "sha256": "b9759730b021c2440c0eeecfdc8b4c56beaee4ef176e535e44a77c5c2e3978ea",
+      "archived_sha256": "b9759730b021c2440c0eeecfdc8b4c56beaee4ef176e535e44a77c5c2e3978ea"
+    },
+    {
+      "original": "docs\\presentation\\Group11_eye_finalpresentation_original_style_demo_workbench.pptx",
+      "archived": "archive\\presentation_versions\\2026-12-06\\Group11_eye_finalpresentation_original_style_demo_workbench.pptx",
+      "sha256": "4e31a4b52cf00f93139abb92de21b4b2817c1b8a00fffa88c0e6afb9df7749f3",
+      "archived_sha256": "4e31a4b52cf00f93139abb92de21b4b2817c1b8a00fffa88c0e6afb9df7749f3"
+    },
+    {
+      "original": "docs\\presentation\\demo\\eye-sentinel-flow.gif",
+      "archived": "archive\\presentation_versions\\2026-12-06\\demo\\eye-sentinel-flow.gif",
+      "sha256": "14110892146d18b42cc2daa7ec2f8c83d012f4f3006b85e50650c5224ccfcbad",
+      "archived_sha256": "14110892146d18b42cc2daa7ec2f8c83d012f4f3006b85e50650c5224ccfcbad"
+    },
+    {
+      "original": "docs\\presentation\\demo\\eye-sentinel-flow.mp4",
+      "archived": "archive\\presentation_versions\\2026-12-06\\demo\\eye-sentinel-flow.mp4",
+      "sha256": "9ae1f941abe7b7e6a80f515777d1103eaa2a6c290abac5117fa8fbe58ca6dd4c",
+      "archived_sha256": "9ae1f941abe7b7e6a80f515777d1103eaa2a6c290abac5117fa8fbe58ca6dd4c"
+    },
+    {
+      "original": "docs\\presentation\\demo\\flow-contact-sheet.jpg",
+      "archived": "archive\\presentation_versions\\2026-12-06\\demo\\flow-contact-sheet.jpg",
+      "sha256": "739460704c5b3b91c228494eadc2467829462677d6152bae6eaae1d558e65f16",
+      "archived_sha256": "739460704c5b3b91c228494eadc2467829462677d6152bae6eaae1d558e65f16"
+    },
+    {
+      "original": "docs\\presentation\\demo\\flow-data.js",
+      "archived": "archive\\presentation_versions\\2026-12-06\\demo\\flow-data.js",
+      "sha256": "4fd194afaaedf0ee5574ec11784c1017977847bb991254f32d6500af93e3c277",
+      "archived_sha256": "4fd194afaaedf0ee5574ec11784c1017977847bb991254f32d6500af93e3c277"
+    },
+    {
+      "original": "docs\\presentation\\demo\\flow.html",
+      "archived": "archive\\presentation_versions\\2026-12-06\\demo\\flow.html",
+      "sha256": "d693d6edb2ab2b97570e925ca7512815b42a2a1638162057f95cc7186b689819",
+      "archived_sha256": "d693d6edb2ab2b97570e925ca7512815b42a2a1638162057f95cc7186b689819"
+    },
+    {
+      "original": "docs\\presentation\\demo\\powerpoint-verification.json",
+      "archived": "archive\\presentation_versions\\2026-12-06\\demo\\powerpoint-verification.json",
+      "sha256": "47e3aa60a5dc3f4ce2c33470a999d94f241d4e64b3a47f20cdc63c51942cd79a",
+      "archived_sha256": "47e3aa60a5dc3f4ce2c33470a999d94f241d4e64b3a47f20cdc63c51942cd79a"
+    },
+    {
+      "original": "docs\\presentation\\demo\\provenance.json",
+      "archived": "archive\\presentation_versions\\2026-12-06\\demo\\provenance.json",
+      "sha256": "f59947fb7ac41dbe29e66ad3e277a42aba58c75c8e8d5d849b244335b3981be3",
+      "archived_sha256": "1b69f87ebd071dbb8d4a88868c7f8e52d59bae9e8042add919da9000b629b224"
+    },
+    {
+      "original": "docs\\presentation\\demo\\slide-04-preview.png",
+      "archived": "archive\\presentation_versions\\2026-12-06\\demo\\slide-04-preview.png",
+      "sha256": "cdd0bbf5a9ea0389269eb0ff44dfbbcab1fb807e60107d0ab96bf0b8c2599221",
+      "archived_sha256": "cdd0bbf5a9ea0389269eb0ff44dfbbcab1fb807e60107d0ab96bf0b8c2599221"
+    },
+    {
+      "original": "docs\\presentation\\demo\\verification.json",
+      "archived": "archive\\presentation_versions\\2026-12-06\\demo\\verification.json",
+      "sha256": "9f188010759bbf35cea135214199c3fb5718e33321e45fff83bbe7914f614f42",
+      "archived_sha256": "9f188010759bbf35cea135214199c3fb5718e33321e45fff83bbe7914f614f42"
+    },
+    {
+      "original": "docs\\presentation\\demo\\keyframes\\01-first-input.png",
+      "archived": "archive\\presentation_versions\\2026-12-06\\demo\\keyframes\\01-first-input.png",
+      "sha256": "f2bdf3830c2bf5e3c175d894db950f06823ca3c7422042f87c770cab492f9eb2",
+      "archived_sha256": "f2bdf3830c2bf5e3c175d894db950f06823ca3c7422042f87c770cab492f9eb2"
+    },
+    {
+      "original": "docs\\presentation\\demo\\keyframes\\02-retake-guidance.png",
+      "archived": "archive\\presentation_versions\\2026-12-06\\demo\\keyframes\\02-retake-guidance.png",
+      "sha256": "6fc365ffbd3870022aece2da7f078aaeb1ddea2be2c2ddce61ec1e9fb462a73a",
+      "archived_sha256": "6fc365ffbd3870022aece2da7f078aaeb1ddea2be2c2ddce61ec1e9fb462a73a"
+    },
+    {
+      "original": "docs\\presentation\\demo\\keyframes\\03-second-input.png",
+      "archived": "archive\\presentation_versions\\2026-12-06\\demo\\keyframes\\03-second-input.png",
+      "sha256": "d1fe45a1027b0ed0d33440d2b74f88088d04d28d3a5503adf5351d2ca8b8e8f0",
+      "archived_sha256": "d1fe45a1027b0ed0d33440d2b74f88088d04d28d3a5503adf5351d2ca8b8e8f0"
+    },
+    {
+      "original": "docs\\presentation\\demo\\keyframes\\04-screening-result.png",
+      "archived": "archive\\presentation_versions\\2026-12-06\\demo\\keyframes\\04-screening-result.png",
+      "sha256": "de33dba7c1d2bfd7cba631bb506f66fcc7a3c06fda6755b082f7550c4b7019a7",
+      "archived_sha256": "de33dba7c1d2bfd7cba631bb506f66fcc7a3c06fda6755b082f7550c4b7019a7"
+    },
+    {
+      "original": "docs\\presentation\\demo-faithful\\01-input.png",
+      "archived": "archive\\presentation_versions\\2026-12-06\\demo-faithful\\01-input.png",
+      "sha256": "cabaf0f0f99e9f0297a24fedb5d6f610c7cb20bb39535b6a94a04688e1ea8b9a",
+      "archived_sha256": "cabaf0f0f99e9f0297a24fedb5d6f610c7cb20bb39535b6a94a04688e1ea8b9a"
+    },
+    {
+      "original": "docs\\presentation\\demo-faithful\\01-sample-selection.png",
+      "archived": "archive\\presentation_versions\\2026-12-06\\demo-faithful\\01-sample-selection.png",
+      "sha256": "8f4cd775bce99bbb86fe8a72e4ab60d83d59b5deaeead6b5388a2fb943e1c6d3",
+      "archived_sha256": "8f4cd775bce99bbb86fe8a72e4ab60d83d59b5deaeead6b5388a2fb943e1c6d3"
+    },
+    {
+      "original": "docs\\presentation\\demo-faithful\\02-first-analysis.png",
+      "archived": "archive\\presentation_versions\\2026-12-06\\demo-faithful\\02-first-analysis.png",
+      "sha256": "dc5c8a032c5a09342868df8ddf781f88e124890bdd06a85155053f56651a29a8",
+      "archived_sha256": "dc5c8a032c5a09342868df8ddf781f88e124890bdd06a85155053f56651a29a8"
+    },
+    {
+      "original": "docs\\presentation\\demo-faithful\\02-guidance.png",
+      "archived": "archive\\presentation_versions\\2026-12-06\\demo-faithful\\02-guidance.png",
+      "sha256": "fb807053d21033ee737499a030f8e883e05c9ebc603a2bd25c5b0826c10e901b",
+      "archived_sha256": "fb807053d21033ee737499a030f8e883e05c9ebc603a2bd25c5b0826c10e901b"
+    },
+    {
+      "original": "docs\\presentation\\demo-faithful\\03-second-input.png",
+      "archived": "archive\\presentation_versions\\2026-12-06\\demo-faithful\\03-second-input.png",
+      "sha256": "27676bafe5de6585125ce58a900f75b4c8a740577d18f92391125f432b7fc990",
+      "archived_sha256": "27676bafe5de6585125ce58a900f75b4c8a740577d18f92391125f432b7fc990"
+    },
+    {
+      "original": "docs\\presentation\\demo-faithful\\03-second-photo.png",
+      "archived": "archive\\presentation_versions\\2026-12-06\\demo-faithful\\03-second-photo.png",
+      "sha256": "f35cb68b9d90d05baf92cb8acf250d2f90a2915e5d111d6b2450a13784d5ccdb",
+      "archived_sha256": "f35cb68b9d90d05baf92cb8acf250d2f90a2915e5d111d6b2450a13784d5ccdb"
+    },
+    {
+      "original": "docs\\presentation\\demo-faithful\\04-result.png",
+      "archived": "archive\\presentation_versions\\2026-12-06\\demo-faithful\\04-result.png",
+      "sha256": "cbff3c1f129357ea68ce88403f5b9f59ec03224d9a93b0fbbb9e46ff5106c41a",
+      "archived_sha256": "cbff3c1f129357ea68ce88403f5b9f59ec03224d9a93b0fbbb9e46ff5106c41a"
+    },
+    {
+      "original": "docs\\presentation\\demo-faithful\\04-two-photo-result.png",
+      "archived": "archive\\presentation_versions\\2026-12-06\\demo-faithful\\04-two-photo-result.png",
+      "sha256": "017a41c9cc0fb9a76c6a202974b96381f30f47fe3c046b41ff7604b8da717728",
+      "archived_sha256": "017a41c9cc0fb9a76c6a202974b96381f30f47fe3c046b41ff7604b8da717728"
+    },
+    {
+      "original": "docs\\presentation\\demo-faithful\\05-comparison.png",
+      "archived": "archive\\presentation_versions\\2026-12-06\\demo-faithful\\05-comparison.png",
+      "sha256": "438553b8bb46263132883ce8c58d9ee24713b8011d51e1e0b6b03a87b1541318",
+      "archived_sha256": "438553b8bb46263132883ce8c58d9ee24713b8011d51e1e0b6b03a87b1541318"
+    },
+    {
+      "original": "docs\\presentation\\demo-faithful\\contact-sheet.jpg",
+      "archived": "archive\\presentation_versions\\2026-12-06\\demo-faithful\\contact-sheet.jpg",
+      "sha256": "8bc97a43633fb30f7e15a2d9eff71f80055840579b53e39692dbcd2d72b4ae39",
+      "archived_sha256": "8bc97a43633fb30f7e15a2d9eff71f80055840579b53e39692dbcd2d72b4ae39"
+    },
+    {
+      "original": "docs\\presentation\\demo-faithful\\edit-provenance.json",
+      "archived": "archive\\presentation_versions\\2026-12-06\\demo-faithful\\edit-provenance.json",
+      "sha256": "386da3b4a7fc982d03bd5c4052beaf4fd280e379f9950c7b83c24e5ce3f74f64",
+      "archived_sha256": "5f14b929ce2a501e946751b95cd5e02247eea7cea738317d98c6b2c645e6259e"
+    },
+    {
+      "original": "docs\\presentation\\demo-faithful\\eye-sentinel-workbench.gif",
+      "archived": "archive\\presentation_versions\\2026-12-06\\demo-faithful\\eye-sentinel-workbench.gif",
+      "sha256": "56e5b84908c4874c59da57b866761bd86f081142bd9569af98797da4f7e84bff",
+      "archived_sha256": "56e5b84908c4874c59da57b866761bd86f081142bd9569af98797da4f7e84bff"
+    },
+    {
+      "original": "docs\\presentation\\demo-faithful\\eye-sentinel-workbench.mp4",
+      "archived": "archive\\presentation_versions\\2026-12-06\\demo-faithful\\eye-sentinel-workbench.mp4",
+      "sha256": "4bed8f650517b61f50684aeb152ff66f3eca31d9b891cad0c5f8466ada9c12b7",
+      "archived_sha256": "4bed8f650517b61f50684aeb152ff66f3eca31d9b891cad0c5f8466ada9c12b7"
+    },
+    {
+      "original": "docs\\presentation\\demo-faithful\\recording-summary.json",
+      "archived": "archive\\presentation_versions\\2026-12-06\\demo-faithful\\recording-summary.json",
+      "sha256": "6d9647bfd268c3b032140dec87579aa824b8ae8fb45e44f1419231f14bb58c5c",
+      "archived_sha256": "6d9647bfd268c3b032140dec87579aa824b8ae8fb45e44f1419231f14bb58c5c"
+    },
+    {
+      "original": "docs\\presentation\\demo-faithful\\unedited-workbench.mp4",
+      "archived": "archive\\presentation_versions\\2026-12-06\\demo-faithful\\unedited-workbench.mp4",
+      "sha256": "e88efe59f9ef111d3f04fb1d5c464992d321cc69b52351bd95f7a0d122c7a650",
+      "archived_sha256": "e88efe59f9ef111d3f04fb1d5c464992d321cc69b52351bd95f7a0d122c7a650"
+    },
+    {
+      "original": "docs\\presentation\\demo-faithful\\verification.json",
+      "archived": "archive\\presentation_versions\\2026-12-06\\demo-faithful\\verification.json",
+      "sha256": "c9d093615e6c0724160b2f998946e900a8d36d144951b00e30d25f3f75849ec8",
+      "archived_sha256": "c9d093615e6c0724160b2f998946e900a8d36d144951b00e30d25f3f75849ec8"
+    },
+    {
+      "original": "docs\\presentation\\demo-workbench\\01-first-input.png",
+      "archived": "archive\\presentation_versions\\2026-12-06\\demo-workbench\\01-first-input.png",
+      "sha256": "79b64730bfc8a4e7faf1b11681d501313c37950ed9245f32a605be9d2ee2aa3f",
+      "archived_sha256": "79b64730bfc8a4e7faf1b11681d501313c37950ed9245f32a605be9d2ee2aa3f"
+    },
+    {
+      "original": "docs\\presentation\\demo-workbench\\02-guidance.png",
+      "archived": "archive\\presentation_versions\\2026-12-06\\demo-workbench\\02-guidance.png",
+      "sha256": "03e1ceb831f6bdc51990531043df59bcb4e15b050719403a0c9db4f982e13917",
+      "archived_sha256": "03e1ceb831f6bdc51990531043df59bcb4e15b050719403a0c9db4f982e13917"
+    },
+    {
+      "original": "docs\\presentation\\demo-workbench\\03-second-input.png",
+      "archived": "archive\\presentation_versions\\2026-12-06\\demo-workbench\\03-second-input.png",
+      "sha256": "991b045f7b055b21011d99cfbfed4596db341662ce8189cf6ee9f671a5997aeb",
+      "archived_sha256": "991b045f7b055b21011d99cfbfed4596db341662ce8189cf6ee9f671a5997aeb"
+    },
+    {
+      "original": "docs\\presentation\\demo-workbench\\04-result.png",
+      "archived": "archive\\presentation_versions\\2026-12-06\\demo-workbench\\04-result.png",
+      "sha256": "e9c4b718f11ec15019a558f548099bdf7cd0401125a61ea89b12b26323802db5",
+      "archived_sha256": "e9c4b718f11ec15019a558f548099bdf7cd0401125a61ea89b12b26323802db5"
+    },
+    {
+      "original": "docs\\presentation\\demo-workbench\\browser-verification.json",
+      "archived": "archive\\presentation_versions\\2026-12-06\\demo-workbench\\browser-verification.json",
+      "sha256": "c4ffe2aebb8c82d5d6ab479027f3a2759e469faa03629235f4c0defbc08a411b",
+      "archived_sha256": "c4ffe2aebb8c82d5d6ab479027f3a2759e469faa03629235f4c0defbc08a411b"
+    },
+    {
+      "original": "docs\\presentation\\demo-workbench\\contact-sheet.jpg",
+      "archived": "archive\\presentation_versions\\2026-12-06\\demo-workbench\\contact-sheet.jpg",
+      "sha256": "f04ca5460ea30a15af3686999ce71693a7c69e796238356101b682a6f7b34aad",
+      "archived_sha256": "f04ca5460ea30a15af3686999ce71693a7c69e796238356101b682a6f7b34aad"
+    },
+    {
+      "original": "docs\\presentation\\demo-workbench\\delivery-verification.json",
+      "archived": "archive\\presentation_versions\\2026-12-06\\demo-workbench\\delivery-verification.json",
+      "sha256": "ea35dc3749061fe1828e4097cb62d909f541964c81d8fc972397be1cbd7e4a30",
+      "archived_sha256": "ea35dc3749061fe1828e4097cb62d909f541964c81d8fc972397be1cbd7e4a30"
+    },
+    {
+      "original": "docs\\presentation\\demo-workbench\\eye-sentinel-workbench.gif",
+      "archived": "archive\\presentation_versions\\2026-12-06\\demo-workbench\\eye-sentinel-workbench.gif",
+      "sha256": "ef352fde6ad17c8cee4eea217eb60d3b0f435dcb88afc2cf7cba012525ffdac7",
+      "archived_sha256": "ef352fde6ad17c8cee4eea217eb60d3b0f435dcb88afc2cf7cba012525ffdac7"
+    },
+    {
+      "original": "docs\\presentation\\demo-workbench\\eye-sentinel-workbench.mp4",
+      "archived": "archive\\presentation_versions\\2026-12-06\\demo-workbench\\eye-sentinel-workbench.mp4",
+      "sha256": "def73f5b66d45e98f5cfd4fd0db24250d7ff56bc135b1fbfb92d826b96c2b3c6",
+      "archived_sha256": "def73f5b66d45e98f5cfd4fd0db24250d7ff56bc135b1fbfb92d826b96c2b3c6"
+    },
+    {
+      "original": "docs\\presentation\\demo-workbench\\frontend-result.en.png",
+      "archived": "archive\\presentation_versions\\2026-12-06\\demo-workbench\\frontend-result.en.png",
+      "sha256": "37d7a0d8d5a2462f1be54f214dbbc71db9f530810b30a48d0550df376de377d3",
+      "archived_sha256": "37d7a0d8d5a2462f1be54f214dbbc71db9f530810b30a48d0550df376de377d3"
+    },
+    {
+      "original": "docs\\presentation\\demo-workbench\\frontend-result.zh.png",
+      "archived": "archive\\presentation_versions\\2026-12-06\\demo-workbench\\frontend-result.zh.png",
+      "sha256": "148c1d6ecc789a613f25bb0fabb15704e0a222fc35e879037a914164d7541e98",
+      "archived_sha256": "148c1d6ecc789a613f25bb0fabb15704e0a222fc35e879037a914164d7541e98"
+    },
+    {
+      "original": "docs\\presentation\\demo-workbench\\provenance.json",
+      "archived": "archive\\presentation_versions\\2026-12-06\\demo-workbench\\provenance.json",
+      "sha256": "5ed2c0253acf2cb810648c97a95b62f62d1a990b0ac312022f65ca9c65ced6a8",
+      "archived_sha256": "50d85bd80ecc28facb59c44d584614503db8dc7e17cc731dbd222847497f382b"
+    }
+  ],
+  "note": "Binary presentations and images preserved; text references updated for the archive."
+}

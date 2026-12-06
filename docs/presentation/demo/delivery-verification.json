@@ -1,0 +1,17 @@
+{
+  "mp4_seconds": 25,
+  "mp4_fps": 60,
+  "gif_seconds": 25.0,
+  "current_frontend_matches": true,
+  "active_ppt_versions": [
+    "Group11_eye_finalpresentation_original_style.pptx",
+    "Group11_eye_finalpresentation_original_style_animated.pptx"
+  ],
+  "archived_files_verified": 50,
+  "links_checked": true,
+  "pdf_pages_reviewed": 9,
+  "cursor_clicks_reviewed": true,
+  "viewport_checks": 30,
+  "workflow_checks": "passed",
+  "powerpoint_auto_play": true
+}

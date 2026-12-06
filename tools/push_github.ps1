@@ -23,7 +23,7 @@ try {
     @'
 @echo off
 echo %~1 | findstr /I "username" >nul
-if %errorlevel%==0 (echo x-access-token) else (powershell.exe -NoProfile -NonInteractive -Command "[Console]::Out.Write([IO.File]::ReadAllText($env:EYE_SENTINEL_TOKEN_FILE).Trim())")
+if %errorlevel%==0 (echo x-access-token) else (powershell.exe -NoProfile -NonInteractive -Command "[Console]::Out.Write([regex]::Replace([IO.File]::ReadAllText($env:EYE_SENTINEL_TOKEN_FILE), '\s', ''))")
 '@ | Set-Content -LiteralPath $helperFile -Encoding ascii
     $env:GIT_ASKPASS = $helperFile
     $env:EYE_SENTINEL_TOKEN_FILE = $tokenFile

@@ -1,0 +1,27 @@
+{
+  "status": "passed",
+  "real_sample_workflow": true,
+  "real_upload_workflow": true,
+  "manual_retake_action_required": true,
+  "invalid_file_recovery": true,
+  "better_second_photo_retained": true,
+  "retake_limit_enforced": true,
+  "first_screen_specialist_review": true,
+  "final_screen_routine_follow_up": true,
+  "comparison_slider": true,
+  "result_stays_with_selected_photo": true,
+  "bilingual": true,
+  "reload_and_json_export": true,
+  "mobile_horizontal_overflow": false,
+  "browser_errors": [],
+  "positive_referral_and_ungradable_dispositions": true,
+  "photo_scores": [
+    11.620840895786056,
+    86.24717267968582
+  ],
+  "model_scores": [
+    0.12296175646989203,
+    0.0005861603084468518
+  ],
+  "scope": "Browser and API workflow verification with existing research photos; not clinical evaluation"
+}

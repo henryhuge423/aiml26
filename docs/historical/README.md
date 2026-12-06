@@ -13,4 +13,4 @@
 | 2026-11-11 数据扩展 | [探索进度](2026-11-11/data-expansion-progress.md)、[退化与数据试验](2026-11-11/degradation-and-data.md)。 |
 | 历史设计与执行计划 | [数据扩展设计](planning/specs/2026-11-09-data-expansion-design.md)、[准备计划](planning/plans/2026-11-09-training-preflight.md)、[正式训练计划](planning/plans/2026-11-09-formal-training.md)、[训练启动计划](planning/plans/2026-11-10-training-launch.md)。 |
 
-历史报告的正文、数值及 PDF 保留；路径和引用随目录整理更新。[11 月 11 日与 12 日的进度报告](../progress/README.md)继续保存在进度目录。前期课程评审与研究笔记位于仓库的 `notes/`，提案版本位于 `archive/proposal_versions/`。
+历史报告的正文、数值及 PDF 保留；路径和引用随目录整理更新。[11 月 11 日与 12 日的进度报告](../progress/README.md)继续保存在进度目录。前期课程评审与研究笔记位于仓库的 `notes/`，提案版本位于 `archive/proposal_versions/`，早期期末演示版本位于 `archive/presentation_versions/`。

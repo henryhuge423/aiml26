@@ -23,6 +23,7 @@ __pycache__/
 
 # Dataset payloads, download archives, and generated model assets
 archive/*
+!archive/presentation_versions/
 !archive/proposal_versions/
 archive/proposal_versions/*
 !archive/proposal_versions/Eye_Sentinel_Project_Proposal_v3.pptx
@@ -279,8 +280,14 @@ runs/publication_acquisition_20261201/*
 *.pdf
 *.pptx
 !docs/historical/2026-11-06/proposal-1106.pdf
-!docs/presentation/Group11_eye_finalpresentation.pptx
-!docs/presentation/Group11_eye_finalpresentation.pdf
+!docs/presentation/Group11_eye_finalpresentation_original_style.pptx
+!docs/presentation/Group11_eye_finalpresentation_original_style.pdf
+!docs/presentation/Group11_eye_finalpresentation_original_style_animated.pptx
+!docs/presentation/Group11_eye_finalpresentation_original_style_animated.pdf
+!archive/presentation_versions/*.pptx
+!archive/presentation_versions/*.pdf
+!archive/presentation_versions/**/*.pptx
+!archive/presentation_versions/**/*.pdf
 !docs/progress/*.pdf
 !docs/progress/**/*.pdf
 !docs/historical/*.pdf
