@@ -7,7 +7,7 @@ This directory keeps two presentation versions, each with a PPT and PDF.
 - **Original-style source**: [PPT](Group11_eye_finalpresentation_original_style.pptx) · [PDF](Group11_eye_finalpresentation_original_style.pdf).
 - **Latest animated version**: [PPT](Group11_eye_finalpresentation_original_style_animated.pptx) · [PDF](Group11_eye_finalpresentation_original_style_animated.pdf). Slide 4 plays once automatically and holds the result.
 
-[25-second MP4](demo/eye-sentinel-flow.mp4) · [GIF](demo/eye-sentinel-flow.gif) · [Four-step preview](demo/contact-sheet.jpg) · [Previous-version archive](../../archive/presentation_versions/README.en.md).
+[35-second MP4](demo/eye-sentinel-flow.mp4) · [GIF](demo/eye-sentinel-flow.gif) · [Four-step preview](demo/contact-sheet.jpg) · [Previous-version archive](../../archive/presentation_versions/README.en.md).
 
 The latest animation uses actual current-workbench frames and model outputs, with a smooth 60 fps cursor, click cues, page transitions and native comparison-slider frames. It is a paced workflow animation: controls, layout and values correspond to the real webpage, while action timing is scripted for presentation. The desktop page now follows the browser height and fits all four workflow steps without vertical page scrolling. See the [workbench guide](../../app/README.md) for the live application.
 

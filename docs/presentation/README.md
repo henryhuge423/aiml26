@@ -7,7 +7,7 @@
 - **original-style 原版**：[PPT](Group11_eye_finalpresentation_original_style.pptx) · [PDF](Group11_eye_finalpresentation_original_style.pdf)。
 - **最新动图版**：[PPT](Group11_eye_finalpresentation_original_style_animated.pptx) · [PDF](Group11_eye_finalpresentation_original_style_animated.pdf)。第 4 页自动播放一次，结束后保留结果。
 
-[25 秒 MP4](demo/eye-sentinel-flow.mp4) · [GIF](demo/eye-sentinel-flow.gif) · [四步预览](demo/contact-sheet.jpg) · [旧版本 archive](../../archive/presentation_versions/README.md)。
+[35 秒 MP4](demo/eye-sentinel-flow.mp4) · [GIF](demo/eye-sentinel-flow.gif) · [四步预览](demo/contact-sheet.jpg) · [旧版本 archive](../../archive/presentation_versions/README.md)。
 
 最新动画使用当前工作台的真实界面画面与模型输出，加入 60 fps 平滑光标、点击反馈、页面过渡和原生对比滑块画面。它是按展示节奏制作的流程动画；按钮、布局和数值对应实际网页，动作时间经过编排。网页的桌面布局已适配窗口高度，四步流程无需上下滚动。详细功能入口见[工作台说明](../../app/README.zh.md)。
 

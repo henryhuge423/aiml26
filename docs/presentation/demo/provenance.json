@@ -1,11 +1,21 @@
 {
-  "version": "viewport-smooth-cursor",
-  "duration_seconds": 25,
+  "version": "viewport-smooth-cursor-paced-35s",
+  "duration_seconds": 35,
   "fps": 60,
   "gif_fps": 25,
   "interface": "Actual current workbench frames",
   "sample_id": "refocus",
-  "cursor": "Scripted smooth motion and four click cues",
+  "cursor": "Scripted smooth motion and four click cues synced to pitch pacing",
+  "click_times_seconds": [
+    5.8,
+    17.8,
+    23.6,
+    28.9
+  ],
+  "slider_drag_seconds": [
+    29.0,
+    33.6
+  ],
   "native_slider_frames": 211,
   "api_capture_count": 2,
   "photo_scores": [
