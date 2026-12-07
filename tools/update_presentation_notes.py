@@ -20,7 +20,7 @@ from pptx import Presentation
 import win32com.client
 
 ROOT = Path(__file__).resolve().parents[1]
-DECK = ROOT / "docs/presentation/Group11_eye_finalpresentation_original_style.pptx"
+DECK = ROOT / "archive/presentation_versions/2026-12-07/Group11_eye_finalpresentation_original_style.pptx"
 POSTER = ROOT / "docs/presentation/demo/poster.png"
 SCRATCH = ROOT / ".build/integrate-remote-20261206-v2"
 REMOTE_REF = "000abe4"

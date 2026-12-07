@@ -8,11 +8,8 @@ import shutil
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / 'docs/presentation'
-ARCHIVE = ROOT / 'archive/presentation_versions/2026-12-06'
-KEEP = {'Group11_eye_finalpresentation_original_style.pptx',
-        'Group11_eye_finalpresentation_original_style.pdf',
-        'Group11_eye_finalpresentation_original_style_animated.pptx',
-        'Group11_eye_finalpresentation_original_style_animated.pdf'}
+ARCHIVE = ROOT / 'archive/presentation_versions/2026-12-07'
+KEEP = {'Group11_eye_finalpresentation.pptx', 'Group11_eye_finalpresentation.pdf'}
 
 
 def digest(path):
@@ -27,7 +24,7 @@ def main():
         if path.exists():
             if name == 'demo' and (path / 'provenance.json').exists():
                 meta = json.loads((path / 'provenance.json').read_text(encoding='utf-8'))
-                if meta.get('version') == 'viewport-smooth-cursor':
+                if meta.get('version', '').startswith('viewport-smooth-cursor'):
                     continue
             targets.append(path)
     if not targets:

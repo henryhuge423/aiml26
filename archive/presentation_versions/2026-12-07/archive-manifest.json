@@ -1,0 +1,25 @@
+{
+  "files": [
+    {
+      "original": "docs/presentation/Group11_eye_finalpresentation_original_style.pdf",
+      "archived": "archive/presentation_versions/2026-12-07/Group11_eye_finalpresentation_original_style.pdf",
+      "sha256": "978e0bf046171932bbc10ebce7bf8db55d61ced8936570d604e8ae75d82c2957"
+    },
+    {
+      "original": "docs/presentation/Group11_eye_finalpresentation_original_style.pptx",
+      "archived": "archive/presentation_versions/2026-12-07/Group11_eye_finalpresentation_original_style.pptx",
+      "sha256": "7e6ef70ebb69e7abf93bbcb51ad8e98a6efdc3793f045d05d30965bfd5cd33b8"
+    },
+    {
+      "original": "docs/presentation/Group11_eye_finalpresentation_original_style_animated.pdf",
+      "archived": "archive/presentation_versions/2026-12-07/Group11_eye_finalpresentation_original_style_animated.pdf",
+      "sha256": "8c2f204f9a21c2efc823ef037c92ac5c39d3b9fe04baed450489614093ef9972"
+    },
+    {
+      "original": "docs/presentation/Group11_eye_finalpresentation_original_style_animated.pptx",
+      "archived": "archive/presentation_versions/2026-12-07/Group11_eye_finalpresentation_original_style_animated.pptx",
+      "sha256": "0a39bc5a5a2a05f51943b59f5e200b6703b4e179b9f638c57411005e48a4d317"
+    }
+  ],
+  "note": "Pre-review binaries preserved verbatim. The animated PPT includes remote 40458ce; its prior PDF predates that remote edit."
+}

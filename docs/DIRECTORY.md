@@ -8,7 +8,7 @@ Eye Sentinel 仓库按应用原型、训练与评价管线、冻结配置、双�
 |---|---|
 | `README.md`、`README_ZH.md` | GitHub 默认英文主页（[README.md](../README.md)）与中文主页（[README_ZH.md](../README_ZH.md)），包含最终方案流程图、核心证据与正式演示包下载。 |
 | `HANDOFF.md`、`requirements.txt` | [AI Agent 与评审交接文档](../HANDOFF.md)（架构地图、快速核验命令、冻结权重与规范约束）及完整 Python 依赖清单（[requirements.txt](../requirements.txt)）。 |
-| `docs/presentation/` | 第 11 组期末演示：[original-style 原版与版本说明](presentation/README.md)、[含 25 秒流畅动画的 PowerPoint](presentation/Group11_eye_finalpresentation_original_style_animated.pptx)与[PDF](presentation/Group11_eye_finalpresentation_original_style_animated.pdf)。历史版本移至 [archive](../archive/presentation_versions/README.md)。 |
+| `docs/presentation/` | 第 11 组期末演示：[最终提交与版本说明](presentation/README.md)、[含 35 秒动画的 PowerPoint](presentation/Group11_eye_finalpresentation.pptx)与[PDF](presentation/Group11_eye_finalpresentation.pdf)。历史版本移至 [archive](../archive/presentation_versions/README.md)。 |
 | `docs/course-guidelines/` | 本地课程指南，包括期末演示和报告要求。 |
 | `docs/historical/2026-11-06/` | [原始项目提案](historical/2026-11-06/proposal-1106.pdf)。 |
 | `app/`、`site/` | 本地主动采集 FastAPI 工作台（`app/`）与独立静态浏览器回放（`site/index.html`，默认英文可切换中文）。 |

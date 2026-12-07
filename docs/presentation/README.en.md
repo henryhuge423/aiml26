@@ -2,10 +2,11 @@
 
 English | [中文](README.md)
 
-This directory keeps two presentation versions, each with a PPT and PDF.
+This directory keeps one final submission version: the animated deck, named according to the course instructions.
 
-- **Original-style source**: [PPT](Group11_eye_finalpresentation_original_style.pptx) · [PDF](Group11_eye_finalpresentation_original_style.pdf).
-- **Latest animated version**: [PPT](Group11_eye_finalpresentation_original_style_animated.pptx) · [PDF](Group11_eye_finalpresentation_original_style_animated.pdf). Slide 4 plays once automatically and holds the result.
+- **Final submission**: [Group11_eye_finalpresentation.pptx](Group11_eye_finalpresentation.pptx) · [matching PDF](Group11_eye_finalpresentation.pdf). Slide 4 plays once automatically and holds the result. Submit the PPT to retain animation; the PDF shows static frames from the same version.
+
+The PPT is based on GitHub commit `40458ce`, with Xinhao’s slide 3 and 4 notes restored from `3692232` (December 6, 22:58) and Jax’s slide 5 and 6 notes restored from `c9f7a12` (23:48), including the original mixed Chinese/English formatting. Zihan’s slide 1 and 2 notes already match `d8daeb6` and the latest commit. All slides, remaining notes and animation parts retain the synced version. The PDF shows the same slides; this notes-only repair does not require another PDF export. The static source and pre-finalization files are in the [2026-12-07 archive](../../archive/presentation_versions/2026-12-07/README.en.md). The authors’ last submitted notes were verified and restored without rewriting or reformatting.
 
 [35-second MP4](demo/eye-sentinel-flow.mp4) · [GIF](demo/eye-sentinel-flow.gif) · [Four-step preview](demo/contact-sheet.jpg) · [Previous-version archive](../../archive/presentation_versions/README.en.md).
 

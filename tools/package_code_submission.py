@@ -82,9 +82,17 @@ FORBIDDEN_EXTS = {
     ".pt", ".pth", ".ckpt", ".safetensors", ".onnx", ".joblib",
     ".zip", ".7z", ".tar", ".gz", ".pdf", ".pptx", ".docx", ".mp4", ".gif",
     ".pyc", ".pyo", ".sqlite3", ".log", ".jsonl",
+    ".exe", ".dll", ".com", ".scr", ".msi", ".vbs", ".lnk",
 }
 
 MAX_RUN_SUMMARY_BYTES = 400_000
+SHELL_SOURCE_EXTS = {".ps1", ".cmd", ".bat", ".sh"}
+
+
+def archive_member(rel: str, prefix: str) -> str:
+    """Keep optional shell helpers readable without packaging active launchers."""
+    suffix = ".txt" if Path(rel).suffix.lower() in SHELL_SOURCE_EXTS else ""
+    return f"{prefix}/{rel}{suffix}"
 
 
 def sha256_file(path: Path) -> str:
@@ -165,6 +173,8 @@ def collect_submission_files(root: Path) -> list[str]:
 
 
 def build_zip(root: Path, output_zip: Path, prefix: str) -> dict:
+    if not prefix or prefix in {".", ".."} or any(c in prefix for c in '/\\:'):
+        raise ValueError("ZIP prefix must be a single directory name")
     files = collect_submission_files(root)
     try:
         commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip()
@@ -181,6 +191,7 @@ def build_zip(root: Path, output_zip: Path, prefix: str) -> dict:
         manifest_files[rel] = {
             "bytes": fp.stat().st_size,
             "sha256": sha256_file(fp),
+            "archive_member": archive_member(rel, prefix),
         }
 
     manifest = {
@@ -195,7 +206,9 @@ def build_zip(root: Path, output_zip: Path, prefix: str) -> dict:
             "Trained model checkpoints (*.pt, *.onnx, *.joblib; see HANDOFF.md & models/README.en.md)",
             "Credentials, git metadata, local virtual environments, caches, and build outputs",
             "Large historical report PDFs, slide decks, and preview renders",
+            "Executable binaries and Windows script/shortcut types (*.exe, *.dll, *.vbs, *.lnk)",
         ],
+        "shell_sources": "Optional PowerShell/CMD/BAT/SH helpers retain their exact source bytes with an added .txt suffix. Python entrypoints are unchanged.",
         "files": manifest_files,
     }
 
@@ -204,7 +217,35 @@ def build_zip(root: Path, output_zip: Path, prefix: str) -> dict:
         tmp_zip = Path(staging) / output_zip.name
         with ZipFile(tmp_zip, "w", compression=ZIP_DEFLATED, compresslevel=9) as zf:
             for rel in files:
-                zf.write(root / rel, f"{prefix}/{rel}")
+                zf.write(root / rel, archive_member(rel, prefix))
+            zf.writestr(f"{prefix}/START_HERE.txt", """Group 11 — Eye Sentinel / GlauCoDoc code submission
+
+This is a source-code archive, not the standalone demo release. It contains
+Python code, tests, frozen configs, browser assets, numerical summaries and
+HANDOFF.md. Model weights, raw datasets and Python runtimes are excluded.
+
+Optional PowerShell, CMD, BAT and SH helper sources have an added .txt suffix.
+Their bytes are unchanged; SUBMISSION_MANIFEST.json maps each original path
+to its archive member and SHA-256 checksum. Repository instructions referring
+to those helpers use their original names. For ordinary use, invoke Python
+entrypoints directly instead of those optional launchers.
+
+After creating a Python 3.11/3.12 environment, read HANDOFF.md and app/README.md.
+Install app dependencies with: python -m pip install -r app/requirements.txt
+Once the separate model assets are installed as documented, launch with:
+python -m uvicorn app.server:app --host 127.0.0.1 --port 8000
+For the static demonstration, open site/index.html in a browser.
+
+Downloaded files may receive browser or Windows provenance warnings. This
+archive does not require disabling security protection or script policy.
+If a security product names a threat, retain that detection and investigate
+it before running code. The archive manifest verifies bytes, not malware status.
+
+中文：本包为源码提交包，不含模型权重、原始数据和 Python 运行环境。
+可选 PowerShell/CMD/BAT/SH 脚本以增加 .txt 后缀的文本保存，内容未变。
+路径与校验值见 SUBMISSION_MANIFEST.json；常规启动可直接使用上面的
+Python 命令。请先阅读 HANDOFF.md 和 app/README.zh.md。
+""")
             zf.writestr(
                 f"{prefix}/SUBMISSION_MANIFEST.json",
                 json.dumps(manifest, indent=2, ensure_ascii=False) + "\n",
@@ -215,7 +256,7 @@ def build_zip(root: Path, output_zip: Path, prefix: str) -> dict:
             if bad is not None:
                 raise ValueError(f"Corrupt ZIP member detected: {bad}")
             for rel, meta in manifest_files.items():
-                with zf.open(f"{prefix}/{rel}") as stream:
+                with zf.open(meta["archive_member"]) as stream:
                     if hashlib.file_digest(stream, "sha256").hexdigest() != meta["sha256"]:
                         raise ValueError(f"Checksum mismatch inside archive for {rel}")
         tmp_zip.replace(output_zip)

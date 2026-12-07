@@ -71,7 +71,8 @@ All main reports are provided in English and Chinese as Markdown, LaTeX source, 
 - [AI agent & reviewer handoff](HANDOFF.md) · [Python dependencies](requirements.txt) · [Robust Stage-2 runbook](docs/operations/robust-stage2-runbook.en.md)
 - [Documentation hub](docs/README.en.md) · [Complete progress report index](docs/progress/README.en.md) · [Next steps & prospective validation](docs/operations/next-steps.en.md)
 - [Directory guide](docs/DIRECTORY.en.md) · [Tool entry points](tools/README.en.md) · [Shared modules](training/README.en.md) · [Configurations](configs/README.en.md) · [Run records](runs/README.en.md)
-- Group 11 final presentation: [PowerPoint with the latest animated demo](docs/presentation/Group11_eye_finalpresentation_original_style_animated.pptx) · [PDF](docs/presentation/Group11_eye_finalpresentation_original_style_animated.pdf) · [original-style source and version guide](docs/presentation/README.en.md)
+- Group 11 final presentation: [PowerPoint with the latest animated demo](docs/presentation/Group11_eye_finalpresentation.pptx) · [PDF](docs/presentation/Group11_eye_finalpresentation.pdf) · [final submission and version guide](docs/presentation/README.en.md)
+- Code submission: [Group11_eye_code.zip](Group11_eye_code.zip) · [SHA-256 checksum](Group11_eye_code.zip.sha256). Optional shell helpers are included as text sources; see `START_HERE.txt` inside the archive.
 - [Original project proposal (Nov 6)](docs/historical/2026-11-06/proposal-1106.pdf)
 
 ## Data and Repository Scope

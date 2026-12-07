@@ -4,8 +4,7 @@
   "gif_seconds": 35.0,
   "current_frontend_matches": true,
   "active_ppt_versions": [
-    "Group11_eye_finalpresentation_original_style.pptx",
-    "Group11_eye_finalpresentation_original_style_animated.pptx"
+    "Group11_eye_finalpresentation.pptx"
   ],
   "archived_files_verified": 50,
   "links_checked": true,
@@ -13,5 +12,22 @@
   "cursor_clicks_reviewed": true,
   "viewport_checks": 30,
   "workflow_checks": "passed",
-  "powerpoint_auto_play": true
+  "powerpoint_auto_play": true,
+  "synced_remote_commit": "40458ce",
+  "ppt_content_sha256": "c2e0b65ddc5970b99313d70d9d4d4ba3aa42b1c9cc87017e9f974e022d90a8cb",
+  "content_modified_after_sync": true,
+  "restored_notes_slides": [
+    3,
+    4,
+    5,
+    6
+  ],
+  "speaker_notes_source_commits": {
+    "1": "d8daeb6",
+    "2": "d8daeb6",
+    "3": "3692232",
+    "4": "3692232",
+    "5": "c9f7a12",
+    "6": "c9f7a12"
+  }
 }

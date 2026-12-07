@@ -342,9 +342,12 @@ def write_formatted_notes(notes_slide, sections):
 
 
 def embed():
-    deck = Presentation(ROOT / 'docs/presentation/Group11_eye_finalpresentation_original_style.pptx')
+    final = ROOT / 'docs/presentation/Group11_eye_finalpresentation.pptx'
+    deck = Presentation(final if final.exists() else ROOT / 'archive/presentation_versions/2026-12-07/Group11_eye_finalpresentation_original_style.pptx')
     slide = deck.slides[3]
-    old = next(s for s in slide.shapes if s.shape_type == 13)
+    old = next((s for s in slide.shapes if s.shape_type == 16), None)
+    if old is None:
+        old = next(s for s in slide.shapes if s.shape_type == 13)
     left, top, width = old.left, old.top, old.width
     old._element.getparent().remove(old._element)
     movie = slide.shapes.add_movie(
@@ -362,8 +365,9 @@ def embed():
             shape.text_frame.paragraphs[0].runs[0].text = 'GlauCoDoc suggests refocusing, then screens the selected photo'
         elif shape.name == 'Demo evidence scope':
             shape.text_frame.paragraphs[0].runs[0].text = 'Real Fundus same-eye sample / Workflow animation using actual workbench outputs'
-    write_formatted_notes(slide.notes_slide, SLIDE4_ANIMATED_NOTES)
-    path = ROOT / 'docs/presentation/Group11_eye_finalpresentation_original_style_animated.pptx'
+    if not final.exists():
+        write_formatted_notes(slide.notes_slide, SLIDE4_ANIMATED_NOTES)
+    path = ROOT / 'docs/presentation/Group11_eye_finalpresentation.pptx'
     deck.save(path)
     import win32com.client
     powerpoint = win32com.client.Dispatch('PowerPoint.Application')

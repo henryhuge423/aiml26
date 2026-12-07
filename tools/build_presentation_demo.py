@@ -89,7 +89,7 @@ def render():
 
 
 def embed():
-    source = ROOT / "docs/presentation/Group11_eye_finalpresentation_original_style.pptx"
+    source = ROOT / "archive/presentation_versions/2026-12-07/Group11_eye_finalpresentation_original_style.pptx"
     target = ROOT / "archive/presentation_versions/2026-12-06/Group11_eye_finalpresentation_original_style_demo.pptx"
     deck = Presentation(source)
     slide = deck.slides[3]

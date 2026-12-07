@@ -81,7 +81,7 @@ def main():
     subprocess.run([ffmpeg, '-y', '-hide_banner', '-loglevel', 'error', '-i', str(movie), '-filter_complex',
         'fps=12,scale=1120:-1:flags=lanczos,split[a][b];[a]palettegen=stats_mode=diff[p];[b][p]paletteuse=dither=sierra2_4a',
         '-loop', '0', str(OUT / 'eye-sentinel-workbench.gif')], check=True)
-    deck = Presentation(ROOT / 'docs/presentation/Group11_eye_finalpresentation_original_style.pptx')
+    deck = Presentation(ROOT / 'archive/presentation_versions/2026-12-07/Group11_eye_finalpresentation_original_style.pptx')
     slide = deck.slides[3]
     old = next(s for s in slide.shapes if s.shape_type == 13)
     left, top, width = old.left, old.top, old.width

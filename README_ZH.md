@@ -71,7 +71,8 @@ Eye Sentinel 是面向资源受限基层诊所和社区外展点的青光眼筛�
 - [AI Agent 与评审交接指南](HANDOFF.md) · [Python 完整依赖](requirements.txt) · [稳健阶段二运行手册](docs/operations/robust-stage2-runbook.md)
 - [文档总导航](docs/README.md) · [进度报告总索引](docs/progress/README.md) · [下一步与前瞻验证计划](docs/operations/next-steps.md)
 - [完整目录说明](docs/DIRECTORY.md) · [工具入口](tools/README.md) · [公共模块](training/README.md) · [配置索引](configs/README.md) · [运行结果目录](runs/README.md)
-- 第 11 组期末演示：[含最新动图的 PowerPoint](docs/presentation/Group11_eye_finalpresentation_original_style_animated.pptx) · [PDF](docs/presentation/Group11_eye_finalpresentation_original_style_animated.pdf) · [original-style 原版与版本说明](docs/presentation/README.md)
+- 第 11 组期末演示：[含最新动图的 PowerPoint](docs/presentation/Group11_eye_finalpresentation.pptx) · [PDF](docs/presentation/Group11_eye_finalpresentation.pdf) · [最终提交与版本说明](docs/presentation/README.md)
+- 代码提交：[Group11_eye_code.zip](Group11_eye_code.zip) · [SHA-256 校验值](Group11_eye_code.zip.sha256)。可选启动脚本以文本源码保存；使用说明见包内 `START_HERE.txt`。
 - [早期项目提案（11 月 6 日）](docs/historical/2026-11-06/proposal-1106.pdf)
 
 ## 数据与仓库范围

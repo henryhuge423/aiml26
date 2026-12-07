@@ -40,7 +40,7 @@
 - [含 GIF 的演示 PPT](Group11_eye_finalpresentation_original_style_demo_gif.pptx)：在幻灯片放映模式下循环播放。
 - [静态 PDF](Group11_eye_finalpresentation_original_style_demo.pdf)：第 4 页保留最终对比画面。
 - [MP4](demo/eye-sentinel-flow.mp4)、[GIF](demo/eye-sentinel-flow.gif)、[浏览器预览](demo/flow.html)与[四步预览图](demo/flow-contact-sheet.jpg)。浏览器页面点击顶部步骤可暂停并跳到该步骤。
-- 原版 [original-style PPT](../../../docs/presentation/Group11_eye_finalpresentation_original_style.pptx) 和 [PDF](../../../docs/presentation/Group11_eye_finalpresentation_original_style.pdf) 保留。
+- 原版 [original-style PPT](../2026-12-07/Group11_eye_finalpresentation_original_style.pptx) 和 [PDF](../2026-12-07/Group11_eye_finalpresentation_original_style.pdf) 保留。
 
 演示素材来自 Real Fundus 同眼照片对 00001，数值沿用 `site/demo-data.js` 中早期模型的预计算输出。上传操作是流程示意；第二张是既有照片，两张照片之间的变化不能归因于建议动作。照片选优分为 8.8 和 86.4，原始分数之差四舍五入为 77.5 分。曝光动作预计增加 12.7 分局部结构细节，含义不同于照片选优分。第二张照片的研究筛查分数为 0.0006335，低于研究阈值 0.5991035；该分数不是人群患病概率。第 5 页的任务驱动重拍实验与第 6 页的稳健阶段二结果来自各自独立评价。
 

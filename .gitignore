@@ -59,6 +59,7 @@ data/audit/data_expansion_20261111/*
 !data/audit/data_expansion_20261111/batch_prior_external.md
 references/
 *.zip
+!/Group11_eye_code.zip
 *.7z
 *.tar
 *.tar.gz
@@ -280,10 +281,8 @@ runs/publication_acquisition_20261201/*
 *.pdf
 *.pptx
 !docs/historical/2026-11-06/proposal-1106.pdf
-!docs/presentation/Group11_eye_finalpresentation_original_style.pptx
-!docs/presentation/Group11_eye_finalpresentation_original_style.pdf
-!docs/presentation/Group11_eye_finalpresentation_original_style_animated.pptx
-!docs/presentation/Group11_eye_finalpresentation_original_style_animated.pdf
+!docs/presentation/Group11_eye_finalpresentation.pptx
+!docs/presentation/Group11_eye_finalpresentation.pdf
 !archive/presentation_versions/*.pptx
 !archive/presentation_versions/*.pdf
 !archive/presentation_versions/**/*.pptx

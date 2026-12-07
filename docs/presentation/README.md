@@ -2,10 +2,11 @@
 
 [English](README.en.md) | 中文
 
-本目录仅保留两个演示版本，每个版本提供 PPT 和 PDF。
+本目录仅保留一个最终提交版本：动画版。文件名遵循课程要求。
 
-- **original-style 原版**：[PPT](Group11_eye_finalpresentation_original_style.pptx) · [PDF](Group11_eye_finalpresentation_original_style.pdf)。
-- **最新动图版**：[PPT](Group11_eye_finalpresentation_original_style_animated.pptx) · [PDF](Group11_eye_finalpresentation_original_style_animated.pdf)。第 4 页自动播放一次，结束后保留结果。
+- **最终提交**：[Group11_eye_finalpresentation.pptx](Group11_eye_finalpresentation.pptx) · [对应 PDF](Group11_eye_finalpresentation.pdf)。第 4 页自动播放一次，结束后保留结果。提交 PPT 可保留动画；PDF 展示同一版本的静态画面。
+
+PPT 基于 GitHub 提交 `40458ce`，Xinhao 的第 3、4 页讲稿恢复为 12 月 6 日 22:58 的 `3692232`，Jax 的第 5、6 页讲稿恢复为当日 23:48 的 `c9f7a12`，包括原来的中英文混排格式。Zihan 的第 1、2 页已核对，与 `d8daeb6` 及最新提交一致。幻灯片、其他讲稿和动画保留同步版本。PDF 展示同一版幻灯片；本次仅修复讲稿，PDF 无需重导出。静态版和同步时的历史文件见 [2026-12-07 归档](../../archive/presentation_versions/2026-12-07/README.md)。已核对并恢复各自最后提交的讲稿，未重新润色或整理格式。
 
 [35 秒 MP4](demo/eye-sentinel-flow.mp4) · [GIF](demo/eye-sentinel-flow.gif) · [四步预览](demo/contact-sheet.jpg) · [旧版本 archive](../../archive/presentation_versions/README.md)。
 

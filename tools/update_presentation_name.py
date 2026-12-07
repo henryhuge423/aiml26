@@ -1,4 +1,4 @@
-"""Update the classroom name in the two current decks and export their PDFs."""
+"""Update the classroom name in the final deck and export their PDFs."""
 from pathlib import Path
 import re
 import zipfile
@@ -14,7 +14,7 @@ def main():
     scratch = ROOT / '.build/name-update-20261206'
     scratch.mkdir(parents=True, exist_ok=True)
     powerpoint = win32com.client.Dispatch('PowerPoint.Application')
-    for name in ['Group11_eye_finalpresentation_original_style', 'Group11_eye_finalpresentation_original_style_animated']:
+    for name in ['Group11_eye_finalpresentation']:
         source = ROOT / 'docs/presentation' / (name + '.pptx')
         target = scratch / source.name
         changes = 0

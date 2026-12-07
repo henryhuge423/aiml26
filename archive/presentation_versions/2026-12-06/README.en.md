@@ -40,7 +40,7 @@ The versions below recreate the interface using precomputed earlier-model output
 - [Presentation with embedded GIF](Group11_eye_finalpresentation_original_style_demo_gif.pptx): repeats in Slide Show mode.
 - [Static PDF](Group11_eye_finalpresentation_original_style_demo.pdf): Slide 4 shows the final comparison.
 - [MP4](demo/eye-sentinel-flow.mp4), [GIF](demo/eye-sentinel-flow.gif), [browser preview](demo/flow.html), and [four-step preview](demo/flow-contact-sheet.jpg). Click a step at the top of the browser preview to pause and jump to that step.
-- The original [original-style PPT](../../../docs/presentation/Group11_eye_finalpresentation_original_style.pptx) and [PDF](../../../docs/presentation/Group11_eye_finalpresentation_original_style.pdf) remain available.
+- The original [original-style PPT](../2026-12-07/Group11_eye_finalpresentation_original_style.pptx) and [PDF](../2026-12-07/Group11_eye_finalpresentation_original_style.pdf) remain available.
 
 The demo uses Real Fundus same-eye pair 00001 and precomputed outputs from earlier models in `site/demo-data.js`. Uploads are illustrated workflow steps. The second photo already existed, so the observed change does not establish the effect of the advice. Photo selection scores are 8.8 and 86.4; the difference between their unrounded values rounds to 77.5 points. The exposure action has a predicted local structural-detail gain of 12.7 points, which measures something different from the photo selection score. The second photo's research screening score is 0.0006335, below the research cutoff of 0.5991035; it is not a population disease probability. The task-directed retake experiment on Slide 5 and the robust Stage-2 results on Slide 6 have separate evaluations.
 
