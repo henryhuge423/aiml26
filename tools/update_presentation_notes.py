@@ -36,7 +36,7 @@ XINHAO_NOTES = {
             "~1:00–1:30 (~30 s) | Xinhao Jin — Method (Three Steps)",
         ]),
         ("Script", [
-            "Thanks, Zihan. Our prototype is called GlauCoDoc — our team's glaucoma screening project under the broader Eye Sentinel initiative — and it solves this in three steps.",
+            "Thanks, Zihan. Our approach has three steps.",
             "First, choose a retake — GlauCoDoc guides staff to refocus, adjust exposure, or reframe, and keeps the clearest shot.",
             "[Click 1] Second, screen offline. Trained on over 15,000 photos, EfficientNet gives a baseline score and ResNet refines it — right on a regular PC.",
             "[Click 2] Third, send only the 10 percent most borderline or unreadable cases to an eye doctor.",
