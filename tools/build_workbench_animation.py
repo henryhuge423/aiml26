@@ -26,10 +26,10 @@ SLIDE4_ANIMATED_NOTES = [
         '~1:30–2:05 (35 s) | Xinhao Jin — Method Demo (Live Workbench Animation)',
     ]),
     ('Script', [
-        '[0:00 — First photo preview] Let\'s see how GlauCoDoc works offline on a real eye.',
-        '[0:07 — Retake guidance appears] The first photo is blurry, scoring 11.6. Instead of a generic warning, GlauCoDoc suggests refocusing as the top fix.',
-        '[0:18 — Second photo screen] Next, we load a second existing photo of the same eye.',
-        '[0:25 — Result & before/after slider] GlauCoDoc keeps the clearer image — its score jumps to 86.2 — screens it as negative, and recommends routine follow-up. Next, Jax will share our results.',
+        "[scene1] Let's see how GlauCoDoc works offline on a real eye. We start by loading one sample photo.",
+        '[scene2] The first photo is blurry and scores 11.6. The app suggests refocusing.',
+        '[scene3] Next, we load a clearer photo of the same eye to show what a better retake looks like.',
+        '[scene4] The app keeps the clearer photo, which scores 86.2. It gives a negative screening result and recommends routine follow-up. Jax will share our results.',
     ]),
     ('Playback', [
         'The 35-second animation starts automatically on slide entry, plays once, and holds the final result screen.',

@@ -37,7 +37,7 @@ XINHAO_NOTES = {
         ]),
         ("Script", [
             "Thanks, Zihan. Our approach has three steps.",
-            "First, choose a retake — GlauCoDoc guides staff to refocus, adjust exposure, or reframe, and keeps the clearest shot.",
+            "First, choose a retake. The app guides staff to refocus, adjust exposure, or reframe, and keeps the clearest shot.",
             "[Click 1] Second, screen offline. Trained on over 15,000 photos, EfficientNet gives a baseline score and ResNet refines it — right on a regular PC.",
             "[Click 2] Third, send only the 10 percent most borderline or unreadable cases to an eye doctor.",
         ]),
@@ -48,7 +48,7 @@ XINHAO_NOTES = {
         ]),
         ("Technical details & Q&A preparation", [
             "Stage 1 (Retake guidance): localizes the optic disc, extracts 28 local features (brightness, sharpness, pixel distribution across 4 disc-neighborhood regions), and combines them with the fixed EfficientNet-B0 log-odds score and 1,280-D image embedding (PCA reduced to 32-D). A lightweight gradient-boosting action-value model (150 trees/head; 54 heads across 6 input/target combos x 3 actions x 3 seeds, trained on 767 AIROGS images / 3,068 scenarios / 24,544 states) predicts expected Brier-loss drop V_a(I) = E[L(y, p(I)) - L(y, p(I_next)) | I, a]. Keeping the single clearest photo outperformed multi-view fusion and 16- or 35-state joint planners.",
-            "Stage 1 calibration & honest scope: real-pair photo ranking achieved 60/60 on Real Fundus and 17/18 on HRF (a fixed global quality cutoff calibrated on Real Fundus rejected all 18 reference-quality HRF photos). Scope note: the live GlauCoDoc workbench guides retakes using regional image-detail gain heads, while the screening-benefit policy was evaluated in replay (Slide 5).",
+            "Stage 1 calibration & honest scope: real-pair photo ranking achieved 60/60 on Real Fundus and 17/18 on HRF (a fixed global quality cutoff calibrated on Real Fundus rejected all 18 reference-quality HRF photos). Scope note: the live workbench guides retakes using regional image-detail gain heads, while the screening-benefit policy was evaluated in replay (Slide 5).",
             "Stage 2 (Offline screening — EfficientNet-B0 + ResNet-50): at standard 320 px input, a frozen Robust EfficientNet-B0 outputs baseline logit z_0, and a field-adaptive ResNet-50 (ResGlobal-320 normally, or ResDisc-2.0x fallback if disc localization fails) applies a bounded residual update z = z_0 + 2.5 * tanh(Delta / 2.5) using 5 thumbnail-only metadata features (z_0, log image size, normalized disc diameter, fallback flag, high-res flag). Why bounded residual: cures clean-model overconfidence on degraded captures and mathematically certifies 0 binary flips whenever |z_0 - logit(tau_95)| >= 2.5 (frozen cutoff tau_95 = 0.735).",
             "Stage 2 training & compute: trained on 15,480 multi-source photos (+ 2,046 val) with strict patient- and pixel-disjoint splits, plus 1,000 updates of analytic paired-degradation fine-tuning (blur, uneven illumination, glare, colored haze; 0.25 clean-degraded consistency + 0.015 * Delta^2 calibration regularization; zero CoFe/ArcNet test-code exposure). Standard 320 px screening matched native high-res disc crops (321 errors each) and runs completely offline in 0.10 s/eye (102.6 ms/eye on a plain 4-thread CPU via portable ONNX bundle).",
             "Stage 3 (Specialist triage): ranks the top 10% borderline cases (borderline negative-call priority or bidirectional gray-zone uncertainty at tau_95 = 0.735) plus all persistently unreadable eyes into a local JSON review packet, reducing raw image uploads by ~90% compared to uploading every original.",
@@ -62,8 +62,8 @@ XINHAO_NOTES = {
             "~1:30–2:02 (32 s) | Xinhao Jin — Method Demo (Static Fallback)",
         ]),
         ("Script", [
-            "Let's see how GlauCoDoc works offline on a real eye. On the left, the first photo is blurry, scoring 11.6 out of 100. Instead of a generic warning, GlauCoDoc suggests refocusing as the top fix.",
-            "On the right, a second existing photo of the same eye jumps to 86.2. GlauCoDoc screens it as negative and recommends routine follow-up. Next, Jax will share our results.",
+            "Let's see how GlauCoDoc works offline on a real eye. We start by loading one sample photo. On the left, it's blurry and scores 11.6 out of 100. The app suggests refocusing.",
+            "On the right, we load a clearer photo of the same eye to show what a better retake looks like. It scores 86.2. The app gives a negative screening result and recommends routine follow-up. Jax will share our results.",
         ]),
         ("Stage directions & click cues", [
             "No in-slide clicks. Point directly to the before/after retinal comparison and scores on this slide — do NOT alt-tab to an external browser during the 5-minute timer.",
@@ -73,7 +73,7 @@ XINHAO_NOTES = {
             "The separate 54-head task-value policy behind the 144-to-108 result is evaluated next on Slide 5.",
         ]),
         ("Sources", [
-            "Actual local GlauCoDoc workbench /capture?lang=en (Real Fundus sample ID refocus).",
+            "Actual local workbench /capture?lang=en (Real Fundus sample ID refocus).",
         ]),
     ],
 }
