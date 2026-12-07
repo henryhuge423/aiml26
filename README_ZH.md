@@ -14,9 +14,9 @@ Eye Sentinel 是面向资源受限基层诊所和社区外展点的青光眼筛�
 
 ## 最终方案全流程图
 
-![Eye Sentinel 最终三阶段方案流程图](docs/progress/2026-12-03/system-workflow-final.zh.png)
+![Eye Sentinel 最终三阶段方案流程图](docs/progress/2026-12-03/system-workflow-final.zh.svg)
 
-*矢量源文件：[system-workflow-final.zh.svg](docs/progress/2026-12-03/system-workflow-final.zh.svg) · 英文流程图：[system-workflow-final.en.png](docs/progress/2026-12-03/system-workflow-final.en.png)。*
+*英文矢量流程图：[system-workflow-final.en.svg](docs/progress/2026-12-03/system-workflow-final.en.svg) · 高清 PNG 归档于 [2026-12-03](docs/progress/2026-12-03/README.md)。*
 
 **经多轮实验收口的关键架构决策：**
 - **固定三阶段顺序：** 16/35 状态“重拍＋二次判读”联合规划未稳定胜过固定顺序；先完成采集重拍，再由本机运行全量稳健判读。
@@ -68,6 +68,7 @@ Eye Sentinel 是面向资源受限基层诊所和社区外展点的青光眼筛�
 | **2026-11-11 – 11-30** | **前期实验档案（数据扩展、三种子对照、视盘质量阴性结果）** | [按日期查看全部进度报告](docs/progress/README.md) |
 
 **主要索引：**
+- [AI Agent 与评审交接指南](HANDOFF.md) · [Python 完整依赖](requirements.txt) · [稳健阶段二运行手册](docs/operations/robust-stage2-runbook.md)
 - [文档总导航](docs/README.md) · [进度报告总索引](docs/progress/README.md) · [下一步与前瞻验证计划](docs/operations/next-steps.md)
 - [完整目录说明](docs/DIRECTORY.md) · [工具入口](tools/README.md) · [公共模块](training/README.md) · [配置索引](configs/README.md) · [运行结果目录](runs/README.md)
 - 第 11 组期末演示：[含最新动图的 PowerPoint](docs/presentation/Group11_eye_finalpresentation_original_style_animated.pptx) · [PDF](docs/presentation/Group11_eye_finalpresentation_original_style_animated.pdf) · [original-style 原版与版本说明](docs/presentation/README.md)

@@ -16,7 +16,7 @@ Eye Sentinel 研究基层社区青光眼筛查中的主动重拍、320 像素本
 | 进度报告 | [按日期索引](progress/README.md) | 全部中英文 Markdown、PDF、LaTeX、图表与汇总数据（11 月 11 日 – 12 月 3 日）。 |
 | 终期审查与流程图 | [12 月 3 日目录](progress/2026-12-03/README.md) | 公共卫生叙事、证据边界、最终方案流程图 PNG/SVG 与正式演示包链接。 |
 | 后续工作 | [下一步计划](operations/next-steps.md) | 现场端集成、远端专科复核系统和前瞻性多站点临床验证。 |
-| 阶段二与本地判读手册 | [有界残差](operations/certifiable-resdisc-runbook.md) · [原生视盘](operations/native-roi-runbook.md) · [多视图](operations/multiview-acquisition-runbook.md) | 复现有界残差训练、320px 等价性验证与跨来源审计。 |
+| 阶段二与本地判读手册 | [稳健阶段二与分流](operations/robust-stage2-runbook.md) · [有界残差](operations/certifiable-resdisc-runbook.md) · [原生视盘](operations/native-roi-runbook.md) · [多视图](operations/multiview-acquisition-runbook.md) | 复现成对退化稳健阶段二、10% 分流、有界残差训练、320px 等价性验证与跨来源审计。 |
 | 主动采集运行手册 | [任务收益采集](operations/task-capture-runbook.md) · [主动采集](operations/active-capture-runbook.md) · [首轮工作台](operations/capture-runbook.md) | 复现动作价值训练、留出测试回放与本地采集工作台。 |
 | 演示包打包 | [独立演示包](../tools/demo_bundle/README.md) · [跨平台免安装包](../tools/demo_bundle/PORTABLE.md) | 导出 ONNX/NumPy CPU 推理权重并构建 Win/Mac/Linux 便携压缩包。 |
 | 基础训练与核验 | [训练手册](operations/training-runbook.md) · [视盘复算](operations/disc-experiment-runbook.md) · [准备核验](operations/training-readiness.md) · [方法协议](operations/training-protocol-2026-11-09.md) | 数据版本、冻结协议与只读复算脚本。 |

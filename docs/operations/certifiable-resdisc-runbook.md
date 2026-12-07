@@ -25,7 +25,7 @@
 .\.envs\training\python.exe tools/evaluate_unified_pipeline_20261202.py
 
 # 5. 生成双语图表与中英文 Markdown/LaTeX/PDF 报告
-C:\ProgramData\anaconda3\python.exe tools/build_certifiable_report_20261202.py
+python tools/build_certifiable_report_20261202.py
 ```
 
 ## 产物位置

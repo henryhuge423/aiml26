@@ -35,6 +35,7 @@ class EyeqImportTests(unittest.TestCase):
 
     def test_new_watch_does_not_inherit_previous_failure_or_completion(self):
         m=self.module()
+        (ROOT/'.test_tmp').mkdir(exist_ok=True)
         with tempfile.TemporaryDirectory(dir=ROOT/'.test_tmp') as scratch:
             m.STATE=Path(scratch)
             m.write_status(state='failed',error='old error',detail='old timeout',
@@ -47,7 +48,10 @@ class EyeqImportTests(unittest.TestCase):
             self.assertEqual(json.loads((m.STATE/'import_status.json').read_text())['started_at'],'new run')
 
     def test_successful_small_import_reports_final_audited_count(self):
+        if not (ROOT/'data/prepared/formal_v3/manifest.csv').is_file():
+            self.skipTest('Local data/prepared/formal_v3/manifest.csv not present in this checkout')
         m=self.module()
+        (ROOT/'.test_tmp').mkdir(exist_ok=True)
         with tempfile.TemporaryDirectory(dir=ROOT/'.test_tmp') as scratch:
             directory=Path(scratch);m.STATE=directory
             image=directory/'100_left.jpeg';Image.new('RGB',(32,24),'red').save(image)

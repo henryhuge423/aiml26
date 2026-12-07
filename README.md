@@ -14,9 +14,9 @@ The workflow addresses three decisions.
 
 ## System Workflow
 
-![Eye Sentinel finalized three-stage workflow](docs/progress/2026-12-03/system-workflow-final.en.png)
+![Eye Sentinel finalized three-stage workflow](docs/progress/2026-12-03/system-workflow-final.en.svg)
 
-*Vector source: [system-workflow-final.en.svg](docs/progress/2026-12-03/system-workflow-final.en.svg) · Chinese figure: [system-workflow-final.zh.png](docs/progress/2026-12-03/system-workflow-final.zh.png).*
+*Chinese vector figure: [system-workflow-final.zh.svg](docs/progress/2026-12-03/system-workflow-final.zh.svg) · High-resolution PNGs are archived in [2026-12-03](docs/progress/2026-12-03/README.en.md).*
 
 **Architecture choices settled by experiments:**
 - **Fixed three-stage sequence:** 16- and 35-state joint capture/readout planners did not consistently beat finishing capture first and then running full local inference.
@@ -68,6 +68,7 @@ All main reports are provided in English and Chinese as Markdown, LaTeX source, 
 | **2026-11-11 – 11-30** | **Earlier experiments (data expansion, 3-seed controls, disc-quality negative results)** | [Complete progress index by date](docs/progress/README.en.md) |
 
 **Navigation:**
+- [AI agent & reviewer handoff](HANDOFF.md) · [Python dependencies](requirements.txt) · [Robust Stage-2 runbook](docs/operations/robust-stage2-runbook.en.md)
 - [Documentation hub](docs/README.en.md) · [Complete progress report index](docs/progress/README.en.md) · [Next steps & prospective validation](docs/operations/next-steps.en.md)
 - [Directory guide](docs/DIRECTORY.en.md) · [Tool entry points](tools/README.en.md) · [Shared modules](training/README.en.md) · [Configurations](configs/README.en.md) · [Run records](runs/README.en.md)
 - Group 11 final presentation: [PowerPoint with the latest animated demo](docs/presentation/Group11_eye_finalpresentation_original_style_animated.pptx) · [PDF](docs/presentation/Group11_eye_finalpresentation_original_style_animated.pdf) · [original-style source and version guide](docs/presentation/README.en.md)

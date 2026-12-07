@@ -1,5 +1,12 @@
 import numpy as np
-from training.fundus_acquisition import FundusAcquisitionSimulator
+import pytest
+from training.fundus_acquisition import ARC, COFE, FundusAcquisitionSimulator
+
+if not ((COFE / 'utils_de.py').is_file() and ARC.is_file()):
+    pytest.skip(
+        'Third-party CoFe/ArcNet author degradation code not present under models/degradation_sources_20261113/',
+        allow_module_level=True,
+    )
 
 
 def test_author_components_partial_correction_and_replay():

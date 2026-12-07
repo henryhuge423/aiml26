@@ -25,7 +25,7 @@ This runbook reproduces the follow-up research round (`runs/certifiable_resdisc_
 .\.envs\training\python.exe tools/evaluate_unified_pipeline_20261202.py
 
 # 5. Build bilingual figures, LaTeX, and PDFs
-C:\ProgramData\anaconda3\python.exe tools/build_certifiable_report_20261202.py
+python tools/build_certifiable_report_20261202.py
 ```
 
 ## Outputs

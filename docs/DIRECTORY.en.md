@@ -7,6 +7,7 @@ The Eye Sentinel repository is organized into application code, training and eva
 | Location | Contents and entry points |
 |---|---|
 | `README.md`, `README_ZH.md` | Default English project homepage ([README.md](../README.md)) and Chinese companion ([README_ZH.md](../README_ZH.md)), with the finalized workflow diagram, evidence summary, and release downloads. |
+| `HANDOFF.md`, `requirements.txt` | [AI agent & reviewer handoff](../HANDOFF.md) (architecture map, verification commands, frozen checkpoints, and invariants) and full Python dependency specification ([requirements.txt](../requirements.txt)). |
 | `docs/presentation/` | Group 11 final pitch: [original-style source and version guide](presentation/README.en.md), [PowerPoint with a smooth 25-second animation](presentation/Group11_eye_finalpresentation_original_style_animated.pptx), and [PDF](presentation/Group11_eye_finalpresentation_original_style_animated.pdf). Previous versions are in the [archive](../archive/presentation_versions/README.en.md). |
 | `docs/course-guidelines/` | Local course guidelines for the final presentation and report. |
 | `docs/historical/2026-11-06/` | [Original proposal](historical/2026-11-06/proposal-1106.pdf). |

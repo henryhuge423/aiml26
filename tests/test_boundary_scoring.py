@@ -18,6 +18,7 @@ class BoundaryScoringTests(unittest.TestCase):
         spec=importlib.util.spec_from_file_location('boundary_score',path)
         module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
         from training.data import ImageRows
+        (ROOT/'.test_tmp').mkdir(exist_ok=True)
         with tempfile.TemporaryDirectory(dir=ROOT/'.test_tmp') as scratch:
             directory=Path(scratch);image=directory/'sample.png'
             Image.new('RGB',(25,37),(91,130,220)).save(image)
