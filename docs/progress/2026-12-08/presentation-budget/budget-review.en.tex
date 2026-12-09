@@ -1,0 +1,130 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{space}{xeCJK}
+\documentclass[
+  10pt,
+  a4paper,
+]{article}
+\usepackage{xcolor}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{Cambria}
+  \setmonofont[]{Consolas}
+  \ifXeTeX
+    \usepackage{xeCJK}
+    \setCJKmainfont[]{Microsoft YaHei}
+  \fi
+  \ifLuaTeX
+    \usepackage[]{luatexja-fontspec}
+    \setmainjfont[]{Microsoft YaHei}
+  \fi
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={GlauCoDoc: original budget and equipment-box alignment},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{GlauCoDoc: original budget and equipment-box alignment}
+\author{}
+\date{December 8, 2026}
+
+\begin{document}
+\maketitle
+
+The current delivery restores the budget on slide 8 of the supplied v2.
+The earlier integration changed engineers from USD 200,000 to 150,000 to
+match the script, added USD 140,000 for study and readers, and set the
+reserve to USD 50,000. These were new allocations beyond a layout
+change. This revision removes them.
+
+\begin{longtable}[]{@{}lr@{}}
+\toprule\noalign{}
+Item & USD \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Two part-time engineers & 200,000 \\
+Fundus cameras & 48,000 \\
+FDA 510(k) and consultant & 40,000 \\
+Travel & 30,000 \\
+FDA registration & 22,000 \\
+Technician training & 20,000 \\
+Six-item subtotal & 360,000 \\
+Remainder for new or unexpected costs & 140,000 \\
+Two-year total & 500,000 \\
+\end{longtable}
+
+The first six amounts match v2 individually. Subtracting their subtotal
+from the total makes the original ``remaining 100k+'' explicit as USD
+140,000. Main slide 8 and appendix A05 now agree. Regulatory figures
+retain the original planning estimates; fees were not re-estimated or
+verified in this revision.
+
+The two text columns in slide 7's lower box now share height, vertical
+position, line spacing and paragraph spacing. Equipment text reads
+``Existing fundus camera + regular PC. / Offline inference.'' Both
+columns have two aligned lines.
+
+Appendix prompts at the bottom of main slides 3, 5 and 8 are removed.
+Slide 3 retains the workbench/research-policy distinction; slide 5
+retains its evaluation-cohort description.
+
+The formal pitch remains nine slides, followed by five Q\&A slides.
+Data, architecture and results are unchanged. No separate Barzin script
+was written; existing budget notes only synchronize amounts and the
+remainder. Only slides 3, 5, 7, 8 and 14 and budget notes are replaced.
+All other PPT package parts remain byte-identical, including demo media,
+animation and embedded fonts. Delivery checks cover original amounts,
+totals, text overflow, the 14-page full PDF, the nine-page pitch PDF and
+visual review of the changed pages. The preceding layout version and
+historical reports remain archived.
+
+\end{document}

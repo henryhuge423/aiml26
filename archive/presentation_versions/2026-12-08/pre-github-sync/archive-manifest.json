@@ -1,0 +1,21 @@
+{
+  "reason": "Preserve local final deck and rehearsal/input files before adopting GitHub 6342a63",
+  "files": [
+    {
+      "path": "Group11_eye_finalpresentation.pptx",
+      "sha256": "443d29bc16093c96db9564a7cb9c0107274adfffcae09dcce9100bb29f26323c"
+    },
+    {
+      "path": "Group11_eye_finalpresentation.pdf",
+      "sha256": "6df290bcb1e7a1dbb4d3bdf40e8e3fd1cdb9310e90de756307375296bf99f023"
+    },
+    {
+      "path": "Group11_eye_pitch.pdf",
+      "sha256": "1662b9f835227f6ab77a99a26e6e648fdca25b6bb8f2992ab806c61a54e7255c"
+    },
+    {
+      "path": "Group11_eye_revised_v2.pptx",
+      "sha256": "4560475547bab7e94b2ed5309f646ef07bf810e42a16bfa8d72da988f7f651e7"
+    }
+  ]
+}

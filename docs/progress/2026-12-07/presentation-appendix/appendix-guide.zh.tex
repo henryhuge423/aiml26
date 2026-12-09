@@ -1,0 +1,218 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{space}{xeCJK}
+\documentclass[
+  10pt,
+]{article}
+\usepackage{xcolor}
+\usepackage[margin=0.72in]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{Cambria}
+  \setmonofont[]{Consolas}
+  \ifXeTeX
+    \usepackage{xeCJK}
+    \setCJKmainfont[]{Microsoft YaHei}
+  \fi
+  \ifLuaTeX
+    \usepackage[]{luatexja-fontspec}
+    \setmainjfont[]{Microsoft YaHei}
+  \fi
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={GlauCoDoc：演示附录说明},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{GlauCoDoc：演示附录说明}
+\author{}
+\date{2026 年 12 月 7 日}
+
+\begin{document}
+\maketitle
+
+期末演示现为 17 页，在原有 9 页之后追加了 8
+页英文附录，沿用白底、绿色配色和 Arial
+字体。每页附录均提供中英文备注及资料路径。原有幻灯片内容、讲稿、媒体和动画部件逐字节保留。更新前的
+PPT 和对应 PDF 保存在
+\texttt{archive/presentation\_versions/2026-12-07/pre-appendix/}。
+
+\subsection{第 10---11
+页：数据与评价队列}\label{ux7b2c-1011-ux9875ux6570ux636eux4e0eux8bc4ux4ef7ux961fux5217}
+
+冻结的 \texttt{expanded\_20261113} 疾病数据版本包含 24,491
+张照片。阳性标签保留各来源的青光眼或转诊定义；计数单位为图像，而非患者。KEH
+提供视盘裁剪图。训练来源包括 AIROGS-light-v2、LAG、ODIR-5K、Kaggle eye
+diseases、KEH、Chákṣu、GRAPE、BEH、FIVES 及六个较小来源。
+
+\begin{longtable}[]{@{}lrr@{}}
+\toprule\noalign{}
+用途 & 图像数 & 阳性图像数 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+训练 & 15,480 & 6,405 \\
+模型验证 & 2,046 & 823 \\
+规则开发 & 2,053 & 814 \\
+内部及新增留出测试 & 3,470 & 1,292 \\
+ACRIMA 外部测试 & 705 & 396 \\
+HYGD 外部测试 & 737 & 540 \\
+\end{longtable}
+
+数据审计通过文件哈希、RGB
+像素哈希、已知患者及确认的同源图像建立关联分组，冻结版本中没有跨用途的分组交叉。仅有患者标识的来源可以确认患者级独立性。质量监督单独处理：FIQS
+和 EyeQ 支持质量模型训练；疾病训练中有 72
+张真实低质量阳性图，来自质量定义不同的 FIVES 与 MSHF。
+
+6,965 张干净疾病评价图由规则开发集、内部及新增测试集、ACRIMA 和 HYGD
+合并而成，覆盖 17 个来源，包含 3,042 张阳性和 3,923
+张阴性图。这是汇总评价，并非完全独立的留出测试。CoFe 与 ArcNet
+使用另行构建的 6,217 张、18 来源退化回放队列；去掉 1,004 张 G1020
+镜像来源图后剩余 5,213 张。真实同眼一致性评价使用 18 对 HRF 失焦照片和
+120 对 Real Fundus 低／高质量照片。
+
+\subsection{第 12---13
+页：架构与训练}\label{ux7b2c-1213-ux9875ux67b6ux6784ux4e0eux8badux7ec3}
+
+拍摄分析使用输入为 224 像素的 EfficientNet-B0 分割模型定位视盘。该模型在
+414 张 Chákṣu 图像上训练，在 103 张留出图像上按软 Dice 重叠指标选中第 29
+个 epoch，验证指标为 0.9667；训练共完成 30 个 epoch。四个局部区域提供 28
+项图像特征。工作台预测重新对焦、曝光调整和取景调整的细节收益，并对同眼照片排序选优。
+
+独立的实验策略预测动作执行后 Brier 损失 \((p-y)^2\)
+的期望降低量。输入结合局部特征、当前疾病模型的 logit 分数和 1,280
+维图像表征；主成分分析仅在训练分区拟合，将表征降至 32
+维。六种输入／目标组合、三个动作和三个随机种子共训练 54
+个候选回归头；最终方案平均九个头的输出，每个头训练 150
+次梯度提升迭代。767 张策略训练图生成 3,068 个退化情景及 24,544
+个累积动作状态；先用 536 张图拟合候选、231 张图内部选择，再用全部 767
+张重拟合。
+
+稳健离线判读将 EfficientNet-B0 的全局分数与 ResNet-50
+残差编码器结合。全局和残差表征分别有 1,280、2,048 维，各投影为 256
+维；两者的交互特征及五项元数据进入融合头。模型将修正幅度限制为：
+
+\[\Delta=2.5\tanh(\mathrm{raw}/2.5),\qquad p=\mathrm{sigmoid}(z_0+\Delta).\]
+
+当前路由在定位有效时使用 ResGlobal，在定位回退时使用
+ResDisc；回退情况下该分支同样读取全幅图像。若
+\(|z_0-\mathrm{logit}(\tau)|\geq2.5\)，残差界保证二分类结果不会改变，但不保证结果正确。Robust
+B0 采用验证集选中的追加第 600 次更新，而非最后的第 1,200
+次更新。两个稳健残差分支均采用第 1,000
+次更新，训练也在此结束。残差训练使用 15,480 张训练图和 2,046
+张验证图，干净／退化一致性权重为 0.25，残差平方惩罚权重为 0.015。
+
+\subsection{第 14---16
+页：实验结果}\label{ux7b2c-1416-ux9875ux5b9eux9a8cux7ed3ux679c}
+
+AIROGS 留出测试使用 770
+张图，阳性与阴性各半，已知关联分组与策略训练、开发图不重叠。该实验的固定判读阈值为
+0.599103。各策略均使用 462 次模拟重拍，单动作筛查收益策略将错误从 152
+降至 136；序贯策略将错误从 144 降至 108，错误差的关联分组配对自助法 95\%
+区间为 {[}−53, −20{]}。漏判从 127 降至 83，误报从 17 增至
+25。序贯筛查收益策略调整了 354 张图，细节策略调整了 404
+张。动作只移除对应的局部合成缺陷，因此这组结果没有测量真实相机重拍的成功率。
+
+稳健判读实验使用共同阈值 0.735071，该阈值在 2,046 张验证图上按 95\%
+特异度选定。干净疾病汇总评价中，稳健自适应模型的 AUROC 为 0.9614，Brier
+为 0.0786。单独扫描 ROC 阈值可得到特异度至少 95\% 时的敏感度
+81.0\%；固定阈值下实际敏感度／特异度为
+84.8\%／93.3\%。固定阈值且不重拍时，CoFe 总错误从 B0 的 1,412 降至
+1,260，ArcNet 从 1,848 降至 1,634。去除镜像来源后的稳健 AUROC 分别为
+0.9098、0.8572。第 15 页直接使用结果 JSON，并统一数值舍入方式。
+
+专家分流使用同一批 6,965 张干净图像，复核 697 张。模拟专家的敏感度为
+85\%、特异度为 95\%，在入选图像上替换 AI
+判读。优先复核临界阴性将期望漏判数从 463 降至 227.6，敏感度从 84.8\%
+升至 92.5\%，特异度从 93.3\% 降至 92.8\%。双侧临界不确定度策略得到
+88.0\% 敏感度和 95.8\% 特异度。小数计数来自期望值；10\%
+预算以图像为分母，尚非实测的患者级工作量或专家阅读时间。
+
+\subsection{第 17
+页：真实照片与实际验证}\label{ux7b2c-17-ux9875ux771fux5b9eux7167ux7247ux4e0eux5b9eux9645ux9a8cux8bc1}
+
+真实同眼比较使用 Robust ResGlobal 与
+B0。翻转指同眼两张照片得到不同二分类结果，并非已确认的诊断错误。HRF 在
+0.5 阈值的翻转从四次降至两次，在 0.735 阈值两模型均为六次。Real Fundus
+在 0.5 阈值从十次增至十五次，在 0.735
+阈值从两次增至六次。这些结果说明需要记录真实动作并采用盲法临床参考标签开展前瞻研究。
+
+测试机器上，四线程 CPU 完成 B0 与残差判读平均需要 102.6
+毫秒／图，未包含拍摄、定位、完整质量流程及冷启动。新站点验证应冻结模型和阈值，记录实际重拍动作，测量漏判、误转诊、操作时间、持续不可判读以及转诊完成情况，并通过计时阅读研究评价专家分配方案。
+
+\subsection{资料与交付}\label{ux8d44ux6599ux4e0eux4ea4ux4ed8}
+
+主要记录：
+
+\begin{itemize}
+\tightlist
+\item
+  数据：\texttt{data/prepared/expanded\_20261113/release.json}。
+\item
+  重拍：\texttt{runs/task\_capture\_test\_20261201/evaluation-summary.json}。
+\item
+  判读：\texttt{runs/robust\_certifiable\_20261202/five-benchmark-audit.json}。
+\item
+  复核：\texttt{runs/robust\_certifiable\_20261202/human-review-triage-summary.json}。
+\item
+  工作台：\texttt{configs/robust\_workbench\_20261203/app-models.json}。
+\end{itemize}
+
+AUROC 衡量模型将阳性图像排在阴性图像之前的能力，越高越好。Brier
+是平均分数平方误差，越低越好。logit 是模型分数的对数几率。12 月 1
+日动作价值报告和 12 月 3 日项目审查提供上下文，幻灯片备注保留精确路径。
+
+生成源码为
+\texttt{tools/append\_presentation\_appendix\_20261207.py}。交付包括完整
+PPT、PowerPoint 导出的对应 PDF、本说明的中英文
+Markdown／PDF／LaTeX、附录预览及核对记录。交付前已逐页检查附录和两种语言的说明
+PDF。
+
+\end{document}

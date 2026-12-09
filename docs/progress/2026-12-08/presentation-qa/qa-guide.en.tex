@@ -1,0 +1,152 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+  10pt,
+]{article}
+\usepackage{xcolor}
+\usepackage[margin=0.72in]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{Cambria}
+  \setmonofont[]{Consolas}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={GlauCoDoc: four-slide Q\&A appendix},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{GlauCoDoc: four-slide Q\&A appendix}
+\author{}
+\date{December 8, 2026}
+
+\begin{document}
+\maketitle
+
+The presentation appendix was reduced from eight slides to four so the
+team can find evidence quickly during instructor questions. The
+presentation now has 13 slides. The original nine-slide content, speaker
+notes and animation are preserved. The previous 17-slide PPT/PDF are
+archived, and their detailed bilingual notes are carried into the
+corresponding new appendix slides.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Slide
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Use during questions
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+10: Data and evaluation sets & Explain the frozen release, grouped
+splits and different evaluation cohorts. \\
+11: Three-stage workflow & Explain capture guidance, EfficientNet-B0 +
+ResNet-50 local screening, and specialist triage. \\
+12: Results at the same workload & Show matched retake counts and the
+sensitivity/specificity tradeoff under simulated review. \\
+13: Validation and next test & Show clean and degraded screening
+results, real-pair evidence and prospective validation needs. \\
+\end{longtable}
+
+The data slide retains 15,480 training, 2,046 model-validation, 2,053
+rule-development and 4,912 reserved/external-test photographs. The clean
+6,965-image, 17-source evaluation pools development and test roles. The
+retake experiment instead uses 770 reserved AIROGS images, with 385
+referable and 385 nonreferable. Known patients and confirmed image
+families stay within one split.
+
+The core-results slide retains the sequential comparison at 462
+simulated retakes: 144 versus 108 errors, 127 versus 83 misses, and a
+paired 95\% error-difference interval of {[}−53, −20{]}. False positives
+change from 17 to 25. This replay uses a frozen threshold of 0.599103.
+In the separate review simulation, 697 of 6,965 clean images are
+reviewed by a reader assumed to have 85\% sensitivity and 95\%
+specificity. Borderline-negative priority changes sensitivity from
+84.8\% to 92.5\%, specificity from 93.3\% to 92.8\%, and expected misses
+from 463 to 227.6.
+
+The validation slide uses threshold 0.735071 and no retakes. Robust
+screening AUROC is 0.9614 on 6,965 clean images, 0.8675 on 6,217 CoFe
+images and 0.8208 on 6,217 ArcNet images. AUROC describes
+positive-versus-negative ranking; higher is better. Errors change from
+874 to 725, 1,412 to 1,260 and 1,848 to 1,634 respectively. The 138 real
+same-eye pairs show mixed consistency. Real action effects and
+specialist reading require prospective testing.
+
+Full source counts, training selections, residual equations, threshold
+distinctions, G1020-mirror analysis, single-action results and real-pair
+tables remain in speaker notes and the December 7 bilingual guide. The
+current workbench predicts image-detail gain; the research retake policy
+predicts screening benefit. The capture, screening and review evidence
+comes from separate experiments.
+
+Numerical sources:
+
+\begin{itemize}
+\tightlist
+\item
+  Frozen data release: \texttt{expanded\_20261113}.
+\item
+  Reserved retake summary: \texttt{task\_capture\_test\_20261201}.
+\item
+  Screening and review summaries:
+  \texttt{robust\_certifiable\_20261202}.
+\end{itemize}
+
+Build source:
+\texttt{tools/condense\_presentation\_appendix\_20261208.py}.
+
+Delivery includes the updated PPT/PDF, appendix preview, verification
+record, and this English/Chinese guide in Markdown, PDF and LaTeX.
+
+\end{document}

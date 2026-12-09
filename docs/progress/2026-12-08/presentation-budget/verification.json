@@ -1,0 +1,88 @@
+{
+  "pitch_slides": 9,
+  "appendix_slides": 5,
+  "pdf_pages": 14,
+  "original_v2_amounts_usd_k": [
+    200,
+    48,
+    40,
+    30,
+    22,
+    20
+  ],
+  "original_items_subtotal_usd_k": 360,
+  "unallocated_remainder_usd_k": 140,
+  "budget_total_usd_k": 500,
+  "changed_parts": [
+    "ppt/notesSlides/notesSlide14.xml",
+    "ppt/notesSlides/notesSlide8.xml",
+    "ppt/slides/slide14.xml",
+    "ppt/slides/slide3.xml",
+    "ppt/slides/slide5.xml",
+    "ppt/slides/slide7.xml",
+    "ppt/slides/slide8.xml"
+  ],
+  "all_other_parts_byte_identical": true,
+  "speaker_note_changes": "Budget slide only: engineer amount, cost list, remainder and budget Q&A.",
+  "media_animations_and_fonts_byte_identical": true,
+  "text_overflow": [],
+  "slide7_equipment_box_aligned": true,
+  "slide7_equipment_text": "Existing fundus camera + regular PC.",
+  "files": [
+    {
+      "path": "Group11_eye_finalpresentation.pptx",
+      "sha256": "218d6dbc8b1f1e7bedf06945910ebbc0434acfa7833c266a387d7ea76bcb39c5"
+    },
+    {
+      "path": "Group11_eye_finalpresentation.pdf",
+      "sha256": "df8896a8ccc8034711836a2b3d0851ac757f8dcdcc4e2db98f8021e86cf14a1e"
+    },
+    {
+      "path": "Group11_eye_pitch.pdf",
+      "sha256": "ce8871d16b5c6283e700d3363afb7c5d9dbf7cdecb6a31bc5e7e6277e263c73e"
+    }
+  ],
+  "main_slide_appendix_prompts_removed": true,
+  "delivery_matches_current_previews": true,
+  "documentation_checks": {
+    "markdown_files_checked": 26,
+    "local_links_checked": 420,
+    "broken_links": [],
+    "bilingual_markdown_pdf_tex_complete": true,
+    "report_pdf_pages": {
+      "zh": 1,
+      "en": 1
+    },
+    "latex_layout_warnings": false
+  },
+  "delivery_verified": true,
+  "visual_review": {
+    "slides_reviewed": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "zh_report_pages_reviewed": [
+      1
+    ],
+    "en_report_pages_reviewed": [
+      1
+    ],
+    "status": "passed"
+  },
+  "report_pdf_sha256": {
+    "zh": "69449ad8712187eb8120329d3cf9dc95f6e22a9478b8e4f50b11c02b202b0e89",
+    "en": "8a81c60c55342461fc5d3174c169008ad09bc179d21917e6ace21d77a0385331"
+  }
+}

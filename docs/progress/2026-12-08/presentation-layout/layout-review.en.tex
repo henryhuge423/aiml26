@@ -1,0 +1,162 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{space}{xeCJK}
+\documentclass[
+  10pt,
+]{article}
+\usepackage{xcolor}
+\usepackage[margin=0.72in]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{Cambria}
+  \setmonofont[]{Consolas}
+  \ifXeTeX
+    \usepackage{xeCJK}
+    \setCJKmainfont[]{Microsoft YaHei}
+  \fi
+  \ifLuaTeX
+    \usepackage[]{luatexja-fontspec}
+    \setmainjfont[]{Microsoft YaHei}
+  \fi
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={GlauCoDoc: presentation layout and information density},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{GlauCoDoc: presentation layout and information density}
+\author{}
+\date{December 8, 2026}
+
+\begin{document}
+\maketitle
+
+Visual review confirmed that slides 3, 6 and 8 of the first integrated
+version were too dense. The method slide repeated inputs, models,
+outputs and reasons. The results slide combined speed, two degradation
+comparisons, four review rules and specificity. The budget slide listed
+every cost. Some second-line card text had inconsistent alignment.
+Enlarging text also exposed close spacing between headings and arrows, a
+chart header extending beyond its panel, and a false-alarm number
+wrapping onto its own line.
+
+The revised formal presentation remains nine slides and ends on the
+summary. The appendix now has five slides. The pitch retains
+architecture, training scale, retake curves, core screening and review
+results, and the two-year implementation plan. Detailed statistics and
+costs support questions. Main-slide speaker notes and speaker allocation
+are unchanged.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Main slide
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Retained and improved
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Detail location
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+3: Three-stage method & Three input--model--output columns, without
+repeated questions and reasons; consistent alignment. Highlights 15,480
+training photos, 14 datasets and 767 policy-training images. Visible
+English words decrease from about 158 to 94. & A02: 28 local features,
+embedding dimensions, 24,544 simulated states, 54 candidate heads and
+checkpoint selection. \\
+5: Retake results & Full budget curves, 462 retakes, errors 144→108 and
+misses 127→83. Larger labels; two secondary annotations removed. & A03:
+confidence interval, false positives, one-retake-limit results and
+thresholds. \\
+6: Screening and review & Emphasizes 0.10 seconds, AUROC 0.949→0.961 and
+sensitivity 84.8\%→92.5\%. The review chart shows no review, random
+review and borderline-negative priority. Retains 276 fewer misses under
+simulated haze. & A03: full review-rule and specificity table. A04:
+three evaluation conditions and 59, 161 and 276 fewer misses. \\
+7--8: Implementation and budget & Shorter implementation text. Groups
+USD 290,000 for engineering and study, 68,000 for cameras and training,
+62,000 for regulatory planning, and 80,000 for travel and reserve; total
+USD 500,000 over two years. & New A05: itemized costs, planning
+assumptions and mapping to the main slide. \\
+9: Summary & Research question and innovation on the left; two key
+results on the right. Smaller closing text and more spacing. & Brief
+cohort labels remain in the footer and notes. \\
+\end{longtable}
+
+This arrangement serves the course criteria: the pitch briefly
+introduces architecture and data choices, answers the research question
+with curves and comparisons, and explains clinical implementation,
+equipment and funding. The appendix supports five minutes of questions
+without increasing the formal pitch's slide count. Supplementary chart
+details do not need to be read aloud.
+
+Evaluation scope is unchanged. Retake curves use 770 reserved AIROGS
+images, with 385 referable and 385 nonreferable, in simulated replay.
+Screening and review use 6,965 clean images from 17 sources, pooling
+development and test roles. The 697 simulated reviews assume reader
+sensitivity of 85\% and specificity of 95\%. Degraded-condition results
+use 6,217 images. These experiments were conducted separately. The
+demonstrated workbench predicts detail gain; the research policy
+predicts screening benefit.
+
+All main-slide notes match the first integrated version. Slide 3 still
+uses two clicks for subsequent stages; slides 5 and 6 retain one result
+reveal each. Slide 4 preserves its media and animation timing. Delivery
+checks cover all 14 PPT/PDF pages, main and appendix previews,
+horizontal and vertical text overflow, retake curves, degraded-condition
+results and budget totals. The previous deck and historical reports
+remain. This directory contains English/Chinese Markdown, PDF, LaTeX and
+verification records.
+
+\end{document}

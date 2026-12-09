@@ -1,0 +1,148 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{space}{xeCJK}
+\documentclass[
+  10pt,
+]{article}
+\usepackage{xcolor}
+\usepackage[margin=0.72in]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{Cambria}
+  \setmonofont[]{Consolas}
+  \ifXeTeX
+    \usepackage{xeCJK}
+    \setCJKmainfont[]{Microsoft YaHei}
+  \fi
+  \ifLuaTeX
+    \usepackage[]{luatexja-fontspec}
+    \setmainjfont[]{Microsoft YaHei}
+  \fi
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={GlauCoDoc：四页答疑附录},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{GlauCoDoc：四页答疑附录}
+\author{}
+\date{2026 年 12 月 8 日}
+
+\begin{document}
+\maketitle
+
+附录从八页压缩为四页，方便团队在老师提问时快速找到证据。演示现为 13
+页，原有九页正文、讲稿和动画完整保留。此前的 17 页 PPT／PDF
+已归档，原附录的详细中英文备注并入相应的新页。
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+页码
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+答疑用途
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+第 10 页：数据与评价队列 &
+说明冻结数据版本、关联分组划分及不同实验的评价对象。 \\
+第 11 页：三阶段流程 & 说明拍摄引导、EfficientNet-B0 与 ResNet-50
+离线判读及专家分流。 \\
+第 12 页：同等工作量下的结果 &
+展示等量重拍比较，以及模拟专家复核的敏感度／特异度变化。 \\
+第 13 页：验证与下一步 &
+展示干净和退化图像结果、真实同眼证据及前瞻验证需求。 \\
+\end{longtable}
+
+数据页保留 15,480 张训练图、2,046 张模型验证图、2,053 张规则开发图及
+4,912 张留出／外部测试图。6,965 张、17
+来源的干净评价队列合并了开发与测试用途。重拍实验另用 770 张留出 AIROGS
+图，转诊阳性与阴性各 385 张。已知患者及确认的同源图像保留在同一划分中。
+
+核心结果页保留 462 次模拟重拍的序贯比较：总错误为 144 对 108，漏判为 127
+对 83，错误差的配对 95\% 区间为 {[}−53, −20{]}；误报由 17 增至
+25。该回放的固定阈值为 0.599103。另一个专家复核实验在 6,965
+张干净图中复核 697 张，假设专家敏感度为 85\%、特异度为
+95\%。优先复核临界阴性使敏感度从 84.8\% 升至 92.5\%，特异度从 93.3\%
+降至 92.8\%，期望漏判从 463 降至 227.6。
+
+验证页使用 0.735071 阈值且没有追加重拍。稳健判读在 6,965 张干净图、6,217
+张 CoFe 图及 6,217 张 ArcNet 图上的 AUROC 分别为 0.9614、0.8675 和
+0.8208。AUROC
+衡量阳性相对阴性的排序能力，越高越好；三种条件的总错误分别从 874 降至
+725、从 1,412 降至 1,260、从 1,848 降至 1,634。138
+对真实同眼照片的一致性表现有好有坏；真实动作效果和专家阅读仍需前瞻测试。
+
+完整来源计数、训练检查点选择、残差公式、阈值区别、G1020
+镜像排除分析、单动作结果和真实配对表格仍保留在备注及 12 月 7
+日中英文说明中。当前工作台预测图像细节收益，实验重拍策略预测筛查收益；拍摄、判读和复核的证据来自分别开展的实验。
+
+数值来源：
+
+\begin{itemize}
+\tightlist
+\item
+  冻结数据版本：\texttt{expanded\_20261113}。
+\item
+  留出重拍汇总：\texttt{task\_capture\_test\_20261201}。
+\item
+  判读与复核汇总：\texttt{robust\_certifiable\_20261202}。
+\end{itemize}
+
+生成源码为
+\texttt{tools/condense\_presentation\_appendix\_20261208.py}。
+
+交付包括更新后的 PPT／PDF、附录预览、核对记录及本说明的中英文
+Markdown、PDF 和 LaTeX。
+
+\end{document}

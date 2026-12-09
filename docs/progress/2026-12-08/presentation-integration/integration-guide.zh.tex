@@ -1,0 +1,160 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{space}{xeCJK}
+\documentclass[
+  10pt,
+]{article}
+\usepackage{xcolor}
+\usepackage[margin=0.72in]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{Cambria}
+  \setmonofont[]{Consolas}
+  \ifXeTeX
+    \usepackage{xeCJK}
+    \setCJKmainfont[]{Microsoft YaHei}
+  \fi
+  \ifLuaTeX
+    \usepackage[]{luatexja-fontspec}
+    \setmainjfont[]{Microsoft YaHei}
+  \fi
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={GlauCoDoc：v2 主展示与答疑附录整合},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{GlauCoDoc：v2 主展示与答疑附录整合}
+\author{}
+\date{2026 年 12 月 8 日}
+
+\begin{document}
+\maketitle
+
+整合版采用 v2 的详细主展示和最新版本的四页答疑附录，共 13 页。正式 pitch
+保持九页，以研究问题、创新和关键结果的总结页结束。放映范围设为第 1--9
+页；第 10--13 页在提问时手动跳转。另提供九页正文 PDF，方便排练。原始
+v2、整合前的 13 页版本及此前的完整附录均保留。
+
+\subsection{正文调整}\label{ux6b63ux6587ux8c03ux6574}
+
+第 3
+页保留``输入---模型---输出''的三阶段结构，放大关键文字，展示视盘局部特征、梯度提升树、EfficientNet-B0
+与 ResNet-50，以及临界阴性优先复核规则。训练规模直接放在正文：767
+张动作策略图像、24,544 个模拟采集状态，疾病模型使用 15,480
+张训练图像、14
+个数据集。已知患者和确认的同源图像按组划分；数据来源不能全部证明患者级独立。
+
+第 5 页保留 v2 的等量重拍曲线和漏判面板，突出 462 次模拟重拍下的 25\%
+错误下降。标题改为具体结果，避免将 1.8
+次／图时接近持平的结果概括成始终领先。第 6
+页保留离线速度、模型对照、模拟退化和四种专家复核规则，调整图表标签和字体，明确评价队列和复核假设。
+
+第 7 页把临床合作明确为拟议安排，并将跨地区应用表述为先验证、再推广。第
+8 页按讲稿中的工程师费用 15 万美元对齐预算，补入研究运行与专家阅片 14
+万美元及预留 5 万美元，总额为两年 50 万美元。其余分配为相机 4.8
+万、监管咨询与申报 4 万、差旅 3 万、注册与合规 2.2 万、培训 2
+万美元。这些是规划估算，不是已核实的监管收费。
+
+\subsection{数据与结果核对}\label{ux6570ux636eux4e0eux7ed3ux679cux6838ux5bf9}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+结果
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+评价对象与确认值
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+等量重拍 & 770 张留出 AIROGS 图像，转诊阳性、阴性各 385 张。462
+次序贯模拟重拍时，总错误 144→108，漏判 127→83，误报 17→25；配对 95\%
+置信区间为少 20--53 个错误。阈值为 0.599103。 \\
+离线判读 & 6,965 张、17 来源的干净图像，合并规则开发和测试用途。AUROC
+0.9490→0.9614；AUROC 衡量阳性相对阴性的排序能力，越高越好。实测四线程
+CPU 推理约 0.10 秒／图。 \\
+退化判读 & CoFe 光学退化和 ArcNet 追加持续雾化各使用 6,217
+张图像。在固定 0.735071 阈值下，相对 B0 分别少 161、276
+个漏判；这些不是对真实白内障患者新增检出的病例数。 \\
+模拟复核 & 在 6,965 张干净图像中复核 697 张，假设阅片者敏感度
+85\%、特异度 95\%。临界阴性优先使敏感度 84.8\%→92.5\%，特异度
+93.3\%→92.8\%；期望漏判 463→227.6。复核名额按图像计数。 \\
+\end{longtable}
+
+重拍、判读和复核来自分别开展的实验，不能将改进幅度相加。演示工作台预测图像细节收益，实验重拍策略预测筛查收益；这一差别在方法页和附录中明确保留。同眼演示的第二张照片原已存在，不能用于证明建议的重拍动作造成了改善。
+
+\subsection{附录与讲稿}\label{ux9644ux5f55ux4e0eux8bb2ux7a3f}
+
+四页附录依次为数据与评价队列、模型架构与训练选择、等量工作下的结果、验证与下一步。架构页补入动作回归头数量、特征维度、有界残差公式及选中检查点：稳健
+B0 选中追加第 600 次更新，最终为 1,200 次；残差分支选中及最终均为 1,000
+次。v2 原有技术备份内容和此前附录的详细备注保留在对应页备注中。
+
+讲稿主体、演讲者分工和演示顺序保留。必要修改集中在``眼数／图像数''、模拟雾化、预算口径和附录页码；第
+9
+页新增可选的约十秒结尾。新增细节主要供观众看图和提问，无需逐项念出。英文口播约
+780 词，建议排练目标为 4 分 50
+秒；是否满足五分钟硬上限以实际排练为准，35 秒演示包含在时长内。
+
+交付检查包括全部 13 页 PPT／PDF
+排版、文字溢出、曲线各点与原始记录、四种复核规则、媒体内容哈希、动画目标及字体包。第
+3、4、5、6 页的动画时间 XML 与 v2 一致，输入媒体内容完整保留；PDF 从最终
+PPT 导出，静态页面不播放动画。Arial 四种字形通过 Windows
+字体嵌入接口加入 PPT。
+
+数值来源为冻结数据版本 \texttt{expanded\_20261113}、留出重拍记录
+\texttt{task\_capture\_test\_20261201}、判读与复核记录
+\texttt{robust\_certifiable\_20261202}。构建脚本为
+\texttt{tools/integrate\_presentation\_v2\_20261208.py}。本目录提供中英文
+Markdown、PDF、LaTeX、整套页面预览、验证记录和备注差异。
+
+\end{document}

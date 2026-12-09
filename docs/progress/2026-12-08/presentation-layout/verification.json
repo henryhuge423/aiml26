@@ -1,0 +1,114 @@
+{
+  "pitch_slides": 9,
+  "appendix_slides": 5,
+  "pdf_pages": 14,
+  "main_notes_unchanged": true,
+  "media_preserved": true,
+  "animations": {
+    "3": {
+      "target_ids_valid": true,
+      "timing_identical": false
+    },
+    "4": {
+      "target_ids_valid": true,
+      "timing_identical": true
+    },
+    "5": {
+      "target_ids_valid": true,
+      "timing_identical": false
+    },
+    "6": {
+      "target_ids_valid": true,
+      "timing_identical": false
+    }
+  },
+  "visible_word_counts": {
+    "3": {
+      "before": 158,
+      "after": 94
+    },
+    "5": {
+      "before": 117,
+      "after": 80
+    },
+    "6": {
+      "before": 119,
+      "after": 94
+    },
+    "7": {
+      "before": 83,
+      "after": 61
+    },
+    "8": {
+      "before": 97,
+      "after": 73
+    },
+    "9": {
+      "before": 70,
+      "after": 60
+    }
+  },
+  "text_overflow": [],
+  "retake_curve_and_degradation_results_match_source": true,
+  "pptx_sha256": "18755cf9cb9157586013b7ff85176415cfd4496518a31ad37a75d81568fbc996",
+  "pdf_sha256": "598ce2ea43da22e6cb10f5142a6efc16888c8ad333dfb98d1cabc79789212830",
+  "final_delivery": {
+    "files": [
+      {
+        "path": "docs/presentation/Group11_eye_finalpresentation.pptx",
+        "sha256": "18755cf9cb9157586013b7ff85176415cfd4496518a31ad37a75d81568fbc996"
+      },
+      {
+        "path": "docs/presentation/Group11_eye_finalpresentation.pdf",
+        "sha256": "598ce2ea43da22e6cb10f5142a6efc16888c8ad333dfb98d1cabc79789212830"
+      },
+      {
+        "path": "docs/presentation/Group11_eye_pitch.pdf",
+        "sha256": "6f118108cd6bdb4689e488d27b9f90518793893720446116d0e72636e830713b"
+      }
+    ],
+    "matches_reviewed_build": true,
+    "pptx_slides": 14,
+    "full_pdf_pages": 14,
+    "pitch_pdf_pages": 9,
+    "slideshow_range": [
+      1,
+      9
+    ],
+    "embedded_font_faces": 4,
+    "archive_hashes_verified": true
+  },
+  "visual_review": {
+    "slides_reviewed": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "zh_report_pages_reviewed": [
+      1
+    ],
+    "en_report_pages_reviewed": [
+      1,
+      2
+    ],
+    "status": "passed"
+  },
+  "documentation_checks": {
+    "markdown_files_checked": 22,
+    "local_links_checked": 358,
+    "broken_links": [],
+    "bilingual_markdown_pdf_tex_complete": true,
+    "latex_layout_warnings": false
+  }
+}

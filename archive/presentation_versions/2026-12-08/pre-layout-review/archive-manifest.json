@@ -1,0 +1,17 @@
+{
+  "reason": "Preserve the first integrated v2 before reducing visual density",
+  "files": [
+    {
+      "path": "Group11_eye_finalpresentation.pdf",
+      "sha256": "8699966b91b77c7257f70309b34a91b51f46aaea636b47b1ec8c903dc684b4ec"
+    },
+    {
+      "path": "Group11_eye_finalpresentation.pptx",
+      "sha256": "f97f0e2506deb5dd7499249f2fe5c1d6c19ad4c8a96f152422c95a0328657918"
+    },
+    {
+      "path": "Group11_eye_pitch.pdf",
+      "sha256": "197cb92a608b624b078393b4dcae704f0f462ebdb896d7ce0eb5218a01dec42e"
+    }
+  ]
+}

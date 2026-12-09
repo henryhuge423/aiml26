@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-08",
+  "reason": "Preserve the full eight-slide appendix before condensing it for Q&A",
+  "files": [
+    {
+      "path": "Group11_eye_finalpresentation_full_appendix.pptx",
+      "sha256": "3ebc48f1663101c6f86c4ceaf9969a2b0902f9730df8630f643e26bde9cab1a0"
+    },
+    {
+      "path": "Group11_eye_finalpresentation_full_appendix.pdf",
+      "sha256": "23bb3d7b0739ecca82cab66de16dc7e88d0d0ccb8482d7c794cbeb1d7469b7f4"
+    }
+  ]
+}

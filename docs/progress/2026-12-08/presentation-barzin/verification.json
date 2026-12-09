@@ -1,0 +1,123 @@
+{
+  "pitch_slides": 9,
+  "appendix_slides": 5,
+  "pdf_pages": 14,
+  "slide7_original_paragraphs_restored": true,
+  "slide8_original_plan_and_subscription_restored": true,
+  "original_budget_table_preserved": true,
+  "budget_total_usd_k": 500,
+  "key_conclusions_label": true,
+  "thank_you_font_pt": 36,
+  "bottom_small_print_removed": true,
+  "source_file_notes_removed": true,
+  "text_overflow": [],
+  "demo_slide4_xml_media_and_fonts_preserved": true,
+  "animation_targets_valid": true,
+  "files": [
+    {
+      "path": "Group11_eye_finalpresentation.pptx",
+      "sha256": "443d29bc16093c96db9564a7cb9c0107274adfffcae09dcce9100bb29f26323c"
+    },
+    {
+      "path": "Group11_eye_finalpresentation.pdf",
+      "sha256": "6df290bcb1e7a1dbb4d3bdf40e8e3fd1cdb9310e90de756307375296bf99f023"
+    },
+    {
+      "path": "Group11_eye_pitch.pdf",
+      "sha256": "1662b9f835227f6ab77a99a26e6e648fdca25b6bb8f2992ab806c61a54e7255c"
+    }
+  ],
+  "edit_log": {
+    "removed_footers": {
+      "3": [
+        "Workbench: detail gain. Research retake policy: screening benefit."
+      ],
+      "5": [
+        "770 reserved AIROGS images (385 referable / 385 nonreferable); simulated retakes."
+      ],
+      "6": [
+        "Clean evaluation: 6,965 images / 17 sources; development + test pooled. 697 simulated reviews; reader sensitivity 85%, specificity 95%."
+      ],
+      "9": [
+        "Separate experiments: 770 AIROGS images; 6,965 pooled clean images."
+      ],
+      "10": [
+        "",
+        "Sources: frozen expanded_20261113 release; reserved AIROGS test; robust screening audit.",
+        "10"
+      ],
+      "11": [
+        "03 · Review ranks borderline negatives. Workbench retakes use predicted detail gain; research retakes use screening benefit.",
+        "",
+        "Sources: frozen model configurations and training summaries. Detailed routing, guarantees and all v2 backup material remain in notes.",
+        "11"
+      ],
+      "12": [
+        "",
+        "Sources: reserved AIROGS replay; robust screening human-review-triage-summary.json.",
+        "12"
+      ],
+      "13": [
+        "",
+        "Source: robust screening audit; errors use frozen τ = 0.735071; no retakes in this comparison.",
+        "13"
+      ],
+      "14": [
+        "",
+        "Two-year planning estimates; regulatory amounts are planning allowances.",
+        "14",
+        "Listed costs: $360k; remaining allocation: $140k; total: $500k over two years."
+      ]
+    },
+    "notes_cleaned": [
+      1,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      11,
+      12,
+      13,
+      14
+    ]
+  },
+  "documentation_checks": {
+    "markdown_files_checked": 30,
+    "local_links_checked": 482,
+    "broken_links": [],
+    "bilingual_markdown_pdf_tex_complete": true,
+    "report_pdf_pages": {
+      "zh": 1,
+      "en": 1
+    },
+    "latex_layout_warnings": false
+  },
+  "visual_review": {
+    "slides_reviewed": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "zh_report_pages_reviewed": [
+      1
+    ],
+    "en_report_pages_reviewed": [
+      1
+    ],
+    "status": "passed"
+  },
+  "delivery_and_documents_complete": true
+}

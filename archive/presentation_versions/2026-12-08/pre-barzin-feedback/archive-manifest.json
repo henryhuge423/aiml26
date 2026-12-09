@@ -1,0 +1,17 @@
+{
+  "reason": "Preserve the reviewed deck before Barzin feedback",
+  "files": [
+    {
+      "path": "Group11_eye_finalpresentation.pdf",
+      "sha256": "df8896a8ccc8034711836a2b3d0851ac757f8dcdcc4e2db98f8021e86cf14a1e"
+    },
+    {
+      "path": "Group11_eye_finalpresentation.pptx",
+      "sha256": "218d6dbc8b1f1e7bedf06945910ebbc0434acfa7833c266a387d7ea76bcb39c5"
+    },
+    {
+      "path": "Group11_eye_pitch.pdf",
+      "sha256": "ce8871d16b5c6283e700d3363afb7c5d9dbf7cdecb6a31bc5e7e6277e263c73e"
+    }
+  ]
+}

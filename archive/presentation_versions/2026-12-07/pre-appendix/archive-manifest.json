@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-07",
+  "reason": "Preserve the final nine-slide deck before appending eight slides",
+  "files": [
+    {
+      "path": "Group11_eye_finalpresentation.pptx",
+      "sha256": "c2e0b65ddc5970b99313d70d9d4d4ba3aa42b1c9cc87017e9f974e022d90a8cb"
+    },
+    {
+      "path": "Group11_eye_finalpresentation.pdf",
+      "sha256": "4114fe9dc9e9308f1acced658d46b946c2fc67defc749da74f5cb205f0cee4fe"
+    }
+  ]
+}

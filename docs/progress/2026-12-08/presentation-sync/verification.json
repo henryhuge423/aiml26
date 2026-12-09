@@ -1,0 +1,122 @@
+{
+  "slides": 14,
+  "slide_show_start": 1,
+  "slide_show_end": 9,
+  "overflow": [],
+  "pdf_pages": 14,
+  "source_commit": "6342a63ead724cfcf1582545782c8c20e8194879",
+  "remote_pptx_adopted_byte_for_byte": true,
+  "speaker_note_text_preserved_on_all_slides": true,
+  "slide4_xml_and_all_media_preserved": true,
+  "package_relationships_valid": true,
+  "animation_shape_targets_valid": true,
+  "active_delivery_files": [
+    "Group11_eye_finalpresentation.pdf",
+    "Group11_eye_finalpresentation.pptx"
+  ],
+  "archived_file_hashes_verified": true,
+  "documentation_checks": {
+    "markdown_files": 56,
+    "local_links": 636,
+    "broken_links": []
+  },
+  "bilingual_markdown_pdf_tex_complete": true,
+  "progress_report_pdf_pages_reviewed": [
+    {
+      "path": "docs/progress/2026-12-07/presentation-appendix/appendix-guide.en.pdf",
+      "pages": 2
+    },
+    {
+      "path": "docs/progress/2026-12-07/presentation-appendix/appendix-guide.zh.pdf",
+      "pages": 2
+    },
+    {
+      "path": "docs/progress/2026-12-08/presentation-barzin/feedback-review.en.pdf",
+      "pages": 1
+    },
+    {
+      "path": "docs/progress/2026-12-08/presentation-barzin/feedback-review.zh.pdf",
+      "pages": 1
+    },
+    {
+      "path": "docs/progress/2026-12-08/presentation-budget/budget-review.en.pdf",
+      "pages": 1
+    },
+    {
+      "path": "docs/progress/2026-12-08/presentation-budget/budget-review.zh.pdf",
+      "pages": 1
+    },
+    {
+      "path": "docs/progress/2026-12-08/presentation-integration/integration-guide.en.pdf",
+      "pages": 2
+    },
+    {
+      "path": "docs/progress/2026-12-08/presentation-integration/integration-guide.zh.pdf",
+      "pages": 2
+    },
+    {
+      "path": "docs/progress/2026-12-08/presentation-layout/layout-review.en.pdf",
+      "pages": 2
+    },
+    {
+      "path": "docs/progress/2026-12-08/presentation-layout/layout-review.zh.pdf",
+      "pages": 1
+    },
+    {
+      "path": "docs/progress/2026-12-08/presentation-qa/qa-guide.en.pdf",
+      "pages": 1
+    },
+    {
+      "path": "docs/progress/2026-12-08/presentation-qa/qa-guide.zh.pdf",
+      "pages": 1
+    },
+    {
+      "path": "docs/progress/2026-12-08/presentation-sync/sync-review.en.pdf",
+      "pages": 1
+    },
+    {
+      "path": "docs/progress/2026-12-08/presentation-sync/sync-review.zh.pdf",
+      "pages": 1
+    }
+  ],
+  "visual_review": {
+    "slides_reviewed": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "report_pdf_pages_reviewed": 19,
+    "status": "passed"
+  },
+  "presentation_builder_syntax_valid": true,
+  "files": [
+    {
+      "path": "docs/presentation/Group11_eye_finalpresentation.pptx",
+      "sha256": "4809eb7cbc712680efd7a23ab73120ea30a8f29779d9df8bc516b9b0046502e8"
+    },
+    {
+      "path": "docs/presentation/Group11_eye_finalpresentation.pdf",
+      "sha256": "2260ba78253e4d315563606136e881188e1eb38f2bba361286673d4f61e2bc8e"
+    },
+    {
+      "path": "docs/progress/2026-12-08/presentation-sync/sync-review.zh.pdf",
+      "sha256": "8134be09ce05bc297f72a0d579ce3fca866d268d0484ce3af8816091b07f7f1e"
+    },
+    {
+      "path": "docs/progress/2026-12-08/presentation-sync/sync-review.en.pdf",
+      "sha256": "692bacda84ffd29242eeea540b1bc9a4b5f039deac70baea25c609b9205e75d2"
+    }
+  ],
+  "unchanged_local_progress_files_verified": 107
+}

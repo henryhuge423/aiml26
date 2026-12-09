@@ -1,0 +1,17 @@
+{
+  "reason": "Preserve the nine-slide original pitch plus four Q&A slides and the supplied v2 before integration.",
+  "files": [
+    {
+      "path": "Group11_eye_finalpresentation.pptx",
+      "sha256": "564f1b99a2f84446da99ee9f9e386c49ff39091830563ba8e3fea71bc8585d4d"
+    },
+    {
+      "path": "Group11_eye_revised_v2.pptx",
+      "sha256": "4560475547bab7e94b2ed5309f646ef07bf810e42a16bfa8d72da988f7f651e7"
+    },
+    {
+      "path": "Group11_eye_finalpresentation.pdf",
+      "sha256": "70ed680a827e88229654f1b887744147c2310928d207a33918cdfa33a2ef83c3"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "original_parts": 66,
+  "modified_package_parts": [
+    "[Content_Types].xml",
+    "ppt/_rels/presentation.xml.rels",
+    "ppt/presentation.xml"
+  ],
+  "all_original_slides_notes_media_timing_preserved": true,
+  "source_sha256": "c2e0b65ddc5970b99313d70d9d4d4ba3aa42b1c9cc87017e9f974e022d90a8cb",
+  "output_sha256": "3ebc48f1663101c6f86c4ceaf9969a2b0902f9730df8630f643e26bde9cab1a0",
+  "original_slides": 9,
+  "appendix_slides": 8,
+  "total_slides": 17,
+  "archive": "archive/presentation_versions/2026-12-07/pre-appendix/Group11_eye_finalpresentation.pptx",
+  "text_overflow": [],
+  "original_pdf_pages_pixel_identical": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "bilingual_notes": true,
+  "reviewed_appendix_slides": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+  ],
+  "guide_pdf_pages": {
+    "en": 2,
+    "zh": 2
+  },
+  "source_fingerprints": {
+    "data/prepared/expanded_20261113/release.json": "eb5cbd0705839b7f7e664a5bf3c6f5296edfa6eebdbdfa846aed4138c7d59bb0",
+    "runs/task_capture_test_20261201/evaluation-summary.json": "d03e11b625dfa9b59faa87842aca1089d860a9a3b9f94fda2156dc308d786149",
+    "runs/robust_certifiable_20261202/five-benchmark-audit.json": "d7596566b1698411554d5ec60b950e0e5afe42065a0cfd53291bad9c165b5094",
+    "runs/robust_certifiable_20261202/human-review-triage-summary.json": "55dc31d68b92da805289282bff106106b1b8b5c414ee2b5d049510a8d80ed49b",
+    "configs/robust_workbench_20261203/app-models.json": "12db77c323106b9742d387fa51b5eab3e7bd239ad8deaa231578a5a885de8384"
+  },
+  "delivered_pptx_sha256": "3ebc48f1663101c6f86c4ceaf9969a2b0902f9730df8630f643e26bde9cab1a0",
+  "delivered_pdf_sha256": "23bb3d7b0739ecca82cab66de16dc7e88d0d0ccb8482d7c794cbeb1d7469b7f4"
+}
