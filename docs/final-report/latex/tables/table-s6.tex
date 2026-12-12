@@ -1,0 +1,40 @@
+\Needspace{140pt}
+\begingroup\TableType
+\noindent\hypertarget{tables6}{}\textbf{Table S6} Simulated specialist review triage at 5\% and 10\% review workloads\par
+\begin{longtable}[l]{@{}P{30mm}P{38mm}R{24mm}R{24mm}R{22mm}P{18mm}@{}}
+\toprule
+\textbf{Cohort} & \textbf{Triage rule} & \textbf{Captured AI err} & \textbf{Rem.\ FN / FP} & \textbf{Sens / Spec} & \textbf{Reviews} \\
+\midrule
+\endfirsthead
+\multicolumn{6}{@{}l}{\textbf{Table S6} (continued)} \\
+\toprule
+\textbf{Cohort} & \textbf{Triage rule} & \textbf{Captured AI err} & \textbf{Rem.\ FN / FP} & \textbf{Sens / Spec} & \textbf{Reviews} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\bottomrule
+\endlastfoot
+Clean 6,965 & No review (AI alone) & 0 (0 / 0) & 463.0 / 262.0 & 84.8\% / 93.3\% & 0 (0\%) \\
+Clean 6,965 & Random & 40 (26 / 14) & 459.4 / 258.0 & 84.9\% / 93.4\% & 349 (5\%) \\
+Clean 6,965 & Gray-zone uncertainty & 154 (91 / 63) & 402.4 / 206.3 & 86.8\% / 94.7\% & 349 (5\%) \\
+Clean 6,965 & Uncertainty + disagreement & 158 (91 / 67) & 401.4 / 202.7 & 86.8\% / 94.8\% & 349 (5\%) \\
+Clean 6,965 & Borderline-negative priority & 176 (176 / 0) & 313.4 / 270.7 & 89.7\% / 93.1\% & 349 (5\%) \\
+Clean 6,965 & Random & 77 (49 / 28) & 460.4 / 253.4 & 84.9\% / 93.5\% & 697 (10\%) \\
+Clean 6,965 & Gray-zone uncertainty & 273 (162 / 111) & 366.4 / 164.1 & 88.0\% / 95.8\% & 697 (10\%) \\
+Clean 6,965 & Uncertainty + disagreement & 279 (165 / 114) & 362.1 / 161.5 & 88.1\% / 95.9\% & 697 (10\%) \\
+Clean 6,965 & Borderline-negative priority & 277 (277 / 0) & 227.6 / 283.0 & 92.5\% / 92.8\% & 697 (10\%) \\
+\midrule
+CoFe 5,213 (no mirror) & No review (AI alone) & 0 (0 / 0) & 624.0 / 304.0 & 73.9\% / 89.2\% & 0 (0\%) \\
+CoFe 5,213 (no mirror) & Random & --- & 587.7 / 293.2 & 75.5\% / 89.6\% & 522 (10\%) \\
+CoFe 5,213 (no mirror) & Gray-zone uncertainty & 225 (129 / 96) & 539.9 / 219.2 & 77.4\% / 92.2\% & 522 (10\%) \\
+CoFe 5,213 (no mirror) & Borderline-negative priority & 255 (255 / 0) & 407.2 / 317.4 & 83.0\% / 88.7\% & 522 (10\%) \\
+\midrule
+Haze 5,213 (no mirror) & No review (AI alone) & 0 (0 / 0) & 1,017.0 / 291.0 & 57.5\% / 89.7\% & 0 (0\%) \\
+Haze 5,213 (no mirror) & Random & --- & 944.7 / 281.2 & 60.5\% / 90.0\% & 522 (10\%) \\
+Haze 5,213 (no mirror) & Gray-zone uncertainty & 247 (157 / 90) & 909.8 / 210.5 & 62.0\% / 92.5\% & 522 (10\%) \\
+Haze 5,213 (no mirror) & Borderline-negative priority & 316 (316 / 0) & 748.4 / 301.3 & 68.7\% / 89.3\% & 522 (10\%) \\
+\end{longtable}
+\vspace{2pt}
+\noindent Simulated reader has 85\% sensitivity and 95\% specificity on reviewed images; operating threshold is $\tau_{95} = 0.735071$. Decimal FN and FP values are expected counts. Disagreement uses $|z_{\text{Stage 2}} - z_0|$ with $\lambda = 0.1$ selected on validation.
+\par\endgroup

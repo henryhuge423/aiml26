@@ -1,0 +1,9 @@
+# Figure S3. Robust reader and real same-eye consistency
+
+**a.** First-capture screening errors on 6,965 clean evaluation photographs and on 6,217 photographs replayed under CoFe or CoFe with added ArcNet cataract-like haze. The three models share the validation-derived cutoff of 0.735071. The Stage 2 comparisons use the field-adaptive variants. Solid fills show missed cases and hatching shows false positives. On clean photographs, paired-degradation Stage 2 achieved 84.8% sensitivity and 93.3% specificity at the shared cutoff. Sweeping the threshold on the same evaluation cohort yielded 81.0% sensitivity at 95% specificity.
+
+**b.** Error-rate differences and paired 95% intervals for paired-degradation Stage 2 minus Robust-B0 (circles) or clean-trained Stage 2 (squares). Compared with Robust-B0, paired-degradation Stage 2 made 149, 152, and 214 fewer errors on clean, CoFe, and CoFe plus ArcNet images, respectively. The corresponding intervals are −2.75 to −1.56, −3.22 to −1.67, and −4.34 to −2.50 percentage points (pp).
+
+**c.** Screening-call flips across the two photos of the same eye in each HRF and Real Fundus pair. Stage 2 comparisons use the full-frame ResGlobal variants. At the validation cutoff, Robust-B0 and paired-degradation Stage 2 both flip six of 18 HRF pairs. The corresponding Real Fundus counts are two and six among 120 pairs. At a separate cutoff of 0.50, the two models flip four and two HRF pairs and ten and 15 Real Fundus pairs, respectively. Bar heights give flip rates and the labels give counts. A flip means the two photographs straddle the same screening cutoff.
+
+[Benchmark records and paired comparisons](../../runs/robust_certifiable_20261202/five-benchmark-audit.json) · [Evaluation implementation](../../tools/evaluate_robust_certifiable_20261202.py) · [Project audit](../progress/2026-12-02/robust-stage2-audit/robust-audit.en.md)

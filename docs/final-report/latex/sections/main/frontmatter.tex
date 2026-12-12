@@ -1,0 +1,36 @@
+\begingroup
+\setlength{\parindent}{0pt}
+{\raggedright\sffamily\fontsize{18}{22}\selectfont\bfseries GlauCoDoc: Diagnosis-Guided Retakes and Review Triage for Fundus-Based Glaucoma Screening\par}
+\vspace{8pt}
+{\raggedright\sffamily\fontsize{10.5}{13}\selectfont Xinhao Jin\textsuperscript{1}, Zihan Fan\textsuperscript{1}, Zheng Jian\textsuperscript{1}, Barzin Badiee\textsuperscript{1*}\par}
+\vspace{3pt}
+{\raggedright\sffamily\fontsize{8.5}{10.5}\selectfont\textsuperscript{1}Department of Biomedical Engineering, Johns Hopkins University, Baltimore, MD, USA.\par}
+\vspace{5pt}
+{\raggedright\sffamily\fontsize{8.5}{10.5}\selectfont
+\textbf{\textsuperscript{*}Correspondence:}\\
+Barzin Badiee\\
+Department of Biomedical Engineering, Johns Hopkins University\\
+3400 N Charles St, Baltimore, MD 21218\par}
+\vspace{8pt}
+\setlength{\fboxsep}{8pt}
+\setlength{\fboxrule}{0.5pt}
+\noindent\fcolorbox{black!25}{black!3}{%
+\begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
+\sffamily\fontsize{9}{11.2}\selectfont
+\setlength{\parskip}{4pt plus 0.5pt}
+\setlength{\parindent}{0pt}
+{\bfseries\fontsize{10}{12}\selectfont Abstract\par}
+\vspace{3pt}
+\textbf{Background:} Glaucoma is a leading cause of irreversible blindness. Over half of cases go undetected on average in each world region. In low- and middle-income countries, specialist capacity is limited. Non-mydriatic photographs can be poor, and clinic throughput limits retakes. Existing capture-feedback tools optimize image quality rather than the screening decision. We asked whether, under a fixed retake budget, choosing camera adjustments (refocus, exposure, reframing) by expected diagnostic gain rather than expected image-detail gain reduces screening errors. We also tested targeted specialist review at a fixed workload.
+
+\textbf{Methods:} We developed GlauCoDoc, an offline capture-guided and triage framework. We used de-identified public fundus datasets from 18 sources with group-level splitting. Retakes were simulated because the datasets lacked action-labelled retake sequences. Diagnostic prioritization ranked actions by predicted Brier Loss, whereas image detail prioritization ranked actions by predicted gain in local structural similarity at the optic disc. Policies were compared at matched retake budgets on 770 held-out AIROGS-Light photographs and 6,217 photographs from 18 sources under partial optical recovery and persistent cataract-like haze. Specialist review of 10\% of eyes was simulated. We computed paired confidence intervals by cluster bootstrap.
+
+\textbf{Results:} At a budget of 462 retakes (0.6 per eye), the diagnostic-gain approach had a lower error count than the image detail-gain approach (108 vs 144 errors; paired difference −36; 95\% CI −53 to −20). Overall, 44 missed cases were avoided at the cost of 8 additional false positives. Under partial recovery across 18 sources, errors decreased by 51 (−0.82 percentage points; 95\% CI −1.23 to −0.42). Under persistent haze, there is no noticeable benefit. Lastly, upon review of 10\% of eyes with borderline-negative scores, simulated sensitivity increased from 84.8\% to 92.5\%.
+
+\textbf{Conclusions:} Prioritizing retakes based on predicted diagnostic value over image quality alone could decrease missed glaucoma cases at a given capture budget, with prioritized specialist review decreasing these further. As an offline tool using existing hardware, it may suit settings with limited specialists. However, results come from simulated retakes, so prospective clinical studies are needed.
+
+\textbf{Keywords:} Glaucoma screening, fundus photography, retake guidance, image quality, diagnostic gain, optic disc, deep learning, specialist review triage
+\end{minipage}%
+}\par
+\vspace{8pt}
+\endgroup

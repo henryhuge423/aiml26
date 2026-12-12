@@ -1,0 +1,12 @@
+# Figure S5. Cohort roles and source composition
+
+**a. Cohort partitioning.** Known association groups link related photographs before partitioning. These groups account for documented patient and fellow-eye links, duplicate and cross-release links, and shared source photographs for simulated variants. The AIROGS-Light policy cohort comprises 767 photographs from the original disease-model validation partition, with 536 for policy fitting and 231 for selection. The 773-image development partition supports the budget and stopping analyses. The reserved 770-image test (385 referable, 385 nonreferable) supports the held-out policy comparison. The 1,882-image cross-source policy cohort from seven sources comprises 1,318 fitting and 564 selection photographs. The cross-source evaluation comprises 6,217 photographs in 5,339 known groups. Purple and light blue show fitting and selection proportions. The orange segment marks the third-party mirror. Audits found zero known association-group crossings among the three AIROGS-Light partitions and zero between the cross-source policy and evaluation cohorts. The two evaluations share 768 reserved AIROGS-Light photographs.
+
+**b. Cross-source composition.** The 18 cross-source evaluation sources contribute 2,689 source-positive and 3,528 source-negative photographs, shown in blue and teal. Source label definitions include referable glaucoma in AIROGS, glaucoma diagnoses and glaucomatous optic neuropathy. These counts describe a retrospective benchmark assembly. The third-party G1020 mirror contributes 1,004 photographs. The sensitivity analysis excludes that source and retains 5,213 photographs.
+
+## Provenance
+
+- [AIROGS policy cohort and selection split](../../runs/task_capture_20261201/training-summary.json) · [Development stopping run](../../runs/task_capture_20261201/evaluation-summary.json) · [Reserved-test verification](../../runs/task_capture_test_20261201/verification.json)
+- [Cross-source cohort manifest](../../runs/publication_acquisition_20261201/cohort-summary.json) · [Role and label definitions by source](../../runs/multiview_acquisition_20261202/dataset-roles.csv) · [Cross-source internal selection](../../runs/publication_acquisition_20261201/selection-summary.json) · [Evaluation and group counts](../../runs/publication_acquisition_20261201/evaluation-summary.json) · [Cross-source overlap audit](../../runs/publication_acquisition_20261201/verification.json)
+
+Run `python figure-s5.py` with Matplotlib to regenerate the editable SVG, PDF and 300 dpi PNG.

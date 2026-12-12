@@ -372,3 +372,13 @@ runs/robust_certifiable_20261202/resdisc/*
 !runs/robust_certifiable_20261202/resdisc/*curve.json
 
 .DS_Store
+
+# Course drafts, private Overleaf checkout and upload files with author contact details
+/1211report-tmp/
+/docs/final-report/overleaf/
+/docs/final-report/submission/
+!/docs/final-report/latex/figures/**/*.pdf
+!/docs/final-report/Group11_eye_report*.pdf
+!/docs/paper-figures/*.pdf
+!/docs/paper-figures/table-*.docx
+!/docs/paper-figures/eye-sentinel-figure-assets.zip

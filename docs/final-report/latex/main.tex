@@ -1,0 +1,94 @@
+% GlauCoDoc layout proof. Springer Nature class v3.1 (December 2024).
+% Based on the current manuscript draft. Figure and literature references are synchronized.
+\RequirePackage{fix-cm}
+\documentclass[pdflatex,sn-vancouver-num]{sn-jnl}
+\pdfminorversion=7
+\geometry{reset,a4paper,left=20mm,right=20mm,top=23mm,bottom=22mm,headheight=12pt,headsep=5mm}
+\usepackage[T1]{fontenc}
+\usepackage{tgtermes,tgheros}
+\usepackage{amsmath,graphicx,booktabs,longtable,array,xcolor}
+\DeclareFontFamily{OMX}{cmex}{}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<->cmex10}{}
+\usepackage{multicol,fancyhdr,zref-totpages,microtype,needspace}
+\usepackage{xurl}
+\DeclareUnicodeCharacter{1E63}{\d{s}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{0394}{\ensuremath{\Delta}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C4}{\ensuremath{\tau}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\ne}}
+\DeclareUnicodeCharacter{202F}{\,}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareRobustCommand{\st}[1]{#1}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\hypersetup{pdftitle={GlauCoDoc: Diagnosis-Guided Retakes and Review Triage for Fundus-Based Glaucoma Screening},pdfauthor={Xinhao Jin, Zihan Fan, Zheng Jian, Barzin Badiee},pdfsubject={Group 11 final report},linkcolor=blue!45!black,urlcolor=blue!45!black}
+\setlength{\columnsep}{5mm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 0.5pt}
+\setlength{\emergencystretch}{1.2em}
+\setlength{\multicolsep}{7pt plus 1pt minus 1pt}
+\setlength{\dbltextfloatsep}{10pt plus 2pt minus 2pt}
+\raggedbottom
+\raggedcolumns
+
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}{11pt plus 2pt}{4pt}{\sffamily\bfseries\fontsize{11}{13}\selectfont}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}{8pt plus 2pt}{3pt}{\sffamily\bfseries\fontsize{9.5}{11.4}\selectfont}}
+\makeatother
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\fontsize{8}{9}\selectfont GlauCoDoc}
+\fancyhead[R]{\sffamily\fontsize{8}{9}\selectfont Page \thepage\ of \ztotpages}
+\renewcommand{\headrulewidth}{0pt}
+
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\newcommand{\TableType}{%
+  \sffamily\fontsize{8.5}{10.7}\selectfont
+  \setlength{\tabcolsep}{1.2mm}\setlength{\LTleft}{0pt}\setlength{\LTright}{0pt}%
+  \setlength{\LTpre}{3pt}\setlength{\LTpost}{0pt}\renewcommand{\arraystretch}{1.12}%
+}
+\newcommand{\LongTableType}{\fontsize{9}{11.3}\selectfont\renewcommand{\arraystretch}{1.22}}
+\newenvironment{PlacedWide}{\par\noindent\begin{minipage}{\textwidth}}{\end{minipage}\par}
+\newcommand{\PlacedFigure}[4]{%
+  \par\vbox to 0pt{\hbox{\hypertarget{fig#1}{}}\vss}%
+  \noindent\includegraphics[width=\linewidth]{#2}\par
+  \vspace{2pt}%
+  {\sffamily\fontsize{8.5}{10.6}\selectfont\noindent\textbf{Fig. \MakeUppercase{#1}}\enspace\textbf{#3.} #4\par}%
+}
+
+\usepackage{xstring}
+\let\localjump\hyperlink
+\renewcommand{\hyperlink}[2]{\IfBeginWith{#1}{figs}{#2}{\localjump{#1}{#2}}}
+\begin{document}
+\input{sections/main/cover}
+\input{sections/main/frontmatter}%
+\begin{multicols}{2}
+
+
+\input{sections/main/introduction}%
+
+\input{sections/main/methods}%
+
+\input{sections/main/results}%
+
+\input{sections/main/discussion}%
+
+\input{sections/main/conclusion}%
+
+\input{sections/main/declarations}%
+
+\input{sections/main/references}%
+
+\end{multicols}
+
+\clearpage
+\input{tables/table-02}%
+
+\end{document}

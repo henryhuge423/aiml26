@@ -1,0 +1,32 @@
+\begin{table*}[t!]
+\begingroup\TableType
+\noindent\hypertarget{table1}{}\textbf{Table 1} Study cohorts and data roles\par
+\begin{tabular}{@{}P{35mm}P{33mm}R{12mm}P{82mm}@{}}
+\toprule
+\textbf{Dataset} & \textbf{Partition} & \textbf{n} & \textbf{Role} \\
+\midrule
+
+\addlinespace[2pt]\multicolumn{4}{@{}l@{}}{\textbf{Disc localization and local image quality}} \\*
+Chákṣu & Fitting & 414 & Expert disc contours, regional SSIM and action prioritization fitting \\
+Chákṣu & Held-out selection & 103 & Segmenter selection and local detail replay \\
+Chákṣu & Geometric evaluation & 229 & Disc crop containment and coverage across three camera types \\
+\addlinespace[2pt]\multicolumn{4}{@{}l@{}}{\textbf{Controlled acquisition}} \\*
+AIROGS-Light & Policy cohort & 767 & 536 for fitting and 231 for model selection \\
+AIROGS-Light & Development & 773 & Budget and cost-based stopping analysis \\
+AIROGS-Light & Reserved test & 770 & 385 referable and 385 nonreferable \\
+\addlinespace[2pt]\multicolumn{4}{@{}l@{}}{\textbf{Acquisition with partial optical recovery}} \\*
+Cross-source & Policy cohort & 1,882 & Seven sources, with 1,318 for fitting and 564 for model selection \\
+Cross-source & Evaluation & 6,217 & 18 sources, 2,689 source-label positives and 5,339 association groups \\
+\addlinespace[2pt]\multicolumn{4}{@{}l@{}}{\textbf{Robust screening reader}} \\*
+Pooled datasets & Fitting & 15,480 & Model fitting across 15 sources \\
+Pooled datasets & Validation & 2,046 & Checkpoint selection \\
+Pooled datasets & Clean evaluation & 6,965 & Screening evaluation across 17 sources \\
+\addlinespace[2pt]\multicolumn{4}{@{}l@{}}{\textbf{Archived same-eye pairs}} \\*
+Real Fundus & Quality pairs & 120 & Reader consistency on all pairs. Image selection on a held-out subset of 60 pairs \\
+HRF & Quality pairs & 18 & Image selection and reader consistency \\
+\bottomrule
+\end{tabular}\par
+\vspace{4pt}
+\noindent Here, the count we calculated usually means the count of images, but in the last part, it means the paired images from the same eye. In cross-source evaluation, we used 768 images from the AIROGS-Light dataset. After deleting 1004 images from the third-party G1020 mirror, there are still 5213 images. Disease labels directly used definitions from those initial datasets. HRF is the brief name of High-Resolution Fundus Image Database, and SSIM means structural similarity index.
+\par\endgroup
+\end{table*}

@@ -1,0 +1,35 @@
+\Needspace{140pt}
+\begingroup\TableType
+\noindent\hypertarget{tables5}{}\textbf{Table S5} Two-stage classifier benchmarks and archived same-eye pair consistency\par
+\begin{longtable}[l]{@{}P{33mm}P{24mm}R{26mm}R{24mm}R{25mm}P{24mm}@{}}
+\toprule
+\textbf{Cohort and threshold} & \textbf{Model} & \textbf{Errors / flips} & \textbf{Brier / Prob MAE} & \textbf{AUROC / Logit MAE} & \textbf{Other metric} \\
+\midrule
+\endfirsthead
+\multicolumn{6}{@{}l}{\textbf{Table S5} (continued)} \\
+\toprule
+\textbf{Cohort and threshold} & \textbf{Model} & \textbf{Errors / flips} & \textbf{Brier / Prob MAE} & \textbf{AUROC / Logit MAE} & \textbf{Other metric} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\bottomrule
+\endlastfoot
+\addlinespace[2pt]\multicolumn{6}{@{}l@{}}{\textbf{A. Large-scale screening benchmarks (320 $\times$ 320 full-frame input, zero retakes)}} \\*
+Clean 6,965 @ 0.50 & B0 / Clean / Paired & 894 / 751 / 716 & .0940/.0890/.0786 & .9490/.9585/.9614 & S95: 72.6/80.1/81.0\% \\
+Clean 6,965 @ $\tau_{95}$ & B0 / Clean / Paired & 874 / 738 / 725 & .0940/.0890/.0786 & .9490/.9585/.9614 & Paired: 463 FN, 262 FP \\
+CoFe 6,217 @ $\tau_{95}$ & B0 / Clean / Paired & 1,412/1,306/1,260 & .1623/.1771/.1576 & .8535/.8618/.8675 & Paired: 892 FN, 368 FP \\
+CoFe 5,213 @ $\tau_{95}$ & B0 / Clean / Paired & 1,077 / 974 / 928 & .1371/.1514/.1303 & .8946/.9034/.9098 & S95: 53.7/57.6/59.4\% \\
+CoFe+haze 6,217 @ 0.50 & B0 / Clean / Paired & 1,734/1,661/1,556 & .1920/.2244/.1826 & .7932/.8032/.8208 & Paired: 964 FN, 592 FP \\
+CoFe+haze 6,217 @ $\tau_{95}$ & B0 / Clean / Paired & 1,848/1,701/1,634 & .1920/.2244/.1826 & .7932/.8032/.8208 & Paired: 1,283 FN, 351 FP \\
+\addlinespace[2pt]\multicolumn{6}{@{}l@{}}{\textbf{B. Archived same-eye pair consistency (Prob MAE, Logit MAE, flips at 0.50 and $\tau_{95}$, Spearman $\rho$)}} \\*
+HRF (18 pairs) & Robust-B0 & 4 (22.2\%) @ 0.50 & 0.2368 & 2.045 & 6 (33.3\%) @ $\tau_{95}$; $\rho$=0.611 \\
+HRF (18 pairs) & Clean Stage 2 & 7 (38.9\%) @ 0.50 & 0.2949 & 3.488 & 6 (33.3\%) @ $\tau_{95}$; $\rho$=0.612 \\
+HRF (18 pairs) & Paired Stage 2 & 2 (11.1\%) @ 0.50 & 0.2141 & 2.019 & 6 (33.3\%) @ $\tau_{95}$; $\rho$=0.631 \\
+Real Fundus (120 pairs) & Robust-B0 & 10 (8.3\%) @ 0.50 & 0.1323 & 3.945 & 2 (1.7\%) @ $\tau_{95}$; $\rho$=0.665 \\
+Real Fundus (120 pairs) & Clean Stage 2 & 7 (5.8\%) @ 0.50 & 0.0757 & 4.301 & 5 (4.2\%) @ $\tau_{95}$; $\rho$=0.658 \\
+Real Fundus (120 pairs) & Paired Stage 2 & 15 (12.5\%) @ 0.50 & 0.1435 & 3.968 & 6 (5.0\%) @ $\tau_{95}$; $\rho$=0.667 \\
+\end{longtable}
+\vspace{2pt}
+\noindent Panel A compares Robust-B0 (B0), clean-trained Stage 2 (Clean), and paired-degradation Stage 2 (Paired); CoFe 5,213 excludes the G1020 mirror; S95, sensitivity at 95\% specificity. Panel B lists decision flips, probability MAE, logit MAE, and Spearman $\rho$ across paired photos at $\tau_{95} = 0.735071$.
+\par\endgroup

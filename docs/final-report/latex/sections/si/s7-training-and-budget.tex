@@ -1,0 +1,8 @@
+\par\vbox to 0pt{\hbox{\hypertarget{sis7}{}}\vss}\nobreak
+\subsection*{Section S7. Hyperparameters, compute timing, and two-year budget}
+
+\hyperlink{tables7}{Table~S7}A lists all selected checkpoints, training settings, thresholds, and runtime numbers, and \hyperlink{tables7}{Table~S7}B breaks down our two-year planning budget. The 102.6~ms CPU timing (2.7~ms on GPU) covers only the two-stage classifier, not image capture, disc localization, or startup, so other clinic computers will need direct timing tests. If remote specialists only review the 10\% triage queue and image files have equal size, upload volume drops by about 90\% (around 80.8~MB instead of 807.7~MB per 500-patient camp, depending on local compression).
+
+\textbf{Software.} The code archive lists dependencies in \texttt{requirements.txt}. These include \href{https://pytorch.org/}{PyTorch} and \href{https://pytorch.org/vision/}{TorchVision} for modeling, \href{https://scikit-learn.org/}{scikit-learn} for regression, \href{https://python-pillow.org/}{Pillow} and \href{https://opencv.org/}{OpenCV} for imaging, \href{https://numpy.org/}{NumPy}, \href{https://pandas.pydata.org/}{pandas} and \href{https://scipy.org/}{SciPy} for analysis, and \href{https://fastapi.tiangolo.com/}{FastAPI} and \href{https://www.uvicorn.org/}{Uvicorn} for the local workbench.
+
+\input{tables/table-s7}%

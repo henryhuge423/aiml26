@@ -1,0 +1,42 @@
+\begingroup\TableType
+\noindent\hypertarget{tables1}{}\textbf{Table S1} Source inventory, partition counts, and original label definitions\par
+\begin{longtable}[l]{@{}P{31mm}R{11mm}R{10mm}R{14mm}R{14mm}R{28mm}P{46mm}@{}}
+\toprule
+\textbf{Source} & \textbf{Train} & \textbf{Val} & \textbf{Clean eval} & \textbf{Policy} & \textbf{Cross-src (+ / -)} & \textbf{Original label definition} \\
+\midrule
+\endfirsthead
+\multicolumn{7}{@{}l}{\textbf{Table S1} (continued)} \\
+\toprule
+\textbf{Source} & \textbf{Train} & \textbf{Val} & \textbf{Clean eval} & \textbf{Policy} & \textbf{Cross-src (+ / -)} & \textbf{Original label definition} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\bottomrule
+\endlastfoot
+ACRIMA & 0 & 0 & 705 & 0 & 705 (396 / 309) & Folder glaucoma vs.\ normal \\
+AIROGS-Light & 7,198 & 767 & 1,543 & 767 & 768 (384 / 384) & Referable glaucoma \\
+AIROGS orig.\ RG & 3 & 0 & 0 & 0 & 0 & Original referable glaucoma \\
+BEH & 200 & 33 & 100 & 33 & 67 (17 / 50) & Clinical glaucoma diagnosis \\
+Chákṣu & 517 & 86 & 258 & 0 & 0 & Clinical diagnosis + disc contours \\
+CRFO & 43 & 6 & 18 & 0 & 13 (8 / 5) & Clinical glaucoma diagnosis \\
+FIVES & 176 & 27 & 181 & 27 & 145 (71 / 74) & Clinical glaucoma diagnosis \\
+Fundus-AVSeg & 21 & 3 & 18 & 0 & 15 (6 / 9) & Clinical glaucoma diagnosis \\
+G1020 mirror & 0 & 0 & 0 & 0 & 1,004 (295 / 709) & Third-party mirror binary label \\
+GRAPE & 317 & 58 & 143 & 0 & 108 (108 / 0) & Clinical glaucoma diagnosis \\
+HRF & 16 & 4 & 10 & 0 & 6 (3 / 3) & Clinical glaucoma diagnosis \\
+HYGD & 0 & 0 & 737 & 0 & 737 (540 / 197) & Glaucomatous optic neuropathy \\
+Kaggle Eye Diseases & 955 & 144 & 275 & 144 & 133 (85 / 48) & Folder glaucoma vs.\ normal \\
+KEH & 918 & 153 & 458 & 153 & 305 (149 / 156) & Clinical glaucoma diagnosis \\
+LAG & 2,887 & 481 & 1,444 & 481 & 963 (338 / 625) & Clinical diagnosis (CVPR 2019) \\
+LES-AV & 14 & 2 & 6 & 0 & 4 (2 / 2) & Clinical glaucoma diagnosis \\
+MSHF & 30 & 5 & 14 & 0 & 9 (9 / 0) & Clinical glaucoma diagnosis \\
+ODIR-5K & 2,185 & 277 & 635 & 277 & 330 (19 / 311) & Eye-level clinical keyword label \\
+PAPILA & 0 & 0 & 420 & 0 & 420 (87 / 333) & Clinical glaucoma diagnosis \\
+RIM-ONE DL & 0 & 0 & 0 & 0 & 485 (172 / 313) & Publisher glaucoma diagnosis \\
+\midrule
+\textbf{Total} & \textbf{15,480} & \textbf{2,046} & \textbf{6,965} & \textbf{1,882} & \textbf{6,217 (2,689 / 3,528)} & \textbf{18 cross-source test cohorts} \\
+\end{longtable}
+\vspace{2pt}
+\noindent Clean eval combines the development (2,053 photos) and original test (4,912 photos) splits across 17 sources (3,042 positive, 3,923 negative). Policy train (1,882 photos from 7 sources: 752 positive, 1,130 negative) comes from the original validation split. Dropping the 1,004-image G1020 third-party mirror leaves 5,213 cross-source test photos. Separately, 120 Real Fundus pairs and 18 HRF defocus pairs provided archived same-eye pairs, and 100 FunPiQ annotations on EyeQ trained the pixel-quality model.
+\par\endgroup

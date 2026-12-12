@@ -1,0 +1,31 @@
+\begingroup\TableType
+\noindent\hypertarget{tables2}{}\textbf{Table S2} Optic-disc localization across cameras and Chákṣu local SSIM replay\par
+\begin{longtable}[l]{@{}P{38mm}P{36mm}R{19mm}R{30mm}P{35mm}@{}}
+\toprule
+\textbf{Evaluation component} & \textbf{Subgroup or budget} & \textbf{Baseline} & \textbf{GlauCoDoc} & \textbf{Additional metric or note} \\
+\midrule
+\endfirsthead
+\multicolumn{5}{@{}l}{\textbf{Table S2} (continued)} \\
+\toprule
+\textbf{Evaluation component} & \textbf{Subgroup or budget} & \textbf{Baseline} & \textbf{GlauCoDoc} & \textbf{Additional metric or note} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\bottomrule
+\endlastfoot
+\addlinespace[2pt]\multicolumn{5}{@{}l@{}}{\textbf{A. Chákṣu optic-disc localization (103-image validation and 229-image geometric test)}} \\*
+Validation soft Dice (103 photos) & Epoch 30 $\rightarrow$ epoch 29 & 0.9633 & 0.9667 & Selected epoch 29 checkpoint \\
+Valid crops, Bosch (39 photos) & Regression $\rightarrow$ segmentation & 32 (82.1\%) & 39 (100.0\%) & All within frame \\
+Valid crops, Forus (24 photos) & Regression $\rightarrow$ segmentation & 16 (66.7\%) & 24 (100.0\%) & All within frame \\
+Valid crops, Remidio (166 photos) & Regression $\rightarrow$ segmentation & 121 (72.9\%) & 158 (95.2\%) & 8 boundary-clipped crops \\
+Valid crops, total (229 photos) & Regression $\rightarrow$ segmentation & 169 (73.8\%) & 221 (96.5\%) & 90th-pct center error 0.8278 $\rightarrow$ 0.0263 \\
+\addlinespace[2pt]\multicolumn{5}{@{}l@{}}{\textbf{B. Chákṣu local SSIM replay (103 held-out photos, 1,236 scenarios; initial SSIM 58.04)}} \\*
+Low-quality refocus & 371 / 742 / 1,113 retakes & --- & 58.83 / 59.90 / 62.46 & Mean local SSIM (0--100) \\
+Defect matching & 371 / 742 / 1,113 retakes & --- & 67.23 / 75.45 / 76.32 & Mean local SSIM \\
+Image detail prioritization & 371 / 742 / 1,113 retakes & --- & 72.14 / 81.27 / 86.23 & +4.91, +5.82, +9.91 vs.\ defect matching \\
+Realized-gain oracle & 371 / 742 / 1,113 retakes & --- & 72.78 / 81.99 / 86.96 & Upper bound from realized SSIM gain \\
+\end{longtable}
+\vspace{2pt}
+\noindent Paired 95\% confidence intervals for image detail prioritization minus defect matching on Chákṣu are +4.91 (+3.77 to +6.07) at 371 retakes and +5.82 (+5.02 to +6.60) at 742 retakes. SSIM, structural similarity index.
+\par\endgroup

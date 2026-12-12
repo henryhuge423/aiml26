@@ -4,6 +4,15 @@
 
 脚本按实验日期命名并保持原路径，以维护训练指纹与历史引用。公共计算实现位于 [training/](../training/README.md)；本目录提供数据准备、训练、评测、核验、绘图报告及演示打包的命令行入口。命令均从仓库根目录执行。
 
+## 推送论文到 Overleaf
+
+在 `docs/final-report/overleaf` 中提交 LaTeX 和图表改动，再从 `team_project` 运行以下命令。脚本读取本地 `.secrets/overleaf.token`，通过 Git 将 `main` 推送到 [GlauCoDoc – Group 11 Final Report](https://www.overleaf.com/project/6b1ba6d693403a8d083172d1)。远端有并行改动时，先拉取并核对，再重新推送。
+
+```powershell
+.\tools\push_overleaf.ps1 -DryRun  # 检查认证和可推送状态
+.\tools\push_overleaf.ps1          # 推送已提交的改动
+```
+
 ## 最终三阶段方案（2026 年 12 月 1–6 日）
 
 | 模块 | 主要脚本入口 | 运行手册 |

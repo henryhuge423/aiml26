@@ -1,0 +1,42 @@
+\Needspace{150pt}
+\begingroup\TableType
+\noindent\hypertarget{tables7}{}\textbf{Table S7} Hyperparameters, selected checkpoints, and two-year implementation budget estimate\par
+\begin{longtable}[l]{@{}P{36mm}P{40mm}P{86mm}@{}}
+\toprule
+\textbf{Component / budget item} & \textbf{Setting or category} & \textbf{Specification or estimated cost (USD)} \\
+\midrule
+\endfirsthead
+\multicolumn{3}{@{}l}{\textbf{Table S7} (continued)} \\
+\toprule
+\textbf{Component / budget item} & \textbf{Setting or category} & \textbf{Specification or estimated cost (USD)} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\bottomrule
+\endlastfoot
+\addlinespace[2pt]\multicolumn{3}{@{}l@{}}{\textbf{A. Model hyperparameters, selected checkpoints, and thresholds}} \\*
+SegmentedDiscLocator & EfficientNet-B0 + decoder, 224 px & AdamW lr $2 \times 10^{-4}$, batch 8, 30 epochs (1,560 updates); epoch 29 selected (val soft Dice 0.9667) \\
+Frozen policy classifier & EfficientNet-B0, 320 px & Seed 20261115, checkpoint update 2,400; $\tau = 0.599103$ (95th pct of 767 AIROGS val negatives) \\
+Local SSIM regressors & Histogram GBDT (scikit-learn) & 6 models (3 current SSIM, 3 action gain), 150 iterations; 414 Chákṣu photos $\times$ 12 states \\
+AIROGS policy regressors & Histogram GBDT (scikit-learn) & 150 iterations, 85\% row subsampling; 6 configs $\times$ 3 actions $\times$ 3 seeds (54 heads; 9 averaged) \\
+AcquisitionValueNet & MLP ($d \to 256 \to 128 \to 10$) & LayerNorm, SiLU, dropout 0.1, $\gamma = 0.9$; update 200 selected on 564 val photos, 3-seed average \\
+Auxiliary pixel quality & FunPiQ annotations on EyeQ & 100 EyeQ photos; epoch 9 selected (mIoU 0.563 on 30-image holdout) \\
+Workbench Stage 1 & Robust-B0, 320 px & Validation-selected update +600 of 1,200 additional updates; 1,280-dim embedding \\
+Workbench Stage 2 & Bounded-residual ResNet-50 & $\alpha_{\max} = 2.5$, consistency wt 0.25, $\Delta^2$ penalty 0.015; update 1,000 selected; $\tau_{95} = 0.735071$, $\tau_{90} = 0.406604$ \\
+Inference runtime & Tested desktop CPU (4 threads) & 102.6 ms/eye for B0 + ResNet-50 (2.7 ms GPU); excludes capture, localization, and cold start \\
+Bootstrap inference & Association-group bootstrap & 2,000 resamples grouped by cluster; 2.5th--97.5th percentiles for 95\% CIs \\
+\addlinespace[2pt]\multicolumn{3}{@{}l@{}}{\textbf{B. Two-year implementation and regulatory planning budget (USD)}} \\*
+Engineering staff & Two part-time engineers & 200,000 \\
+Imaging hardware & Fundus cameras & 48,000 \\
+Regulatory submission & FDA 510(k) and consultant & 40,000 \\
+Field operations & Site travel & 30,000 \\
+Regulatory registration & FDA registration & 22,000 \\
+Clinic onboarding & Technician training & 20,000 \\
+Subtotal & Six listed items & 360,000 \\
+Contingency reserve & New or unexpected costs & 140,000 \\
+\textbf{Two-year total} & \textbf{Planned two-year budget} & \textbf{500,000} \\
+\end{longtable}
+\vspace{2pt}
+\noindent Panel B lists two-year planning estimates using existing clinic fundus cameras and a regular desktop PC running offline inference; regulatory amounts are initial estimates and were not independently re-quoted.
+\par\endgroup

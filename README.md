@@ -1,5 +1,7 @@
 # Eye Sentinel
 
+[GlauCoDoc final report and submission checklist](docs/final-report/README.md)
+
 English | [中文](README_ZH.md)
 
 **Group 11:** Xinhao Jin · Zihan Fan · Jax Jian · Barzin Badiee

@@ -1,0 +1,94 @@
+\section*{2 Methods}
+
+\subsection*{2.1 Study overview and datasets}
+
+We have three steps to study in glaucoma screening using public fundus datasets: retake decision, glaucoma detection, and cases selection for specialist review. We compared two retake strategies under the same retake budgets: selecting adjustments for improving image by image detail or glaucoma prediction. We also evaluated a glaucoma classifier trained on original and degraded images, and compared strategies for choosing images for specialist review at the same review workload. \hyperlink{fig1}{Fig.~1} presents the study framework and the offline prototype.
+
+All experiments made use of de-identified images obtained from existing public retinal datasets. There was no patient recruitment, and no new image acquisition was necessary. In total 18 different sources of disease-labelled fundus images were utilised throughout the project, for tasks including model training and testing, and for the creation and evaluation of the decision policy. Additional data, including datasets with optic-disc outlines, image quality labels, and authentic same-eye pairs were employed for various individual experiments \citep{airogs,chaksu,realfundus,hrf} (\hyperlink{figs5}{Fig.~S5}). The datasets retained their original disease labelling, such as referable glaucoma in the AIROGS benchmark \citep{airogs}, clinical glaucoma diagnoses in the multi-hospital datasets, and glaucomatous optic neuropathy in the clinical ophthalmology cohorts. \hyperlink{table1}{Table~1} lists the datasets, sample sizes, and their roles in each experiment. Supplementary Information provides the source inventory and split checks (Table~S1), local quality tests (Table~S2), policy comparisons (Tables~S3 and S4), classifier and review results (Tables~S5 and S6), and training settings and budget (Table~S7).
+
+\input{tables/table-01}%
+
+We grouped related images prior to performing data splits. Images were grouped if they shared one or more of these properties: patient identification, being a pair of images from the two eyes of a patient, being exact or near duplicates by image hash, appearing in different dataset releases or being synthetic images generated from one another. Within each experiment, all images in each group were kept in the same data set partition, so no groups nor duplicate RGB hashes were present in more than one of the sets for training, validation, policy or testing. A mirror of G1020 was made by a third party and although this only contained 1,004 images. We reserved it for cross source evaluations and assessed its impact by running analyses without the mirrored data.
+
+\begin{figure*}[t!]
+\input{figures/main/figure-01}%
+\end{figure*}
+
+\subsection*{2.2 Retake strategies}
+
+\subsection*{2.2.1 Image analysis}
+
+We prepared separate inputs for disease classification and local quality assessment. For disease classification, EXIF orientation correction was applied to all RGB fundus photos. The images were padded along the shortest edge with a black border to maintain aspect ratio, then resized to 320 by 320 pixels using bilinear resizing. These were the dimensions used for glaucoma classification and whole image sharpness estimation (\hyperlink{fig1}{Fig.~1}). For local quality assessment, we first located the optic disc. We trained a segmentation model with an EfficientNet-B0 encoder \citep{efficientnet} for optic-disc localization, SegmentedDiscLocator, using 414 Chákṣu photos with expert optic-disc contours resized to 224 × 224 pixels. The combined losses were foreground-weighted binary cross-entropy and soft Dice, over 30 epochs with epoch 29 selected for a held-out soft Dice coefficient of 0.9667 on 103 validation images (\hyperlink{table2}{Table~2}).
+
+From successful localizations, we extracted square crops centred on the optic disc, with a side length of approximately two disc diameters and resized them to 128 × 128 pixels (\hyperlink{fig2}{Fig.~2a}). Each such crop was to be analysed in four masks, namely superior rim, inferior rim, central disc and entire crop. The superior and inferior rim masks were respectively within normalized radial distances of 0.55–1.10; the central mask was within a distance of 0.55 or below. Within each mask, seven measurements were computed: mean green-channel intensity, green-channel standard deviation, log variance of the green-channel Laplacian, fraction of dark pixels, fraction of highlight-clipped pixels, mean absolute value of the green-channel Laplacian, and interdecile green contrast. Thus, there were 28 local image features for each photo.
+
+\begin{figure*}[t!]
+\input{figures/main/figure-02}%
+\end{figure*}
+
+\subsection*{2.2.2 Simulated retakes}
+
+In total, we considered three physical camera adjustments: refocusing, changing exposure, and adjusting framing/eye-opening. Refocusing was designed to correct blur in the vicinity of the optic-disc margin; changes in exposure were to correct underexposed or overexposed photographs; and framing/eye-opening adjustments were to correct for occlusion by eyelids and improperly framed images. If the optic disc could not be localized, the operator would be prompted to adjust the framing.
+
+There’s no such paired images in the public datasets we used like this: catching the first image, then adjusted to get another image after improvement. So we try to simulate the problem to evaluate the two strategies we mentioned. At first we simulated the local-region camera problem. We used AIROGS-Light, and got a 128 × 128 optic-disc crop from each image, adding three defects combination: blurring from Gaussian defocus ($\sigma \in [1.0, 4.5]$ pixels), inappropriate brightness ([0.15, 0.50] for underexposure or [1.6, 3.0] for overexposure), and an local obstruction( by horizontal band,15–40 pixels high, opacity 0.65–1.0). Every time we just took one action, which means that we only removed its matching defect and left the others unchanged. Therefore, there’re eight-state directed graphs moved by each crop (states 0–7, encoded by a three-bit mask), and after each step, we pasted the updated crop back into the 320 × 320 full frame.
+
+The cross-source partial-recovery experiments relied upon a simulation of partial recovery based on the degradation model described for cofe-Net \citep{cofe}. This model imposed defocus blur, non-uniform illumination, and specular highlights. In our experiments, an action had a 20\% chance of completely failing; when successful, an action retained 25\% to 50\% of its original degradation blend weight rather than restoring a pristine image. We further evaluated a second scenario in which a cataract-like haze simulation based on the model described for ArcNet \citep{arcn} was applied prior to the optical degradation. As opposed to the camera-based degradations, the haze was not removed by the adjustment operations. This scenario offered an opportunity to evaluate performance when image quality was compromised by media opacities as well as degradations due to imperfect image acquisition.
+
+\subsection*{2.2.3 detail prioritization versus diagnostic prioritization}
+
+We experimented with two estimators for the benefit offered by camera adjustment (\hyperlink{fig2}{Fig.~2b}). The first is detail prioritization:
+
+\[
+G_a(I) = \mathrm{E}\!\left[Q(I_{\text{next}}) - Q(I) \mid I, a\right]
+\]
+
+Where ($I$) is the current image, ($a$) is a candidate action, and ($Q(I)$) is the reference-relative structural similarity index (SSIM). The SSIM adopted an 11 × 11 Gaussian window and regional weights for the superior rim of 0.4, for the inferior rim of 0.4, and for the central disc of 0.2. Scores were expressed on a 0-100 scale.
+
+Six gradient boosted regression models (HistGradientBoostingRegressor \citep{sklearn}) with 150 iterations were trained and tested. Models were trained on the 414 Chákṣu photographs across the 12 degradations for each image (4,968 states). The first three of the six models predicted current region SSIM while the remaining three models predicted the expected improvement in weighted local SSIM from refocusing, exposure adjustment, and framing/eye-opening adjustment, respectively. The regression models were integrated into the Glaucodoc capture interface.
+
+Diagnostic prioritization estimates the improvement in output image diagnostic value. Improvement in classifier loss due to adjustment is estimated as:
+
+\[
+V_a(I) = \mathrm{E}\!\left[L(y, p(I)) - L(y, p(I_{\text{next}})) \mid I, a\right]
+\]
+
+Here, $p(I)$ represents the predicted glaucoma probability from a frozen EfficientNet-B0 classifier, $y$ is the glaucoma label (0 or 1), and $L(y, p)$ denotes the classification loss. The classifier utilised the checkpoint update 2,400 (seed 20261115), with its referral threshold, $\tau = 0.599103$, determined as the 95th percentile of glaucoma probability on 767 validation-negative images.
+
+$L(y, p)$ was chosen as Brier loss, $(p - y)^2$, and binary thresholded error, $\mathbf{1}[\mathbf{1}(p > \tau) \ne y]$, where $\mathbf{1}$ denote an indicator function. The disease classifier is described in Section 2.4.
+
+The models were built with three increasing sizes of input set: (i) 28 local image features; (ii) these local features along with the current glaucoma log-odds, $\log(p / (1 - p))$; and (iii) these inputs plus a 32-dimensional principal components representation of the classifier image embedding (of dimension 1,280). Hence the third input set contained 61 features. PCA was fitted on the internal training subset during model selection and refitted on the full policy-training set after selection.
+
+\subsection*{2.3 Training and evaluation}
+
+We used 767 images on AIROGS.Because there’re four degradation conditions for each image, and eight graph states for each condition, so there’re 3,068 scenarios and 24,544 total image states for each image. We grouped and splitted images by association before: 536 in fitting, and 231 in internal validation. The validation data matched 924 degradation scenarios. In these scenarios, we rule that there’s only a 60\% retake budget (555 retakes). In the setting that used 61 features and improved by Brier, we had 150 errors after retakes. The reason for selection is the lower Brier score with the same error count (\hyperlink{fig2}{Fig.~2c}).
+
+We used 1882 images from seven sources to explore the strategies to reduce errors when retakes may not work. The images were splitted to 1318 for interval training, and 564 for validation. We not only used gradient-boosted trees, but also trained a network called AcquisitionValueNet to predict the benefit of adjustment. This network processes the inputs sequentially through several linear layers of dimensions $d \to 256 \to 128 \to 10$ (used LayerNorm, SiLU and 0.1 dropout). The inputs of the net were local image features. To identify the next step, the model referred to the following information: statistics of FunPiQ quality distribution, risk scores from glaucoma classifier, PCA embeddings and previous adjustment.
+
+The network predicted immediate Brier-loss improvement, $V_1$, and two-step gain, $V_2$, with a discount factor of $\gamma = 0.9$ applied to the second-step gain. When a further action was available, the planning score was $\max(V_1, 0.5 \times V_2)$, comparing immediate gain with the average gain per retake over two steps. Internal validation selected 200 training updates; the network was then refitted on all 1,882 policy-training images with three random seeds, and its predictions were averaged across seeds. The ground-truth label is used for computing the training target, but it is not accessible to the policy during testing and deployment.
+
+Policies were compared under equalized additional-photograph budgets. A policy per eye at a budget of $B$ additional photographs over $N$ eyes would permit only a single retake per eye, ordering eyes on the maximum value per eye. A policy allowing sequential multi-action would rank eye-and-action pairs, select the top, update quality and value estimates after the retake and re-rank, stopping after $B$ photographs, allowing up to three retakes per eye.
+
+We compared the diagnostic-gain strategy with no retakes, quality-first refocusing, defect-matched retakes, defect-probability-weighted classification uncertainty, and the detail-gain strategy. An independent, five-class, gradient-boosted classifier identified the original photograph and four modes of capture failure: defocus, underexposure, overexposure, and obstruction. On a held-out set of 515 Chákṣu crops, balanced accuracy was 99.0\%. Clean resized reference images represented performance in the absence of degradation.
+
+Each eye was allowed between zero and three (by default two) retakes in the live workbench. The highest-ranked individual photograph was kept rather than merging multiple images as multiview fusion did not dependably improve error rates in the cross-source test set (\hyperlink{figs2}{Fig.~S2a,b}).
+
+Operators can record two things: if the whole disc is in the frame, and if the superior rim, inferior rim, and cup boundary are clear to see. If it's confirmed that you can see clearly, it would be prioritized. And how candidates rank: if all the candidate images successfully focus on the disc, and at least 90\% in the crop area is retinal foreground, they would be ranked by the log-Laplacian variance of the 128 × 128 crops; and if there's an image that cannot match this condition, all the candidates will be ranked by the sharpness of the whole 320 × 320-pixel image. If the scores are the same, use the earlier one. The system also shows a score that is optimized on 60 pairs of Real Fundus photos, to give a reference to operators.
+
+In the live workbench the same capture was proposed again when there was retake budget left and either a recentring was needed or the maximum predicted gain was greater than 0.025 (2.5 SSIM points). Capture ceased when the budget was exhausted, the predicted gain dropped below the threshold, or the workbench was closed.
+
+\subsection*{2.4 Classification}
+
+Two different glaucoma classifiers were used, for different experiment needs (\hyperlink{fig1}{Figs.~1}, \hyperlink{fig3}{3} and \hyperlink{fig4}{4}). For the retake-policy evaluations the earlier checkpoint of EfficientNet-B0 (update 2,400; $\tau = 0.599103$) was employed consistently to ensure a constant baseline classifier and thereby isolate performance changes due only to the policies under test.
+
+A separate, more robust two-stage degradation classifier was developed and used with the integrated workbench interface, which was trained on 15,480 photographs from 15 sources and calibrated on 2,046 validation photographs. Robust-B0 generated an initial logit, which was refined by a bounded-residual ResNet-50 second stage \citep{resnet}. We used PyTorch for neural network training \citep{torch}. The updated logit was converted to a probability using the sigmoid function. Both stages used a 320 × 320 full-frame input (\hyperlink{fig1}{Fig.~1c}). The maximum logit adjustment was 2.5.
+
+The threshold for the final classifier was set at $\tau_{95} = 0.735071$, equivalent to 95\% specificity in the validation set. Consistently ungradable eyes were sent to clinical exams, and those over the referral threshold were referred.
+
+\subsection*{2.5 Specialist review}
+
+We assumed that specialists can just review 10\% of screening images. We evaluated two scenarios, one is a negative result that near threshold prioritizes, to capture more missed cases; another is catching cases from a wider gray zone around the threshold. We also assumed that specialist can also make some mistakes: in reviewed images, specialist can correctly recognise 85\% of real patients, and 95\% of normal persons. Classifier and review results are in \hyperlink{figs3}{Figs.~S3} and \hyperlink{figs4}{S4} and \hyperlink{table2}{Table~2}
+
+\subsection*{2.6 Statistical analysis}
+
+Total errors, false negatives (FN), false positives (FP), and Brier score were the primary measures. Total, FN and FP errors, and Brier scores were calculated and used to form paired differences in policy performance at equivalent image budgets. Using image groups as the clustering unit, 2,000 bootstrap samples were drawn to obtain two-sided 95\% confidence intervals from the 2.5th and 97.5th percentiles.
+

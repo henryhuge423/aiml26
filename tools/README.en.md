@@ -4,6 +4,15 @@ English | [中文](README.md) · [Project directory guide](../docs/DIRECTORY.en.
 
 Scripts retain dated filenames and original locations to preserve training fingerprints and historical references. Shared computations live in [training/](../training/README.en.md); this directory provides CLI entry points for data preparation, training, evaluation, verification, report generation, and demo packaging. Run commands from the repository root.
 
+## Push the manuscript to Overleaf
+
+Commit LaTeX and figure changes in `docs/final-report/overleaf`, then run the commands below from `team_project`. The script reads the local `.secrets/overleaf.token` and pushes `main` to [GlauCoDoc – Group 11 Final Report](https://www.overleaf.com/project/6b1ba6d693403a8d083172d1) using Git. If the remote has concurrent changes, pull and review them before retrying.
+
+```powershell
+.\tools\push_overleaf.ps1 -DryRun  # Check authentication and whether Git can push
+.\tools\push_overleaf.ps1          # Push committed changes
+```
+
 ## Finalized three-stage workflow (December 1–6, 2026)
 
 | Component | Main entry points | Runbook |

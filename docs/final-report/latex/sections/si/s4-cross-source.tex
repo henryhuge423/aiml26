@@ -1,0 +1,12 @@
+\par\vbox to 0pt{\hbox{\hypertarget{sis4}{}}\vss}\nobreak
+\subsection*{Section S4. Cross-source partial recovery, multi-view fusion, and miss-cost weighting}
+
+\hyperlink{tables4}{Table~S4}A shows the cross-source budget sweep from 0.3 to 1.8 retakes per photo (model details in \hyperlink{tables7}{Table~S7}A). We also ran two extra checks with a separate reader trained on all 15,480 photos at threshold 0.50 (\hyperlink{tables4}{Table~S4}B, \hyperlink{figs2}{Fig.~S2}). Merging multiple photos of the same eye barely helped under CoFe and slightly hurt under haze, so the offline workbench keeps one photo per eye. Raising the miss weight from $1\times$ to $4\times$ inside $(\text{miss weight} \times \text{FN} + \text{FP}) + 0.1 \times \text{Brier}$ (18 extra heads) cuts missed glaucoma cases at the cost of more false positives.
+
+\input{tables/table-s4}%
+
+\vspace{6pt}
+\begin{PlacedWide}
+\input{figures/supplementary/figure-s2}%
+\end{PlacedWide}
+

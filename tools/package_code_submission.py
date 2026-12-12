@@ -44,6 +44,7 @@ EXTRA_FILES = (
 # Machine-specific or credential-bound helpers excluded from portable submission archives.
 EXCLUDED_TOOL_FILES = {
     "tools/push_github.ps1",
+    "tools/push_overleaf.ps1",
     "tools/publish_demo_release.py",
     "tools/build_softpool.cmd",
 }

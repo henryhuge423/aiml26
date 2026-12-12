@@ -1,0 +1,47 @@
+\Needspace{130pt}
+\begingroup\TableType
+\noindent\hypertarget{tables3}{}\textbf{Table S3} AIROGS-Light feature ablation, sequential budget curves, and stopping cost\par
+\begin{longtable}[l]{@{}R{15mm}P{42mm}R{24mm}R{16mm}R{18mm}R{41mm}@{}}
+\toprule
+\textbf{Retakes} & \textbf{Policy, feature set, or stopping rule} & \textbf{Errors (FN / FP)} & \textbf{Brier} & \textbf{Mean SSIM} & \textbf{Eyes retaken / note} \\
+\midrule
+\endfirsthead
+\multicolumn{6}{@{}l}{\textbf{Table S3} (continued)} \\
+\toprule
+\textbf{Retakes} & \textbf{Policy, feature set, or stopping rule} & \textbf{Errors (FN / FP)} & \textbf{Brier} & \textbf{Mean SSIM} & \textbf{Eyes retaken / note} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\bottomrule
+\endlastfoot
+\addlinespace[2pt]\multicolumn{6}{@{}l@{}}{\textbf{A. Internal policy ablation (231 AIROGS-Light selection photos, 924 scenarios; 60\% single-retake budget)}} \\*
+555 & 28 local features (Brier / binary error) & 165 / 172 & .1129/.1149 & --- & Local quality only \\
+555 & 29 features (+ log-odds; Brier / error) & 155 / 154 & .1107/.1124 & --- & Adds screening log-odds \\
+555 & 61 features (+ 32 PCs; Brier / error) & 150 / 150 & .1068/.1077 & --- & Brier target selected on tiebreak \\
+\addlinespace[2pt]\multicolumn{6}{@{}l@{}}{\textbf{B. Reserved AIROGS-Light test cohort (770 photographs; clean 72 errors, degraded first capture 216 errors)}} \\*
+231 & Defect matching, sequential & 200 (176 / 24) & 0.1587 & 65.63 & 228 eyes retaken \\
+231 & Image detail prioritization & 173 (157 / 16) & 0.1402 & 71.21 & 227 eyes retaken \\
+231 & Diagnostic prioritization & 147 (121 / 26) & 0.1291 & 67.69 & 201 eyes ($-26$ vs.\ detail) \\
+462 & Defect matching, sequential & 176 (150 / 26) & 0.1415 & 73.28 & 402 eyes retaken \\
+462 & Image detail prioritization & 144 (127 / 17) & 0.1205 & 80.52 & 404 eyes retaken \\
+462 & Diagnostic prioritization & 108 (83 / 25) & 0.1042 & 76.55 & 354 eyes ($-36$ vs.\ detail) \\
+693 & Defect matching, sequential & 158 (132 / 26) & 0.1297 & 76.96 & 572 eyes retaken \\
+693 & Image detail prioritization & 130 (111 / 19) & 0.1051 & 87.68 & 537 eyes retaken \\
+693 & Diagnostic prioritization & 85 (65 / 20) & 0.0882 & 84.14 & 485 eyes ($-45$ vs.\ detail) \\
+924 & Defect matching, sequential & 145 (117 / 28) & 0.1200 & 77.96 & 695 eyes retaken \\
+924 & Image detail prioritization & 107 (90 / 17) & 0.0916 & 93.18 & 623 eyes retaken \\
+924 & Diagnostic prioritization & 78 (59 / 19) & 0.0799 & 90.55 & 589 eyes ($-29$ vs.\ detail) \\
+1,386 & Defect matching, sequential & 122 (100 / 22) & 0.1047 & 83.95 & 770 eyes retaken \\
+1,386 & Image detail prioritization & 73 (55 / 18) & 0.0740 & 99.50 & 749 eyes retaken \\
+1,386 & Diagnostic prioritization & 74 (57 / 17) & 0.0753 & 94.72 & 695 eyes ($+1$ vs.\ detail) \\
+\addlinespace[2pt]\multicolumn{6}{@{}l@{}}{\textbf{C. AIROGS-Light development cohort (773 photographs; degraded first capture 222 errors: 208 FN, 14 FP)}} \\*
+1,654 & Stop when predicted gain $\le 0$ & 69 (54 / 15) & 0.0597 & --- & Unrestricted reference \\
+988 & Stop when predicted gain $\le 0.01$ & 72 (55 / 17) & 0.0624 & --- & $-40.3\%$ retakes vs.\ $c = 0$ \\
+759 & Stop when predicted gain $\le 0.025$ & 83 (66 / 17) & 0.0695 & --- & $-54.1\%$ retakes vs.\ $c = 0$ \\
+517 & Stop when predicted gain $\le 0.05$ & 98 (79 / 19) & 0.0840 & --- & $-68.7\%$ retakes vs.\ $c = 0$ \\
+233 & Stop when predicted gain $\le 0.10$ & 144 (128 / 16) & 0.1205 & --- & $-85.9\%$ retakes vs.\ $c = 0$ \\
+\end{longtable}
+\vspace{2pt}
+\noindent All runs use the frozen EfficientNet-B0 classifier at threshold $\tau = 0.599103$. On the 773-image development cohort, fixed-budget image detail prioritization made 131 errors at 696 captures. PC, principal component.
+\par\endgroup

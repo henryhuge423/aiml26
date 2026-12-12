@@ -1,0 +1,21 @@
+\par\vbox to 0pt{\hbox{\hypertarget{sis5}{}}\vss}\nobreak
+\subsection*{Section S5. Paired-degradation Stage 2 classifier and archived same-eye pairs}
+
+Clean-trained Stage 2 got overconfident on blurry and hazy photos, so we fine-tuned the ResNet-50 second stage on the 15,480 training and 2,046 validation photos using synthetic blur, uneven lighting, glare, and haze, without touching the CoFe-Net or ArcNet test code. Both stages project their embeddings to 256 dimensions, combine them with their interaction and five metadata inputs, and apply a capped logit update:
+\[
+\Delta = 2.5 \tanh(\mathrm{raw} / 2.5), \qquad p = \mathrm{sigmoid}(z_0 + \Delta).
+\]
+Whenever $|z_0 - \mathrm{logit}(\tau)| \ge 2.5$, Stage 2 cannot flip the binary decision (though that does not guarantee the call is right). Routing uses ResGlobal when disc localization works and falls back to ResDisc on the full frame otherwise (\hyperlink{tables7}{Table~S7}A; benchmarks in \hyperlink{tables5}{Table~S5}A and \hyperlink{figs3}{Fig.~S3a,b}).
+
+For archived same-eye pairs, we used 60 Real Fundus pairs to calibrate the preference score and held out 60 for testing, alongside 18 HRF defocus pairs (none used in classifier training). Capture hints fired much more often on the worse photo (43/60 vs.\ 19/60 on Real Fundus; 13/18 vs.\ 1/18 on HRF), and score stability across paired photos is in \hyperlink{tables5}{Table~S5}B and \hyperlink{figs3}{Fig.~S3c}. Because these archival pairs have no camera logs, timestamps, or clinical diagnoses, they only test frame ranking and score stability, not real clinic retakes.
+
+\input{tables/table-s5}%
+
+\vspace{6pt}
+\begin{PlacedWide}
+\centering
+\begin{minipage}{0.84\textwidth}
+\input{figures/supplementary/figure-s3}%
+\end{minipage}
+\end{PlacedWide}
+
